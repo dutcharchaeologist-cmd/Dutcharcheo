@@ -1,0 +1,647 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap-g { position: absolute; left: 0; width: 1080px; top: 990px; height: 236px;
+      display: flex; align-items: flex-end; justify-content: center; overflow: visible; }
+    .cap-line { width: 100%; padding: 0 230px 0 130px; text-align: center; line-height: 1.04;
+      font-family: "Archivo Black", sans-serif; letter-spacing: -0.01em; color: #F7EEDC;
+      -webkit-text-stroke: 10px #120c08; paint-order: stroke fill;
+      text-shadow: 0 6px 18px rgba(0,0,0,.55); }
+    .cap-w { display: inline-block; margin: 0 0.16em; }
+    .cap-key { color: #FF8A5B; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cg0" class="clip cap-g" data-start="0.13" data-duration="0.73" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw0_0" class="cap-w">THIS</span><span id="cw0_1" class="cap-w">IS</span><span id="cw0_2" class="cap-w">THE</span></div></div>
+    <div id="cg1" class="clip cap-g" data-start="0.86" data-duration="1.6" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw1_0" class="cap-w">MOST</span><span id="cw1_1" class="cap-w cap-key">EXPENSIVE</span><span id="cw1_2" class="cap-w">THING</span></div></div>
+    <div id="cg2" class="clip cap-g" data-start="2.46" data-duration="0.86" data-track-index="0"><div class="cap-line" style="font-size:58px"><span id="cw2_0" class="cap-w">IN</span><span id="cw2_1" class="cap-w">THIS</span><span id="cw2_2" class="cap-w">AMSTERDAM</span></div></div>
+    <div id="cg3" class="clip cap-g" data-start="3.32" data-duration="1.73" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw3_0" class="cap-w">LIVING</span><span id="cw3_1" class="cap-w">ROOM.</span></div></div>
+    <div id="cg4" class="clip cap-g" data-start="5.05" data-duration="0.64" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw4_0" class="cap-w">AND</span><span id="cw4_1" class="cap-w">IT&#x27;S</span><span id="cw4_2" class="cap-w">IN</span></div></div>
+    <div id="cg5" class="clip cap-g" data-start="5.69" data-duration="1.4" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw5_0" class="cap-w">THE</span><span id="cw5_1" class="cap-w cap-key">WRONG</span><span id="cw5_2" class="cap-w">PLACE.</span></div></div>
+    <div id="cg6" class="clip cap-g" data-start="7.09" data-duration="1.28" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw6_0" class="cap-w">OR</span><span id="cw6_1" class="cap-w">IS</span><span id="cw6_2" class="cap-w">IT?</span></div></div>
+    <div id="cg7" class="clip cap-g" data-start="8.37" data-duration="1.09" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw7_0" class="cap-w">AMSTERDAM,</span></div></div>
+    <div id="cg8" class="clip cap-g" data-start="9.46" data-duration="1.58" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw8_0" class="cap-w">AROUND</span><span id="cw8_1" class="cap-w cap-key">1914.</span></div></div>
+    <div id="cg9" class="clip cap-g" data-start="11.04" data-duration="0.75" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw9_0" class="cap-w">A</span><span id="cw9_1" class="cap-w">SMALL</span><span id="cw9_2" class="cap-w">HOME</span></div></div>
+    <div id="cg10" class="clip cap-g" data-start="11.79" data-duration="1.08" data-track-index="0"><div class="cap-line" style="font-size:66px"><span id="cw10_0" class="cap-w">IN</span><span id="cw10_1" class="cap-w">THE</span><span id="cw10_2" class="cap-w">JORDAAN,</span></div></div>
+    <div id="cg11" class="clip cap-g" data-start="12.87" data-duration="0.28" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw11_0" class="cap-w">ONE</span><span id="cw11_1" class="cap-w">OF</span><span id="cw11_2" class="cap-w">THE</span></div></div>
+    <div id="cg12" class="clip cap-g" data-start="13.15" data-duration="0.97" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw12_0" class="cap-w">CITY&#x27;S</span><span id="cw12_1" class="cap-w">WORKING</span><span id="cw12_2" class="cap-w">CLASS</span></div></div>
+    <div id="cg13" class="clip cap-g" data-start="14.12" data-duration="1.08" data-track-index="0"><div class="cap-line" style="font-size:71px"><span id="cw13_0" class="cap-w">NEIGHBORHOODS.</span></div></div>
+    <div id="cg14" class="clip cap-g" data-start="15.2" data-duration="0.72" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw14_0" class="cap-w">A</span><span id="cw14_1" class="cap-w">MOTHER,</span></div></div>
+    <div id="cg15" class="clip cap-g" data-start="15.92" data-duration="1.11" data-track-index="0"><div class="cap-line" style="font-size:66px"><span id="cw15_0" class="cap-w">TWO</span><span id="cw15_1" class="cap-w">LITTLE</span><span id="cw15_2" class="cap-w">BOYS</span></div></div>
+    <div id="cg16" class="clip cap-g" data-start="17.03" data-duration="0.97" data-track-index="0"><div class="cap-line" style="font-size:66px"><span id="cw16_0" class="cap-w">IN</span><span id="cw16_1" class="cap-w">THEIR</span><span id="cw16_2" class="cap-w">SUNDAY</span></div></div>
+    <div id="cg17" class="clip cap-g" data-start="18.0" data-duration="0.67" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw17_0" class="cap-w">BEST.</span></div></div>
+    <div id="cg18" class="clip cap-g" data-start="18.67" data-duration="0.92" data-track-index="0"><div class="cap-line" style="font-size:71px"><span id="cw18_0" class="cap-w">LACE</span><span id="cw18_1" class="cap-w">CURTAINS,</span></div></div>
+    <div id="cg19" class="clip cap-g" data-start="19.59" data-duration="0.85" data-track-index="0"><div class="cap-line" style="font-size:71px"><span id="cw19_0" class="cap-w">A</span><span id="cw19_1" class="cap-w">TICKING</span><span id="cw19_2" class="cap-w">WALL</span></div></div>
+    <div id="cg20" class="clip cap-g" data-start="20.44" data-duration="0.54" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw20_0" class="cap-w">CLOCK,</span></div></div>
+    <div id="cg21" class="clip cap-g" data-start="20.98" data-duration="0.67" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw21_0" class="cap-w">AN</span><span id="cw21_1" class="cap-w">OIL</span><span id="cw21_2" class="cap-w">LAMP</span></div></div>
+    <div id="cg22" class="clip cap-g" data-start="21.65" data-duration="1.08" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw22_0" class="cap-w">HANGING</span><span id="cw22_1" class="cap-w">OVER</span><span id="cw22_2" class="cap-w">THE</span></div></div>
+    <div id="cg23" class="clip cap-g" data-start="22.73" data-duration="0.58" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw23_0" class="cap-w cap-key">TABLE.</span></div></div>
+    <div id="cg24" class="clip cap-g" data-start="23.31" data-duration="0.63" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw24_0" class="cap-w">AND</span><span id="cw24_1" class="cap-w">ON</span><span id="cw24_2" class="cap-w">THAT</span></div></div>
+    <div id="cg25" class="clip cap-g" data-start="23.94" data-duration="0.65" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw25_0" class="cap-w cap-key">TABLE,</span></div></div>
+    <div id="cg26" class="clip cap-g" data-start="24.59" data-duration="0.77" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw26_0" class="cap-w">A</span><span id="cw26_1" class="cap-w">THICK,</span></div></div>
+    <div id="cg27" class="clip cap-g" data-start="25.36" data-duration="1.9" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw27_0" class="cap-w">RICHLY</span><span id="cw27_1" class="cap-w">PATTERNED</span><span id="cw27_2" class="cap-w">CARPET.</span></div></div>
+    <div id="cg28" class="clip cap-g" data-start="27.26" data-duration="0.34" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw28_0" class="cap-w">NOT</span><span id="cw28_1" class="cap-w">ON</span><span id="cw28_2" class="cap-w">THE</span></div></div>
+    <div id="cg29" class="clip cap-g" data-start="27.6" data-duration="0.95" data-track-index="0"><div class="cap-line" style="font-size:58px"><span id="cw29_0" class="cap-w">FLOOR</span><span id="cw29_1" class="cap-w">WHERE</span><span id="cw29_2" class="cap-w">YOU&#x27;D</span></div></div>
+    <div id="cg30" class="clip cap-g" data-start="28.55" data-duration="0.84" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw30_0" class="cap-w">EXPECT</span><span id="cw30_1" class="cap-w">IT.</span></div></div>
+    <div id="cg31" class="clip cap-g" data-start="29.39" data-duration="1.66" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw31_0" class="cap-w">ON</span><span id="cw31_1" class="cap-w">THE</span><span id="cw31_2" class="cap-w cap-key">TABLE.</span></div></div>
+    <div id="cg32" class="clip cap-g" data-start="31.05" data-duration="0.97" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw32_0" class="cap-w">VISITORS</span><span id="cw32_1" class="cap-w">FROM</span><span id="cw32_2" class="cap-w">ABROAD</span></div></div>
+    <div id="cg33" class="clip cap-g" data-start="32.02" data-duration="0.88" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw33_0" class="cap-w">OFTEN</span><span id="cw33_1" class="cap-w">THINK</span><span id="cw33_2" class="cap-w">IT&#x27;S</span></div></div>
+    <div id="cg34" class="clip cap-g" data-start="32.9" data-duration="0.88" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw34_0" class="cap-w">A</span><span id="cw34_1" class="cap-w">MISTAKE.</span></div></div>
+    <div id="cg35" class="clip cap-g" data-start="33.78" data-duration="0.8" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw35_0" class="cap-w">IT</span><span id="cw35_1" class="cap-w">ISN&#x27;T.</span></div></div>
+    <div id="cg36" class="clip cap-g" data-start="34.58" data-duration="0.85" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw36_0" class="cap-w">IT&#x27;S</span><span id="cw36_1" class="cap-w">A</span><span id="cw36_2" class="cap-w">TRADITION</span></div></div>
+    <div id="cg37" class="clip cap-g" data-start="35.43" data-duration="1.21" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw37_0" class="cap-w">MORE</span><span id="cw37_1" class="cap-w">THAN</span><span id="cw37_2" class="cap-w cap-key">300</span></div></div>
+    <div id="cg38" class="clip cap-g" data-start="36.64" data-duration="0.94" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw38_0" class="cap-w">YEARS</span><span id="cw38_1" class="cap-w">OLD.</span></div></div>
+    <div id="cg39" class="clip cap-g" data-start="37.58" data-duration="1.17" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw39_0" class="cap-w">TO</span><span id="cw39_1" class="cap-w">UNDERSTAND</span><span id="cw39_2" class="cap-w">WHY,</span></div></div>
+    <div id="cg40" class="clip cap-g" data-start="38.75" data-duration="0.72" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw40_0" class="cap-w">WE</span><span id="cw40_1" class="cap-w">HAVE</span><span id="cw40_2" class="cap-w">TO</span></div></div>
+    <div id="cg41" class="clip cap-g" data-start="39.47" data-duration="0.71" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw41_0" class="cap-w">GO</span><span id="cw41_1" class="cap-w">BACK</span><span id="cw41_2" class="cap-w">TO</span></div></div>
+    <div id="cg42" class="clip cap-g" data-start="40.18" data-duration="1.23" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw42_0" class="cap-w">THE</span><span id="cw42_1" class="cap-w">DUTCH</span><span id="cw42_2" class="cap-w cap-key">GOLDEN</span></div></div>
+    <div id="cg43" class="clip cap-g" data-start="41.41" data-duration="0.49" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw43_0" class="cap-w">AGE.</span></div></div>
+    <div id="cg44" class="clip cap-g" data-start="41.9" data-duration="1.36" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw44_0" class="cap-w">IN</span><span id="cw44_1" class="cap-w">THE</span><span id="cw44_2" class="cap-w">1600S,</span></div></div>
+    <div id="cg45" class="clip cap-g" data-start="43.26" data-duration="1.2" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw45_0" class="cap-w">DUTCH</span><span id="cw45_1" class="cap-w">TRADERS</span><span id="cw45_2" class="cap-w">REACHED</span></div></div>
+    <div id="cg46" class="clip cap-g" data-start="44.46" data-duration="1.14" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw46_0" class="cap-w">ALMOST</span><span id="cw46_1" class="cap-w">EVERY</span><span id="cw46_2" class="cap-w">CORNER</span></div></div>
+    <div id="cg47" class="clip cap-g" data-start="45.6" data-duration="0.78" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw47_0" class="cap-w">OF</span><span id="cw47_1" class="cap-w">THE</span><span id="cw47_2" class="cap-w">KNOWN</span></div></div>
+    <div id="cg48" class="clip cap-g" data-start="46.38" data-duration="0.56" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw48_0" class="cap-w">WORLD.</span></div></div>
+    <div id="cg49" class="clip cap-g" data-start="46.94" data-duration="0.7" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw49_0" class="cap-w">AND</span><span id="cw49_1" class="cap-w">THEY</span><span id="cw49_2" class="cap-w">BROUGHT</span></div></div>
+    <div id="cg50" class="clip cap-g" data-start="47.64" data-duration="1.02" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw50_0" class="cap-w">BACK</span><span id="cw50_1" class="cap-w cap-key">TREASURES</span><span id="cw50_2" class="cap-w">FROM</span></div></div>
+    <div id="cg51" class="clip cap-g" data-start="48.66" data-duration="0.79" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw51_0" class="cap-w">THE</span><span id="cw51_1" class="cap-w">EAST.</span></div></div>
+    <div id="cg52" class="clip cap-g" data-start="49.45" data-duration="0.55" data-track-index="0"><div class="cap-line" style="font-size:71px"><span id="cw52_0" class="cap-w">AMONG</span><span id="cw52_1" class="cap-w">THE</span><span id="cw52_2" class="cap-w">MOST</span></div></div>
+    <div id="cg53" class="clip cap-g" data-start="50.0" data-duration="1.48" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw53_0" class="cap-w">PRECIOUS</span><span id="cw53_1" class="cap-w">WERE</span><span id="cw53_2" class="cap-w">HAND-KNOTTED</span></div></div>
+    <div id="cg54" class="clip cap-g" data-start="51.48" data-duration="1.12" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw54_0" class="cap-w">CARPETS</span><span id="cw54_1" class="cap-w">FROM</span><span id="cw54_2" class="cap-w cap-key">TURKEY</span></div></div>
+    <div id="cg55" class="clip cap-g" data-start="52.6" data-duration="1.05" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw55_0" class="cap-w">AND</span><span id="cw55_1" class="cap-w cap-key">PERSIA.</span></div></div>
+    <div id="cg56" class="clip cap-g" data-start="53.65" data-duration="0.74" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw56_0" class="cap-w">EACH</span><span id="cw56_1" class="cap-w">ONE</span><span id="cw56_2" class="cap-w">TOOK</span></div></div>
+    <div id="cg57" class="clip cap-g" data-start="54.39" data-duration="1.44" data-track-index="0"><div class="cap-line" style="font-size:66px"><span id="cw57_0" class="cap-w cap-key">MONTHS</span><span id="cw57_1" class="cap-w">TO</span><span id="cw57_2" class="cap-w">MAKE.</span></div></div>
+    <div id="cg58" class="clip cap-g" data-start="55.83" data-duration="0.42" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw58_0" class="cap-w">THEY</span><span id="cw58_1" class="cap-w">WERE</span><span id="cw58_2" class="cap-w">SO</span></div></div>
+    <div id="cg59" class="clip cap-g" data-start="56.25" data-duration="1.14" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw59_0" class="cap-w cap-key">EXPENSIVE</span><span id="cw59_1" class="cap-w">THAT</span><span id="cw59_2" class="cap-w">WALKING</span></div></div>
+    <div id="cg60" class="clip cap-g" data-start="57.39" data-duration="0.67" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw60_0" class="cap-w">ON</span><span id="cw60_1" class="cap-w">THEM</span><span id="cw60_2" class="cap-w">WOULD</span></div></div>
+    <div id="cg61" class="clip cap-g" data-start="58.06" data-duration="1.26" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw61_0" class="cap-w">HAVE</span><span id="cw61_1" class="cap-w">BEEN</span><span id="cw61_2" class="cap-w cap-key">UNTHINKABLE.</span></div></div>
+    <div id="cg62" class="clip cap-g" data-start="59.32" data-duration="0.57" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw62_0" class="cap-w">SO</span><span id="cw62_1" class="cap-w">THE</span><span id="cw62_2" class="cap-w">DUTCH</span></div></div>
+    <div id="cg63" class="clip cap-g" data-start="59.89" data-duration="1.42" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw63_0" class="cap-w">DID</span><span id="cw63_1" class="cap-w">SOMETHING</span><span id="cw63_2" class="cap-w cap-key">CLEVER.</span></div></div>
+    <div id="cg64" class="clip cap-g" data-start="61.31" data-duration="0.57" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw64_0" class="cap-w">THEY</span><span id="cw64_1" class="cap-w">PUT</span><span id="cw64_2" class="cap-w">THEM</span></div></div>
+    <div id="cg65" class="clip cap-g" data-start="61.88" data-duration="1.11" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw65_0" class="cap-w">WHERE</span><span id="cw65_1" class="cap-w">EVERYONE</span><span id="cw65_2" class="cap-w">COULD</span></div></div>
+    <div id="cg66" class="clip cap-g" data-start="62.99" data-duration="0.87" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw66_0" class="cap-w">ADMIRE</span><span id="cw66_1" class="cap-w">THEM.</span></div></div>
+    <div id="cg67" class="clip cap-g" data-start="63.86" data-duration="1.21" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw67_0" class="cap-w">ON</span><span id="cw67_1" class="cap-w">THE</span><span id="cw67_2" class="cap-w cap-key">TABLE.</span></div></div>
+    <div id="cg68" class="clip cap-g" data-start="65.07" data-duration="0.66" data-track-index="0"><div class="cap-line" style="font-size:66px"><span id="cw68_0" class="cap-w">LOOK</span><span id="cw68_1" class="cap-w">CLOSELY</span><span id="cw68_2" class="cap-w">AT</span></div></div>
+    <div id="cg69" class="clip cap-g" data-start="65.73" data-duration="0.86" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw69_0" class="cap-w">THE</span><span id="cw69_1" class="cap-w">PAINTINGS</span><span id="cw69_2" class="cap-w">OF</span></div></div>
+    <div id="cg70" class="clip cap-g" data-start="66.59" data-duration="1.17" data-track-index="0"><div class="cap-line" style="font-size:58px"><span id="cw70_0" class="cap-w">JOHANNES</span><span id="cw70_1" class="cap-w cap-key">VERMEER.</span></div></div>
+    <div id="cg71" class="clip cap-g" data-start="67.76" data-duration="0.79" data-track-index="0"><div class="cap-line" style="font-size:71px"><span id="cw71_0" class="cap-w">A</span><span id="cw71_1" class="cap-w">GIRL</span><span id="cw71_2" class="cap-w">READING</span></div></div>
+    <div id="cg72" class="clip cap-g" data-start="68.55" data-duration="0.69" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw72_0" class="cap-w">A</span><span id="cw72_1" class="cap-w">LETTER.</span></div></div>
+    <div id="cg73" class="clip cap-g" data-start="69.24" data-duration="0.59" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw73_0" class="cap-w">A</span><span id="cw73_1" class="cap-w">WOMAN</span><span id="cw73_2" class="cap-w">AT</span></div></div>
+    <div id="cg74" class="clip cap-g" data-start="69.83" data-duration="0.77" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw74_0" class="cap-w">A</span><span id="cw74_1" class="cap-w">WINDOW.</span></div></div>
+    <div id="cg75" class="clip cap-g" data-start="70.6" data-duration="1.37" data-track-index="0"><div class="cap-line" style="font-size:66px"><span id="cw75_0" class="cap-w">A</span><span id="cw75_1" class="cap-w">MUSIC</span><span id="cw75_2" class="cap-w">LESSON.</span></div></div>
+    <div id="cg76" class="clip cap-g" data-start="71.97" data-duration="0.94" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw76_0" class="cap-w">AGAIN</span><span id="cw76_1" class="cap-w">AND</span><span id="cw76_2" class="cap-w">AGAIN,</span></div></div>
+    <div id="cg77" class="clip cap-g" data-start="72.91" data-duration="0.88" data-track-index="0"><div class="cap-line" style="font-size:71px"><span id="cw77_0" class="cap-w">YOU&#x27;LL</span><span id="cw77_1" class="cap-w">SEE</span><span id="cw77_2" class="cap-w">THE</span></div></div>
+    <div id="cg78" class="clip cap-g" data-start="73.79" data-duration="0.97" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw78_0" class="cap-w">SAME</span><span id="cw78_1" class="cap-w">THING.</span></div></div>
+    <div id="cg79" class="clip cap-g" data-start="74.76" data-duration="1.17" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw79_0" class="cap-w">A</span><span id="cw79_1" class="cap-w">HEAVY</span><span id="cw79_2" class="cap-w">ORIENTAL</span></div></div>
+    <div id="cg80" class="clip cap-g" data-start="75.93" data-duration="1.33" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw80_0" class="cap-w cap-key">CARPET</span><span id="cw80_1" class="cap-w">DRAPED</span><span id="cw80_2" class="cap-w">OVER</span></div></div>
+    <div id="cg81" class="clip cap-g" data-start="77.26" data-duration="1.13" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw81_0" class="cap-w">THE</span><span id="cw81_1" class="cap-w cap-key">TABLE.</span></div></div>
+    <div id="cg82" class="clip cap-g" data-start="78.39" data-duration="0.81" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw82_0" class="cap-w">OVER</span><span id="cw82_1" class="cap-w">THE</span><span id="cw82_2" class="cap-w">CENTURIES,</span></div></div>
+    <div id="cg83" class="clip cap-g" data-start="79.2" data-duration="0.87" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw83_0" class="cap-w">THE</span><span id="cw83_1" class="cap-w">HABIT</span><span id="cw83_2" class="cap-w">SPREAD</span></div></div>
+    <div id="cg84" class="clip cap-g" data-start="80.07" data-duration="0.81" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw84_0" class="cap-w">FROM</span><span id="cw84_1" class="cap-w">RICH</span><span id="cw84_2" class="cap-w">MERCHANT</span></div></div>
+    <div id="cg85" class="clip cap-g" data-start="80.88" data-duration="1.08" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw85_0" class="cap-w">HOUSES</span><span id="cw85_1" class="cap-w">TO</span><span id="cw85_2" class="cap-w">ORDINARY</span></div></div>
+    <div id="cg86" class="clip cap-g" data-start="81.96" data-duration="0.92" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw86_0" class="cap-w">FAMILIES.</span></div></div>
+    <div id="cg87" class="clip cap-g" data-start="82.88" data-duration="1.2" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw87_0" class="cap-w">BY</span><span id="cw87_1" class="cap-w">THE</span><span id="cw87_2" class="cap-w cap-key">1900S,</span></div></div>
+    <div id="cg88" class="clip cap-g" data-start="84.08" data-duration="1.64" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw88_0" class="cap-w">CHEAPER</span><span id="cw88_1" class="cap-w cap-key">FACTORY-MADE</span><span id="cw88_2" class="cap-w">VERSIONS</span></div></div>
+    <div id="cg89" class="clip cap-g" data-start="85.72" data-duration="0.98" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw89_0" class="cap-w">MEANT</span><span id="cw89_1" class="cap-w">ALMOST</span><span id="cw89_2" class="cap-w">EVERY</span></div></div>
+    <div id="cg90" class="clip cap-g" data-start="86.7" data-duration="0.74" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw90_0" class="cap-w">DUTCH</span><span id="cw90_1" class="cap-w">HOME</span><span id="cw90_2" class="cap-w">COULD</span></div></div>
+    <div id="cg91" class="clip cap-g" data-start="87.44" data-duration="0.55" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw91_0" class="cap-w">HAVE</span></div></div>
+    <div id="cg92" class="clip cap-g" data-start="87.99" data-duration="0.39" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw92_0" class="cap-w">ONE.</span></div></div>
+    <div id="cg93" class="clip cap-g" data-start="88.38" data-duration="0.57" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw93_0" class="cap-w">AND</span><span id="cw93_1" class="cap-w">IT</span><span id="cw93_2" class="cap-w">BECAME</span></div></div>
+    <div id="cg94" class="clip cap-g" data-start="88.95" data-duration="0.55" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw94_0" class="cap-w">THE</span><span id="cw94_1" class="cap-w">HEART</span><span id="cw94_2" class="cap-w">OF</span></div></div>
+    <div id="cg95" class="clip cap-g" data-start="89.5" data-duration="1.19" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw95_0" class="cap-w">THE</span><span id="cw95_1" class="cap-w">LIVING</span><span id="cw95_2" class="cap-w">ROOM.</span></div></div>
+    <div id="cg96" class="clip cap-g" data-start="90.69" data-duration="0.75" data-track-index="0"><div class="cap-line" style="font-size:58px"><span id="cw96_0" class="cap-w">COFFEE</span><span id="cw96_1" class="cap-w">WAS</span><span id="cw96_2" class="cap-w">SERVED</span></div></div>
+    <div id="cg97" class="clip cap-g" data-start="91.44" data-duration="0.61" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw97_0" class="cap-w">ON</span><span id="cw97_1" class="cap-w">IT.</span></div></div>
+    <div id="cg98" class="clip cap-g" data-start="92.05" data-duration="1.13" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw98_0" class="cap-w">BIRTHDAYS</span><span id="cw98_1" class="cap-w">WERE</span><span id="cw98_2" class="cap-w">CELEBRATED</span></div></div>
+    <div id="cg99" class="clip cap-g" data-start="93.18" data-duration="0.83" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw99_0" class="cap-w">AROUND</span><span id="cw99_1" class="cap-w">IT.</span></div></div>
+    <div id="cg100" class="clip cap-g" data-start="94.01" data-duration="0.88" data-track-index="0"><div class="cap-line" style="font-size:66px"><span id="cw100_0" class="cap-w">GRANDMA&#x27;S</span><span id="cw100_1" class="cap-w">VASE,</span></div></div>
+    <div id="cg101" class="clip cap-g" data-start="94.89" data-duration="0.84" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw101_0" class="cap-w">THE</span><span id="cw101_1" class="cap-w">ASHTRAY,</span></div></div>
+    <div id="cg102" class="clip cap-g" data-start="95.73" data-duration="1.07" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw102_0" class="cap-w">THE</span><span id="cw102_1" class="cap-w">BISCUIT</span><span id="cw102_2" class="cap-w">TIN,</span></div></div>
+    <div id="cg103" class="clip cap-g" data-start="96.8" data-duration="1.13" data-track-index="0"><div class="cap-line" style="font-size:71px"><span id="cw103_0" class="cap-w">THEY</span><span id="cw103_1" class="cap-w">ALL</span><span id="cw103_2" class="cap-w">STOOD</span></div></div>
+    <div id="cg104" class="clip cap-g" data-start="97.93" data-duration="1.32" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw104_0" class="cap-w">ON</span><span id="cw104_1" class="cap-w">THAT</span><span id="cw104_2" class="cap-w">RUG.</span></div></div>
+    <div id="cg105" class="clip cap-g" data-start="99.25" data-duration="0.7" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw105_0" class="cap-w">THEN</span><span id="cw105_1" class="cap-w">CAME</span><span id="cw105_2" class="cap-w">THE</span></div></div>
+    <div id="cg106" class="clip cap-g" data-start="99.95" data-duration="1.44" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw106_0" class="cap-w cap-key">1960S.</span></div></div>
+    <div id="cg107" class="clip cap-g" data-start="101.39" data-duration="1.31" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw107_0" class="cap-w">SLEEK</span><span id="cw107_1" class="cap-w">MODERN</span><span id="cw107_2" class="cap-w">FURNITURE</span></div></div>
+    <div id="cg108" class="clip cap-g" data-start="102.7" data-duration="0.97" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw108_0" class="cap-w">TOOK</span><span id="cw108_1" class="cap-w">OVER.</span></div></div>
+    <div id="cg109" class="clip cap-g" data-start="103.67" data-duration="0.82" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw109_0" class="cap-w">AND</span><span id="cw109_1" class="cap-w">SUDDENLY,</span></div></div>
+    <div id="cg110" class="clip cap-g" data-start="104.49" data-duration="0.86" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw110_0" class="cap-w">THE</span><span id="cw110_1" class="cap-w cap-key">TABLE</span><span id="cw110_2" class="cap-w">RUG</span></div></div>
+    <div id="cg111" class="clip cap-g" data-start="105.35" data-duration="1.8" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw111_0" class="cap-w">LOOKED</span><span id="cw111_1" class="cap-w cap-key">OLD-FASHIONED.</span></div></div>
+    <div id="cg112" class="clip cap-g" data-start="107.15" data-duration="0.56" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw112_0" class="cap-w">ONE</span><span id="cw112_1" class="cap-w">BY</span><span id="cw112_2" class="cap-w">ONE,</span></div></div>
+    <div id="cg113" class="clip cap-g" data-start="107.71" data-duration="0.97" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw113_0" class="cap-w">THE</span><span id="cw113_1" class="cap-w">CARPETS</span><span id="cw113_2" class="cap-w">WENT</span></div></div>
+    <div id="cg114" class="clip cap-g" data-start="108.68" data-duration="1.1" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw114_0" class="cap-w">TO</span><span id="cw114_1" class="cap-w">THE</span><span id="cw114_2" class="cap-w cap-key">FLOOR.</span></div></div>
+    <div id="cg115" class="clip cap-g" data-start="109.78" data-duration="0.34" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw115_0" class="cap-w">OR</span><span id="cw115_1" class="cap-w">UP</span><span id="cw115_2" class="cap-w">TO</span></div></div>
+    <div id="cg116" class="clip cap-g" data-start="110.12" data-duration="1.02" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw116_0" class="cap-w">THE</span><span id="cw116_1" class="cap-w cap-key">ATTIC.</span></div></div>
+    <div id="cg117" class="clip cap-g" data-start="111.14" data-duration="1.23" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw117_0" class="cap-w">BUT</span><span id="cw117_1" class="cap-w">NOT</span><span id="cw117_2" class="cap-w">EVERYWHERE.</span></div></div>
+    <div id="cg118" class="clip cap-g" data-start="112.37" data-duration="0.78" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw118_0" class="cap-w">SOME</span><span id="cw118_1" class="cap-w">DUTCH</span><span id="cw118_2" class="cap-w">HOMES</span></div></div>
+    <div id="cg119" class="clip cap-g" data-start="113.15" data-duration="0.88" data-track-index="0"><div class="cap-line" style="font-size:71px"><span id="cw119_0" class="cap-w">STILL</span><span id="cw119_1" class="cap-w">KEEP</span><span id="cw119_2" class="cap-w">THE</span></div></div>
+    <div id="cg120" class="clip cap-g" data-start="114.03" data-duration="1.49" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw120_0" class="cap-w">TRADITION</span><span id="cw120_1" class="cap-w cap-key">ALIVE</span><span id="cw120_2" class="cap-w">TODAY.</span></div></div>
+    <div id="cg121" class="clip cap-g" data-start="115.52" data-duration="0.55" data-track-index="0"><div class="cap-line" style="font-size:83px"><span id="cw121_0" class="cap-w">SO</span><span id="cw121_1" class="cap-w">HERE&#x27;S</span><span id="cw121_2" class="cap-w">MY</span></div></div>
+    <div id="cg122" class="clip cap-g" data-start="116.07" data-duration="1.11" data-track-index="0"><div class="cap-line" style="font-size:58px"><span id="cw122_0" class="cap-w">QUESTION</span><span id="cw122_1" class="cap-w">FOR</span><span id="cw122_2" class="cap-w">YOU.</span></div></div>
+    <div id="cg123" class="clip cap-g" data-start="117.18" data-duration="0.74" data-track-index="0"><div class="cap-line" style="font-size:62px"><span id="cw123_0" class="cap-w">DID</span><span id="cw123_1" class="cap-w">YOUR</span><span id="cw123_2" class="cap-w">PARENTS</span></div></div>
+    <div id="cg124" class="clip cap-g" data-start="117.92" data-duration="1.07" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw124_0" class="cap-w">OR</span><span id="cw124_1" class="cap-w">GRANDPARENTS</span><span id="cw124_2" class="cap-w">HAVE</span></div></div>
+    <div id="cg125" class="clip cap-g" data-start="118.99" data-duration="0.43" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw125_0" class="cap-w">A</span><span id="cw125_1" class="cap-w">RUG</span><span id="cw125_2" class="cap-w">ON</span></div></div>
+    <div id="cg126" class="clip cap-g" data-start="119.42" data-duration="0.81" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw126_0" class="cap-w">THE</span><span id="cw126_1" class="cap-w cap-key">TABLE?</span></div></div>
+    <div id="cg127" class="clip cap-g" data-start="120.23" data-duration="0.26" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw127_0" class="cap-w">TELL</span><span id="cw127_1" class="cap-w">ME</span><span id="cw127_2" class="cap-w">IN</span></div></div>
+    <div id="cg128" class="clip cap-g" data-start="120.49" data-duration="0.9" data-track-index="0"><div class="cap-line" style="font-size:76px"><span id="cw128_0" class="cap-w">THE</span><span id="cw128_1" class="cap-w cap-key">COMMENTS.</span></div></div>
+    <div id="cg129" class="clip cap-g" data-start="121.39" data-duration="1.02" data-track-index="0"><div class="cap-line" style="font-size:71px"><span id="cw129_0" class="cap-w">AND</span><span id="cw129_1" class="cap-w cap-key">SUBSCRIBE.</span></div></div>
+    <div id="cg130" class="clip cap-g" data-start="122.41" data-duration="0.71" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw130_0" class="cap-w">BECAUSE</span><span id="cw130_1" class="cap-w">NEXT</span><span id="cw130_2" class="cap-w">TIME,</span></div></div>
+    <div id="cg131" class="clip cap-g" data-start="123.12" data-duration="0.95" data-track-index="0"><div class="cap-line" style="font-size:56px"><span id="cw131_0" class="cap-w">WE&#x27;RE</span><span id="cw131_1" class="cap-w">OPENING</span><span id="cw131_2" class="cap-w">ANOTHER</span></div></div>
+    <div id="cg132" class="clip cap-g" data-start="124.07" data-duration="0.66" data-track-index="0"><div class="cap-line" style="font-size:66px"><span id="cw132_0" class="cap-w">DOOR</span><span id="cw132_1" class="cap-w">INTO</span><span id="cw132_2" class="cap-w">DUTCH</span></div></div>
+    <div id="cg133" class="clip cap-g" data-start="124.73" data-duration="0.77" data-track-index="0"><div class="cap-line" style="font-size:88px"><span id="cw133_0" class="cap-w cap-key">HISTORY.</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function g(sel, s, d) {
+      tl.fromTo(sel, { opacity: 0, scale: 0.86, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, s);
+      tl.to(sel, { opacity: 0, duration: 0.08, ease: "power2.in" }, s + d - 0.08);
+      tl.set(sel, { opacity: 0 }, s + d);
+    }
+    function w(sel, a, b, s, d) {
+      const base = document.querySelector(sel).classList.contains("cap-key") ? "#FF8A5B" : "#F7EEDC";
+      const end = Math.min(b, d - 0.01);
+      tl.set(sel, { color: "#FFD24A" }, s + a);
+      tl.fromTo(sel, { scale: 1.16 }, { scale: 1, duration: Math.max(0.04, Math.min(0.16, end - a)), ease: "power2.out" }, s + a);
+      if (end < d - 0.02) tl.set(sel, { color: base }, s + end);
+    }
+    w("#cw0_0",0.04,0.27,0.13,0.73);
+    w("#cw0_1",0.27,0.47,0.13,0.73);
+    w("#cw0_2",0.47,0.76,0.13,0.73);
+    g("#cg0 .cap-line",0.13,0.73);
+    w("#cw1_0",0.04,0.44,0.86,1.6);
+    w("#cw1_1",0.44,1.29,0.86,1.6);
+    w("#cw1_2",1.34,1.64,0.86,1.6);
+    g("#cg1 .cap-line",0.86,1.6);
+    w("#cw2_0",0.04,0.15,2.46,0.86);
+    w("#cw2_1",0.15,0.37,2.46,0.86);
+    w("#cw2_2",0.37,0.9,2.46,0.86);
+    g("#cg2 .cap-line",2.46,0.86);
+    w("#cw3_0",0.04,0.71,3.32,1.73);
+    w("#cw3_1",0.71,1.6,3.32,1.73);
+    g("#cg3 .cap-line",3.32,1.73);
+    w("#cw4_0",0.04,0.14,5.05,0.64);
+    w("#cw4_1",0.14,0.5,5.05,0.64);
+    w("#cw4_2",0.5,0.68,5.05,0.64);
+    g("#cg4 .cap-line",5.05,0.64);
+    w("#cw5_0",0.04,0.31,5.69,1.4);
+    w("#cw5_1",0.31,0.72,5.69,1.4);
+    w("#cw5_2",0.78,1.27,5.69,1.4);
+    g("#cg5 .cap-line",5.69,1.4);
+    w("#cw6_0",0.04,0.15,7.09,1.28);
+    w("#cw6_1",0.15,0.43,7.09,1.28);
+    w("#cw6_2",0.43,1.15,7.09,1.28);
+    g("#cg6 .cap-line",7.09,1.28);
+    w("#cw7_0",0.04,1.13,8.37,1.09);
+    g("#cg7 .cap-line",8.37,1.09);
+    w("#cw8_0",0.04,0.48,9.46,1.58);
+    w("#cw8_1",0.48,1.62,9.46,1.58);
+    g("#cg8 .cap-line",9.46,1.58);
+    w("#cw9_0",0.04,0.21,11.04,0.75);
+    w("#cw9_1",0.21,0.49,11.04,0.75);
+    w("#cw9_2",0.49,0.79,11.04,0.75);
+    g("#cg9 .cap-line",11.04,0.75);
+    w("#cw10_0",0.04,0.19,11.79,1.08);
+    w("#cw10_1",0.19,0.41,11.79,1.08);
+    w("#cw10_2",0.41,1.02,11.79,1.08);
+    g("#cg10 .cap-line",11.79,1.08);
+    w("#cw11_0",0.04,0.1,12.87,0.28);
+    w("#cw11_1",0.1,0.19,12.87,0.28);
+    w("#cw11_2",0.19,0.32,12.87,0.28);
+    g("#cg11 .cap-line",12.87,0.28);
+    w("#cw12_0",0.04,0.33,13.15,0.97);
+    w("#cw12_1",0.33,0.72,13.15,0.97);
+    w("#cw12_2",0.72,1.0,13.15,0.97);
+    g("#cg12 .cap-line",13.15,0.97);
+    w("#cw13_0",0.04,1.12,14.12,1.08);
+    g("#cg13 .cap-line",14.12,1.08);
+    w("#cw14_0",0.04,0.21,15.2,0.72);
+    w("#cw14_1",0.21,0.75,15.2,0.72);
+    g("#cg14 .cap-line",15.2,0.72);
+    w("#cw15_0",0.04,0.28,15.92,1.11);
+    w("#cw15_1",0.28,0.7,15.92,1.11);
+    w("#cw15_2",0.76,1.06,15.92,1.11);
+    g("#cg15 .cap-line",15.92,1.11);
+    w("#cw16_0",0.04,0.13,17.03,0.97);
+    w("#cw16_1",0.13,0.45,17.03,0.97);
+    w("#cw16_2",0.59,1.01,17.03,0.97);
+    g("#cg16 .cap-line",17.03,0.97);
+    w("#cw17_0",0.04,0.64,18.0,0.67);
+    g("#cg17 .cap-line",18.0,0.67);
+    w("#cw18_0",0.04,0.25,18.67,0.92);
+    w("#cw18_1",0.25,0.96,18.67,0.92);
+    g("#cg18 .cap-line",18.67,0.92);
+    w("#cw19_0",0.04,0.11,19.59,0.85);
+    w("#cw19_1",0.11,0.61,19.59,0.85);
+    w("#cw19_2",0.61,0.89,19.59,0.85);
+    g("#cg19 .cap-line",19.59,0.85);
+    w("#cw20_0",0.04,0.44,20.44,0.54);
+    g("#cg20 .cap-line",20.44,0.54);
+    w("#cw21_0",0.04,0.17,20.98,0.67);
+    w("#cw21_1",0.17,0.4,20.98,0.67);
+    w("#cw21_2",0.4,0.71,20.98,0.67);
+    g("#cg21 .cap-line",20.98,0.67);
+    w("#cw22_0",0.04,0.58,21.65,1.08);
+    w("#cw22_1",0.58,0.88,21.65,1.08);
+    w("#cw22_2",0.88,1.12,21.65,1.08);
+    g("#cg22 .cap-line",21.65,1.08);
+    w("#cw23_0",0.04,0.47,22.73,0.58);
+    g("#cg23 .cap-line",22.73,0.58);
+    w("#cw24_0",0.04,0.15,23.31,0.63);
+    w("#cw24_1",0.15,0.32,23.31,0.63);
+    w("#cw24_2",0.32,0.67,23.31,0.63);
+    g("#cg24 .cap-line",23.31,0.63);
+    w("#cw25_0",0.04,0.64,23.94,0.65);
+    g("#cg25 .cap-line",23.94,0.65);
+    w("#cw26_0",0.04,0.1,24.59,0.77);
+    w("#cw26_1",0.1,0.76,24.59,0.77);
+    g("#cg26 .cap-line",24.59,0.77);
+    w("#cw27_0",0.04,0.51,25.36,1.9);
+    w("#cw27_1",0.51,1.28,25.36,1.9);
+    w("#cw27_2",1.28,1.8,25.36,1.9);
+    g("#cg27 .cap-line",25.36,1.9);
+    w("#cw28_0",0.04,0.08,27.26,0.34);
+    w("#cw28_1",0.08,0.2,27.26,0.34);
+    w("#cw28_2",0.2,0.38,27.26,0.34);
+    g("#cg28 .cap-line",27.26,0.34);
+    w("#cw29_0",0.04,0.35,27.6,0.95);
+    w("#cw29_1",0.35,0.66,27.6,0.95);
+    w("#cw29_2",0.66,0.94,27.6,0.95);
+    g("#cg29 .cap-line",27.6,0.95);
+    w("#cw30_0",0.04,0.35,28.55,0.84);
+    w("#cw30_1",0.44,0.73,28.55,0.84);
+    g("#cg30 .cap-line",28.55,0.84);
+    w("#cw31_0",0.04,0.14,29.39,1.66);
+    w("#cw31_1",0.14,0.51,29.39,1.66);
+    w("#cw31_2",0.51,1.53,29.39,1.66);
+    g("#cg31 .cap-line",29.39,1.66);
+    w("#cw32_0",0.04,0.38,31.05,0.97);
+    w("#cw32_1",0.38,0.63,31.05,0.97);
+    w("#cw32_2",0.63,1.01,31.05,0.97);
+    g("#cg32 .cap-line",31.05,0.97);
+    w("#cw33_0",0.04,0.36,32.02,0.88);
+    w("#cw33_1",0.36,0.64,32.02,0.88);
+    w("#cw33_2",0.73,0.92,32.02,0.88);
+    g("#cg33 .cap-line",32.02,0.88);
+    w("#cw34_0",0.04,0.09,32.9,0.88);
+    w("#cw34_1",0.09,0.78,32.9,0.88);
+    g("#cg34 .cap-line",32.9,0.88);
+    w("#cw35_0",0.04,0.06,33.78,0.8);
+    w("#cw35_1",0.07,0.7,33.78,0.8);
+    g("#cg35 .cap-line",33.78,0.8);
+    w("#cw36_0",0.04,0.18,34.58,0.85);
+    w("#cw36_1",0.18,0.25,34.58,0.85);
+    w("#cw36_2",0.25,0.89,34.58,0.85);
+    g("#cg36 .cap-line",34.58,0.85);
+    w("#cw37_0",0.04,0.32,35.43,1.21);
+    w("#cw37_1",0.32,0.54,35.43,1.21);
+    w("#cw37_2",0.6,1.2,35.43,1.21);
+    g("#cg37 .cap-line",35.43,1.21);
+    w("#cw38_0",0.04,0.38,36.64,0.94);
+    w("#cw38_1",0.38,0.84,36.64,0.94);
+    g("#cg38 .cap-line",36.64,0.94);
+    w("#cw39_0",0.04,0.05,37.58,1.17);
+    w("#cw39_1",0.07,0.82,37.58,1.17);
+    w("#cw39_2",0.82,1.21,37.58,1.17);
+    g("#cg39 .cap-line",37.58,1.17);
+    w("#cw40_0",0.04,0.22,38.75,0.72);
+    w("#cw40_1",0.28,0.58,38.75,0.72);
+    w("#cw40_2",0.58,0.76,38.75,0.72);
+    g("#cg40 .cap-line",38.75,0.72);
+    w("#cw41_0",0.04,0.22,39.47,0.71);
+    w("#cw41_1",0.22,0.57,39.47,0.71);
+    w("#cw41_2",0.57,0.75,39.47,0.71);
+    g("#cg41 .cap-line",39.47,0.71);
+    w("#cw42_0",0.04,0.31,40.18,1.23);
+    w("#cw42_1",0.31,0.75,40.18,1.23);
+    w("#cw42_2",0.75,1.25,40.18,1.23);
+    g("#cg42 .cap-line",40.18,1.23);
+    w("#cw43_0",0.04,0.53,41.41,0.49);
+    g("#cg43 .cap-line",41.41,0.49);
+    w("#cw44_0",0.04,0.31,41.9,1.36);
+    w("#cw44_1",0.31,0.45,41.9,1.36);
+    w("#cw44_2",0.45,1.4,41.9,1.36);
+    g("#cg44 .cap-line",41.9,1.36);
+    w("#cw45_0",0.04,0.36,43.26,1.2);
+    w("#cw45_1",0.36,0.8,43.26,1.2);
+    w("#cw45_2",0.8,1.24,43.26,1.2);
+    g("#cg45 .cap-line",43.26,1.2);
+    w("#cw46_0",0.04,0.42,44.46,1.14);
+    w("#cw46_1",0.42,0.73,44.46,1.14);
+    w("#cw46_2",0.75,1.18,44.46,1.14);
+    g("#cg46 .cap-line",44.46,1.14);
+    w("#cw47_0",0.04,0.2,45.6,0.78);
+    w("#cw47_1",0.2,0.43,45.6,0.78);
+    w("#cw47_2",0.43,0.82,45.6,0.78);
+    g("#cg47 .cap-line",45.6,0.78);
+    w("#cw48_0",0.04,0.46,46.38,0.56);
+    g("#cg48 .cap-line",46.38,0.56);
+    w("#cw49_0",0.04,0.08,46.94,0.7);
+    w("#cw49_1",0.08,0.32,46.94,0.7);
+    w("#cw49_2",0.32,0.74,46.94,0.7);
+    g("#cg49 .cap-line",46.94,0.7);
+    w("#cw50_0",0.04,0.28,47.64,1.02);
+    w("#cw50_1",0.28,0.82,47.64,1.02);
+    w("#cw50_2",0.82,1.06,47.64,1.02);
+    g("#cg50 .cap-line",47.64,1.02);
+    w("#cw51_0",0.04,0.22,48.66,0.79);
+    w("#cw51_1",0.22,0.66,48.66,0.79);
+    g("#cg51 .cap-line",48.66,0.79);
+    w("#cw52_0",0.04,0.17,49.45,0.55);
+    w("#cw52_1",0.17,0.35,49.45,0.55);
+    w("#cw52_2",0.35,0.52,49.45,0.55);
+    g("#cg52 .cap-line",49.45,0.55);
+    w("#cw53_0",0.04,0.52,50.0,1.48);
+    w("#cw53_1",0.52,0.7,50.0,1.48);
+    w("#cw53_2",0.76,1.47,50.0,1.48);
+    g("#cg53 .cap-line",50.0,1.48);
+    w("#cw54_0",0.04,0.43,51.48,1.12);
+    w("#cw54_1",0.44,0.68,51.48,1.12);
+    w("#cw54_2",0.77,1.16,51.48,1.12);
+    g("#cg54 .cap-line",51.48,1.12);
+    w("#cw55_0",0.04,0.25,52.6,1.05);
+    w("#cw55_1",0.25,0.92,52.6,1.05);
+    g("#cg55 .cap-line",52.6,1.05);
+    w("#cw56_0",0.04,0.2,53.65,0.74);
+    w("#cw56_1",0.2,0.45,53.65,0.74);
+    w("#cw56_2",0.45,0.78,53.65,0.74);
+    g("#cg56 .cap-line",53.65,0.74);
+    w("#cw57_0",0.04,0.51,54.39,1.44);
+    w("#cw57_1",0.58,0.7,54.39,1.44);
+    w("#cw57_2",0.7,1.32,54.39,1.44);
+    g("#cg57 .cap-line",54.39,1.44);
+    w("#cw58_0",0.04,0.12,55.83,0.42);
+    w("#cw58_1",0.12,0.35,55.83,0.42);
+    w("#cw58_2",0.35,0.46,55.83,0.42);
+    g("#cg58 .cap-line",55.83,0.42);
+    w("#cw59_0",0.04,0.55,56.25,1.14);
+    w("#cw59_1",0.55,0.77,56.25,1.14);
+    w("#cw59_2",0.77,1.18,56.25,1.14);
+    g("#cg59 .cap-line",56.25,1.14);
+    w("#cw60_0",0.04,0.06,57.39,0.67);
+    w("#cw60_1",0.16,0.38,57.39,0.67);
+    w("#cw60_2",0.38,0.57,57.39,0.67);
+    g("#cg60 .cap-line",57.39,0.67);
+    w("#cw61_0",0.04,0.22,58.06,1.26);
+    w("#cw61_1",0.22,0.45,58.06,1.26);
+    w("#cw61_2",0.45,1.3,58.06,1.26);
+    g("#cg61 .cap-line",58.06,1.26);
+    w("#cw62_0",0.04,0.21,59.32,0.57);
+    w("#cw62_1",0.21,0.32,59.32,0.57);
+    w("#cw62_2",0.32,0.61,59.32,0.57);
+    g("#cg62 .cap-line",59.32,0.57);
+    w("#cw63_0",0.04,0.21,59.89,1.42);
+    w("#cw63_1",0.21,0.74,59.89,1.42);
+    w("#cw63_2",0.74,1.31,59.89,1.42);
+    g("#cg63 .cap-line",59.89,1.42);
+    w("#cw64_0",0.04,0.13,61.31,0.57);
+    w("#cw64_1",0.13,0.31,61.31,0.57);
+    w("#cw64_2",0.31,0.54,61.31,0.57);
+    g("#cg64 .cap-line",61.31,0.57);
+    w("#cw65_0",0.04,0.28,61.88,1.11);
+    w("#cw65_1",0.28,0.7,61.88,1.11);
+    w("#cw65_2",0.76,1.05,61.88,1.11);
+    g("#cg65 .cap-line",61.88,1.11);
+    w("#cw66_0",0.04,0.29,62.99,0.87);
+    w("#cw66_1",0.31,0.77,62.99,0.87);
+    g("#cg66 .cap-line",62.99,0.87);
+    w("#cw67_0",0.04,0.08,63.86,1.21);
+    w("#cw67_1",0.08,0.35,63.86,1.21);
+    w("#cw67_2",0.35,1.1,63.86,1.21);
+    g("#cg67 .cap-line",63.86,1.21);
+    w("#cw68_0",0.04,0.14,65.07,0.66);
+    w("#cw68_1",0.14,0.54,65.07,0.66);
+    w("#cw68_2",0.6,0.7,65.07,0.66);
+    g("#cg68 .cap-line",65.07,0.66);
+    w("#cw69_0",0.04,0.22,65.73,0.86);
+    w("#cw69_1",0.22,0.72,65.73,0.86);
+    w("#cw69_2",0.78,0.9,65.73,0.86);
+    g("#cg69 .cap-line",65.73,0.86);
+    w("#cw70_0",0.04,0.52,66.59,1.17);
+    w("#cw70_1",0.57,1.21,66.59,1.17);
+    g("#cg70 .cap-line",66.59,1.17);
+    w("#cw71_0",0.04,0.21,67.76,0.79);
+    w("#cw71_1",0.21,0.36,67.76,0.79);
+    w("#cw71_2",0.36,0.83,67.76,0.79);
+    g("#cg71 .cap-line",67.76,0.79);
+    w("#cw72_0",0.04,0.1,68.55,0.69);
+    w("#cw72_1",0.13,0.73,68.55,0.69);
+    g("#cg72 .cap-line",68.55,0.69);
+    w("#cw73_0",0.04,0.21,69.24,0.59);
+    w("#cw73_1",0.21,0.48,69.24,0.59);
+    w("#cw73_2",0.48,0.63,69.24,0.59);
+    g("#cg73 .cap-line",69.24,0.59);
+    w("#cw74_0",0.04,0.1,69.83,0.77);
+    w("#cw74_1",0.17,0.81,69.83,0.77);
+    g("#cg74 .cap-line",69.83,0.77);
+    w("#cw75_0",0.04,0.21,70.6,1.37);
+    w("#cw75_1",0.21,0.52,70.6,1.37);
+    w("#cw75_2",0.52,1.24,70.6,1.37);
+    g("#cg75 .cap-line",70.6,1.37);
+    w("#cw76_0",0.04,0.24,71.97,0.94);
+    w("#cw76_1",0.24,0.46,71.97,0.94);
+    w("#cw76_2",0.46,0.98,71.97,0.94);
+    g("#cg76 .cap-line",71.97,0.94);
+    w("#cw77_0",0.04,0.42,72.91,0.88);
+    w("#cw77_1",0.48,0.66,72.91,0.88);
+    w("#cw77_2",0.76,0.92,72.91,0.88);
+    g("#cg77 .cap-line",72.91,0.88);
+    w("#cw78_0",0.04,0.3,73.79,0.97);
+    w("#cw78_1",0.43,1.01,73.79,0.97);
+    g("#cg78 .cap-line",73.79,0.97);
+    w("#cw79_0",0.04,0.21,74.76,1.17);
+    w("#cw79_1",0.21,0.54,74.76,1.17);
+    w("#cw79_2",0.54,1.21,74.76,1.17);
+    g("#cg79 .cap-line",74.76,1.17);
+    w("#cw80_0",0.04,0.54,75.93,1.33);
+    w("#cw80_1",0.54,1.02,75.93,1.33);
+    w("#cw80_2",1.07,1.37,75.93,1.33);
+    g("#cg80 .cap-line",75.93,1.33);
+    w("#cw81_0",0.04,0.29,77.26,1.13);
+    w("#cw81_1",0.29,1.02,77.26,1.13);
+    g("#cg81 .cap-line",77.26,1.13);
+    w("#cw82_0",0.04,0.09,78.39,0.81);
+    w("#cw82_1",0.1,0.26,78.39,0.81);
+    w("#cw82_2",0.26,0.85,78.39,0.81);
+    g("#cg82 .cap-line",78.39,0.81);
+    w("#cw83_0",0.04,0.21,79.2,0.87);
+    w("#cw83_1",0.21,0.46,79.2,0.87);
+    w("#cw83_2",0.51,0.82,79.2,0.87);
+    g("#cg83 .cap-line",79.2,0.87);
+    w("#cw84_0",0.04,0.19,80.07,0.81);
+    w("#cw84_1",0.19,0.36,80.07,0.81);
+    w("#cw84_2",0.41,0.85,80.07,0.81);
+    g("#cg84 .cap-line",80.07,0.81);
+    w("#cw85_0",0.04,0.47,80.88,1.08);
+    w("#cw85_1",0.48,0.6,80.88,1.08);
+    w("#cw85_2",0.6,1.12,80.88,1.08);
+    g("#cg85 .cap-line",80.88,1.08);
+    w("#cw86_0",0.04,0.96,81.96,0.92);
+    g("#cg86 .cap-line",81.96,0.92);
+    w("#cw87_0",0.04,0.21,82.88,1.2);
+    w("#cw87_1",0.21,0.34,82.88,1.2);
+    w("#cw87_2",0.34,1.24,82.88,1.2);
+    g("#cg87 .cap-line",82.88,1.2);
+    w("#cw88_0",0.04,0.46,84.08,1.64);
+    w("#cw88_1",0.46,1.08,84.08,1.64);
+    w("#cw88_2",1.22,1.68,84.08,1.64);
+    g("#cg88 .cap-line",84.08,1.64);
+    w("#cw89_0",0.04,0.24,85.72,0.98);
+    w("#cw89_1",0.24,0.72,85.72,0.98);
+    w("#cw89_2",0.72,1.02,85.72,0.98);
+    g("#cg89 .cap-line",85.72,0.98);
+    w("#cw90_0",0.04,0.34,86.7,0.74);
+    w("#cw90_1",0.34,0.61,86.7,0.74);
+    w("#cw90_2",0.62,0.72,86.7,0.74);
+    g("#cg90 .cap-line",86.7,0.74);
+    w("#cw91_0",0.04,0.28,87.44,0.55);
+    g("#cg91 .cap-line",87.44,0.55);
+    w("#cw92_0",0.04,0.29,87.99,0.39);
+    g("#cg92 .cap-line",87.99,0.39);
+    w("#cw93_0",0.04,0.08,88.38,0.57);
+    w("#cw93_1",0.08,0.2,88.38,0.57);
+    w("#cw93_2",0.2,0.55,88.38,0.57);
+    g("#cg93 .cap-line",88.38,0.57);
+    w("#cw94_0",0.04,0.17,88.95,0.55);
+    w("#cw94_1",0.17,0.47,88.95,0.55);
+    w("#cw94_2",0.47,0.59,88.95,0.55);
+    g("#cg94 .cap-line",88.95,0.55);
+    w("#cw95_0",0.04,0.16,89.5,1.19);
+    w("#cw95_1",0.22,0.52,89.5,1.19);
+    w("#cw95_2",0.61,1.03,89.5,1.19);
+    g("#cg95 .cap-line",89.5,1.19);
+    w("#cw96_0",0.04,0.24,90.69,0.75);
+    w("#cw96_1",0.24,0.42,90.69,0.75);
+    w("#cw96_2",0.42,0.79,90.69,0.75);
+    g("#cg96 .cap-line",90.69,0.75);
+    w("#cw97_0",0.04,0.16,91.44,0.61);
+    w("#cw97_1",0.16,0.48,91.44,0.61);
+    g("#cg97 .cap-line",91.44,0.61);
+    w("#cw98_0",0.04,0.38,92.05,1.13);
+    w("#cw98_1",0.38,0.61,92.05,1.13);
+    w("#cw98_2",0.61,1.17,92.05,1.13);
+    g("#cg98 .cap-line",92.05,1.13);
+    w("#cw99_0",0.04,0.39,93.18,0.83);
+    w("#cw99_1",0.39,0.7,93.18,0.83);
+    g("#cg99 .cap-line",93.18,0.83);
+    w("#cw100_0",0.04,0.5,94.01,0.88);
+    w("#cw100_1",0.5,0.92,94.01,0.88);
+    g("#cg100 .cap-line",94.01,0.88);
+    w("#cw101_0",0.04,0.25,94.89,0.84);
+    w("#cw101_1",0.25,0.88,94.89,0.84);
+    g("#cg101 .cap-line",94.89,0.84);
+    w("#cw102_0",0.04,0.23,95.73,1.07);
+    w("#cw102_1",0.25,0.74,95.73,1.07);
+    w("#cw102_2",0.74,1.11,95.73,1.07);
+    g("#cg102 .cap-line",95.73,1.07);
+    w("#cw103_0",0.04,0.42,96.8,1.13);
+    w("#cw103_1",0.42,0.7,96.8,1.13);
+    w("#cw103_2",0.7,1.17,96.8,1.13);
+    g("#cg103 .cap-line",96.8,1.13);
+    w("#cw104_0",0.04,0.23,97.93,1.32);
+    w("#cw104_1",0.23,0.61,97.93,1.32);
+    w("#cw104_2",0.61,1.19,97.93,1.32);
+    g("#cg104 .cap-line",97.93,1.32);
+    w("#cw105_0",0.04,0.19,99.25,0.7);
+    w("#cw105_1",0.19,0.5,99.25,0.7);
+    w("#cw105_2",0.51,0.71,99.25,0.7);
+    g("#cg105 .cap-line",99.25,0.7);
+    w("#cw106_0",0.04,1.32,99.95,1.44);
+    g("#cg106 .cap-line",99.95,1.44);
+    w("#cw107_0",0.04,0.25,101.39,1.31);
+    w("#cw107_1",0.25,0.69,101.39,1.31);
+    w("#cw107_2",0.69,1.35,101.39,1.31);
+    g("#cg107 .cap-line",101.39,1.31);
+    w("#cw108_0",0.04,0.32,102.7,0.97);
+    w("#cw108_1",0.41,0.83,102.7,0.97);
+    g("#cg108 .cap-line",102.7,0.97);
+    w("#cw109_0",0.04,0.11,103.67,0.82);
+    w("#cw109_1",0.11,0.86,103.67,0.82);
+    g("#cg109 .cap-line",103.67,0.82);
+    w("#cw110_0",0.04,0.26,104.49,0.86);
+    w("#cw110_1",0.26,0.63,104.49,0.86);
+    w("#cw110_2",0.63,0.8,104.49,0.86);
+    g("#cg110 .cap-line",104.49,0.86);
+    w("#cw111_0",0.04,0.44,105.35,1.8);
+    w("#cw111_1",0.44,1.69,105.35,1.8);
+    g("#cg111 .cap-line",105.35,1.8);
+    w("#cw112_0",0.04,0.09,107.15,0.56);
+    w("#cw112_1",0.1,0.24,107.15,0.56);
+    w("#cw112_2",0.24,0.54,107.15,0.56);
+    g("#cg112 .cap-line",107.15,0.56);
+    w("#cw113_0",0.04,0.24,107.71,0.97);
+    w("#cw113_1",0.24,0.71,107.71,0.97);
+    w("#cw113_2",0.76,1.01,107.71,0.97);
+    g("#cg113 .cap-line",107.71,0.97);
+    w("#cw114_0",0.04,0.09,108.68,1.1);
+    w("#cw114_1",0.19,0.39,108.68,1.1);
+    w("#cw114_2",0.39,1.0,108.68,1.1);
+    g("#cg114 .cap-line",108.68,1.1);
+    w("#cw115_0",0.04,0.06,109.78,0.34);
+    w("#cw115_1",0.07,0.22,109.78,0.34);
+    w("#cw115_2",0.22,0.38,109.78,0.34);
+    g("#cg115 .cap-line",109.78,0.34);
+    w("#cw116_0",0.04,0.21,110.12,1.02);
+    w("#cw116_1",0.28,0.92,110.12,1.02);
+    g("#cg116 .cap-line",110.12,1.02);
+    w("#cw117_0",0.04,0.08,111.14,1.23);
+    w("#cw117_1",0.08,0.26,111.14,1.23);
+    w("#cw117_2",0.26,1.1,111.14,1.23);
+    g("#cg117 .cap-line",111.14,1.23);
+    w("#cw118_0",0.04,0.14,112.37,0.78);
+    w("#cw118_1",0.14,0.48,112.37,0.78);
+    w("#cw118_2",0.48,0.82,112.37,0.78);
+    g("#cg118 .cap-line",112.37,0.78);
+    w("#cw119_0",0.04,0.37,113.15,0.88);
+    w("#cw119_1",0.37,0.65,113.15,0.88);
+    w("#cw119_2",0.65,0.82,113.15,0.88);
+    g("#cg119 .cap-line",113.15,0.88);
+    w("#cw120_0",0.04,0.45,114.03,1.49);
+    w("#cw120_1",0.59,0.93,114.03,1.49);
+    w("#cw120_2",0.93,1.53,114.03,1.49);
+    g("#cg120 .cap-line",114.03,1.49);
+    w("#cw121_0",0.04,0.21,115.52,0.55);
+    w("#cw121_1",0.21,0.47,115.52,0.55);
+    w("#cw121_2",0.48,0.59,115.52,0.55);
+    g("#cg121 .cap-line",115.52,0.55);
+    w("#cw122_0",0.04,0.48,116.07,1.11);
+    w("#cw122_1",0.48,0.64,116.07,1.11);
+    w("#cw122_2",0.64,0.98,116.07,1.11);
+    g("#cg122 .cap-line",116.07,1.11);
+    w("#cw123_0",0.04,0.08,117.18,0.74);
+    w("#cw123_1",0.08,0.32,117.18,0.74);
+    w("#cw123_2",0.32,0.74,117.18,0.74);
+    g("#cg123 .cap-line",117.18,0.74);
+    w("#cw124_0",0.04,0.13,117.92,1.07);
+    w("#cw124_1",0.13,0.87,117.92,1.07);
+    w("#cw124_2",0.87,1.11,117.92,1.07);
+    g("#cg124 .cap-line",117.92,1.07);
+    w("#cw125_0",0.04,0.09,118.99,0.43);
+    w("#cw125_1",0.09,0.24,118.99,0.43);
+    w("#cw125_2",0.28,0.39,118.99,0.43);
+    g("#cg125 .cap-line",118.99,0.43);
+    w("#cw126_0",0.04,0.15,119.42,0.81);
+    w("#cw126_1",0.15,0.7,119.42,0.81);
+    g("#cg126 .cap-line",119.42,0.81);
+    w("#cw127_0",0.04,0.09,120.23,0.26);
+    w("#cw127_1",0.1,0.2,120.23,0.26);
+    w("#cw127_2",0.2,0.3,120.23,0.26);
+    g("#cg127 .cap-line",120.23,0.26);
+    w("#cw128_0",0.04,0.19,120.49,0.9);
+    w("#cw128_1",0.19,0.79,120.49,0.9);
+    g("#cg128 .cap-line",120.49,0.9);
+    w("#cw129_0",0.04,0.09,121.39,1.02);
+    w("#cw129_1",0.09,0.89,121.39,1.02);
+    g("#cg129 .cap-line",121.39,1.02);
+    w("#cw130_0",0.04,0.23,122.41,0.71);
+    w("#cw130_1",0.23,0.43,122.41,0.71);
+    w("#cw130_2",0.43,0.72,122.41,0.71);
+    g("#cg130 .cap-line",122.41,0.71);
+    w("#cw131_0",0.04,0.27,123.12,0.95);
+    w("#cw131_1",0.27,0.63,123.12,0.95);
+    w("#cw131_2",0.63,0.89,123.12,0.95);
+    g("#cg131 .cap-line",123.12,0.95);
+    w("#cw132_0",0.04,0.24,124.07,0.66);
+    w("#cw132_1",0.24,0.44,124.07,0.66);
+    w("#cw132_2",0.44,0.7,124.07,0.66);
+    g("#cg132 .cap-line",124.07,0.66);
+    w("#cw133_0",0.04,0.62,124.73,0.77);
+    g("#cg133 .cap-line",124.73,0.77);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

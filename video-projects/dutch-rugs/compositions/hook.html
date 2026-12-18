@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #hk-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 820px;
+      background: linear-gradient(180deg, rgba(10,6,4,.85) 0%, rgba(10,6,4,.6) 45%, rgba(10,6,4,0) 100%); }
+    #hk-title { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center;
+      font-family: "Archivo Black", sans-serif; color: #F7EEDC; line-height: 1.02; }
+    #hk-l1 { font-size: 92px; letter-spacing: -0.01em; }
+    #hk-l2wrap { position: relative; display: inline-block; margin-top: 14px; padding: 4px 26px 10px; }
+    #hk-bar { position: absolute; inset: 0; background: #C0392B; border-radius: 14px; transform-origin: left center; }
+    #hk-l2 { position: relative; font-size: 104px; color: #FFD24A; letter-spacing: -0.01em; }
+    #hk-ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #hk-ring svg { position: absolute; left: 0; top: 0; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-scrim" class="clip" data-start="0" data-duration="4.4" data-track-index="0" data-layout-ignore></div>
+    <div id="hk-title" class="clip" data-start="0" data-duration="4.4" data-track-index="1">
+      <div id="hk-l1">WHY IS THIS RUG</div>
+      <div id="hk-l2wrap"><div id="hk-bar"></div><div id="hk-l2">ON THE TABLE?</div></div>
+    </div>
+    <div id="hk-ring" class="clip" data-start="0.5" data-duration="3.9" data-track-index="2" data-layout-ignore>
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <ellipse id="hk-ell" cx="285" cy="1530" rx="250" ry="200" fill="none" stroke="#FFD24A" stroke-width="12"
+          stroke-linecap="round" stroke-dasharray="1420" stroke-dashoffset="1420" transform="rotate(-8 285 1530)"/>
+        <path id="hk-arrow" d="M 640 1300 Q 590 1380 520 1400" fill="none" stroke="#FFD24A" stroke-width="12"
+          stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260"/>
+        <path id="hk-head" d="M 548 1372 L 515 1402 L 556 1418" fill="none" stroke="#FFD24A" stroke-width="12"
+          stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+      </svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, 0.15);
+    tl.fromTo("#hk-ell", { attr: { "stroke-dashoffset": 1420 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.inOut" }, 0.55);
+    tl.fromTo("#hk-arrow", { attr: { "stroke-dashoffset": 260 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "power2.out" }, 1.15);
+    tl.fromTo("#hk-head", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 1.42);
+    tl.fromTo("#hk-title", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 4.18);
+    tl.fromTo("#hk-ring svg", { opacity: 1 }, { opacity: 0, duration: 0.15 }, 3.7);
+    tl.fromTo("#hk-scrim", { opacity: 1 }, { opacity: 0, duration: 0.2 }, 4.18);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

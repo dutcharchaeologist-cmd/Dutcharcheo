@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .card { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; flex-direction: column; align-items: center; }
+    .plate { background: rgba(18,12,8,.86); border-top: 6px solid #E0A93B; border-radius: 22px; padding: 26px 48px 30px;
+      display: flex; flex-direction: column; align-items: center; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+    .kick { font-family: "Archivo Black", sans-serif; font-size: 34px; letter-spacing: .16em; color: #E0A93B; }
+    .big { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; color: #F7EEDC; line-height: 1; }
+    .bold { font-family: "Archivo Black", sans-serif; color: #F7EEDC; line-height: 1.02; text-align: center; }
+    .sub { font-family: "EB Garamond", serif; font-style: italic; font-size: 46px; color: #F7EEDC; opacity: .92; }
+    .chip { font-family: "Archivo Black", sans-serif; font-size: 44px; color: #120c08; background: #FFD24A;
+      border-radius: 999px; padding: 10px 34px; display: inline-block; }
+    .red { color: #FF8A5B; }
+
+  </style>
+  <div id="root" data-composition-id="years" data-width="1080" data-height="1920">
+    <div id="yr-card" class="clip card" data-start="0" data-duration="3.04" data-track-index="0">
+      <div id="yr-plate" class="plate">
+        <div id="yr-kick" class="kick">A TRADITION OF</div>
+        <div id="yr-num" class="bold" style="font-size:210px;color:#FFD24A">300+</div>
+        <div id="yr-lab" class="bold" style="font-size:64px">YEARS</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = (sel, t, extra) => tl.fromTo(sel, Object.assign({ opacity: 0, filter: "blur(8px)" }, extra && extra[0]), Object.assign({ opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, extra && extra[1]), t);
+    const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, t);
+    const COUNT = (sel, a, b, t, d, suffix) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out",
+      onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v) + (suffix || ""); } }, t); };
+    tl.fromTo("#yr-plate", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.15);
+    COUNT("#yr-num", 0, 300, 0.25, 1.4, "+");
+    IN("#yr-lab", 0.5);
+    OUT("#yr-plate", 2.82);
+    window.__timelines["years"] = tl;
+  </script>
+</template>

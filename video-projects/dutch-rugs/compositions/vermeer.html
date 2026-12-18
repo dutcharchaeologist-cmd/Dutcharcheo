@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .card { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; flex-direction: column; align-items: center; }
+    .plate { background: rgba(18,12,8,.86); border-top: 6px solid #E0A93B; border-radius: 22px; padding: 26px 48px 30px;
+      display: flex; flex-direction: column; align-items: center; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+    .kick { font-family: "Archivo Black", sans-serif; font-size: 34px; letter-spacing: .16em; color: #E0A93B; }
+    .big { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; color: #F7EEDC; line-height: 1; }
+    .bold { font-family: "Archivo Black", sans-serif; color: #F7EEDC; line-height: 1.02; text-align: center; }
+    .sub { font-family: "EB Garamond", serif; font-style: italic; font-size: 46px; color: #F7EEDC; opacity: .92; }
+    .chip { font-family: "Archivo Black", sans-serif; font-size: 44px; color: #120c08; background: #FFD24A;
+      border-radius: 999px; padding: 10px 34px; display: inline-block; }
+    .red { color: #FF8A5B; }
+#vm-name span{display:inline-block}
+  </style>
+  <div id="root" data-composition-id="vermeer" data-width="1080" data-height="1920">
+    <div id="vm-card" class="clip card" data-start="0" data-duration="5.56" data-track-index="0">
+      <div id="vm-plate" class="plate">
+        <div id="vm-kick" class="kick">LOOK CLOSELY AT</div>
+        <div id="vm-name" class="big" style="font-size:100px;white-space:nowrap">Johannes Vermeer</div>
+        <div id="vm-sub" class="sub">Delft &middot; 1632 &ndash; 1675</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = (sel, t, extra) => tl.fromTo(sel, Object.assign({ opacity: 0, filter: "blur(8px)" }, extra && extra[0]), Object.assign({ opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, extra && extra[1]), t);
+    const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, t);
+    const COUNT = (sel, a, b, t, d, suffix) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out",
+      onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v) + (suffix || ""); } }, t); };
+    tl.fromTo("#vm-plate", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, 0.1);
+    const n = document.querySelector("#vm-name"); const txt = n.textContent; n.textContent = "";
+    [...txt].forEach((c) => { const s = document.createElement("span"); s.textContent = c === " " ? "\u00a0" : c; n.appendChild(s); });
+    tl.fromTo("#vm-name span", { opacity: 0.3, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.07, ease: "power2.out" }, 0.9);
+    IN("#vm-sub", 2.4);
+    OUT("#vm-plate", 5.35);
+    window.__timelines["vermeer"] = tl;
+  </script>
+</template>
