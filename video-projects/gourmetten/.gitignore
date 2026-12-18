@@ -1,0 +1,7 @@
+assets/*.mp3
+assets/arch/*.jpg
+assets/arch/*.mp4
+assets/arch/clean/
+renders/
+.hyperframes/
+node_modules/

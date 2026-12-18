@@ -1,0 +1,2186 @@
+[
+  {
+    "text": "Picture",
+    "start": 0.12,
+    "end": 0.53,
+    "id": "w0"
+  },
+  {
+    "text": "this,",
+    "start": 0.53,
+    "end": 1,
+    "id": "w1"
+  },
+  {
+    "text": "it's",
+    "start": 1.13,
+    "end": 1.26,
+    "id": "w2"
+  },
+  {
+    "text": "Christmas",
+    "start": 1.26,
+    "end": 1.85,
+    "id": "w3"
+  },
+  {
+    "text": "in",
+    "start": 1.94,
+    "end": 2.01,
+    "id": "w4"
+  },
+  {
+    "text": "the",
+    "start": 2.01,
+    "end": 2.21,
+    "id": "w5"
+  },
+  {
+    "text": "Netherlands.",
+    "start": 2.21,
+    "end": 3.12,
+    "id": "w6"
+  },
+  {
+    "text": "No",
+    "start": 3.24,
+    "end": 3.32,
+    "id": "w7"
+  },
+  {
+    "text": "turkey,",
+    "start": 3.32,
+    "end": 3.93,
+    "id": "w8"
+  },
+  {
+    "text": "no",
+    "start": 4.26,
+    "end": 4.3,
+    "id": "w9"
+  },
+  {
+    "text": "roast.",
+    "start": 4.3,
+    "end": 5.12,
+    "id": "w10"
+  },
+  {
+    "text": "Instead,",
+    "start": 5.24,
+    "end": 5.79,
+    "id": "w11"
+  },
+  {
+    "text": "eight",
+    "start": 5.79,
+    "end": 5.92,
+    "id": "w12"
+  },
+  {
+    "text": "grown",
+    "start": 6.26,
+    "end": 6.53,
+    "id": "w13"
+  },
+  {
+    "text": "adults",
+    "start": 6.53,
+    "end": 6.97,
+    "id": "w14"
+  },
+  {
+    "text": "are",
+    "start": 7.06,
+    "end": 7.16,
+    "id": "w15"
+  },
+  {
+    "text": "hunched",
+    "start": 7.16,
+    "end": 7.52,
+    "id": "w16"
+  },
+  {
+    "text": "over",
+    "start": 7.52,
+    "end": 7.84,
+    "id": "w17"
+  },
+  {
+    "text": "a",
+    "start": 7.84,
+    "end": 7.92,
+    "id": "w18"
+  },
+  {
+    "text": "tiny",
+    "start": 8.37,
+    "end": 8.48,
+    "id": "w19"
+  },
+  {
+    "text": "electric",
+    "start": 8.48,
+    "end": 9.02,
+    "id": "w20"
+  },
+  {
+    "text": "hot",
+    "start": 9.02,
+    "end": 9.34,
+    "id": "w21"
+  },
+  {
+    "text": "plate,",
+    "start": 9.34,
+    "end": 9.84,
+    "id": "w22"
+  },
+  {
+    "text": "each",
+    "start": 9.96,
+    "end": 10.05,
+    "id": "w23"
+  },
+  {
+    "text": "guarding",
+    "start": 10.12,
+    "end": 10.6,
+    "id": "w24"
+  },
+  {
+    "text": "a",
+    "start": 10.6,
+    "end": 10.79,
+    "id": "w25"
+  },
+  {
+    "text": "pan",
+    "start": 10.79,
+    "end": 10.98,
+    "id": "w26"
+  },
+  {
+    "text": "the",
+    "start": 10.98,
+    "end": 11.12,
+    "id": "w27"
+  },
+  {
+    "text": "size",
+    "start": 11.21,
+    "end": 11.39,
+    "id": "w28"
+  },
+  {
+    "text": "of",
+    "start": 11.39,
+    "end": 11.52,
+    "id": "w29"
+  },
+  {
+    "text": "a",
+    "start": 11.52,
+    "end": 11.58,
+    "id": "w30"
+  },
+  {
+    "text": "credit",
+    "start": 11.58,
+    "end": 11.99,
+    "id": "w31"
+  },
+  {
+    "text": "card,",
+    "start": 11.99,
+    "end": 12.46,
+    "id": "w32"
+  },
+  {
+    "text": "like",
+    "start": 12.46,
+    "end": 12.64,
+    "id": "w33"
+  },
+  {
+    "text": "it",
+    "start": 12.74,
+    "end": 12.88,
+    "id": "w34"
+  },
+  {
+    "text": "holds",
+    "start": 13.09,
+    "end": 13.23,
+    "id": "w35"
+  },
+  {
+    "text": "state",
+    "start": 13.23,
+    "end": 13.58,
+    "id": "w36"
+  },
+  {
+    "text": "secrets.",
+    "start": 13.58,
+    "end": 14.32,
+    "id": "w37"
+  },
+  {
+    "text": "Welcome",
+    "start": 14.44,
+    "end": 14.93,
+    "id": "w38"
+  },
+  {
+    "text": "to",
+    "start": 14.93,
+    "end": 15.1,
+    "id": "w39"
+  },
+  {
+    "text": "Gurmetten.",
+    "start": 15.1,
+    "end": 16.16,
+    "id": "w40"
+  },
+  {
+    "text": "So",
+    "start": 16.28,
+    "end": 16.3,
+    "id": "w41"
+  },
+  {
+    "text": "how",
+    "start": 16.3,
+    "end": 16.51,
+    "id": "w42"
+  },
+  {
+    "text": "does",
+    "start": 16.51,
+    "end": 16.78,
+    "id": "w43"
+  },
+  {
+    "text": "it",
+    "start": 16.78,
+    "end": 16.93,
+    "id": "w44"
+  },
+  {
+    "text": "work?",
+    "start": 16.93,
+    "end": 17.44,
+    "id": "w45"
+  },
+  {
+    "text": "Everyone",
+    "start": 17.56,
+    "end": 17.91,
+    "id": "w46"
+  },
+  {
+    "text": "gets",
+    "start": 17.91,
+    "end": 18.15,
+    "id": "w47"
+  },
+  {
+    "text": "a",
+    "start": 18.15,
+    "end": 18.21,
+    "id": "w48"
+  },
+  {
+    "text": "little",
+    "start": 18.21,
+    "end": 18.24,
+    "id": "w49"
+  },
+  {
+    "text": "pan,",
+    "start": 18.58,
+    "end": 18.87,
+    "id": "w50"
+  },
+  {
+    "text": "a",
+    "start": 18.89,
+    "end": 18.96,
+    "id": "w51"
+  },
+  {
+    "text": "pametje.",
+    "start": 18.96,
+    "end": 19.72,
+    "id": "w52"
+  },
+  {
+    "text": "You",
+    "start": 19.88,
+    "end": 19.97,
+    "id": "w53"
+  },
+  {
+    "text": "fill",
+    "start": 19.97,
+    "end": 20.25,
+    "id": "w54"
+  },
+  {
+    "text": "it",
+    "start": 20.25,
+    "end": 20.38,
+    "id": "w55"
+  },
+  {
+    "text": "with",
+    "start": 20.38,
+    "end": 20.56,
+    "id": "w56"
+  },
+  {
+    "text": "meat,",
+    "start": 20.89,
+    "end": 21.03,
+    "id": "w57"
+  },
+  {
+    "text": "onions,",
+    "start": 21.13,
+    "end": 21.61,
+    "id": "w58"
+  },
+  {
+    "text": "mushrooms.",
+    "start": 21.7,
+    "end": 22.56,
+    "id": "w59"
+  },
+  {
+    "text": "You",
+    "start": 22.76,
+    "end": 22.82,
+    "id": "w60"
+  },
+  {
+    "text": "slide",
+    "start": 22.82,
+    "end": 23.12,
+    "id": "w61"
+  },
+  {
+    "text": "it",
+    "start": 23.12,
+    "end": 23.18,
+    "id": "w62"
+  },
+  {
+    "text": "under",
+    "start": 23.23,
+    "end": 23.44,
+    "id": "w63"
+  },
+  {
+    "text": "the",
+    "start": 23.44,
+    "end": 23.78,
+    "id": "w64"
+  },
+  {
+    "text": "grill,",
+    "start": 23.78,
+    "end": 24.16,
+    "id": "w65"
+  },
+  {
+    "text": "and",
+    "start": 24.16,
+    "end": 24.44,
+    "id": "w66"
+  },
+  {
+    "text": "then",
+    "start": 24.44,
+    "end": 24.81,
+    "id": "w67"
+  },
+  {
+    "text": "you",
+    "start": 24.81,
+    "end": 25.04,
+    "id": "w68"
+  },
+  {
+    "text": "wait.",
+    "start": 25.04,
+    "end": 25.63,
+    "id": "w69"
+  },
+  {
+    "text": "Forever.",
+    "start": 25.88,
+    "end": 26.56,
+    "id": "w70"
+  },
+  {
+    "text": "Meanwhile,",
+    "start": 27,
+    "end": 27.57,
+    "id": "w71"
+  },
+  {
+    "text": "Uncle",
+    "start": 27.57,
+    "end": 27.69,
+    "id": "w72"
+  },
+  {
+    "text": "Henk",
+    "start": 28.02,
+    "end": 28.13,
+    "id": "w73"
+  },
+  {
+    "text": "has",
+    "start": 28.13,
+    "end": 28.31,
+    "id": "w74"
+  },
+  {
+    "text": "taken",
+    "start": 28.33,
+    "end": 28.62,
+    "id": "w75"
+  },
+  {
+    "text": "over",
+    "start": 28.62,
+    "end": 28.88,
+    "id": "w76"
+  },
+  {
+    "text": "the",
+    "start": 28.88,
+    "end": 29.07,
+    "id": "w77"
+  },
+  {
+    "text": "entire",
+    "start": 29.07,
+    "end": 29.28,
+    "id": "w78"
+  },
+  {
+    "text": "top",
+    "start": 29.44,
+    "end": 29.64,
+    "id": "w79"
+  },
+  {
+    "text": "plate",
+    "start": 29.64,
+    "end": 29.69,
+    "id": "w80"
+  },
+  {
+    "text": "with",
+    "start": 30.13,
+    "end": 30.31,
+    "id": "w81"
+  },
+  {
+    "text": "11",
+    "start": 30.36,
+    "end": 30.78,
+    "id": "w82"
+  },
+  {
+    "text": "mini-steaks.",
+    "start": 31.1,
+    "end": 31.75,
+    "id": "w83"
+  },
+  {
+    "text": "Nobody",
+    "start": 32.04,
+    "end": 32.46,
+    "id": "w84"
+  },
+  {
+    "text": "says",
+    "start": 32.46,
+    "end": 32.72,
+    "id": "w85"
+  },
+  {
+    "text": "a",
+    "start": 32.84,
+    "end": 32.93,
+    "id": "w86"
+  },
+  {
+    "text": "word.",
+    "start": 33.06,
+    "end": 33.6,
+    "id": "w87"
+  },
+  {
+    "text": "Why?",
+    "start": 33.72,
+    "end": 34.32,
+    "id": "w88"
+  },
+  {
+    "text": "Because",
+    "start": 34.44,
+    "end": 34.78,
+    "id": "w89"
+  },
+  {
+    "text": "it's",
+    "start": 34.78,
+    "end": 35.04,
+    "id": "w90"
+  },
+  {
+    "text": "geselluch.",
+    "start": 35.04,
+    "end": 35.84,
+    "id": "w91"
+  },
+  {
+    "text": "But",
+    "start": 35.96,
+    "end": 36.04,
+    "id": "w92"
+  },
+  {
+    "text": "where",
+    "start": 36.04,
+    "end": 36.37,
+    "id": "w93"
+  },
+  {
+    "text": "did",
+    "start": 36.37,
+    "end": 36.57,
+    "id": "w94"
+  },
+  {
+    "text": "this",
+    "start": 36.57,
+    "end": 36.65,
+    "id": "w95"
+  },
+  {
+    "text": "madness",
+    "start": 36.98,
+    "end": 37.31,
+    "id": "w96"
+  },
+  {
+    "text": "come",
+    "start": 37.31,
+    "end": 37.58,
+    "id": "w97"
+  },
+  {
+    "text": "from?",
+    "start": 37.58,
+    "end": 38.08,
+    "id": "w98"
+  },
+  {
+    "text": "Go",
+    "start": 38.2,
+    "end": 38.22,
+    "id": "w99"
+  },
+  {
+    "text": "back",
+    "start": 38.22,
+    "end": 38.5,
+    "id": "w100"
+  },
+  {
+    "text": "to",
+    "start": 38.5,
+    "end": 38.61,
+    "id": "w101"
+  },
+  {
+    "text": "the",
+    "start": 38.66,
+    "end": 38.85,
+    "id": "w102"
+  },
+  {
+    "text": "years",
+    "start": 38.85,
+    "end": 38.88,
+    "id": "w103"
+  },
+  {
+    "text": "right",
+    "start": 39.22,
+    "end": 39.55,
+    "id": "w104"
+  },
+  {
+    "text": "after",
+    "start": 39.55,
+    "end": 39.9,
+    "id": "w105"
+  },
+  {
+    "text": "World",
+    "start": 39.9,
+    "end": 40.25,
+    "id": "w106"
+  },
+  {
+    "text": "War",
+    "start": 40.25,
+    "end": 40.46,
+    "id": "w107"
+  },
+  {
+    "text": "II.",
+    "start": 40.46,
+    "end": 40.88,
+    "id": "w108"
+  },
+  {
+    "text": "Food",
+    "start": 41,
+    "end": 41.26,
+    "id": "w109"
+  },
+  {
+    "text": "was",
+    "start": 41.26,
+    "end": 41.54,
+    "id": "w110"
+  },
+  {
+    "text": "scarce.",
+    "start": 41.54,
+    "end": 42.4,
+    "id": "w111"
+  },
+  {
+    "text": "Then,",
+    "start": 42.52,
+    "end": 42.74,
+    "id": "w112"
+  },
+  {
+    "text": "in",
+    "start": 42.74,
+    "end": 42.85,
+    "id": "w113"
+  },
+  {
+    "text": "the",
+    "start": 42.85,
+    "end": 43.01,
+    "id": "w114"
+  },
+  {
+    "text": "1950s,",
+    "start": 43.01,
+    "end": 43.92,
+    "id": "w115"
+  },
+  {
+    "text": "prosperity",
+    "start": 43.92,
+    "end": 44.62,
+    "id": "w116"
+  },
+  {
+    "text": "arrived,",
+    "start": 44.62,
+    "end": 45.2,
+    "id": "w117"
+  },
+  {
+    "text": "and",
+    "start": 45.2,
+    "end": 45.34,
+    "id": "w118"
+  },
+  {
+    "text": "the",
+    "start": 45.34,
+    "end": 45.47,
+    "id": "w119"
+  },
+  {
+    "text": "Dutch",
+    "start": 45.65,
+    "end": 45.69,
+    "id": "w120"
+  },
+  {
+    "text": "discovered",
+    "start": 45.69,
+    "end": 46.16,
+    "id": "w121"
+  },
+  {
+    "text": "the",
+    "start": 46.16,
+    "end": 46.31,
+    "id": "w122"
+  },
+  {
+    "text": "Italian",
+    "start": 46.62,
+    "end": 46.8,
+    "id": "w123"
+  },
+  {
+    "text": "restaurant,",
+    "start": 46.8,
+    "end": 47.44,
+    "id": "w124"
+  },
+  {
+    "text": "the",
+    "start": 47.56,
+    "end": 47.59,
+    "id": "w125"
+  },
+  {
+    "text": "Greek",
+    "start": 47.59,
+    "end": 47.85,
+    "id": "w126"
+  },
+  {
+    "text": "restaurant,",
+    "start": 47.85,
+    "end": 48.48,
+    "id": "w127"
+  },
+  {
+    "text": "and",
+    "start": 48.58,
+    "end": 48.68,
+    "id": "w128"
+  },
+  {
+    "text": "the",
+    "start": 48.68,
+    "end": 48.87,
+    "id": "w129"
+  },
+  {
+    "text": "Chinese",
+    "start": 48.88,
+    "end": 49.29,
+    "id": "w130"
+  },
+  {
+    "text": "takeaway.",
+    "start": 49.38,
+    "end": 50.07,
+    "id": "w131"
+  },
+  {
+    "text": "Exotic.",
+    "start": 50.2,
+    "end": 50.88,
+    "id": "w132"
+  },
+  {
+    "text": "Daring.",
+    "start": 51.17,
+    "end": 51.6,
+    "id": "w133"
+  },
+  {
+    "text": "Garlic.",
+    "start": 52.24,
+    "end": 53.02,
+    "id": "w134"
+  },
+  {
+    "text": "In",
+    "start": 53.24,
+    "end": 53.26,
+    "id": "w135"
+  },
+  {
+    "text": "the",
+    "start": 53.26,
+    "end": 53.47,
+    "id": "w136"
+  },
+  {
+    "text": "1960s,",
+    "start": 53.47,
+    "end": 54.52,
+    "id": "w137"
+  },
+  {
+    "text": "the",
+    "start": 54.52,
+    "end": 54.71,
+    "id": "w138"
+  },
+  {
+    "text": "big",
+    "start": 54.76,
+    "end": 54.94,
+    "id": "w139"
+  },
+  {
+    "text": "hit",
+    "start": 54.94,
+    "end": 55.15,
+    "id": "w140"
+  },
+  {
+    "text": "was",
+    "start": 55.15,
+    "end": 55.36,
+    "id": "w141"
+  },
+  {
+    "text": "Swiss",
+    "start": 55.36,
+    "end": 55.53,
+    "id": "w142"
+  },
+  {
+    "text": "cheese",
+    "start": 55.7,
+    "end": 55.92,
+    "id": "w143"
+  },
+  {
+    "text": "fondue.",
+    "start": 56.37,
+    "end": 56.75,
+    "id": "w144"
+  },
+  {
+    "text": "The",
+    "start": 56.92,
+    "end": 56.99,
+    "id": "w145"
+  },
+  {
+    "text": "Dutch",
+    "start": 56.99,
+    "end": 57.3,
+    "id": "w146"
+  },
+  {
+    "text": "dairy",
+    "start": 57.3,
+    "end": 57.59,
+    "id": "w147"
+  },
+  {
+    "text": "board",
+    "start": 57.94,
+    "end": 57.95,
+    "id": "w148"
+  },
+  {
+    "text": "loved",
+    "start": 57.95,
+    "end": 58.27,
+    "id": "w149"
+  },
+  {
+    "text": "it.",
+    "start": 58.27,
+    "end": 58.64,
+    "id": "w150"
+  },
+  {
+    "text": "As",
+    "start": 58.64,
+    "end": 58.76,
+    "id": "w151"
+  },
+  {
+    "text": "long",
+    "start": 58.76,
+    "end": 59.01,
+    "id": "w152"
+  },
+  {
+    "text": "as",
+    "start": 59.01,
+    "end": 59.13,
+    "id": "w153"
+  },
+  {
+    "text": "you",
+    "start": 59.13,
+    "end": 59.31,
+    "id": "w154"
+  },
+  {
+    "text": "dip",
+    "start": 59.31,
+    "end": 59.44,
+    "id": "w155"
+  },
+  {
+    "text": "Dutch",
+    "start": 59.77,
+    "end": 59.8,
+    "id": "w156"
+  },
+  {
+    "text": "cheese,",
+    "start": 59.8,
+    "end": 60.29,
+    "id": "w157"
+  },
+  {
+    "text": "of",
+    "start": 60.29,
+    "end": 60.41,
+    "id": "w158"
+  },
+  {
+    "text": "course.",
+    "start": 60.41,
+    "end": 61.03,
+    "id": "w159"
+  },
+  {
+    "text": "Then,",
+    "start": 61.16,
+    "end": 61.46,
+    "id": "w160"
+  },
+  {
+    "text": "the",
+    "start": 61.46,
+    "end": 61.66,
+    "id": "w161"
+  },
+  {
+    "text": "meat",
+    "start": 61.66,
+    "end": 61.84,
+    "id": "w162"
+  },
+  {
+    "text": "industry",
+    "start": 62.18,
+    "end": 62.51,
+    "id": "w163"
+  },
+  {
+    "text": "got",
+    "start": 62.51,
+    "end": 62.72,
+    "id": "w164"
+  },
+  {
+    "text": "jealous.",
+    "start": 62.72,
+    "end": 63.43,
+    "id": "w165"
+  },
+  {
+    "text": "Around",
+    "start": 63.56,
+    "end": 63.89,
+    "id": "w166"
+  },
+  {
+    "text": "1977,",
+    "start": 63.89,
+    "end": 64.96,
+    "id": "w167"
+  },
+  {
+    "text": "the",
+    "start": 64.96,
+    "end": 65.13,
+    "id": "w168"
+  },
+  {
+    "text": "Dutch",
+    "start": 65.13,
+    "end": 65.41,
+    "id": "w169"
+  },
+  {
+    "text": "meat",
+    "start": 65.41,
+    "end": 65.64,
+    "id": "w170"
+  },
+  {
+    "text": "office",
+    "start": 65.64,
+    "end": 65.84,
+    "id": "w171"
+  },
+  {
+    "text": "watched",
+    "start": 65.99,
+    "end": 66.24,
+    "id": "w172"
+  },
+  {
+    "text": "everyone",
+    "start": 66.69,
+    "end": 66.87,
+    "id": "w173"
+  },
+  {
+    "text": "gather",
+    "start": 66.92,
+    "end": 67.2,
+    "id": "w174"
+  },
+  {
+    "text": "around",
+    "start": 67.2,
+    "end": 67.35,
+    "id": "w175"
+  },
+  {
+    "text": "a",
+    "start": 67.35,
+    "end": 67.66,
+    "id": "w176"
+  },
+  {
+    "text": "pot",
+    "start": 67.66,
+    "end": 67.84,
+    "id": "w177"
+  },
+  {
+    "text": "of",
+    "start": 67.84,
+    "end": 67.98,
+    "id": "w178"
+  },
+  {
+    "text": "cheese",
+    "start": 67.98,
+    "end": 68.28,
+    "id": "w179"
+  },
+  {
+    "text": "and",
+    "start": 68.28,
+    "end": 68.68,
+    "id": "w180"
+  },
+  {
+    "text": "thought,",
+    "start": 68.68,
+    "end": 69.2,
+    "id": "w181"
+  },
+  {
+    "text": "what",
+    "start": 69.2,
+    "end": 69.36,
+    "id": "w182"
+  },
+  {
+    "text": "if",
+    "start": 69.7,
+    "end": 69.81,
+    "id": "w183"
+  },
+  {
+    "text": "that,",
+    "start": 69.81,
+    "end": 70.42,
+    "id": "w184"
+  },
+  {
+    "text": "but",
+    "start": 70.5,
+    "end": 70.73,
+    "id": "w185"
+  },
+  {
+    "text": "steak?",
+    "start": 70.73,
+    "end": 71.36,
+    "id": "w186"
+  },
+  {
+    "text": "Their",
+    "start": 71.72,
+    "end": 71.93,
+    "id": "w187"
+  },
+  {
+    "text": "logic",
+    "start": 71.93,
+    "end": 72.26,
+    "id": "w188"
+  },
+  {
+    "text": "was",
+    "start": 72.26,
+    "end": 72.4,
+    "id": "w189"
+  },
+  {
+    "text": "brilliant.",
+    "start": 72.74,
+    "end": 73.28,
+    "id": "w190"
+  },
+  {
+    "text": "With",
+    "start": 73.4,
+    "end": 73.5,
+    "id": "w191"
+  },
+  {
+    "text": "Gurmetten,",
+    "start": 73.56,
+    "end": 74.09,
+    "id": "w192"
+  },
+  {
+    "text": "people",
+    "start": 74.41,
+    "end": 74.51,
+    "id": "w193"
+  },
+  {
+    "text": "wouldn't",
+    "start": 74.51,
+    "end": 74.98,
+    "id": "w194"
+  },
+  {
+    "text": "eat",
+    "start": 74.98,
+    "end": 75.14,
+    "id": "w195"
+  },
+  {
+    "text": "one",
+    "start": 75.22,
+    "end": 75.34,
+    "id": "w196"
+  },
+  {
+    "text": "small",
+    "start": 75.34,
+    "end": 75.57,
+    "id": "w197"
+  },
+  {
+    "text": "steak.",
+    "start": 75.61,
+    "end": 76.08,
+    "id": "w198"
+  },
+  {
+    "text": "They'd",
+    "start": 76.28,
+    "end": 76.59,
+    "id": "w199"
+  },
+  {
+    "text": "eat",
+    "start": 76.59,
+    "end": 76.81,
+    "id": "w200"
+  },
+  {
+    "text": "three",
+    "start": 76.81,
+    "end": 76.97,
+    "id": "w201"
+  },
+  {
+    "text": "times",
+    "start": 77.3,
+    "end": 77.55,
+    "id": "w202"
+  },
+  {
+    "text": "as",
+    "start": 77.55,
+    "end": 77.69,
+    "id": "w203"
+  },
+  {
+    "text": "much.",
+    "start": 77.69,
+    "end": 78.24,
+    "id": "w204"
+  },
+  {
+    "text": "Christmas",
+    "start": 78.36,
+    "end": 78.78,
+    "id": "w205"
+  },
+  {
+    "text": "dinner,",
+    "start": 78.78,
+    "end": 79.27,
+    "id": "w206"
+  },
+  {
+    "text": "brought",
+    "start": 79.38,
+    "end": 79.68,
+    "id": "w207"
+  },
+  {
+    "text": "to",
+    "start": 79.69,
+    "end": 79.81,
+    "id": "w208"
+  },
+  {
+    "text": "you",
+    "start": 79.81,
+    "end": 79.98,
+    "id": "w209"
+  },
+  {
+    "text": "by",
+    "start": 79.98,
+    "end": 80.09,
+    "id": "w210"
+  },
+  {
+    "text": "marketing.",
+    "start": 80.18,
+    "end": 80.87,
+    "id": "w211"
+  },
+  {
+    "text": "The",
+    "start": 81,
+    "end": 81.08,
+    "id": "w212"
+  },
+  {
+    "text": "idea",
+    "start": 81.08,
+    "end": 81.35,
+    "id": "w213"
+  },
+  {
+    "text": "is",
+    "start": 81.35,
+    "end": 81.42,
+    "id": "w214"
+  },
+  {
+    "text": "usually",
+    "start": 81.48,
+    "end": 81.67,
+    "id": "w215"
+  },
+  {
+    "text": "traced",
+    "start": 82.02,
+    "end": 82.37,
+    "id": "w216"
+  },
+  {
+    "text": "back",
+    "start": 82.37,
+    "end": 82.62,
+    "id": "w217"
+  },
+  {
+    "text": "to",
+    "start": 82.63,
+    "end": 82.73,
+    "id": "w218"
+  },
+  {
+    "text": "Swiss",
+    "start": 82.82,
+    "end": 83.11,
+    "id": "w219"
+  },
+  {
+    "text": "raclette,",
+    "start": 83.11,
+    "end": 83.68,
+    "id": "w220"
+  },
+  {
+    "text": "but",
+    "start": 83.96,
+    "end": 84.03,
+    "id": "w221"
+  },
+  {
+    "text": "some",
+    "start": 84.03,
+    "end": 84.28,
+    "id": "w222"
+  },
+  {
+    "text": "say",
+    "start": 84.28,
+    "end": 84.46,
+    "id": "w223"
+  },
+  {
+    "text": "it",
+    "start": 84.46,
+    "end": 84.59,
+    "id": "w224"
+  },
+  {
+    "text": "sailed",
+    "start": 84.59,
+    "end": 84.63,
+    "id": "w225"
+  },
+  {
+    "text": "in",
+    "start": 84.98,
+    "end": 85.09,
+    "id": "w226"
+  },
+  {
+    "text": "from",
+    "start": 85.09,
+    "end": 85.34,
+    "id": "w227"
+  },
+  {
+    "text": "the",
+    "start": 85.34,
+    "end": 85.53,
+    "id": "w228"
+  },
+  {
+    "text": "Dutch",
+    "start": 85.53,
+    "end": 85.84,
+    "id": "w229"
+  },
+  {
+    "text": "East",
+    "start": 85.84,
+    "end": 86.09,
+    "id": "w230"
+  },
+  {
+    "text": "Indies.",
+    "start": 86.09,
+    "end": 86.64,
+    "id": "w231"
+  },
+  {
+    "text": "Historians",
+    "start": 86.84,
+    "end": 87.5,
+    "id": "w232"
+  },
+  {
+    "text": "still",
+    "start": 87.5,
+    "end": 87.91,
+    "id": "w233"
+  },
+  {
+    "text": "argue",
+    "start": 87.91,
+    "end": 88.31,
+    "id": "w234"
+  },
+  {
+    "text": "about",
+    "start": 88.31,
+    "end": 88.71,
+    "id": "w235"
+  },
+  {
+    "text": "it,",
+    "start": 88.71,
+    "end": 89.01,
+    "id": "w236"
+  },
+  {
+    "text": "probably",
+    "start": 89.01,
+    "end": 89.51,
+    "id": "w237"
+  },
+  {
+    "text": "over",
+    "start": 89.97,
+    "end": 90.03,
+    "id": "w238"
+  },
+  {
+    "text": "tiny",
+    "start": 90.03,
+    "end": 90.36,
+    "id": "w239"
+  },
+  {
+    "text": "pans.",
+    "start": 90.36,
+    "end": 90.96,
+    "id": "w240"
+  },
+  {
+    "text": "And",
+    "start": 91.08,
+    "end": 91.26,
+    "id": "w241"
+  },
+  {
+    "text": "it",
+    "start": 91.26,
+    "end": 91.45,
+    "id": "w242"
+  },
+  {
+    "text": "worked.",
+    "start": 91.45,
+    "end": 92.4,
+    "id": "w243"
+  },
+  {
+    "text": "Today,",
+    "start": 92.52,
+    "end": 92.82,
+    "id": "w244"
+  },
+  {
+    "text": "more",
+    "start": 92.82,
+    "end": 93.06,
+    "id": "w245"
+  },
+  {
+    "text": "than",
+    "start": 93.06,
+    "end": 93.21,
+    "id": "w246"
+  },
+  {
+    "text": "a",
+    "start": 93.21,
+    "end": 93.53,
+    "id": "w247"
+  },
+  {
+    "text": "third",
+    "start": 93.53,
+    "end": 93.66,
+    "id": "w248"
+  },
+  {
+    "text": "of",
+    "start": 93.66,
+    "end": 93.78,
+    "id": "w249"
+  },
+  {
+    "text": "the",
+    "start": 93.78,
+    "end": 93.96,
+    "id": "w250"
+  },
+  {
+    "text": "Dutch",
+    "start": 93.96,
+    "end": 94.25,
+    "id": "w251"
+  },
+  {
+    "text": "gourmet",
+    "start": 94.25,
+    "end": 94.68,
+    "id": "w252"
+  },
+  {
+    "text": "at",
+    "start": 94.68,
+    "end": 94.79,
+    "id": "w253"
+  },
+  {
+    "text": "Christmas.",
+    "start": 94.79,
+    "end": 95.6,
+    "id": "w254"
+  },
+  {
+    "text": "It's",
+    "start": 95.72,
+    "end": 95.82,
+    "id": "w255"
+  },
+  {
+    "text": "the",
+    "start": 95.88,
+    "end": 96.02,
+    "id": "w256"
+  },
+  {
+    "text": "country's",
+    "start": 96.02,
+    "end": 96.56,
+    "id": "w257"
+  },
+  {
+    "text": "number",
+    "start": 96.74,
+    "end": 96.88,
+    "id": "w258"
+  },
+  {
+    "text": "one",
+    "start": 96.97,
+    "end": 97.1,
+    "id": "w259"
+  },
+  {
+    "text": "Christmas",
+    "start": 97.1,
+    "end": 97.65,
+    "id": "w260"
+  },
+  {
+    "text": "dinner.",
+    "start": 97.65,
+    "end": 98.23,
+    "id": "w261"
+  },
+  {
+    "text": "Why?",
+    "start": 98.36,
+    "end": 98.88,
+    "id": "w262"
+  },
+  {
+    "text": "Nobody",
+    "start": 99,
+    "end": 99.3,
+    "id": "w263"
+  },
+  {
+    "text": "has",
+    "start": 99.3,
+    "end": 99.5,
+    "id": "w264"
+  },
+  {
+    "text": "to",
+    "start": 99.5,
+    "end": 99.65,
+    "id": "w265"
+  },
+  {
+    "text": "cook.",
+    "start": 99.65,
+    "end": 100.16,
+    "id": "w266"
+  },
+  {
+    "text": "Everyone",
+    "start": 100.28,
+    "end": 100.67,
+    "id": "w267"
+  },
+  {
+    "text": "is",
+    "start": 100.67,
+    "end": 100.81,
+    "id": "w268"
+  },
+  {
+    "text": "busy.",
+    "start": 100.81,
+    "end": 101.28,
+    "id": "w269"
+  },
+  {
+    "text": "And",
+    "start": 101.4,
+    "end": 101.45,
+    "id": "w270"
+  },
+  {
+    "text": "when",
+    "start": 101.45,
+    "end": 101.68,
+    "id": "w271"
+  },
+  {
+    "text": "the",
+    "start": 101.68,
+    "end": 101.81,
+    "id": "w272"
+  },
+  {
+    "text": "conversation",
+    "start": 101.86,
+    "end": 102.56,
+    "id": "w273"
+  },
+  {
+    "text": "gets",
+    "start": 102.65,
+    "end": 102.79,
+    "id": "w274"
+  },
+  {
+    "text": "awkward,",
+    "start": 102.79,
+    "end": 103.36,
+    "id": "w275"
+  },
+  {
+    "text": "you",
+    "start": 103.36,
+    "end": 103.55,
+    "id": "w276"
+  },
+  {
+    "text": "just",
+    "start": 103.55,
+    "end": 103.75,
+    "id": "w277"
+  },
+  {
+    "text": "stare",
+    "start": 103.75,
+    "end": 104.08,
+    "id": "w278"
+  },
+  {
+    "text": "at",
+    "start": 104.15,
+    "end": 104.27,
+    "id": "w279"
+  },
+  {
+    "text": "your",
+    "start": 104.53,
+    "end": 104.54,
+    "id": "w280"
+  },
+  {
+    "text": "pan.",
+    "start": 104.54,
+    "end": 104.91,
+    "id": "w281"
+  },
+  {
+    "text": "Conflict",
+    "start": 105.08,
+    "end": 105.46,
+    "id": "w282"
+  },
+  {
+    "text": "avoidance",
+    "start": 105.46,
+    "end": 105.75,
+    "id": "w283"
+  },
+  {
+    "text": "served",
+    "start": 106.1,
+    "end": 106.4,
+    "id": "w284"
+  },
+  {
+    "text": "at",
+    "start": 106.41,
+    "end": 106.53,
+    "id": "w285"
+  },
+  {
+    "text": "200",
+    "start": 106.53,
+    "end": 107.1,
+    "id": "w286"
+  },
+  {
+    "text": "degrees.",
+    "start": 107.1,
+    "end": 107.76,
+    "id": "w287"
+  },
+  {
+    "text": "Extremely",
+    "start": 108.64,
+    "end": 108.89,
+    "id": "w288"
+  },
+  {
+    "text": "gesellach.",
+    "start": 108.89,
+    "end": 110.4,
+    "id": "w289"
+  },
+  {
+    "text": "So",
+    "start": 110.52,
+    "end": 110.53,
+    "id": "w290"
+  },
+  {
+    "text": "if",
+    "start": 110.53,
+    "end": 110.62,
+    "id": "w291"
+  },
+  {
+    "text": "a",
+    "start": 110.68,
+    "end": 110.72,
+    "id": "w292"
+  },
+  {
+    "text": "Dutch",
+    "start": 110.72,
+    "end": 111.05,
+    "id": "w293"
+  },
+  {
+    "text": "family",
+    "start": 111.05,
+    "end": 111.2,
+    "id": "w294"
+  },
+  {
+    "text": "ever",
+    "start": 111.54,
+    "end": 111.68,
+    "id": "w295"
+  },
+  {
+    "text": "invites",
+    "start": 111.76,
+    "end": 112.19,
+    "id": "w296"
+  },
+  {
+    "text": "you",
+    "start": 112.19,
+    "end": 112.39,
+    "id": "w297"
+  },
+  {
+    "text": "to",
+    "start": 112.39,
+    "end": 112.52,
+    "id": "w298"
+  },
+  {
+    "text": "gourmet",
+    "start": 112.52,
+    "end": 112.8,
+    "id": "w299"
+  },
+  {
+    "text": "this",
+    "start": 113.03,
+    "end": 113.2,
+    "id": "w300"
+  },
+  {
+    "text": "Christmas,",
+    "start": 113.65,
+    "end": 114,
+    "id": "w301"
+  },
+  {
+    "text": "bring",
+    "start": 114,
+    "end": 114.3,
+    "id": "w302"
+  },
+  {
+    "text": "patience,",
+    "start": 114.62,
+    "end": 115.12,
+    "id": "w303"
+  },
+  {
+    "text": "defend",
+    "start": 115.12,
+    "end": 115.25,
+    "id": "w304"
+  },
+  {
+    "text": "your",
+    "start": 115.64,
+    "end": 115.76,
+    "id": "w305"
+  },
+  {
+    "text": "pan,",
+    "start": 115.88,
+    "end": 116.12,
+    "id": "w306"
+  },
+  {
+    "text": "and",
+    "start": 116.12,
+    "end": 116.3,
+    "id": "w307"
+  },
+  {
+    "text": "never,",
+    "start": 116.33,
+    "end": 116.85,
+    "id": "w308"
+  },
+  {
+    "text": "ever",
+    "start": 116.9,
+    "end": 117.14,
+    "id": "w309"
+  },
+  {
+    "text": "touch",
+    "start": 117.14,
+    "end": 117.51,
+    "id": "w310"
+  },
+  {
+    "text": "someone",
+    "start": 117.51,
+    "end": 118.02,
+    "id": "w311"
+  },
+  {
+    "text": "else's",
+    "start": 118.02,
+    "end": 118.46,
+    "id": "w312"
+  },
+  {
+    "text": "shrimp.",
+    "start": 118.46,
+    "end": 119.19,
+    "id": "w313"
+  },
+  {
+    "text": "Because",
+    "start": 119.32,
+    "end": 119.58,
+    "id": "w314"
+  },
+  {
+    "text": "in",
+    "start": 119.58,
+    "end": 119.68,
+    "id": "w315"
+  },
+  {
+    "text": "the",
+    "start": 119.68,
+    "end": 119.84,
+    "id": "w316"
+  },
+  {
+    "text": "Netherlands,",
+    "start": 119.84,
+    "end": 120.47,
+    "id": "w317"
+  },
+  {
+    "text": "nothing",
+    "start": 120.57,
+    "end": 120.95,
+    "id": "w318"
+  },
+  {
+    "text": "says",
+    "start": 120.96,
+    "end": 121.2,
+    "id": "w319"
+  },
+  {
+    "text": "Merry",
+    "start": 121.2,
+    "end": 121.59,
+    "id": "w320"
+  },
+  {
+    "text": "Christmas",
+    "start": 121.59,
+    "end": 122,
+    "id": "w321"
+  },
+  {
+    "text": "like",
+    "start": 122.45,
+    "end": 122.48,
+    "id": "w322"
+  },
+  {
+    "text": "three",
+    "start": 122.48,
+    "end": 122.8,
+    "id": "w323"
+  },
+  {
+    "text": "hours",
+    "start": 122.8,
+    "end": 123.1,
+    "id": "w324"
+  },
+  {
+    "text": "of",
+    "start": 123.1,
+    "end": 123.42,
+    "id": "w325"
+  },
+  {
+    "text": "frying,",
+    "start": 123.42,
+    "end": 124.11,
+    "id": "w326"
+  },
+  {
+    "text": "together.",
+    "start": 124.44,
+    "end": 125.01,
+    "id": "w327"
+  },
+  {
+    "text": "Gesellach,",
+    "start": 125.09,
+    "end": 125.65,
+    "id": "w328"
+  },
+  {
+    "text": "right?",
+    "start": 125.65,
+    "end": 126.16,
+    "id": "w329"
+  },
+  {
+    "text": "If",
+    "start": 126.16,
+    "end": 126.28,
+    "id": "w330"
+  },
+  {
+    "text": "you",
+    "start": 126.28,
+    "end": 126.38,
+    "id": "w331"
+  },
+  {
+    "text": "learned",
+    "start": 126.44,
+    "end": 126.7,
+    "id": "w332"
+  },
+  {
+    "text": "something,",
+    "start": 126.76,
+    "end": 127.36,
+    "id": "w333"
+  },
+  {
+    "text": "or",
+    "start": 127.39,
+    "end": 127.43,
+    "id": "w334"
+  },
+  {
+    "text": "if",
+    "start": 127.53,
+    "end": 127.64,
+    "id": "w335"
+  },
+  {
+    "text": "you're",
+    "start": 127.64,
+    "end": 128.01,
+    "id": "w336"
+  },
+  {
+    "text": "now",
+    "start": 128.1,
+    "end": 128.27,
+    "id": "w337"
+  },
+  {
+    "text": "craving",
+    "start": 128.27,
+    "end": 128.56,
+    "id": "w338"
+  },
+  {
+    "text": "a",
+    "start": 128.79,
+    "end": 128.89,
+    "id": "w339"
+  },
+  {
+    "text": "tiny",
+    "start": 128.89,
+    "end": 128.97,
+    "id": "w340"
+  },
+  {
+    "text": "pancake,",
+    "start": 129.41,
+    "end": 130,
+    "id": "w341"
+  },
+  {
+    "text": "hit",
+    "start": 130,
+    "end": 130.07,
+    "id": "w342"
+  },
+  {
+    "text": "like",
+    "start": 130.38,
+    "end": 130.5,
+    "id": "w343"
+  },
+  {
+    "text": "and",
+    "start": 130.5,
+    "end": 130.71,
+    "id": "w344"
+  },
+  {
+    "text": "subscribe.",
+    "start": 130.71,
+    "end": 131.6,
+    "id": "w345"
+  },
+  {
+    "text": "Here",
+    "start": 131.72,
+    "end": 131.82,
+    "id": "w346"
+  },
+  {
+    "text": "at",
+    "start": 131.88,
+    "end": 131.94,
+    "id": "w347"
+  },
+  {
+    "text": "The",
+    "start": 131.94,
+    "end": 132.1,
+    "id": "w348"
+  },
+  {
+    "text": "Dutch",
+    "start": 132.1,
+    "end": 132.39,
+    "id": "w349"
+  },
+  {
+    "text": "Archaeologist,",
+    "start": 132.39,
+    "end": 133.28,
+    "id": "w350"
+  },
+  {
+    "text": "we",
+    "start": 133.28,
+    "end": 133.42,
+    "id": "w351"
+  },
+  {
+    "text": "dig",
+    "start": 133.42,
+    "end": 133.63,
+    "id": "w352"
+  },
+  {
+    "text": "up",
+    "start": 133.63,
+    "end": 133.77,
+    "id": "w353"
+  },
+  {
+    "text": "history.",
+    "start": 133.77,
+    "end": 134.4,
+    "id": "w354"
+  },
+  {
+    "text": "Even",
+    "start": 134.4,
+    "end": 134.82,
+    "id": "w355"
+  },
+  {
+    "text": "the",
+    "start": 134.82,
+    "end": 135.24,
+    "id": "w356"
+  },
+  {
+    "text": "history",
+    "start": 135.24,
+    "end": 135.62,
+    "id": "w357"
+  },
+  {
+    "text": "in",
+    "start": 135.62,
+    "end": 135.78,
+    "id": "w358"
+  },
+  {
+    "text": "your",
+    "start": 135.78,
+    "end": 135.93,
+    "id": "w359"
+  },
+  {
+    "text": "frying",
+    "start": 136.26,
+    "end": 136.6,
+    "id": "w360"
+  },
+  {
+    "text": "pan.",
+    "start": 136.6,
+    "end": 137.12,
+    "id": "w361"
+  },
+  {
+    "text": "Feine",
+    "start": 137.24,
+    "end": 137.44,
+    "id": "w362"
+  },
+  {
+    "text": "Feisdache.",
+    "start": 137.44,
+    "end": 138.24,
+    "id": "w363"
+  }
+]

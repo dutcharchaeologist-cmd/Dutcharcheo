@@ -1,0 +1,21 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b0d0c; }
+    #cr-box { position: absolute; left: 130px; top: 480px; width: 640px; text-align: center; }
+    .cr-k { font-family: "Archivo Black", sans-serif; font-size: 30px; letter-spacing: .16em; color: #FFD24A; }
+    .cr-t { font-family: "EB Garamond", serif; font-size: 36px; color: #F7EEDC; line-height: 1.35; margin-top: 18px; }
+    .cr-s { font-family: "EB Garamond", serif; font-style: italic; font-size: 30px; color: #F7EEDC; opacity: .75; margin-top: 22px; }
+  </style>
+  <div id="root" data-composition-id="credits" data-width="1080" data-height="1920">
+    <div id="cr-box" class="clip" data-start="0" data-duration="6" data-track-index="0">
+      <div class="cr-k">ARCHIVE FOOTAGE &amp; PHOTOS</div>
+      <div class="cr-t">Nationaal Archief &middot; Rijksmuseum &middot; Beeld en Geluid (Open Beelden) &middot; Zuiderzeemuseum &middot; Gemeentearchief Ede &middot; Regionaal Archief Zutphen &middot; Museum.BL</div>
+      <div class="cr-s">Public Domain &amp; CC BY-SA 4.0 &mdash; full source list in the description</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cr-box", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.05);
+    window.__timelines["credits"] = tl;
+  </script>
+</template>

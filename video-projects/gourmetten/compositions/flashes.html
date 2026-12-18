@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .fl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: #FFF6E0; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="flashes" data-width="1080" data-height="1920">
+    <div id="fl-a" class="clip fl" data-start="35.9" data-duration="0.4" data-track-index="0" data-layout-ignore></div>
+    <div id="fl-b" class="clip fl" data-start="61.05" data-duration="0.4" data-track-index="0" data-layout-ignore></div>
+    <div id="fl-c" class="clip fl" data-start="90.95" data-duration="0.4" data-track-index="0" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    [["#fl-a", 35.9], ["#fl-b", 61.05], ["#fl-c", 90.95]].forEach(([s, t]) => {
+      tl.fromTo(s, { opacity: 0 }, { opacity: 0.6, duration: 0.07, ease: "power2.in" }, t);
+      tl.to(s, { opacity: 0, duration: 0.25, ease: "power2.out" }, t + 0.07);
+    });
+    window.__timelines["flashes"] = tl;
+  </script>
+</template>
