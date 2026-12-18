@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .card { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; flex-direction: column; align-items: center; }
+    .plate { background: rgba(14,22,18,.88); border-top: 6px solid #FFD24A; border-radius: 22px; padding: 24px 44px 28px;
+      display: flex; flex-direction: column; align-items: center; box-shadow: 0 18px 50px rgba(0,0,0,.45); max-width: 760px; }
+    .kick { font-family: "Archivo Black", sans-serif; font-size: 32px; letter-spacing: .16em; color: #FFD24A; text-align: center; }
+    .big { font-family: "EB Garamond", serif; font-style: italic; font-weight: 700; color: #F7EEDC; line-height: 1; }
+    .bold { font-family: "Archivo Black", sans-serif; color: #F7EEDC; line-height: 1.04; text-align: center; }
+    .sub { font-family: "EB Garamond", serif; font-style: italic; font-size: 44px; color: #F7EEDC; opacity: .92; text-align: center; }
+    .chip { font-family: "Archivo Black", sans-serif; font-size: 40px; color: #120c08; background: #FFD24A;
+      border-radius: 999px; padding: 10px 30px; display: inline-block; white-space: nowrap; }
+    .row { display: flex; gap: 18px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }
+    .stamp { font-family: "Archivo Black", sans-serif; color: #F7EEDC; background: #C0392B; border-radius: 14px; padding: 10px 28px; display: inline-block; }
+    .red { color: #FF6B57; } .gold { color: #FFD24A; } .green { color: #7CCB8F; }
+    .ib { display: inline-block; }
+
+  </style>
+  <div id="root" data-composition-id="meat" data-width="1080" data-height="1920">
+    <div id="meat-card" class="clip card" data-start="0" data-duration="12.35" data-track-index="0">
+      <div id="m-plate" class="plate">
+        <div id="m-k" class="kick">THE MEAT INDUSTRY GOT JEALOUS</div>
+        <div id="m-y" class="big" style="font-size:150px">1977</div>
+      </div>
+      <div id="m-q" class="plate" style="margin-top:22px;background:#F7EEDC;border-top-color:#C0392B">
+        <div class="bold" style="font-size:62px;color:#120c08">&ldquo;WHAT IF THAT&hellip;<br><span style="color:#C0392B">BUT STEAK?</span>&rdquo;</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const IN = (sel, t, a, b) => tl.fromTo(sel, Object.assign({ opacity: 0, filter: "blur(8px)" }, a), Object.assign({ opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, b), t);
+    const POP = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    const SLAM = (sel, t, r) => tl.fromTo(sel, { opacity: 0, scale: 2.2, rotation: (r||-6) - 8 }, { opacity: 1, scale: 1, rotation: r||-6, duration: 0.2, ease: "power4.in" }, t);
+    const PLATE = (sel, t) => tl.fromTo(sel, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.32, ease: "expo.out" }, t);
+    const OUT = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, t);
+    const COUNT = (sel, a, b, t, d, pre, suf) => { const o = { v: a }; tl.fromTo(o, { v: a }, { v: b, duration: d, ease: "power2.out",
+      onUpdate: () => { document.querySelector(sel).textContent = (pre||"") + Math.round(o.v) + (suf||""); } }, t); };
+
+
+    PLATE("#m-plate", 0.05);
+    IN("#m-y", 3.17, { scale: 1.2 }, { scale: 1, duration: 0.3 });
+    tl.fromTo("#m-q", { opacity: 0, scale: 0.8, rotation: 3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.8)" }, 8.65);
+    OUT("#m-q", 11.95); OUT("#m-plate", 11.95);
+    OUT("#meat-card", 12.15);
+    window.__timelines["meat"] = tl;
+  </script>
+</template>
