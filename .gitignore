@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+# reproduceerbare tussenbestanden
+*/audio/wav/
+*/media/footage/*.mp4
+*/render/

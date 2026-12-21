@@ -24,3 +24,9 @@
 
 ## Eerstvolgende handeling
 - Bronblad en beeldindex afronden → drie openingen → beat sheet → Script-EN.txt en Voiceover-v4.txt.
+
+## Update 21-12 — voice-over klaar
+- ElevenLabs v4, Jarnathan (c6SfcYrb2t09NHXiT80T): uitspraakproef + 5 delen + 2 pickup-takes ≈ 4.537 credits.
+- Transcriptiecontrole (faster-whisper small.en/medium.en) vond één betekenisomkering in deel 4 ("It was an account of lives saved"). Zin herschreven naar "It was never a count of lives saved." en take 1 ingelast (audio/pickup_p4_take1.mp3). Scripts bijgewerkt.
+- audio/vo_master.wav: 524,30 s (8:44), 48 kHz mono, 0,9 s tussen scènes. Offsets: audio/vo_offsets.json. Woordtijdcodes: audio/words_master.json (1.502 woorden).
+- Volgende stap: archiefbeelden (agent loopt), daarna shotlijst + Placement.csv op words_master.json, HyperFrames-test eerste 20 s.
