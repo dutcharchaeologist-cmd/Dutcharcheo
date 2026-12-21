@@ -10,6 +10,30 @@ Controleer eerst welke bestanden, webtoegang, YouTube-gegevens, downloadmogelijk
 
 Lees indien aanwezig Referentie/Script-v4.txt, Credits.txt, DESIGN.md en Placement.csv. In de submap TDA-HyperFrames-V2 staat het bewerkbare animatieproject. Bestudeer de opbouw en timing. Begin voor iedere aflevering met nieuwe inhoud en verwijder alle vorige namen, beelden en jaartallen uit de werkversie. Het voorbeeldproject bevat alleen de geanimeerde delen. Het volledige geluid en de basismontage vallen erbuiten.
 
+## Productiesysteem: gereedschap per fase
+
+Gebruik per fase deze software en skills (skills staan in .claude/skills):
+
+| Fase | Software en skills |
+|---|---|
+| Onderwerpen ontdekken | Nexlev + yt-viral |
+| Concurrentieonderzoek | Nexlev + yt-audit |
+| Titel bedenken | yt-package |
+| Thumbnailconcept | thumbnail-concept |
+| Historisch onderzoek | fact-checker |
+| Script schrijven | youtube-script-writer + yt-script (hookscore) |
+| Script verbeteren | tda-retention-reviewer |
+| Voice-over | ElevenLabs v4 (Jarnathan), alleen met toestemming |
+| Archiefbeelden verzamelen | tda-archive-researcher |
+| Cinematische montage | HyperFrames + GSAP |
+| Vintage effecten | FFmpeg |
+| Muziek en geluid | sound-and-music-sync (uitvoering met FFmpeg in plaats van Remotion) |
+| Eindexport | FFmpeg |
+| YouTube-optimalisatie | yt-seo + yt-chapters |
+| Shorts produceren | yt-shorts |
+| Publiceren | Metricool, alleen met toestemming |
+| Resultaten analyseren | yt-retention + Nexlev |
+
 ## 1. Kies het verhaal dat vandaag een video verdient
 
 Lees eerst kanaallog.csv en eventuele kanaalanalyses. Zoek tien kandidaten verspreid over oorlog en bezetting, vergeten dagelijks leven, water en techniek, zeevaart, handel en koloniaal verleden, uitvindingen, opmerkelijke Nederlanders en beslissende gebeurtenissen. Varieer door de week. Kijk ook naar relevante herdenkingen over 7–30 dagen en tijdloze internationale vragen met een Nederlandse verrassing.
