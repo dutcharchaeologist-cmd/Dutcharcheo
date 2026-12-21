@@ -50,6 +50,8 @@ Schuif de tijden mee met het verhaal. Plan ongeveer elke 40–70 seconden een ni
 
 ## 4. Schrijf voor de stem
 
+Gebruik voor de opbouw van het script de skill youtube-script-writer (.claude/skills). Bij een verschil tussen die skill en dit bestand over hook, beats, pattern interrupts, payoff of CTA gaat de skill voor. Historische juistheid, bronregels en de huisstijl uit dit bestand blijven gelden.
+
 Mik op 8–12 minuten, doorgaans rond 9½ minuut. Begin met circa 1.450–1.650 Engelse woorden en controleer de duur aan de hand van de stem. Ga alleen langer als een noodzakelijke scène anders verloren gaat. Schrijf helder, mondeling en zonder clichés. Wissel korte zinnen af met vloeiende langere zinnen. Vervang abstracte uitleg door een controleerbare handeling. Laat de kijker eerst iets zien en geef het daarna betekenis. Geen verzonnen dialogen, geuren of emoties.
 
 Lever Script-EN.txt als schone tekst en Voiceover-v4.txt voor ElevenLabs v4 met mijn Jarnathan-stem als uitgangspunt. Schrijf cijfers en datums spreekbaar uit. Test lastige Nederlandse namen in een korte proef als mogelijk. Houd correcte spelling in beeld en ondertitels. Gebruik alleen ondersteunde regieaanwijzingen, spaarzaam, bijvoorbeeld [short pause], [serious] of [slower]. Controleer dat ze niet worden uitgesproken. Splits lange invoer alleen op natuurlijke scènegrenzen. Houd broncodes, beeldregie en hoofdstuktitels uit de voice-over.
