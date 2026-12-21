@@ -80,3 +80,10 @@
   - Uploaden met "Altered or synthetic content = Yes".
   - Publiceren gebeurt niet zonder Jordy's toestemming.
 - Thumbnail B gekozen door Jordy (21-12).
+
+## Update 21-12 — privé op YouTube (op verzoek van Jordy)
+- Ingepland via Metricool (merk The Dutch Archeologist, post 479317751) voor 21-12 22:20 Amsterdam.
+  - Zichtbaarheid **PRIVATE**. Gemarkeerd als AI-inhoud. Niet voor kinderen. Categorie Education.
+- Geüpload bestand: kijkkopie 1080p, 4,9 Mbit/s, 346 MB. De master (839 MB) was te groot voor de tijdelijke hosting (HTTP 413).
+- De gekozen thumbnail B moet Jordy zelf in YouTube Studio instellen.
+- Tijdelijke kopie: Higgsfield media c3a73f8f, alleen gebruikt als bron voor Metricool. Metricool heeft het bestand zelf overgenomen.
