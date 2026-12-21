@@ -4,6 +4,7 @@
 - Onderwerp gekozen: De Twee Gebroeders, dijkdoorbraak Nieuwerkerk aan den IJssel, 1 feb 1953 (score 88, zie research/Kandidaten.md).
 - Haak: de mythe van de jongen met zijn vinger in de dijk (Hans Brinker, 1865) bestond niet; dit schip wel.
 - Scriptopbouw volgens skill youtube-script-writer; bij conflict gaat de skill voor CLAUDE.md (besluit Jordy, 21-12).
+- Stem: ElevenLabs Jarnathan, voice_id c6SfcYrb2t09NHXiT80T (bevestigd via screenshot Jordy 21-12).
 - Geen betaalde stemgeneratie zonder toestemming; geen vervangende stem.
 
 ## Beschikbaar gereedschap (gecontroleerd 21-12)
