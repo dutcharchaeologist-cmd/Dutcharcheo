@@ -63,6 +63,14 @@ CLIP = {
  'ijk_tow':   ('ob_polygoon_1957_bouw-stormvloedkering-hollandse-ijssel_ob663600.mp4', 8.0, 22.0),
  'ijk_final': ('ob_polygoon_1957_bouw-stormvloedkering-hollandse-ijssel_ob663600.mp4', 110.0, 115.4),
 }
+# gegenereerde reconstructievideo's (Higgsfield seedance_2_6, 720p → 1080p lanczos). Vertraging = shotlengte / 5 s.
+RECON_CLIP = {
+ 'hf_aerial': ('media/recon/hf/v1_aerial.mp4', 1.12),
+ 'hf_swing':  ('media/recon/hf/v2_swing.mp4', 1.0),
+ 'hf_night':  ('media/recon/hf/v3_night.mp4', 1.03),
+}
+CLIP.update({'hf_aerial': ('../recon/hf/v1_aerial.mp4', 0.0, 5.6), 'hf_swing': ('../recon/hf/v2_swing.mp4', 0.0, 5.0),
+             'hf_night': ('../recon/hf/v3_night.mp4', 0.0, 5.15)})
 
 OFF = 0.50      # stem begint 0,5 s na filmstart (projectorstart)
 TAIL = 14.0     # eindscherm na laatste woord
@@ -72,7 +80,7 @@ S = [
  dict(at=0.0, L='photo', img='hb_ill', f=(30,48,1.02,1.18), cap='Illustration, 1896 edition of “Hans Brinker” (1865)', typ='C', src='37'),
  dict(at=1, L='stamp', img='hb_ill', word='FICTION', sub='The boy never existed', typ='C', src='37'),
  dict(at=2, L='photo', img='ship', f=(38,35,1.10,1.02), cap='The Twee Gebroeders in the dike · Nieuwerkerk aan den IJssel · February 1953', typ='A', fx='projector', src='10,19'),
- dict(at=3, L='recon', img='recon_ship', cam=(50,50,1.07,1.0), ann=[dict(type='dim',x1=353,x2=1598,y=309,label='TWEE GEBROEDERS',ty=-184,big='≈ 18 m',by=-66,at=(3,4)), dict(type='dim',x1=449,x2=1489,y=712,label='THE BREACH',ty=94,big='≈ 15 m',by=208,rust=True,at=(3,11))], typ='C', src='9,10'),
+ dict(at=3, L='recon', img='recon_ship', clip='hf_aerial', cam=(50,50,1.0,1.0), annzoom=(49.4,47,1.24), ann=[dict(type='dim',x1=353,x2=1598,y=309,label='TWEE GEBROEDERS',ty=-184,big='≈ 18 m',by=-66,at=(3,4)), dict(type='dim',x1=449,x2=1489,y=712,label='THE BREACH',ty=80,big='≈ 15 m',by=170,rust=True,at=(3,11))], typ='C', src='9,10'),
  dict(at=4, L='recon', img='recon_land', cam=(50,50,1.0,1.045), ann=[dict(type='path',d='M105 440H330M215 440V815',at=0.25), dict(type='text',x=347,y=923,label='RIVER LEVEL',at=0.25), dict(type='path',d='M710 296Q780 305 946 494T1324 678',head='M1289 650L1326 678L1285 699',rust=True,at=(4,3)), dict(type='text',x=1380,y=824,label='THE POLDER',big='Below the river',by=113,at=(4,5))], foot='ILLUSTRATION · NOT TO SCALE', typ='C', src='31'),
  dict(at=5, L='film', clip='sch_over', cap='Polygoon newsreel, 1953 · Schouwen-Duiveland, not Nieuwerkerk', typ='B'),
  dict(at=6, L='title', img='ship', f=(35,35,1.0,1.06), lines=['THE SHIP', 'IN THE DIKE'], kicker='Nieuwerkerk aan den IJssel · 1 February 1953', typ='A'),
@@ -87,7 +95,7 @@ S = [
  dict(at=13, L='photo', img='krimpen53', f=(50,50,1.03,1.10), cap='Krimpen aan den IJssel · 1 February 1953', typ='B', src='5'),
  dict(at=14, L='recon', img='recon_land', cam=(14,42,1.38,1.48), ann=[dict(type='hline',x1=200,x2=760,y=505,label='PREVIOUS HIGH TIDE',dashed=True,at=(14,5)), dict(type='hline',x1=200,x2=760,y=575,label='9 PM · LOW TIDE',rust=True,to=420,dur=2.4,at=(14,9))], foot='ILLUSTRATION · LEVELS ARE ILLUSTRATIVE', typ='C', src='5'),
  dict(at=15, L='doc', date='GROENENDIJK · 1952–53', head='A weak stretch', items=[('No paved surface',(15,3)),('Crest settled below the agreed height',16),('1952: request to pave it turned down',17)], foot='EDITORIAL SUMMARY · BASED ON SCHIELAND 1993 AND RIJKSWATERSTAAT 1961', typ='C', src='6,7'),
- dict(at=18, L='film', clip='sch_gap', cap='Polygoon newsreel, 1953 · Schouwen-Duiveland', typ='B', src='5'),
+ dict(at=18, L='recon', img='recon_ship', clip='hf_night', cam=(50,50,1.0,1.04), ann=[], typ='C', src='5,6'),
  dict(at=19, L='photo', img='oud_work1', f=(55,55,1.02,1.12), cap='The IJssel dike at Ouderkerk · 1 February 1953', typ='B', src='5'),
  dict(at=20, L='name', img='aerial', f=(26,28,1.25,1.32), name='JAAP VOGELAAR', role='Mayor of Nieuwerkerk aan den IJssel', note='No photograph cleared for use', typ='C', src='13'),
  dict(at=21, L='photo', img='oud_bags', f=(50,45,1.02,1.10), cap='Sandbags on the IJssel dike · 1 February 1953', typ='B', src='13'),
@@ -121,7 +129,7 @@ S = [
  dict(at=59, L='photo', img='stavenisse', f=(40,62,1.10,1.18), cap='Rowing boats · Stavenisse · 17 February 1953', typ='B', src='18'),
  dict(at=60, L='photo', img='rilland2', f=(40,45,1.04,1.14), cap='A comparable manoeuvre: Rilland-Bath · 21 April 1953 · not the Twee Gebroeders', typ='B', src='19'),
  dict(at=62, L='quote', img='oud_ijssel', text='If that barge goes crashing through the dike, you’ll drown and that’s the end of you.', who='Cor Heuvelman, recalling his father’s words', tag='LATER MEMORY · 2008', typ='C', src='18'),
- dict(at=64, L='photo', img='rilland_in', f=(45,40,1.03,1.12), cap='A ship sailed into a dike gap: Rilland-Bath · 21 April 1953', typ='B', src='19'),
+ dict(at=64, L='recon', img='recon_ship', clip='hf_swing', cam=(55,50,1.0,1.04), ann=[], typ='C', src='19,20'),
  dict(at=(65,3), L='quote', img='ship', f=(40,35,1.25,1.3), text='She swung like a lock gate in front of the hole.', who='Arie Evegroen', tag='HIS ACCOUNT', typ='A', src='19'),
  dict(at=66, L='black', sfx='thud'),
  dict(at=(66,4), L='recon', img='recon_ship', cam=(80,38,1.55,1.68), shake=(66,6), ann=[dict(type='text',x=1450,y=300,label='PROPELLER STILL TURNING',rust=True,at=(67,10)), dict(type='path',d='M1540 318V405',head='M1522 382L1540 410L1558 382',rust=True,at=(67,10))], foot='RECONSTRUCTION · ILLUSTRATIVE · NOT AN ARCHIVE IMAGE', typ='C', src='20'),

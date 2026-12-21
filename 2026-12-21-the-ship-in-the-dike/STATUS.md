@@ -57,3 +57,16 @@
 
 ### Eerstvolgende handeling
 - Volledige render render/graphics_v2.mp4 afronden → edit/finish.sh → deliver/The-Ship-in-the-Dike.mp4 → eindcontrole.
+
+## Update 21-12 — Higgsfield-reconstructies (akkoord Jordy, ≈ 111 credits)
+- Stills: 6× seedream_5_5, 2K 16:9, samen 6 credits. Gekozen: s1a (open schip, edit van ship.png met dezelfde compositie), s2b (indraaien), s3a (nacht).
+- Video: 3× seedance_2_6, 720p, 5 s, zonder audio, 3 × 35 = 105 credits. Opgeschaald naar 1080p met lanczos. 1080p direct uit Higgsfield kostte 80 per video en viel buiten het akkoord.
+- Totaal besteed: ≈ 111 credits, zoals geraamd.
+- Inbouw:
+  - s3: v1_aerial, met maatlijnen die de camera-zoom van de video volgen (annzoom).
+  - s18: v3_night (vervangt het Polygoon-fragment van Schouwen, dat een andere plek toonde).
+  - s64: v2_swing.
+  - s53 en (66,4) gebruiken nu de still s1a als recon_ship. De oude versie met luiken staat in media/recon/recon_ship_v1_hatches.png.
+- De onjuistheid in ship.png (luiken) is opgelost.
+- Alles staat in Beeldbronnen.csv als type C, met job-id's. Prompts staan in edit/Higgsfield-prompts.md.
+- Volgende stap: render graphics_v3 → finish.sh → eindcontrole.

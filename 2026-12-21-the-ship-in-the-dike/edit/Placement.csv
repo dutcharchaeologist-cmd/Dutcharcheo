@@ -9,6 +9,7 @@ Number;Film in (mm:ss:ff);Film out exclusive;Layout;Text
 14;00:54:19;00:58:21;aerial;
 16;01:01:15;01:09:16;recon;
 17;01:09:16;01:19:12;doc;A weak stretch
+18;01:19:12;01:24:15;recon;
 20;01:28:10;01:31:16;name;JAAP VOGELAAR
 23;01:37:17;01:49:04;relief;Behind the dike
 24;01:49:04;01:54:08;relief;
@@ -27,6 +28,7 @@ Number;Film in (mm:ss:ff);Film out exclusive;Layout;Text
 44;03:34:21;03:43:05;recon;
 47;03:50:02;03:54:10;name;COR HEUVELMAN
 50;04:03:20;04:12:03;quote;If that barge goes crashing through the dike, you’ll drown and that’s the end of you.
+51;04:12:03;04:16:06;recon;
 52;04:16:06;04:19:03;quote;She swung like a lock gate in front of the hole.
 53;04:19:03;04:20:02;black;
 54;04:20:02;04:27:11;recon;

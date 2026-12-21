@@ -65,8 +65,16 @@ def make_assets():
         im.save(f'{B}/assets/img/{a}.jpg', quality=90)
     used_clip = {s.get('clip') for s in SH.S if s.get('clip')}
     for a in sorted(used_clip):
-        f, i, o = SH.CLIP[a]
+        f, i, o = SH.CLIP[a][:3]
         src = os.path.join(EP, 'media/footage', f)
+        if a in getattr(SH, 'RECON_CLIP', {}):   # gegenereerde reconstructie: 16:9, eventueel vertraagd tot shotlengte
+            f, slow = SH.RECON_CLIP[a]
+            cmd = ['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(EP, f),
+                   '-vf', f'setpts={slow}*PTS,scale=1920:1080:flags=lanczos,setsar=1,fps=24',
+                   '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-g', '1', '-pix_fmt', 'yuv420p',
+                   '-movflags', '+faststart', f'{B}/assets/clips/{a}.mp4']
+            subprocess.run(cmd, check=True)
+            continue
         # 4:3-beeld, oorspronkelijke snelheid; 25->24 fps door frames te laten vallen, alle frames intra
         cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(i), '-to', str(o), '-i', src,
                '-vf', 'scale=1440:1080:flags=lanczos,setsar=1,unsharp=5:5:0.6,fps=24',
@@ -510,10 +518,19 @@ def L_recon(sc, p):
     fx, fy, s0, s1 = p.get('cam', (50, 50, 1.06, 1.0))
     bg = f'<div class="ph"><img src="assets/img/{img}_blur.jpg" style="filter:brightness(.28) blur(6px);transform:scale(1.1)"></div>' if min(s0, s1) < 1 else ''
     small = ' small' if min(s0, s1) < 1 else ''
-    sc.html.append(f'{bg}<div class="cam{small}" style="transform-origin:{fx}% {fy}%"><img class="rimg" src="assets/img/{img}.jpg">'
+    if p.get('clip'):
+        f, i, o = SH.CLIP[p['clip']][:3]
+        media = (f'<video id="v{sc.i}" class="clip rimg" src="assets/clips/{p["clip"]}.mp4" data-start="{fr(sc.t0)}" '
+                 f'data-duration="{fr(min(sc.d, o - i))}" data-media-start="0" data-track-index="2" muted playsinline></video>')
+    else:
+        media = f'<img class="rimg" src="assets/img/{img}.jpg">'
+    sc.html.append(f'{bg}<div class="cam{small}" style="transform-origin:{fx}% {fy}%">{media}'
                    f'<i class="grad"></i>{_ann_svg(sc, p["ann"], 1920, 1080)}</div>'
                    f'<div class="rfoot">{esc(p.get("foot", "RECONSTRUCTION · ILLUSTRATIVE · NOT AN ARCHIVE IMAGE"))}</div>')
     sc.tw(f"tl.fromTo(q('.cam'),{{scale:{s0}}},{{scale:{s1},duration:D,ease:'sine.inOut',immediateRender:false}},T);enter('.rfoot',{{opacity:0}},.3);")
+    if p.get('annzoom'):   # maatlijnen volgen de camerabeweging in een gegenereerde video
+        ox, oy, se = p['annzoom']
+        sc.tw(f"tl.set(q('.ann'),{{transformOrigin:'{ox}% {oy}%'}},T);tl.fromTo(q('.ann'),{{scale:1}},{{scale:{se},duration:D,ease:'none',immediateRender:false}},T);")
     if p.get('shake'):
         a = sc.at(p['shake'])
         sc.tw(f"tl.fromTo(q('.cam'),{{x:0,y:0}},{{x:9,y:-6,duration:.05,repeat:5,yoyo:true,immediateRender:false}},T+{a:.2f});")

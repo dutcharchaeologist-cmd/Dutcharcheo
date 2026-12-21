@@ -45,7 +45,7 @@ CREDITS
 - Film: Polygoon-Profilti newsreels, Nederlands Instituut voor Beeld en Geluid, via Open Beelden — CC BY-SA 4.0.
 - Illustrations: Hans Brinker (1896 edition, ill. Allen B. Doggett), Internet Archive — public domain.
 - Maps: AHN elevation (PDOK, CC0); Natural Earth (public domain). Modern data, shown for location only.
-- Reconstructions of the barge in the breach and of the dike cross-section are digital illustrations, marked "RECONSTRUCTION" / "ILLUSTRATION" on screen. They are not archive images and not to scale.
+- Reconstructions: the barge in the breach, the swing into the gap and the night on the dike are AI-generated reconstructions (Higgsfield), based on the documented dimensions of the Twee Gebroeders. The dike cross-section is a digital illustration. All are marked "RECONSTRUCTION" / "ILLUSTRATION" on screen. They are not archive images and not to scale.
 - Music and sound design: original, made for this film. Added sound is not an authentic recording.
 - Narration: AI voice (ElevenLabs).
 
@@ -63,3 +63,5 @@ Evegroen said in 1978 that he never received a single thank-you letter. If you c
 
 ---
 Let op: de hoofdstuktijden zijn gemeten op de compositietijdlijn. finish.sh verschuift niets. Controleer ze na de export nog eens op de definitieve MP4 (zie Controleverslag).
+
+Let op bij uploaden: zet in YouTube Studio "Altered or synthetic content" op **Yes**. De film bevat realistische AI-reconstructies van een echte gebeurtenis en een AI-stem.
