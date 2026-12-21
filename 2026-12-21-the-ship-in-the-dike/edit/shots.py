@@ -58,7 +58,7 @@ CLIP = {
  'sch_gap':   ('ob_polygoon_1953_strijd-tegen-water-schouwen-duiveland_ob651920.mp4', 87.5, 99.0),
  'sch_men':   ('ob_polygoon_1953_strijd-tegen-water-schouwen-duiveland_ob651920.mp4', 31.5, 35.5),
  'zb_air':    ('ob_polygoon_1953_laatste-stroomgat-zuid-beveland-gesloten_ob652021.mp4', 7.5, 16.0),
- 'ijk_map':   ('ob_polygoon_1957_bouw-stormvloedkering-hollandse-ijssel_ob663600.mp4', 0.5, 7.5),
+ 'ijk_map':   ('ob_polygoon_1957_bouw-stormvloedkering-hollandse-ijssel_ob663600.mp4', 1.1, 7.5),
  'ijk_gate':  ('ob_polygoon_1957_bouw-stormvloedkering-hollandse-ijssel_ob663600.mp4', 55.0, 66.0),
  'ijk_tow':   ('ob_polygoon_1957_bouw-stormvloedkering-hollandse-ijssel_ob663600.mp4', 8.0, 22.0),
  'ijk_final': ('ob_polygoon_1957_bouw-stormvloedkering-hollandse-ijssel_ob663600.mp4', 110.0, 115.4),

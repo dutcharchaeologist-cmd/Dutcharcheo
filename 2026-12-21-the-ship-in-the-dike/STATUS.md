@@ -70,3 +70,12 @@
 - De onjuistheid in ship.png (luiken) is opgelost.
 - Alles staat in Beeldbronnen.csv als type C, met job-id's. Prompts staan in edit/Higgsfield-prompts.md.
 - Volgende stap: render graphics_v3 → finish.sh → eindcontrole.
+
+## Update 21-12 — export klaar
+- deliver/The-Ship-in-the-Dike.mp4 is geëxporteerd en gecontroleerd: 8:58, −15,0 LUFS, −1,4 dBTP. Zie deliver/Controleverslag.md.
+- Het bestand (839 MB) staat niet in git (.gitignore). Het is alleen in deze sessie lokaal aanwezig, of opnieuw te maken met de rendercommando's.
+- Eerstvolgende handeling (Jordy):
+  - MP4 bekijken en beluisteren, ook in mono op een telefoon.
+  - Titel en thumbnail kiezen.
+  - Uploaden met "Altered or synthetic content = Yes".
+  - Publiceren gebeurt niet zonder Jordy's toestemming.

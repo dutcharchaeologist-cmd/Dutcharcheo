@@ -11,7 +11,7 @@ nr;film_in;film_uit_excl;duur_s;layout;gesproken_woorden;beeldbestand;bron_in;br
 10;00:42:07;00:47:05;4.92;number;In the Netherlands alone, 1 ,836 people died.;media/raw/na_elsevier_1953-02-04_s-gravendeel_overzicht-onder-water_059-1069.jpg;;;B;GSAP-animatie;1,836 / people died in the Netherlands;;1
 11;00:47:05;00:50:02;2.88;photo;This film isn't about that part of the disaster.;media/raw/na_rvd_1953-02-05_schouwen_luchtopname-dorp-molen_124-0012.jpg;;;B;zoom 1.02→1.08 naar 50%,50%;Schouwen, Zeeland · 5 February 1953;;2
 12;00:50:02;00:53:07;3.21;relief;It's about a place where it almost happened too.;;;;C;GSAP-animatie;Just east of Rotterdam;;6
-13;00:53:07;00:54:19;1.50;film;Neuwerkirk on the Eisel sits;media/footage/ob_polygoon_1957_bouw-stormvloedkering-hollandse-ijssel_ob663600.mp4;0.50;2.00;B;GSAP-animatie;Polygoon map, 1957;;3
+13;00:53:07;00:54:19;1.50;film;Neuwerkirk on the Eisel sits;media/footage/ob_polygoon_1957_bouw-stormvloedkering-hollandse-ijssel_ob663600.mp4;1.10;2.60;B;GSAP-animatie;Polygoon map, 1957;;3
 14;00:54:19;00:58:21;4.08;aerial;on a small river, the Holense Eisel, just east of Rotterdam.;media/raw/na_rvd_1931_luchtfoto_ouderkerk-ver-hitland_hollandse-ijssel_129-0644.jpg;;;B;GSAP-animatie;KLM aerial photograph, 1931 · Hollandse IJssel;;3
 15;00:58:21;01:01:15;2.75;photo;That night, the sea pushed up the river.;media/raw/na_anefo_1953-02-01_krimpen-ijssel_905-5118.jpg;;;B;zoom 1.03→1.1 naar 50%,50%;Krimpen aan den IJssel · 1 February 1953;;5
 16;01:01:15;01:09:16;8.04;recon;By nine in the evening, even at low tide, the river stood higher than it had at the previous high tide, and the tide was still to turn.;media/raw/../recon/recon_land.png;;;C;GSAP-animatie;;;5

@@ -6,7 +6,8 @@ S=audio/stems
 ffmpeg -v error -y -i audio/vo_master.wav -i $S/music.wav -i $S/amb.wav -i $S/sfx.wav -filter_complex "
 [0:a]adelay=500|500,aresample=48000,pan=stereo|c0=c0|c1=c0,highpass=f=70,acompressor=threshold=0.125:ratio=2.5:attack=8:release=120:makeup=1.3,asplit=2[vo][key];
 [1:a]volume=-3dB[mus];
-[mus][key]sidechaincompress=threshold=0.02:ratio=8:attack=25:release=450:makeup=1[musd];
+[key]apad[keyp];
+[mus][keyp]sidechaincompress=threshold=0.02:ratio=8:attack=25:release=450:makeup=1[musd];
 [2:a]volume=-2dB[amb];
 [3:a]volume=-4dB[fx];
 [vo][musd][amb][fx]amix=inputs=4:normalize=0:duration=longest,apad=whole_dur=$(python3 -c "import json;print(json.load(open('$S/timeline.json'))['film_end'])")[m]" \
