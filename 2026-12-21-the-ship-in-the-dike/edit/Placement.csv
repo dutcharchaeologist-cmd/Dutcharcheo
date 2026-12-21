@@ -1,0 +1,61 @@
+Number;Film in (mm:ss:ff);Film out exclusive;Layout;Text
+2;00:03:20;00:05:11;stamp;FICTION
+4;00:10:08;00:15:22;recon;
+5;00:15:22;00:19:10;recon;
+7;00:22:20;00:25:21;title;THE SHIP / IN THE DIKE
+9;00:35:20;00:42:07;relief;The night of 31 January 1953
+10;00:42:07;00:47:05;number;1,836
+12;00:50:02;00:53:07;relief;Just east of Rotterdam
+14;00:54:19;00:58:21;aerial;
+16;01:01:15;01:09:16;recon;
+17;01:09:16;01:19:12;doc;A weak stretch
+20;01:28:10;01:31:16;name;JAAP VOGELAAR
+23;01:37:17;01:49:04;relief;Behind the dike
+24;01:49:04;01:54:08;relief;
+26;01:58:00;02:00:14;name;ARIE EVEGROEN
+28;02:05:02;02:18:01;doc;Twee Gebroeders
+30;02:20:22;02:24:12;clock;22:30
+31;02:24:12;02:29:01;aerial;
+33;02:31:07;02:34:22;clock;05:30
+35;02:40:07;02:46:12;quote;Did we really dare walk here?
+38;02:54:11;03:00:22;name;LEEN BOER
+39;03:00:22;03:03:04;title;“SAIL THE BOATS / INTO THE HOLE”
+40;03:03:04;03:09:09;title;IN THE NAME / OF THE QUEEN
+41;03:09:09;03:20:03;split;
+42;03:20:03;03:24:19;quote;A skipper doesn’t do that lightly. Your barge is what puts food on the table.
+43;03:24:19;03:34:21;doc;A condition?
+44;03:34:21;03:43:05;recon;
+47;03:50:02;03:54:10;name;COR HEUVELMAN
+50;04:03:20;04:12:03;quote;If that barge goes crashing through the dike, you’ll drown and that’s the end of you.
+52;04:16:06;04:19:03;quote;She swung like a lock gate in front of the hole.
+53;04:19:03;04:20:02;black;
+54;04:20:02;04:27:11;recon;
+58;04:40:08;04:47:14;number;50,000
+59;04:47:14;04:50:12;black;WHAT THE LEGEND LEAVES OUT
+60;04:50:12;04:57:00;aerial;
+62;05:02:01;05:04:02;quote;It’s no use any more, lad.
+64;05:10:08;05:15:20;recon;
+65;05:15:20;05:21:12;title;NOT ONE MAN. / NOT ONE SHIP.
+66;05:21:12;05:34:17;news;The first report
+67;05:34:17;05:44:08;number;3,000,000
+68;05:44:08;05:50:00;contrast;
+69;05:50:00;05:58:02;news;The same newspaper
+70;05:58:02;06:05:09;quote;Any child knew that the dike did not meet the standards required of it!
+71;06:05:09;06:11:16;clock;25 FEB
+74;06:19:02;06:25:00;quote;What does sting is that I never got a single thank-you letter.
+75;06:25:00;06:39:03;doc;Recognition
+76;06:39:03;06:53:02;split;
+78;06:56:02;07:05:10;book;
+79;07:05:10;07:15:00;book;
+80;07:15:00;07:19:22;doc;An older tale
+81;07:19:22;07:26:12;quote;The spirit of the whole country.
+86;07:47:15;07:51:03;relief;A few kilometres downstream
+88;07:56:22;07:59:01;title;THE FIRST / DELTA WORK
+92;08:12:19;08:14:10;name;LEEN BOER
+93;08:14:10;08:15:18;name;JAAP VOGELAAR
+94;08:15:18;08:18:08;name;ARIE EVEGROEN
+95;08:18:08;08:20:15;name;COR HEUVELMAN
+96;08:20:15;08:23:05;aerial;
+97;08:23:05;08:26:00;title;HOW MANY LIVES? / NO ONE CAN SAY.
+99;08:34:18;08:44:11;end;
+100;08:44:11;08:58:10;endscreen;

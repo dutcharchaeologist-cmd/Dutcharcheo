@@ -1,0 +1,1 @@
+Upload de ZIP naar Claude Code. Laat Claude de ZIP uitpakken in een nieuwe map en CLAUDE-VISUALS.md lezen. De twee PNG-bestanden zijn illustratieve reconstructies.

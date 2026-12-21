@@ -1,0 +1,23 @@
+<!doctype html><meta charset="UTF-8"><script src="gsap.min.js"></script>
+<style>
+#b{visibility:hidden}*{margin:0}body{background:black}main,section,img,svg,i{position:absolute;width:1920px;height:1080px;inset:0;overflow:hidden}i{background:linear-gradient(#041216ac,transparent 36%,transparent 49%,#061113cd 93%)}svg{filter:drop-shadow(0 2px 6px #000b)}path{fill:none;stroke:currentColor;stroke-width:4}text{fill:currentColor;text-anchor:middle;font:700 33px Arial,sans-serif;letter-spacing:5px}.big{font:italic 100px Georgia,serif;letter-spacing:-3px}main{color:#fff4db}.rust{color:#ffb16d}footer{position:absolute;left:90px;bottom:54px;font:bold 22px Arial,sans-serif;letter-spacing:4px;color:#fff4dbee}
+</style>
+<main data-composition-id="dike" data-start="0" data-width="1920" data-height="1080" data-duration="12">
+<section id="a"><img src="ship.png"><i></i><svg viewBox="0 0 1920 1080">
+<g id="breach" class="rust"><path d="M449 681v62m0-31h1040m0-31v62"/><text x="965" y="806">THE BREACH</text><text x="965" y="920" class="big">≈ 15 m</text></g>
+<g id="boat"><path d="M353 348V276m0 33h1245m0-33v72"/><text x="972" y="125">TWEE GEBROEDERS</text><text x="972" y="243" class="big">≈ 18 m</text></g></svg></section>
+<section id="b"><img src="land.png"><i></i><svg viewBox="0 0 1920 1080">
+<g id="river"><path d="M105 440H330M215 440V815"/><text x="347" y="923">RIVER LEVEL</text></g>
+<g id="slope" class="rust"><path d="M710 296Q780 305 946 494T1324 678" stroke-linecap="round"/><path d="M1289 650L1326 678L1285 699"/></g>
+<g id="polder"><text x="1380" y="824">THE POLDER</text><text class="big" x="1380" y="937">Below the river</text></g></svg></section>
+<footer>ILLUSTRATION  /  NOT TO SCALE</footer></main>
+<script>
+const t=gsap.timeline({paused:true});window.__timelines={dike:t};
+function draw(g,start){for(const p of document.querySelectorAll(g+' path')){let l=p.getTotalLength();t.fromTo(p,{strokeDasharray:l,strokeDashoffset:l},{strokeDashoffset:0,duration:.85,ease:'power2.inOut'},start)}
+t.from(g+' text',{opacity:0,y:18,duration:.55,stagger:.15},start+.33)}
+t.fromTo('#a',{scale:1.07},{scale:1,duration:6,ease:'sine.out'},0);
+draw('#breach',.5);draw('#boat',2.8);
+t.set('#b',{visibility:'hidden'},0).set('#b',{visibility:'visible'},6).set('#a',{visibility:'hidden'},6)
+.fromTo('#b',{scale:1},{scale:1.045,duration:6,ease:'sine.inOut'},6);
+draw('#river',6.35);draw('#slope',7.9);draw('#polder',8.55);
+</script>

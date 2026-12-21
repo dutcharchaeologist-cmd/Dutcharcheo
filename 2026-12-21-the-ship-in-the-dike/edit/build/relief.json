@@ -1,0 +1,124 @@
+{
+ "region": {
+  "size": [
+   2500,
+   1406
+  ],
+  "m_per_px": 12.0,
+  "places": {
+   "Nieuwerkerk aan den IJssel": [
+    0.5977,
+    0.3676
+   ],
+   "Ouderkerk aan den IJssel": [
+    0.6423,
+    0.5794
+   ],
+   "Rotterdam": [
+    0.2841,
+    0.6513
+   ],
+   "Gouda": [
+    0.8192,
+    0.0681
+   ],
+   "Krimpen aan den IJssel": [
+    0.5522,
+    0.6964
+   ],
+   "Zuidplaspolder": [
+    0.5647,
+    0.1427
+   ],
+   "Groenendijk (monument)": [
+    0.657,
+    0.4504
+   ],
+   "Moordrecht": [
+    0.7222,
+    0.2313
+   ],
+   "Capelle aan den IJssel": [
+    0.5114,
+    0.6099
+   ]
+  },
+  "stats": {
+   "min": -6.461165952682495,
+   "below_frac": 0.8764570447367016
+  }
+ },
+ "nl": {
+  "size": [
+   1620,
+   1920
+  ],
+  "m_per_px": 166.66666666666666,
+  "places": {
+   "Nieuwerkerk aan den IJssel": [
+    0.3405,
+    0.5555
+   ],
+   "Ouderkerk aan den IJssel": [
+    0.3454,
+    0.5667
+   ],
+   "Rotterdam": [
+    0.3056,
+    0.5705
+   ],
+   "Gouda": [
+    0.3651,
+    0.5397
+   ],
+   "Krimpen aan den IJssel": [
+    0.3354,
+    0.5729
+   ],
+   "Zuidplaspolder": [
+    0.3368,
+    0.5437
+   ],
+   "Groenendijk (monument)": [
+    0.3471,
+    0.5599
+   ],
+   "Amsterdam": [
+    0.4124,
+    0.4145
+   ],
+   "Haarlem": [
+    0.3476,
+    0.4113
+   ],
+   "Spaarndam": [
+    0.3593,
+    0.4013
+   ],
+   "The Hague": [
+    0.261,
+    0.5157
+   ],
+   "Zierikzee": [
+    0.1605,
+    0.6631
+   ],
+   "Utrecht": [
+    0.4697,
+    0.5128
+   ],
+   "Moordrecht": [
+    0.3543,
+    0.5483
+   ],
+   "Capelle aan den IJssel": [
+    0.3309,
+    0.5683
+   ]
+  },
+  "stats": {
+   "min": -5.130395293235779,
+   "below_frac": 0.26816870754130023
+  }
+ }
+}

@@ -25,7 +25,8 @@ Gebruik per fase deze software en skills (skills staan in .claude/skills):
 | Script verbeteren | tda-retention-reviewer |
 | Voice-over | ElevenLabs v4 (Jarnathan), alleen met toestemming |
 | Archiefbeelden verzamelen | tda-archive-researcher |
-| Cinematische montage | HyperFrames + GSAP |
+| Cinematische montage | HyperFrames + GSAP (minimumstandaard: Referentie/TDA-Dijk-Visuals-V2) |
+| Visuele reconstructies | Image generation (alleen met toestemming), Blender of Three.js |
 | Vintage effecten | FFmpeg |
 | Muziek en geluid | sound-and-music-sync (uitvoering met FFmpeg in plaats van Remotion) |
 | Eindexport | FFmpeg |
@@ -104,6 +105,47 @@ Als je deze niet kunt openen, volg de aanwijzingen hieronder. Beweer alleen te h
 - Maak in HyperFrames met GSAP gerichte animaties van kranten, filmstroken, portretten, bewijsstukken en kaarten. Toon eerst de hele bron en markeer daarna één regel. Houd redactionele tekst zichtbaar apart van het origineel. Vermeld moderne grenzen waar relevant. Een verbindingslijn tussen locaties mag geen onbewezen reisroute suggereren.
 - Huisstijl uit V2. Inktzwart #111210, linnen #EFE5CE en roestrood #D36340. Oswald Bold voor korte koppen, Lora Italic voor getuigenissen, IBM Plex Sans voor bijschriften. Laat tekst op het juiste woord verschijnen. Spaarzaam tekst in beeld, volledige ondertiteling als los SRT-bestand.
 - V2 gebruikte 47 animatiedelen in 9:31. Gebruik dat als referentie voor variatie. In het voorbeeldproject staan de graphics achter elkaar op een eigen tijdlijn. Plaats ze op de juiste filmposities via Placement.csv met exclusieve uitpunten. Maak voor iedere nieuwe video een eigen plaatsingslijst. Gebruik een reproduceerbare, zoekbare GSAP-tijdlijn. Test de eerste twintig seconden voor een volledige render.
+
+### Visuele kwaliteitsstandaard (minimum)
+
+Referentie: Referentie/TDA-Dijk-Visuals-V2 (ship.png, land.png, index.html, CLAUDE-VISUALS.md). Dat is het minimale niveau voor elke uitlegscène. Mik op cinematografische documentairebeelden zoals Fern, Hoog en Johnny Harris.
+
+VISUAL QUALITY REQUIREMENTS
+
+- Geen simpele geometrische vormen als vervanging voor schepen, gebouwen of landschappen.
+- Geen PowerPoint-achtige animaties.
+- Fotorealistische historische reconstructies.
+- Realistische materialen en texturen.
+- Cinematic lighting en atmosferische diepte.
+- Professionele color grading.
+- Gedetailleerde landschapsdoorsneden.
+- Geanimeerde maatlijnen en informatie-elementen.
+- Subtiele camerabewegingen en parallax.
+- Film grain en realistische schaduwen.
+- Bewegend water, rook en omgevingsdetails waar mogelijk.
+
+WORKFLOW
+
+1. Bepaal wat de kijker visueel moet begrijpen.
+2. Zoek authentieke historische referenties.
+3. Maak een gedetailleerd cinematografisch basisbeeld.
+4. Gebruik waar nodig image generation, Blender of Three.js voor de visuele reconstructie.
+5. Gebruik HyperFrames en GSAP voor camerabewegingen, typografie en informatieve animaties.
+6. Voeg passend sound design toe.
+7. Render en beoordeel de scène.
+8. Verbeter de scène wanneer deze nog oogt als een eenvoudige infographic.
+
+Gebruik echte archiefbeelden waar beschikbaar. Maak historische reconstructies herkenbaar als zodanig.
+
+Aanvullend, uit CLAUDE-VISUALS.md:
+- Begin met regie. Beschrijf per uitlegscène in één zin wat de kijker ineens moet begrijpen. Benoem het ene beeld dat dat zonder bijschrift duidelijk maakt. Noteer de gesproken zin, wat de kijker ziet en welk detail op welk woord verschijnt.
+- Vul het frame met een herkenbaar onderwerp met licht, schaduw en natuurlijke textuur. Gebruik donker petrol, gedempt grasgroen, warme aarde, gebroken wit en één amberkleurig accent. Laat negatieve ruimte vrij voor tekst.
+- Geen dashboard, iconen of alinea's in kleine letters. Bouw één betekenisvolle onthulling per gesproken gedachte.
+- Maatstrepen, namen en cijfers zijn losse vectoren of tekst in de compositie. Ze bewegen mee met de camera en zitten vast aan hun onderwerp. Gebruik dezelfde schaal voor vergelijkbare lengtes. Maak voor exacte berekeningen een apart, gecontroleerd schaalmodel.
+- Hergebruik het laagste nationale NAP-cijfer nooit als plaatselijke waterdiepte. Gebruik voor een exacte doorsnede een geverifieerd profiel, een meetdatum en een peilreferentie.
+- Houd generatieve illustraties, bronmateriaal en gecontroleerde meetgegevens gescheiden. Zet "RECONSTRUCTION" of "ILLUSTRATION" in beeld. Een gegenereerd beeld is geen archiefbeeld.
+- Betaalde image generation alleen met toestemming. Kun je geen geschikt basisbeeld maken, schrijf dan eerst de beeldprompt en meld wat ontbreekt.
+- Kwaliteitscontrole per uitlegscène: render eerst alleen die shots. Bekijk stills op telefoonformaat. Verberg de tekst en controleer of het inhoudelijke verschil zichtbaar blijft. Controleer daarna met tekst of lijnen aan hun onderwerp vastzitten en cijfers leesbaar zijn.
 
 ### Geluid en ritme
 

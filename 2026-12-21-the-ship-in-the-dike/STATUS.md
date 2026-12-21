@@ -30,3 +30,30 @@
 - Transcriptiecontrole (faster-whisper small.en/medium.en) vond één betekenisomkering in deel 4 ("It was an account of lives saved"). Zin herschreven naar "It was never a count of lives saved." en take 1 ingelast (audio/pickup_p4_take1.mp3). Scripts bijgewerkt.
 - audio/vo_master.wav: 524,30 s (8:44), 48 kHz mono, 0,9 s tussen scènes. Offsets: audio/vo_offsets.json. Woordtijdcodes: audio/words_master.json (1.502 woorden).
 - Volgende stap: archiefbeelden (agent loopt), daarna shotlijst + Placement.csv op words_master.json, HyperFrames-test eerste 20 s.
+
+## Update 21-12 — montage, visuele standaard, geluid, verpakking
+### Beslissingen
+- Nieuwe minimale visuele standaard (Referentie/TDA-Dijk-Visuals-V2) staat permanent in CLAUDE.md.
+- Alle schematische shots zijn vervangen, met behoud van voice-over en timing:
+  - s3, s53, (66,4): reconstructie van het schip (ship.png van Jordy) met maatlijnen die met de camera meebewegen.
+  - s4, s14, s77: doorsnede van de dijk (land.png) met rivierpeil en helling. Peilen gelabeld als illustratief.
+  - s8, s11, s23, s25, s118: echte hoogtekaarten uit het AHN (PDOK, CC0), met de onthulling "below sea level (NAP)". Geen NAP-minimum gebruikt als plaatselijke waterdiepte. "−6,7 m" komt uit de AHN-data van de Zuidplaspolder.
+  - s60, s64: echte archieffoto's van Rilland-Bath (21-04-1953, CC0), met in beeld "comparable manoeuvre · not the Twee Gebroeders".
+  - s32, s35, s92: de klokken staan nu op archieffoto's en Polygoon-film in plaats van op een egale achtergrond.
+  - s86: het contrast "3,000,000 ≠ ?" staat op de hoogtekaart.
+- Op elke reconstructie staat RECONSTRUCTION/ILLUSTRATION in beeld. Op de kaarten staat "MODERN DATA · LOCATIONS ONLY".
+- Kanttekening: ship.png toont een schip met luiken. De echte Twee Gebroeders was een open motorvrachtschip. De opname geldt daarom alleen als illustratie. Een betere reconstructie vraagt betaalde image generation (toestemming nodig).
+- Titel: "1953: The Morning a Ship Became a Dike" (yt-package 100/100). Thumbnailtekst: NOT A FINGER.
+
+### Bestanden
+- edit/shots.py (100 shots), edit/build_film.py (HyperFrames/GSAP-generator), edit/film.css, edit/relief.py (AHN-reliëf), edit/sound.py (originele muziek en SFX), edit/mix.sh, edit/finish.sh, edit/make_srt.py.
+- edit/Shotlijst.csv, edit/Placement.csv.
+- deliver/The-Ship-in-the-Dike.en.srt, deliver/Thumbnail-A.jpg, deliver/Thumbnail-B.jpg, deliver/YouTube-pakket.md (titels, beschrijving, hoofdstukken, credits, vastgezette reactie).
+
+### Controles
+- QC per uitlegscène: stills op telefoonformaat, met tekst en met verborgen tekst. Na correcties OK (zie Controleverslag).
+- hyperframes check: alleen de bewuste overflow door de camerazooms, plus "audio_none" (geluid komt via FFmpeg).
+- Mix: −15,0 LUFS geïntegreerd, −1,5 dBTP, LRA 3,8.
+
+### Eerstvolgende handeling
+- Volledige render render/graphics_v2.mp4 afronden → edit/finish.sh → deliver/The-Ship-in-the-Dike.mp4 → eindcontrole.
