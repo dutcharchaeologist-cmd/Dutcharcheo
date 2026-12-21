@@ -1,0 +1,673 @@
+THE DUTCH WAFFEN-SS  /  AFTER THE SURRENDER   /   V2
+The Dutch Archaeologist   •   09:31   •   English
+
+CHAPTERS
+00:00 Two men, one trial
+00:20 The teenager in the newsreel
+01:01 A uniform you could take off
+01:59 Inside De Harskamp
+03:20 The prosecutor’s dilemma
+03:46 Martin Weers and the Eastern Front
+04:53 Salomon Hirschberg’s testimony
+05:54 What the courts could prove
+06:26 The two escapes of Gerard Mooyman
+07:59 What became of Martin Weers?
+08:31 A son finds his father’s testimony
+
+PRODUCTION
+Narration supplied by The Dutch Archaeologist, ElevenLabs v4, Jarnathan.
+Original instrumental score, sound effects, maps and title graphics for this edit.
+Sound effects are illustrative. No source footage audio is represented as live sound.
+Map data from Natural Earth, 1:50m cultural and physical layers, public domain.
+https://www.naturalearthdata.com/
+These locator maps use modern borders. The place names reflect the narrative.
+The programme, diary and testimony graphics are editorial designs, not facsimiles.
+The introduction refers to the April 1943 programme. The cinema photographs are
+illustrative. No footage from that specific Polygoon programme was used.
+NSB footage and recruitment material are wartime propaganda. The Rauter trial
+is shown to illustrate the special courts, not as the trial of Mooyman or Weers.
+Images of Tarnopol predate the July 1941 violence. They show the city, not the
+events described. The accounts differ on where Mooyman escaped in 1947.
+
+RESEARCH AND TESTIMONY
+History Hustle • The Fate of Dutch Waffen-SS Volunteers After the War
+https://www.youtube.com/watch?v=N0eXWD2i0BU
+Polygoon Hollands Nieuws • Week 43-14, Beeld & Geluid
+https://schatkamer.beeldengeluid.nl/serie/2101608030025704231/polygoon-hollands-nieuws/aflevering/2101608140120100631
+NIOD • Arrests and postwar investigations
+https://www.niod.nl/longreads/de-arrestaties-van-collaboratieverdachten-1944-1945/
+https://www.niod.nl/longreads/waarheid-en-misleiding-in-het-archief/
+Nationaal Archief • De Harskamp
+https://www.nationaalarchief.nl/beleven/verhalenarchief/de-harskamp
+Historische Vereniging Voorburg and Millingen in oorlogstijd • Mooyman
+https://www.historischeverenigingvoorburg.nl/voorburgse-ss-er-veroordeeld-oktober-1947
+https://millingeninoorlogstijd.com/berichten-8-2/
+Evertjan van Roekel and Paul Sijtsma • Martin Weers
+https://geschiedenismagazine.nl/hoe-een-nederlandse-ss-er-na-1945-jarenlang-onder-de-radar-bleef
+Salomon Hirschberg • 1948 testimony, Jewish Historical Institute, Warsaw, 301/3774
+Excerpts in English from the translation published by Jurek Hirschberg
+https://www.hirschberg.se/en/salomon-hirschberg-account-of-the-tarnopol-pogrom/
+https://www.hirschberg.se/en/the-tarnopol-pogrom/
+Historisch Nieuwsblad • sentencing
+https://www.historischnieuwsblad.nl/vechten-voor-de-vijand-nederlanders-bij-de-waffen-ss/
+Historiek • Kistemaker
+https://historiek.net/vader-zat-bij-de-ss-ik-weiger-me-voor-mijn-vader-te-schamen/155551/
+
+V2 MOTION AND SOUND
+47 motion sequences composed in HyperFrames 0.10.58 with GSAP 3.15.1.
+FFmpeg composite, film exposure effects and final encode at 24 fps.
+New instrumental score rendered with FluidSynth and TimGM6mb.
+Original sound design. No reconstruction of individual journeys is implied.
+Programme notes and court summaries are editorial paraphrases.
+Quoted phrases translated by Jurek Hirschberg as credited above.
+
+V2 GRAPHICS AND FILM STRIPS
+Stills were cropped, toned, composited, animated or used for layered portraits.
+Moving strips are silent excerpts from the films listed below. Historical
+propaganda is included in the context of a historical documentary.
+
+Bundesarchiv Bild 101III-Reinsberg-013-17A, Russland, Orden für Männer der Legion "Niederlande".jpg
+Reinsberg   •   CC BY-SA 3.0 de
+https://commons.wikimedia.org/wiki/File%3ABundesarchiv_Bild_101III-Reinsberg-013-17A%2C_Russland%2C_Orden_f%C3%BCr_M%C3%A4nner_der_Legion_%22Niederlande%22.jpg
+https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+Gerardus Mooijman (1943).jpg
+Unknown author   •   Public domain
+https://commons.wikimedia.org/wiki/File%3AGerardus_Mooijman_%281943%29.jpg
+
+
+Gerard Mooyman - Fotodienst der NSB - NIOD - 33102.jpeg
+Herman Cino (1894–1967) Description Dutch photographer Date of birth/death 27 March 1894 / 27 February 1894 13 November 1967 Location of birth/death Utrecht Amsterdam Work period 1941 Authority file : Q47451462 BPN : 44744352 RKD : 381377 creator QS:P170,Q47451462   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AGerard_Mooyman_-_Fotodienst_der_NSB_-_NIOD_-_33102.jpeg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Vrijwilligerslegioen Nederland - Fotodienst der NSB - NIOD - 87359.jpeg
+Fotodienst der N.S.B.   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AVrijwilligerslegioen_Nederland_-_Fotodienst_der_NSB_-_NIOD_-_87359.jpeg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+In Den Helder worden de ontwapende Duitse soldaten in LCT boten ingescheept voor, Bestanddeelnr 29052 025.jpg
+Jan de Jong / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File%3AIn_Den_Helder_worden_de_ontwapende_Duitse_soldaten_in_LCT_boten_ingescheept_voor%2C_Bestanddeelnr_29052_025.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Geinterneerden op een rij. Een van hen in burgerkleding, Bestanddeelnr 900-3407.jpg
+Willem van de Poll / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File:Geinterneerden_op_een_rij._Een_van_hen_in_burgerkleding,_Bestanddeelnr_900-3407.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Gezicht op het kamp. Geinterneerden achter prikkeldraad, Bestanddeelnr 900-3399.jpg
+Willem van de Poll / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File:Gezicht_op_het_kamp._Geinterneerden_achter_prikkeldraad,_Bestanddeelnr_900-3399.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Krijgsgevangenen lopen onder begeleiding op een weg, Bestanddeelnr 900-3384.jpg
+Willem van de Poll / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File:Krijgsgevangenen_lopen_onder_begeleiding_op_een_weg,_Bestanddeelnr_900-3384.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Overzicht van het kamp, Bestanddeelnr 900-3440.jpg
+Willem van de Poll / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File:Overzicht_van_het_kamp,_Bestanddeelnr_900-3440.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Een wachter bij ziekentransport slaapt, Bestanddeelnr 900-3408.jpg
+Willem van de Poll / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File:Een_wachter_bij_ziekentransport_slaapt,_Bestanddeelnr_900-3408.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Een wachtpost met mitrailleur, Bestanddeelnr 900-3441.jpg
+Willem van de Poll / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File:Een_wachtpost_met_mitrailleur,_Bestanddeelnr_900-3441.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Geïnterneerden achter de prikkeldraadversperring, Bestanddeelnr 900-3437.jpg
+Willem van de Poll / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File%3AGe%C3%AFnterneerden_achter_de_prikkeldraadversperring%2C_Bestanddeelnr_900-3437.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+In het strafkamp te Vught, zijn 7000 Nederlandse collaborateurs en landverraders, Bestanddeelnr 900-4274.jpg
+Sem Presser / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File%3AIn_het_strafkamp_te_Vught%2C_zijn_7000_Nederlandse_collaborateurs_en_landverraders%2C_Bestanddeelnr_900-4274.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Interneringskamp Levantkade te Amsterdam, juni 1945 (cropped).jpg
+Jong, Jan de / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File%3AInterneringskamp_Levantkade_te_Amsterdam%2C_juni_1945_%28cropped%29.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Tarnopol. Ulica Mickiewicza.jpg
+Unknown author   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol._Ulica_Mickiewicza.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Tarnopol. - Тернопіль. Magistrat, Hotel Podolski, Pomnik Mickiewicza.jpg
+Unknown author   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol._-_%D0%A2%D0%B5%D1%80%D0%BD%D0%BE%D0%BF%D1%96%D0%BB%D1%8C._Magistrat%2C_Hotel_Podolski%2C_Pomnik_Mickiewicza.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Tarnopol, Rynek -jewish.jpg
+Unknown author   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol%2C_Rynek_-jewish.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Tarnopol - synagoga.jpg
+Unknown author   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol_-_synagoga.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Het proces van Mussert. Mussert in de beklaagdenbank, Bestanddeelnr 901-1478.jpg
+Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File:Het_proces_van_Mussert._Mussert_in_de_beklaagdenbank,_Bestanddeelnr_901-1478.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Cellenbarakken Strafgevangenis Scheveningen.jpg
+Oorschot, […] van / Anefo   •   CC0
+https://commons.wikimedia.org/wiki/File%3ACellenbarakken_Strafgevangenis_Scheveningen.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+Vertrek 150 man van de Nederlandse SS naar het oostfront - Spiegel der beweging nr. 25, item 1 49444.webm
+Filmdienst der NSB (producent)   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AVertrek_150_man_van_de_Nederlandse_SS_naar_het_oostfront_-_Spiegel_der_beweging_nr._25%2C_item_1_49444.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Afscheid van Nederlandse vrijwilligers voor vertrek naar het Oostfront - Spiegel der beweging nr. 27, item 1 48955.webm
+Filmdienst der NSB (producent)   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AAfscheid_van_Nederlandse_vrijwilligers_voor_vertrek_naar_het_Oostfront_-_Spiegel_der_beweging_nr._27%2C_item_1_48955.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Opleiding van de Nederlandse vrijwilligers van de SS te Avegoor - Spiegel der beweging nr. 19, item 6 52291.webm
+Filmdienst der NSB (producent)   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File:Opleiding_van_de_Nederlandse_vrijwilligers_van_de_SS_te_Avegoor_-_Spiegel_der_beweging_nr._19,_item_6_52291.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Nederlandse vrijwilligers aan het Oostfront - Spiegel der beweging nr. 27, item 2 48835.webm
+Filmdienst der NSB (producent)   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File:Nederlandse_vrijwilligers_aan_het_Oostfront_-_Spiegel_der_beweging_nr._27,_item_2_48835.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+Collaborateurs onder schot - de bevrijding in Amsterdam (1945).webm
+Nederlands Instituut voor Beeld en Geluid   •   CC BY 3.0
+https://commons.wikimedia.org/wiki/File%3ACollaborateurs_onder_schot_-_de_bevrijding_in_Amsterdam_%281945%29.webm
+https://creativecommons.org/licenses/by/3.0
+
+Het proces Rauter.webm
+Polygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)   •   Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AHet_proces_Rauter.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+BASE EDIT SOURCE LOG
+The original assembly log follows for provenance. Timings refer to the first
+cut. Some material was replaced by graphics in V2. This list includes
+sources retained only in the first assembly.
+
+Ordered by first appearance. Times are approximate. Source offsets are given
+in seconds for moving footage. Source credits and licence labels follow the
+linked collection pages. Changes include shot selection, cropping, reframing,
+colour grading, muted source sound, motion, compositing and text overlays.
+Adapted CC BY-SA material is offered under the corresponding ShareAlike terms
+linked below. Keep attribution and licence information with the material.
+The four reference-only files in the earlier image collection are excluded.
+
+01   00:00 (source +21s), 06:07 (source +46s), 07:51 (source +65s), 07:54 (source +84s)
+Vertrek 150 man van de Nederlandse SS naar het oostfront - Spiegel der beweging nr. 25, item 1 49444.webm
+Filmdienst der NSB (producent)  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AVertrek_150_man_van_de_Nederlandse_SS_naar_het_oostfront_-_Spiegel_der_beweging_nr._25%2C_item_1_49444.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+02   00:02 (source +87s)
+Opleiding van de Nederlandse vrijwilligers van de SS te Avegoor - Spiegel der beweging nr. 19, item 6 52291.webm
+Filmdienst der NSB (producent)  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File:Opleiding_van_de_Nederlandse_vrijwilligers_van_de_SS_te_Avegoor_-_Spiegel_der_beweging_nr._19,_item_6_52291.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+03   00:04 (source +54s), 00:13 (source +1s), 04:06 (source +37s), 06:19 (source +43s)
+Nederlandse vrijwilligers aan het Oostfront - Spiegel der beweging nr. 27, item 2 48835.webm
+Filmdienst der NSB (producent)  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File:Nederlandse_vrijwilligers_aan_het_Oostfront_-_Spiegel_der_beweging_nr._27,_item_2_48835.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+04   00:06 (source +37s), 02:18 (source +23s), 03:04 (source +56s), 03:07 (source +118s)
+Collaborateurs onder schot - de bevrijding in Amsterdam (1945).webm
+Nederlands Instituut voor Beeld en Geluid  •  CC BY 3.0
+https://commons.wikimedia.org/wiki/File%3ACollaborateurs_onder_schot_-_de_bevrijding_in_Amsterdam_%281945%29.webm
+https://creativecommons.org/licenses/by/3.0
+
+05   00:08 (source +300s), 01:03 (source +263s), 01:06 (source +38s), 01:09 (source +150s), 01:12 (source +187s), 01:36 (source +339s), 01:40 (source +381s), 01:53 (source +451s), 06:44 (source +206s), 06:46 (source +411s), 06:50 (source +495s)
+Afvoer van Duitse krijgsgevangenen-49807.webm
+Nederlands: Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)  •  CC BY-SA 3.0 nl
+https://commons.wikimedia.org/wiki/File%3AAfvoer_van_Duitse_krijgsgevangenen-49807.webm
+https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en
+
+06   00:11, 05:11, 05:50
+Tarnopol, Rynek -jewish.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol%2C_Rynek_-jewish.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+07   00:16
+Het proces van Mussert. Mussert in de beklaagdenbank, Bestanddeelnr 901-1478.jpg
+Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Het_proces_van_Mussert._Mussert_in_de_beklaagdenbank,_Bestanddeelnr_901-1478.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+08   00:16, 00:40, 06:28, 09:16
+Gerardus Mooijman (1943).jpg
+Unknown author  •  Public domain
+https://commons.wikimedia.org/wiki/File%3AGerardus_Mooijman_%281943%29.jpg
+
+
+09   00:16, 02:15
+Geïnterneerden achter de prikkeldraadversperring, Bestanddeelnr 900-3437.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AGe%C3%AFnterneerden_achter_de_prikkeldraadversperring%2C_Bestanddeelnr_900-3437.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+10   00:20
+Kaartverkoop en rij wachtend publiek voor het Rialto-theater te Amsterdam, Bestanddeelnr 900-8228.jpg
+Fotograaf Onbekend / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AKaartverkoop_en_rij_wachtend_publiek_voor_het_Rialto-theater_te_Amsterdam%2C_Bestanddeelnr_900-8228.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+11   00:22, 00:25, 00:28, 00:31, 06:25
+Een personeelslid plaats een film in de projector, Bestanddeelnr 255-7792.jpg
+Willem van de Poll  •  CC0
+https://commons.wikimedia.org/wiki/File%3AEen_personeelslid_plaats_een_film_in_de_projector%2C_Bestanddeelnr_255-7792.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+12   00:35, 06:36
+Bundesarchiv Bild 101III-Reinsberg-013-17A, Russland, Orden für Männer der Legion "Niederlande".jpg
+Bundesarchiv / Reinsberg  •  CC BY-SA 3.0 de
+https://commons.wikimedia.org/wiki/File%3ABundesarchiv_Bild_101III-Reinsberg-013-17A%2C_Russland%2C_Orden_f%C3%BCr_M%C3%A4nner_der_Legion_%22Niederlande%22.jpg
+https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+13   00:38, 01:44
+Nederlandse vrijwilligers bij de SS, Nederlandse SS met onderscheidingen, Bestanddeelnr 918-8285.jpg
+Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Nederlandse_vrijwilligers_bij_de_SS,_Nederlandse_SS_met_onderscheidingen,_Bestanddeelnr_918-8285.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+14   00:44, 06:55, 07:25
+Cellenbarakken Strafgevangenis Scheveningen.jpg
+Oorschot, […] van / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3ACellenbarakken_Strafgevangenis_Scheveningen.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+15   00:47, 06:52, 08:04
+Luchtopname Oranjehotel gevangenis te Scheveningen.jpg
+RAF  •  Public domain
+https://commons.wikimedia.org/wiki/File%3ALuchtopname_Oranjehotel_gevangenis_te_Scheveningen.jpg
+
+
+16   00:51, 04:21, 09:16
+Tarnopol. Ulica Mickiewicza.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol._Ulica_Mickiewicza.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+17   01:01, 01:44
+Man in het uniform van het Freiwilligen Legion Niederlande, Bestanddeelnr 900-3412.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AMan_in_het_uniform_van_het_Freiwilligen_Legion_Niederlande%2C_Bestanddeelnr_900-3412.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+18   01:15
+Mei 1945, leden van de Binnenlandse Strijdkrachten met een arrestant. Het zoeken en opbrengen van ar - FO 1300118 - RAA WO2.jpg
+Bosman, P.J.  •  CC0
+https://commons.wikimedia.org/wiki/File%3AMei_1945%2C_leden_van_de_Binnenlandse_Strijdkrachten_met_een_arrestant._Het_zoeken_en_opbrengen_van_ar_-_FO_1300118_-_RAA_WO2.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+19   01:23, 01:44
+Man in uniform van de Landstorm, Bestanddeelnr 900-3410.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AMan_in_uniform_van_de_Landstorm%2C_Bestanddeelnr_900-3410.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+20   01:27
+Geinterneerden op een rij. Een van hen in burgerkleding, Bestanddeelnr 900-3407.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Geinterneerden_op_een_rij._Een_van_hen_in_burgerkleding,_Bestanddeelnr_900-3407.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+21   01:29
+Intocht van het Canadese 1e Leger in de provincie Utrecht, Bestanddeelnr 900-2770.jpg
+Fotograaf Onbekend / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AIntocht_van_het_Canadese_1e_Leger_in_de_provincie_Utrecht%2C_Bestanddeelnr_900-2770.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+22   01:32 (source +73s)
+Bevrijdingsbeelden Amsterdam-120155.webm
+Nederlands: Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)  •  CC BY-SA 3.0 nl
+https://commons.wikimedia.org/wiki/File%3ABevrijdingsbeelden_Amsterdam-120155.webm
+https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en
+
+23   01:42
+Intocht van de Canadezen aan de Amstellaan (nu Vrijheidslaan genoemd), Bestanddeelnr 512 090.jpg
+Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AIntocht_van_de_Canadezen_aan_de_Amstellaan_%28nu_Vrijheidslaan_genoemd%29%2C_Bestanddeelnr_512_090.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+24   01:48
+Intocht van de Canadezen, Bestanddeelnr 900-2941.jpg
+Fotograaf Onbekend / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AIntocht_van_de_Canadezen%2C_Bestanddeelnr_900-2941.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+25   01:51
+Intocht van de Canadezen aan de Amstellaan (nu Vrijheidslaan genoemd), Bestanddeelnr 900-2944.jpg
+Fotograaf Onbekend / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AIntocht_van_de_Canadezen_aan_de_Amstellaan_%28nu_Vrijheidslaan_genoemd%29%2C_Bestanddeelnr_900-2944.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+26   01:57
+In Den Helder worden de ontwapende Duitse soldaten in LCT boten ingescheept voor, Bestanddeelnr 29052 025.jpg
+Jan de Jong / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AIn_Den_Helder_worden_de_ontwapende_Duitse_soldaten_in_LCT_boten_ingescheept_voor%2C_Bestanddeelnr_29052_025.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+27   02:04
+Overzicht van het kamp, Bestanddeelnr 900-3440.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Overzicht_van_het_kamp,_Bestanddeelnr_900-3440.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+28   02:07
+Gezicht op het kamp. Geinterneerden achter prikkeldraad, Bestanddeelnr 900-3399.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Gezicht_op_het_kamp._Geinterneerden_achter_prikkeldraad,_Bestanddeelnr_900-3399.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+29   02:10
+Interneringskamp Nederlandse SS Harskamp, Bestanddeelnr 31018 041.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AInterneringskamp_Nederlandse_SS_Harskamp%2C_Bestanddeelnr_31018_041.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+30   02:12
+Krijgsgevangenen lopen onder begeleiding op een weg, Bestanddeelnr 900-3384.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Krijgsgevangenen_lopen_onder_begeleiding_op_een_weg,_Bestanddeelnr_900-3384.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+31   02:21
+Een wachtpost met mitrailleur, Bestanddeelnr 900-3441.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Een_wachtpost_met_mitrailleur,_Bestanddeelnr_900-3441.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+32   02:23
+Jonge SS-er met een brood, Bestanddeelnr 900-3387.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Jonge_SS-er_met_een_brood,_Bestanddeelnr_900-3387.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+33   02:26
+Mannen in de rij voor de gaarkeuken, Bestanddeelnr 900-3397.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Mannen_in_de_rij_voor_de_gaarkeuken,_Bestanddeelnr_900-3397.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+34   02:28
+Een wachter bij ziekentransport slaapt, Bestanddeelnr 900-3408.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Een_wachter_bij_ziekentransport_slaapt,_Bestanddeelnr_900-3408.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+35   02:32
+Krijgsgevangenen bij een Rode-Kruisbus, Bestanddeelnr 900-3389.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Krijgsgevangenen_bij_een_Rode-Kruisbus,_Bestanddeelnr_900-3389.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+36   02:35
+Krijgsgevangenen, Bestanddeelnr 900-3403.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Krijgsgevangenen,_Bestanddeelnr_900-3403.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+37   02:38
+Man scheert zich en poets zn tanden, Bestanddeelnr 900-3400.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Man_scheert_zich_en_poets_zn_tanden,_Bestanddeelnr_900-3400.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+38   02:41
+De gaarkeuken, Bestanddeelnr 900-3390.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:De_gaarkeuken,_Bestanddeelnr_900-3390.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+39   02:44
+Mannen aan het graven, op de achtergrond barakken, Bestanddeelnr 900-3392.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Mannen_aan_het_graven,_op_de_achtergrond_barakken,_Bestanddeelnr_900-3392.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+40   02:49
+Overzicht van het kamp, Bestanddeelnr 900-3439.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AOverzicht_van_het_kamp%2C_Bestanddeelnr_900-3439.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+41   02:54
+Interneringskamp Levantkade te Amsterdam, juni 1945 (cropped).jpg
+Jong, Jan de / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AInterneringskamp_Levantkade_te_Amsterdam%2C_juni_1945_%28cropped%29.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+42   02:57
+In het strafkamp te Vught, zijn 7000 Nederlandse collaborateurs en landverraders, Bestanddeelnr 900-4263.jpg
+Sem Presser / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AIn_het_strafkamp_te_Vught%2C_zijn_7000_Nederlandse_collaborateurs_en_landverraders%2C_Bestanddeelnr_900-4263.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+43   03:01
+In het strafkamp te Vught, zijn 7000 Nederlandse collaborateurs en landverraders, Bestanddeelnr 900-4274.jpg
+Sem Presser / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AIn_het_strafkamp_te_Vught%2C_zijn_7000_Nederlandse_collaborateurs_en_landverraders%2C_Bestanddeelnr_900-4274.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+44   03:10
+Man in uniform van het regiment Germania van de SS Wiking divisie met diverse on, Bestanddeelnr 900-3411.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Man_in_uniform_van_het_regiment_Germania_van_de_SS_Wiking_divisie_met_diverse_on,_Bestanddeelnr_900-3411.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+45   03:13
+Etenstijd in het kamp, Bestanddeelnr 900-3396.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Etenstijd_in_het_kamp,_Bestanddeelnr_900-3396.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+46   03:16
+Houtzagen, Bestanddeelnr 900-3391.jpg
+Willem van de Poll / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File:Houtzagen,_Bestanddeelnr_900-3391.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+47   03:19 (source +20s)
+Proces Rauter begonnen.webm
+Polygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AProces_Rauter_begonnen.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+48   03:23 (source +25s), 03:25 (source +39s), 06:42 (source +50s)
+Afscheid van Nederlandse vrijwilligers voor vertrek naar het Oostfront - Spiegel der beweging nr. 27, item 1 48955.webm
+Filmdienst der NSB (producent)  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AAfscheid_van_Nederlandse_vrijwilligers_voor_vertrek_naar_het_Oostfront_-_Spiegel_der_beweging_nr._27%2C_item_1_48955.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+49   03:27, 06:39, 07:47
+Gerard Mooyman - Fotodienst der NSB - NIOD - 33102.jpeg
+Herman Cino (1894–1967) Description Dutch photographer Date of birth/death 27 March 1894 / 27 February 1894 13 November 1967 Location of birth/death Utrecht Amsterdam Work period 1941 Authority file : Q47451462 BPN : 44744352 RKD : 381377 creator QS:P170,Q47451462  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AGerard_Mooyman_-_Fotodienst_der_NSB_-_NIOD_-_33102.jpeg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+50   03:37, 05:38
+Tarnopol. Rynek.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol._Rynek.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+51   03:40
+Pomnik Józefa Piłsudskiego w Tarnopolu NAC 1-U-6201.jpg
+Unknown author  •  Public domain
+https://commons.wikimedia.org/wiki/File%3APomnik_J%C3%B3zefa_Pi%C5%82sudskiego_w_Tarnopolu_NAC_1-U-6201.jpg
+
+
+52   03:43
+Tarnopol 1917 Juden.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol_1917_Juden.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+53   03:49, 06:39
+Ssnederland.jpg
+SS  •  Public domain
+https://commons.wikimedia.org/wiki/File%3ASsnederland.jpg
+
+
+54   03:52
+Toespraak Anton Mussert.jpg
+Nationaal Archief  •  No restrictions | Public domain
+https://commons.wikimedia.org/wiki/File%3AToespraak_Anton_Mussert.jpg
+https://www.flickr.com/commons/usage/
+
+55   03:54
+Nederlandse vrijwilligers bij de Waffen-SS. Instructie, Bestanddeelnr 29008 010.tif
+Fritz, S. / SS-Bildberichter  •  CC0
+https://commons.wikimedia.org/wiki/File%3ANederlandse_vrijwilligers_bij_de_Waffen-SS._Instructie%2C_Bestanddeelnr_29008_010.tif
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+56   03:57 (source +165s)
+Intocht van Duitse gemotoriseerde troepen-42213.webm
+Nederlands: Polygoon-Profilti (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)  •  CC BY-SA 3.0 nl
+https://commons.wikimedia.org/wiki/File%3AIntocht_van_Duitse_gemotoriseerde_troepen-42213.webm
+https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en
+
+57   04:01, 06:39
+Jongens van Nederland.jpg
+Unknown author  •  Public domain
+https://commons.wikimedia.org/wiki/File%3AJongens_van_Nederland.jpg
+
+
+58   04:03
+Waffen-SS soldiers from „Wiking” Division with MG 34 and Kar98k in soviet village.jpg
+Unknown author  •  Public domain
+https://commons.wikimedia.org/wiki/File%3AWaffen-SS_soldiers_from_%E2%80%9EWiking%E2%80%9D_Division_with_MG_34_and_Kar98k_in_soviet_village.jpg
+
+
+59   04:14, 05:15, 08:44
+Magistrat 01.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AMagistrat_01.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+60   04:26, 08:31
+Dworzec Tarnopol1914.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ADworzec_Tarnopol1914.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+61   04:30, 05:38
+Tarnopol (Ternopil),old synagogue.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol_%28Ternopil%29%2Cold_synagogue.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+62   04:34
+Tarnopol, Old Synagogue.jpg
+Radomski  •  Public domain
+https://commons.wikimedia.org/wiki/File%3ATarnopol%2C_Old_Synagogue.jpg
+
+
+63   04:37, 05:23, 08:54
+Tarnopol - ul.Realna. Тернопіль - улиця Реальна.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol_-_ul.Realna._%D0%A2%D0%B5%D1%80%D0%BD%D0%BE%D0%BF%D1%96%D0%BB%D1%8C_-_%D1%83%D0%BB%D0%B8%D1%86%D1%8F_%D0%A0%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+64   04:41, 05:47
+Tarnopol. Synagogue.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol._Synagogue.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+65   04:48, 05:07
+Tarnopol. Ulica Tarnowskiego.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol._Ulica_Tarnowskiego.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+66   04:52
+Tarnopol, judaica - old postcard.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol%2C_judaica_-_old_postcard.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+67   04:58, 07:59
+Tarnopol Voivodeship Administrative Map 1938.png
+Qqerim  •  CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File%3ATarnopol_Voivodeship_Administrative_Map_1938.png
+http://creativecommons.org/licenses/by-sa/3.0/
+
+68   05:02, 05:38
+Tarnopol. - Тернопіль. Magistrat, Hotel Podolski, Pomnik Mickiewicza.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol._-_%D0%A2%D0%B5%D1%80%D0%BD%D0%BE%D0%BF%D1%96%D0%BB%D1%8C._Magistrat%2C_Hotel_Podolski%2C_Pomnik_Mickiewicza.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+69   05:26, 09:16
+Tarnopol - synagoga.jpg
+Unknown author  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3ATarnopol_-_synagoga.jpg
+https://creativecommons.org/publicdomain/mark/1.0/
+
+70   05:41
+Tarnopolskie1939.jpg
+Poeticbent ( talk · contribs )  •  Public domain
+https://commons.wikimedia.org/wiki/File%3ATarnopolskie1939.jpg
+
+
+71   05:54 (source +40s), 05:58 (source +58s), 06:02 (source +349s), 06:11 (source +80s), 06:15 (source +180s), 06:23 (source +594s), 07:22 (source +370s), 08:11 (source +425s), 09:07 (source +539s)
+Het proces Rauter.webm
+Polygoon Hollands Nieuws (producent) / Nederlands Instituut voor Beeld en Geluid (beheerder)  •  Public domain | PDM
+https://commons.wikimedia.org/wiki/File%3AHet_proces_Rauter.webm
+https://creativecommons.org/publicdomain/mark/1.0/
+
+72   06:59
+Bundesarchiv B 145 Bild-F009684-0002, Bochum, Bergbau Zeche Robert Müser.jpg
+Bundesarchiv / Unterberg, Rolf  •  CC BY-SA 3.0 de
+https://commons.wikimedia.org/wiki/File%3ABundesarchiv_B_145_Bild-F009684-0002%2C_Bochum%2C_Bergbau_Zeche_Robert_M%C3%BCser.jpg
+https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+73   07:02
+Bundesarchiv B 145 Bild-F009346-0008, Essen, Bergmänner im Stollen.jpg
+Bundesarchiv / Steiner, Egon  •  CC BY-SA 3.0 de
+https://commons.wikimedia.org/wiki/File%3ABundesarchiv_B_145_Bild-F009346-0008%2C_Essen%2C_Bergm%C3%A4nner_im_Stollen.jpg
+https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+
+74   07:06
+Serie Grenscorrectie bij Lobith en Elten. Ambtenaren gaan over prikkeldraad, Bestanddeelnr 903-3249.jpg
+Joop van Bilsen for Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3ASerie_Grenscorrectie_bij_Lobith_en_Elten._Ambtenaren_gaan_over_prikkeldraad%2C_Bestanddeelnr_903-3249.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+75   07:29
+Inhuldiging koningin Juliana. Eed of belofte of de grondwet, Bestanddeelnr 014-1156.jpg
+Fotograaf Onbekend / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AInhuldiging_koningin_Juliana._Eed_of_belofte_of_de_grondwet%2C_Bestanddeelnr_014-1156.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+76   07:32
+Inhuldiging van koningin Juliana. De eed of belofte op de grondwet, Bestanddeelnr 014-1153.jpg
+Fotograaf Onbekend / Anefo  •  CC0
+https://commons.wikimedia.org/wiki/File%3AInhuldiging_van_koningin_Juliana._De_eed_of_belofte_op_de_grondwet%2C_Bestanddeelnr_014-1153.jpg
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+77   07:39
+Groningen, Grote Markt, Op de voorgrond de tram en op de achtergrond de Martinitoren en de Hoofdwacht, prentbriefkaart L. Lorjé jr., 1930-1940 (NL-GnGRA 1173 66 52).jpg
+Unknown photographer; uitgever / publisher: L. Lorjé jr.  •  Public domain
+https://commons.wikimedia.org/wiki/File%3AGroningen%2C_Grote_Markt%2C_Op_de_voorgrond_de_tram_en_op_de_achtergrond_de_Martinitoren_en_de_Hoofdwacht%2C_prentbriefkaart_L._Lorj%C3%A9_jr.%2C_1930-1940_%28NL-GnGRA_1173_66_52%29.jpg
+
+

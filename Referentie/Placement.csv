@@ -1,0 +1,48 @@
+Number;Film in (mm:ss:ff);Film out exclusive;Graphics in;Graphics out exclusive;Layout;Text
+1;00:00:00;00:04:10;00:00:00;00:04:10;strip;013 / 25,000 / Dutchmen served in the Waffen-SS
+2;00:11:02;00:16:00;00:04:10;00:09:08;doc;04 JUL 1941 / The diary / Martin Weers / Tarnopol, occupied Ukraine
+3;00:16:00;00:20:07;00:09:08;00:13:15;hero;s25_2 / AFTER THE / SURRENDER / The Dutch Waffen-SS
+4;00:25:00;00:35:02;00:13:15;00:23:17;news;APRIL 1943 / The cinema programme / Women on the trams of The Hague / Fruit trees in blossom / The annual fair / A decorated Dutch volunteer / POLYGOON   /   WEEK 14     •     PROGRAMME SUMMARY
+5;00:38:02;00:44:00;00:23:17;00:29:15;portrait;s1_0 / GERARD / MOOYMAN / The Netherlands   /   1943
+6;00:44:00;00:51:19;00:29:15;00:37:10;contrast;s15_6 / 6 YEARS / Prison sentence   /   October 1947 / FREE / By August 1949
+7;00:51:19;00:55:12;00:37:10;00:41:03;doc;02 / Martin Weers / A second Dutch volunteer / Amsterdam
+8;00:55:12;01:01:07;00:41:03;00:46:22;map;east / The two accounts / Location reference
+9;01:18:05;01:23:17;00:46:22;00:52:10;map;epe / The way home / May 1945
+10;01:44:07;01:48:22;00:52:10;00:57:01;strip;628 / MAY 1945 / After the surrender
+11;01:59:17;02:04:05;00:57:01;01:01:13;map;camp / De Harskamp / Summer 1945
+12;02:04:05;02:10:07;01:01:13;01:07:15;pair;camp_63,camp_12 / DE HARSKAMP / About 4,000 prisoners / 1945
+13;02:12:10;02:17:05;01:07:15;01:12:10;hero;camp_42 / 27 JUNE / 1945 / The handover
+14;02:22:17;02:28:07;01:12:10;01:18:00;pair;camp_14,camp_8 / THE WATCH / De Harskamp / 1945
+15;02:46:10;02:49:14;01:18:00;01:21:04;hero;s0_2 / ROEST /  / A prisoner killed at De Harskamp
+16;02:54:00;03:01:12;01:21:04;01:28:16;contrast;s22_7 / 100+ / Internment camps / 100,000+ / Suspected collaborators detained
+17;03:13:00;03:19:19;01:28:16;01:35:11;pair;camp_7,s2_2 / WAITING / In Dutch custody / 1945
+18;03:31:22;03:37:05;01:35:11;01:40:18;map;east / A distant witness / Geographic context
+19;03:46:14;03:49:14;01:40:18;01:43:18;hero;s13_7 / THE DIARY /  / Martin Weers
+20;04:09:12;04:14:22;01:43:18;01:49:04;map;tarn / Tarnopol / 4 July 1941
+21;04:18:10;04:21:05;01:49:04;01:51:23;doc;04 JUL 1941 / 3.15 / Time of arrival / Diary of Martin Weers
+22;04:44:00;04:48:19;01:51:23;01:56:18;doc;04 JUL 1941 / The prison courtyard / Martin Weers / Tarnopol
+23;04:52:19;04:58:14;01:56:18;02:02:13;hero;s13_5 / SALOMON / HIRSCHBERG / A Jewish lawyer in Tarnopol
+24;05:18:22;05:23:12;02:02:13;02:07:03;hero;s13_0 / 11 JULY / 1941 / Near the prison   /   Tarnopol
+25;05:30:12;05:38:00;02:07:03;02:14:15;quote;s13_7 / I took a chance / and escaped. / Salomon Hirschberg   /   Testimony, 1948
+26;05:38:00;05:44:07;02:14:15;02:20:22;pair;s13_5,s6_7 / TARNOPOL / Two accounts of the same city / 1941
+27;05:44:07;05:50:17;02:20:22;02:27:08;doc;JUL 1941 / One prison / Two separate accounts / No known meeting between the men
+28;06:02:12;06:07:14;02:27:08;02:32:10;hero;trial_2 / 6,800 /  / Dutch SS soldiers convicted   /   Approximate total
+29;06:11:17;06:15:07;02:32:10;02:36:00;hero;s15_6 / 5–10 YEARS /  / A typical sentence
+30;06:25:19;06:31:14;02:36:00;02:41:19;portrait;s1_5 / GERARD / MOOYMAN / The man from the newsreel
+31;06:39:12;06:44:17;02:41:19;02:47:00;strip;410 / 1943 / Wartime propaganda
+32;06:50:07;06:55:02;02:47:00;02:51:19;doc;1945–46 / Escape and recapture / Gerard Mooyman / The Netherlands
+33;07:10:14;07:16:22;02:51:19;02:58:03;map;border / The border arrest / 28 August 1947
+34;07:16:22;07:22:19;02:58:03;03:04:00;news;OCTOBER 1947 / The Mooyman case / Eight years requested by the prosecution / Six years imposed by the court / Released in August 1949 /   / COURT REPORT   /   EDITORIAL SUMMARY
+35;07:35:10;07:39:00;03:04:00;03:07:14;map;north / A new life / Groningen
+36;07:43:00;07:47:22;03:07:14;03:12:12;hero;s1_5 / REVU / 1967 / Mooyman speaks about his past
+37;07:59:17;08:06:19;03:12:12;03:19:14;doc;02 / Martin Weers / No pardon required / The case that stalled
+38;08:06:22;08:11:10;03:19:14;03:24:02;hero;s13_0 / EVERTJAN VAN ROEKEL / PAUL SIJTSMA / Historical research
+39;08:21:19;08:27:05;03:24:02;03:29:12;hero;s10_5 / 1999 /  / Martin Weers dies in Germany
+40;08:27:05;08:31:10;03:29:12;03:33:17;doc;04 JUL 1941 / The diary survived / Martin Weers / Tarnopol
+41;08:35:14;08:44:10;03:33:17;03:42:13;news;2011 / A father’s testimony / Tarnopol, July 1941 / Statement recorded in 1948 / Rediscovered by his son Jurek /   / JEWISH HISTORICAL INSTITUTE    /    301–3774    •    SUMMARY
+42;08:48:10;08:54:00;03:42:13;03:48:03;quote;s13_0 / He caught me though, / and shot at me… / Salomon Hirschberg   /   Testimony, 1948
+43;08:57:17;09:02:22;03:48:03;03:53:08;doc;04 JUL 1941 / The diary / Martin Weers / Tarnopol
+44;09:02:22;09:07:19;03:53:08;03:58:05;quote;s13_5 / I took a chance / and escaped. / Salomon Hirschberg   /   Testimony, 1948
+45;09:07:19;09:13:00;03:58:05;04:03:10;hero;s0_2 / NO VERDICT /  / Martin Weers   /   The Dutch courts
+46;09:16:10;09:24:19;04:03:10;04:11:19;pair;s1_2,s13_0 / WHICH SOURCE? / The court records or the diary? / 1941–47
+47;09:24:19;09:30:16;04:11:19;04:17:16;hero;s13_7 / THE DUTCH / ARCHAEOLOGIST / Subscribe for more Dutch history
