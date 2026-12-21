@@ -10,6 +10,8 @@
 Thumbnailtekst bij de winnaar: **NOT A FINGER** (andere woorden dan de titel, zelfde belofte).
 
 ## Thumbnails
+**Gekozen door Jordy (21-12): Thumbnail B** (MYTH / REAL). A blijft beschikbaar als variant voor een A/B-test.
+
 - `Thumbnail-A.jpg` — Echte foto van de Twee Gebroeders in de dijk (Nationaal Archief / Spaarnestad, publiek domein). Een roestrode ellips om de romp. Tekst: "NOT A FINGER".
 - `Thumbnail-B.jpg` — Split screen: links de Hans Brinker-illustratie (Doggett, 1896, publiek domein) met "MYTH" doorgestreept, rechts dezelfde scheepsfoto met "REAL".
 - Beide gebruiken echte bronbeelden, geen reconstructie en geen verzonnen ontmoeting. Leesbaar gecontroleerd op 320×180.

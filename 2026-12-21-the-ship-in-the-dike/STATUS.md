@@ -79,3 +79,4 @@
   - Titel en thumbnail kiezen.
   - Uploaden met "Altered or synthetic content = Yes".
   - Publiceren gebeurt niet zonder Jordy's toestemming.
+- Thumbnail B gekozen door Jordy (21-12).
