@@ -23,7 +23,7 @@
 - hyperframes check: alleen bewuste overflow door camerazooms en "audio_none" (geluid via FFmpeg).
 
 ## Steekproeven, niet volledig gecontroleerd
-- De mix is beluisterd en gemeten op meerdere punten (begin, rond 4:19 met de stilte vóór "thud", en het einde). Een mono-telefoontest heeft niet plaatsgevonden; doe die bij voorkeur zelf voor publicatie.
+- De mix is alleen gemeten (EBU R128, RMS per stem op meerdere punten, waaronder het einde), niet met het oor beluisterd. Een luistertest en een mono-telefoontest moeten nog gebeuren; doe die zelf voor publicatie.
 - Synchronisatie van de laatste zin: SRT-cue "Tell me in the comments." eindigt op 524,42 s. Op het eindkaartje verschijnt "Tell me in the comments" op hetzelfde woord, gecontroleerd op de compositietijdlijn.
 - Hoofdstuktijden: gemeten op de compositie. De export heeft dezelfde duur en geen verschuiving (finish.sh muxt vanaf 0).
 
