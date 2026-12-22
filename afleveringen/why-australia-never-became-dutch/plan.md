@@ -26,7 +26,7 @@ Ik kies A, omdat het bewijs meteen op het voorwerp zelf te zien is. Het citaat u
 | Bewijs en route | Zes stukken papier van de VOC, het vreemdste als laatste | Stapel van zes, de zesde blijft dicht |
 
 ## Verhaalopbouw
-De zes documenten tellen mee in beeld (1/6, 2/6 enzovoort). Tijden zijn schattingen bij 140 woorden per minuut.
+De hoofdstuktitels hieronder zijn alleen voor de montage en worden niet uitgesproken. De zes documenten tellen mee in beeld (1/6, 2/6 enzovoort). Tijden zijn schattingen bij 140 woorden per minuut.
 
 1. **The Shopping List (1:05, document 1).** Een Nederlandse nederzetting stond in 1622 al op papier, mits winstgevend. Beeld: een lijst die punt voor punt verschijnt, met een korte kaart van de te late bocht.
 2. **What the Verdict Left Out (3:20, document 2).** Het sterkste deel. Carstensz noemt de kust waardeloos, maar zijn bemanning maakte jacht op de bewoners. Beeld: terug- en vooruitbladeren in het journaal. Geen reconstructie van de gevangenneming.
