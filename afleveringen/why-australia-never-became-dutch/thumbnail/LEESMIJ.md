@@ -2,8 +2,8 @@
 
 | | Tekst | vidIQ-score |
 |---|---|---|
-| **A (eerste keus)** | NO THANKS | 94 |
-| B (om te testen) | REJECTED | 90 |
+| **A (GEKOZEN)** | NO THANKS | 94 |
+| B (reserve) | REJECTED | 90 |
 | C | 150 YEARS BEFORE COOK | 53 |
 
 De video staat nog niet online. De scores zijn daarom gemeten via een eigen, vergelijkbare video (New York), met de nieuwe titel. Een score voorspelt geen weergaven.
