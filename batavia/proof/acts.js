@@ -145,7 +145,7 @@ if(on(135.6,163.4)){veil(.30*env(t,137,160,1,1));
         X.save();X.translate(lerp(1880-i*70,1500+i*150,u),lerp(-600,-190+i*36,u*u)-Math.sin(u*3.14)*90);X.rotate(-.5+u*(1.9+i*.4));X.globalAlpha=1-ss(.9,1,u);sh(LS,20);cannonArt(330);X.restore()}
       if(t>156.6){const R=rng(77);for(let i=0;i<40;i++){const a=ss(157,158,t),off=157.9+i*.052,e=1-ss(off,off+.5,t);const dx=950+R()*1500,dy=-360+R()*330;if(e>0)dot(dx+Math.sin(t*1.3+i)*10,dy+Math.cos(t*1.7+i)*7,12,a*e);else{const r=(t-off-.5)/1.4;if(r<1){X.strokeStyle=`rgba(200,220,214,${.35*(1-r)})`;X.lineWidth=3;ell(dx,dy,10+r*46,4+r*18);X.stroke()}}}}}
   });
-  T2(I,LS,t,'REEF',1120,-1030,330,cu(48),150.7);T2(I,LS,t,'40 DROWNED',1700,240,250,cu(51)-.15,160.2);
+  T2(I,LS,t,'REEF',1120,-1030,330,cu(48),150.7);T2(I,LS,t,'40 DROWNED',1700,185,250,wd(51,'40'),160.2);
   if(on(143,146.9))dropL(t,cu(46)-.05,I,LS,2600,-2300,.025,850,paint3(A.moon,1500),.7)}
 if(on(159.4,164))dropL(t,cu(52)+.05,I,LS,500,-1950,-.03,1150,paint3(A.wreckpaint,1380),.7);
 if(on(163,165.9))dropL(t,cu(53),I,LS,-900,-1900,.06,420,()=>{X.scale(1.05,1.05);bread()});
