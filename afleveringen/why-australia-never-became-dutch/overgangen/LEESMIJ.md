@@ -17,3 +17,6 @@ Beelden:
 - visscher-wereldkaart.jpg: Orbis terrarum nova et accuratissima tabula, Nicolaes Visscher, Rijksmuseum RP-P-OB-70.337, publiek domein. Datering museum: 1643-1709. Niet presenteren als kaart uit 1616.
 - In de duik wordt de oude kust in de laatste seconden vervormd zodat hij op de moderne kust past. Dat is een beeldeffect.
 - kaart.mp4, kaars-licht.png en kaars-donker.png: eigen Blender-beelden.
+
+## Opening
+opening.json is de montage van de eerste 53 seconden (waterverf.py). De tijden horen bij de tijdelijke stem van deel 1. Na de definitieve stem moeten van, tot, eind, fade en tijden opnieuw worden gelegd.

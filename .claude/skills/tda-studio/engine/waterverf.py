@@ -57,7 +57,7 @@ class Bron:
 RAG,BL=26*U*nz(8,61),.88+.09*np.clip(fbm(8,63),-1.5,1.3)
 class Tekst:
     def __init__(s,l):
-        im=Image.new('L',(W,H));d=ImageDraw.Draw(im);f=ImageFont.truetype(FT,int(l['grootte']*U));s.x=l['x']*W;d.text((s.x,l['y']*H),l['tekst'],font=f,fill=255);s.w=d.textlength(l['tekst'],font=f);s.m=np.asarray(im).astype(np.float32)/255;s.l=l;s.c=C(*l.get('kleur',(.17,.095,.05)))
+        im=Image.new('L',(W,H));d=ImageDraw.Draw(im);f=ImageFont.truetype(FT,int(l['grootte']*U));s.x=l['x']*W-(d.textlength(l['tekst'],font=f)/2 if l.get('midden') else 0);d.text((s.x,l['y']*H),l['tekst'],font=f,fill=255);s.w=d.textlength(l['tekst'],font=f);s.m=np.asarray(im).astype(np.float32)/255;s.l=l;s.c=C(*l.get('kleur',(.17,.095,.05)))
     def op(s,c,t):
         a,b=s.l['van'],s.l['tot']
         if t<=a:return c
@@ -93,11 +93,72 @@ class Los:          # echte foto die zelf uit de verf komt, bovenop de vorige la
         T=ip(t,s.l['tijden']);i=s.v.op(c,t-t0)
         if T-.2>s.F.max():return i
         d=np.clip(np.abs(i-c).max(2)*60,0,1)[...,None];return c*(1-d)+verf(i,c,s.F,T)*d
-PAP=papier();L=[{'verf':Verf,'voorwerp':Los,'tekst':Tekst}[l['soort']](l) for l in PL['lagen']]
+class Foto:         # foto of film met rustige zoom: zoom=[[t,breedte,cx,cy],..] als deel van de foto
+    def __init__(s,l):
+        s.l=l;b=l['bron'];s.f=b.lower().endswith(('.mp4','.mov','.webm'))
+        if s.f:s.b=Bron(l)
+        else:
+            im=Image.open(os.path.join(BASE,b)).convert('RGB');k=min(1,W*1.5/(im.width*min(z[1] for z in l['zoom'])));s.im=im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS)
+        s.vg=(1-l.get('rand',.45)*ss(np.hypot((xx-W/2)/W,(yy-H/2)/H),.22,.72))[...,None]*C(*l.get('tint',(1,.94,.83)))*l.get('licht',1)
+    def op(s,c,t):
+        l=s.l
+        if t<l['van']:return c
+        if s.f:i=s.b.at(t-l['van']+l.get('begin',0))
+        else:
+            q=[z[0] for z in l['zoom']];e=np.interp(t,q,np.arange(len(q)));n=min(int(e),len(q)-2) if len(q)>1 else 0;f=e-n;f=f*f*(3-2*f) if len(q)>1 else 0
+            z=[l['zoom'][n][j]*(1-f)+l['zoom'][min(n+1,len(q)-1)][j]*f for j in(1,2,3)];k=z[0]*s.im.width/W;x=z[1]*s.im.width-k*W/2;y=z[2]*s.im.height-k*H/2
+            i=np.asarray(s.im.transform((W,H),Image.AFFINE,(k,0,x,0,k,y),Image.BICUBIC)).astype(np.float32)/255
+        a=float(ss(t,l['van'],l['van']+l.get('fade',.6)));return c*(1-a)+i*s.vg*a
+class Bijschrift:   # rustige tekst die in- en uitfadet
+    def __init__(s,l):
+        im=Image.new('L',(W,H));d=ImageDraw.Draw(im);f=ImageFont.truetype(FT,int(l['grootte']*U));w=d.textlength(l['tekst'],font=f);u=l.get('uitlijnen','links');x=l['x']*W-(w if u=='rechts' else w/2 if u=='midden' else 0);d.text((x,l['y']*H),l['tekst'],font=f,fill=255)
+        s.m=np.asarray(im).astype(np.float32)/255;s.s=np.clip(nd.gaussian_filter(s.m,7*U)*1.5,0,1)*l.get('schaduw',.7);s.l=l;s.c=C(*l.get('kleur',(.95,.86,.68)))
+    def op(s,c,t):
+        l=s.l;a=float(ss(t,l['van'],l['van']+l.get('fade',.5))*(1-ss(t,l['tot']-l.get('fade',.5),l['tot'])))
+        if a<=0:return c
+        c=c*(1-a*s.s[...,None]);k=(a*s.m)[...,None];return c*(1-k)+s.c*k
+class Vellen:       # papieren die op tafel schuiven; 'dicht' = gesloten brief met lakzegel
+    def __init__(s,l):
+        s.l=l;s.v=[];n=0
+        for v in l['vellen']:
+            h=int(v['hoogte']*H);w=int(h*v.get('verhouding',.72));S=3;r=np.random.default_rng(n+3);pp=(papier(40+n)[:min(H,h),:min(W,w)]*255).astype(np.uint8);im=Image.fromarray(pp).resize((w*S,h*S),Image.BICUBIC).convert('RGBA');d=ImageDraw.Draw(im,'RGBA')
+            sh=np.linspace(0,1,h*S)[:,None]*np.linspace(0,1,w*S)[None];g=Image.fromarray((np.clip(.0+.20*sh,0,1)*255).astype(np.uint8));im.paste((60,35,15,255),(0,0),g)
+            if v.get('dicht'):
+                for a,b in(((0,.0),(.5,.46)),((1,.0),(.5,.46)),((0,1),(.40,.38)),((1,1),(.60,.38))):d.line([(a[0]*w*S,a[1]*h*S),(b[0]*w*S,b[1]*h*S)],fill=(85,55,28,150),width=2*S)
+                R=.115*h*S;cx,cy=w*S/2,.47*h*S;p=[(cx+R*(1+.07*np.sin(5*q)+.05*np.sin(9*q+1))*np.cos(q),cy+R*(1+.07*np.sin(5*q)+.05*np.sin(9*q+1))*np.sin(q)) for q in np.linspace(0,2*np.pi,90)]
+                d.polygon([(x+3*S,y+4*S) for x,y in p],fill=(40,15,8,110));d.polygon(p,fill=(128,22,18,255));d.ellipse([cx-R*.68,cy-R*.68,cx+R*.68,cy+R*.68],fill=(146,30,24,255),outline=(92,12,10,255),width=2*S);d.arc([cx-R*.9,cy-R*.9,cx+R*.9,cy+R*.9],190,290,fill=(205,92,78,190),width=2*S)
+            else:
+                f=ImageFont.truetype(FT,int(h*.21*S));tx=v['tekst'];d.text((w*S/2,h*.13*S),tx,font=f,fill=(44,24,12,235),anchor='mt')
+                for j in range(int(v.get('regels',7))):
+                    y=h*S*(.44+.063*j);x1=w*S*(.86 if j<v.get('regels',7)-1 else .5);X=np.arange(w*S*.14,x1,3*S);Y=y+np.cumsum(r.normal(0,.5*S,len(X)))*.25+1.1*S*np.sin(X/(2.3*S)+r.uniform(0,6))*r.uniform(.5,1,len(X))
+                    al=np.repeat(r.random(len(X)//9+1)>.16,9)[:len(X)]
+                    for q in range(len(X)-1):
+                        if al[q]:d.line([(X[q],Y[q]),(X[q+1],Y[q+1])],fill=(70,42,22,120),width=S)
+            im=im.rotate(v['draai'],expand=True,resample=Image.BICUBIC).resize([max(1,z//S) for z in im.rotate(v['draai'],expand=True).size],Image.LANCZOS);s.v.append((v,im));n+=1
+    def op(s,c,t):
+        Z=1+s.l.get('groei',.0)*max(0,t-s.l['vellen'][0]['van'])
+        for v,im in s.v:
+            if t<=v['van']:continue
+            e=min(1,(t-v['van'])/v.get('duur',.55));e=1-(1-e)**3;px=W/2+(v['x']*W-W/2)*Z;py=H/2+(v['y']*H-H/2)*Z+(1-e)*H*.75;w,h=im.width*Z,im.height*Z;hg=1-e
+            o=np.asarray(im.transform((W,H),Image.AFFINE,(1/Z,0,-(px-w/2)/Z,0,1/Z,-(py-h/2)/Z),Image.BICUBIC)).astype(np.float32)/255;a=o[...,3:]
+            q=nd.shift(nd.gaussian_filter(a[::4,::4,0],(2.5+8*hg)*U),((2.2+9*hg)*U,(2.6+7*hg)*U),order=1);q=nd.zoom(q,4,order=1)[:H,:W,None];dm=1
+            if 'dim' in v:dm=1-(1-v['dim'][2])*float(ss(t,v['dim'][0],v['dim'][1]))
+            c=c*(1-.62*q);c=c*(1-a)+np.clip(o[...,:3],0,1)*C(.98,.90,.77)*dm*a
+        return c
+PAP=papier();SO={'foto':Foto,'bijschrift':Bijschrift,'vellen':Vellen,'verf':Verf,'voorwerp':Los,'tekst':Tekst};KL={}
+begin=lambda l:l['van'] if 'van' in l else l['tijden'][0][0] if 'tijden' in l else min(v['van'] for v in l['vellen'])
+def laag(n,t):       # lagen pas maken als ze in beeld komen, en daarna weer opruimen
+    l=PL['lagen'][n]
+    if t<begin(l):return None
+    if t>l.get('eind',1e9):KL.pop(n,None);return None
+    if n not in KL:KL[n]=SO[l['soort']](l)
+    return KL[n]
 FR=[int(v) for v in A[A.index('--beelden')+1].split(',')] if '--beelden' in A else list(range(NF))
 if '--deel' in A:k,n=map(int,A[A.index('--deel')+1].split('/'));FR=FR[k::n]
 for f in FR:
     c=PAP
-    for l in L:c=l.op(c,f/FPS)
+    for n in range(len(PL['lagen'])):
+        l=laag(n,f/FPS)
+        if l:c=l.op(c,f/FPS)
     Image.fromarray((np.clip(c,0,1)*255+.5).astype(np.uint8)).save(f'{OUT}/{f:04d}.png')
 print('KLAAR',len(FR),flush=True)
