@@ -1,5 +1,5 @@
 # Why Australia Never Became Dutch
-Videoplan · ongeveer 12 minuten · eerste versie
+Videoplan · ongeveer 12 minuten · tweede versie, bijgewerkt bij het schrijven van het script
 
 ## Het idee in één zin
 In 1697 schreven VOC-bestuurders dat de reis naar het Zuidland "nothing of any importance" had opgeleverd. In dezelfde brief kondigden ze aan dat ze een oud tinnen bord naar Nederland stuurden: de schotel van Dirk Hartog, nu een topstuk van het Rijksmuseum.
@@ -11,7 +11,7 @@ In 1697 schreven VOC-bestuurders dat de reis naar het Zuidland "nothing of any i
 ## Titel, thumbnail en eerste zin
 | | Titel | Thumbnail | Eerste zin |
 |---|---|---|---|
-| **A (mijn keuze)** | Why Australia Never Became Dutch | De schotel groot in beeld, "BANTVM" uitgelicht | "Look at the last place name on this plate. It isn't Australia." |
+| **A (mijn keuze)** | Why Australia Never Became Dutch | De schotel groot in beeld, "BANTVM" uitgelicht | "Look closely at the destination scratched into this pewter plate. It isn't Australia." |
 | B | The Dutch Reached Australia 164 Years Before Cook | Kaart van de westkust, met 1606 en 1770 | "By the time Cook arrived, the Dutch had been sailing past for more than a century and a half." |
 | C | "Nothing of Any Importance" | De schotel met dat citaat | "This is what Dutch officials wrote about Australia in 1697." |
 
@@ -20,7 +20,7 @@ Ik kies A, omdat het bewijs meteen op het voorwerp zelf te zien is. Het citaat u
 ## Opening (0:00–0:35)
 | Tijd | Beeld | Voice-over |
 |---|---|---|
-| 0:00–0:06 | Schotel van dichtbij, strijklicht, zacht metaalgeluid | "Look at the last place name on this plate. It isn't Australia." |
+| 0:00–0:06 | Schotel van dichtbij, strijklicht, zacht metaalgeluid | "Look closely at the destination scratched into this pewter plate. It isn't Australia." |
 | 0:06–0:15 | "25 OCTOBER" en "27 DITO" lichten na elkaar op | "In October 1616, a Dutch crew came ashore on an island off Western Australia. Two days later, they sailed on." |
 | 0:15–0:23 | "BANTVM" licht op, daarna de kaart naar Bantam op Java | "They even recorded where they were going. Bantam, on Java. That was where the business was." |
 | 0:23–0:35 | Java en West-Australië samen in één kaartbeeld | "Dutch ships would keep returning to this coast for generations. So why did the company behind them never build a colony here?" |
@@ -29,7 +29,7 @@ Ik kies A, omdat het bewijs meteen op het voorwerp zelf te zien is. Het citaat u
 ### 1. Two days (0:35–2:15)
 - **Vraag:** waarom vertrokken ze zo snel?
 - **Bewijs:** de schotel noemt als eersten de opperkoopman en daarna pas de schipper. Dit was een handelsreis naar Java.
-- **Belangrijk:** Hartog "ontdekte" geen leeg land. Dit is Malgana-gebied, en het eiland heet Wirruwana. Mensen leefden al zo'n 30.000 jaar rond Shark Bay.
+- **Belangrijk:** Hartog "ontdekte" geen leeg land. Dit is Malgana-gebied, en het eiland heet Wirruwana.
 - **Door naar:** als Java het doel was, hoe kwamen ze dan hier?
 
 ### 2. The wind (2:15–4:00)
@@ -60,6 +60,7 @@ Ik kies A, omdat het bewijs meteen op het voorwerp zelf te zien is. Het citaat u
 - **Vraag:** heeft niemand het dan voorgesteld?
 - **Bewijs:** jawel. Jean Pierre Purry stelde in 1717 in Batavia een nederzetting voor aan de zuidkust, in het "Land van Nuyts". Batavia wilde niet en Amsterdam evenmin.
 - **Let op:** de precieze reden van de afwijzing is niet bekend. Dat zeggen we eerlijk.
+- **Toegevoegd:** in 1756 klonk een verslag over Cape York ineens positief. Toch kwam er geen kolonie.
 
 ### 7. The plate comes back (10:45–12:00)
 - We gaan terug naar 1697. Willem de Vlamingh vindt de schotel na ruim tachtig jaar, nog aan zijn paal. Hij neemt hem mee en laat een nieuwe achter.
@@ -77,7 +78,7 @@ Ik kies A, omdat het bewijs meteen op het voorwerp zelf te zien is. Het citaat u
 - "De Nederlanders ontdekten Australië." Wel: de eerste gedocumenteerde Europese landing, in 1606.
 - "Hartog claimde het land." Dat staat niet op de schotel.
 - "Bantam was Batavia." Dat zijn twee verschillende plaatsen, en Batavia kreeg die naam pas later.
-- "1697 was de laatste reis." In 1705 voer Maarten van Delft langs de noordkust. Een verslag noemde een deel van het land daar zelfs mogelijk "very fertile".
+- "1697 was de laatste reis." In 1756 voer Jean Etienne Gonzal nog langs Cape York. Het verslag noemde het land daar zelfs mogelijk "very fertile".
 
 ## Nog nodig
 1. Voice-over: jouw eigen stem of een AI-stem.
