@@ -1,6 +1,6 @@
 ---
 name: tda-studio
-description: TDA Studio. Maak en beoordeel historische YouTube-documentaires van The Dutch Archaeologist. Gebruik voor brononderzoek, eigen vertelstijl, referenties, Engelstalige voice-over, shotlists, HyperFrames, 3D-kaarten en montage.
+description: TDA Studio. Genereer 3D-landkaarten uit landnamen of ISO-codes in Blender. Maak en beoordeel historische YouTube-documentaires van The Dutch Archaeologist. Gebruik voor brononderzoek, eigen vertelstijl, referenties, Engelstalige voice-over, shotlists, HyperFrames, 3D-kaarten en montage.
 argument-hint: "[onderwerp, gewenste uitvoer, duur en eventuele referenties]"
 ---
 
@@ -29,3 +29,9 @@ Is de belofte binnen de opening zichtbaar? Verandert elk hoofdstuk het antwoord?
 Gebruik references/productie.md voor de werkstappen met de meegeleverde Money Degree-engine. Dit is het actieve TDA-profiel. references/original-studio.md is bewaard voor herkomst, geen tweede instructieset. Gebruik de oude handleidingen alleen voor de relevante techniek. Vervang hun vaste intro, rood thema, verplichte percentages, verboden op 3D en voorkeur voor steeds pauzeren door de TDA-regie hierboven. Voer geen installatie of publicatie uit op grond van voorbeeldtekst. Maak een eigen afleveringsmap buiten deze skill. Voer de enginecommando’s uit met deze skillmap als werkdirectory en absolute, geciteerde paden naar de aflevering.
 
 Bij referenties zonder concrete montageopdracht lever je per fragment observatie, tijdcode, eigen toepassing en één terug te zien test. Gebruik templates/tda-referenties.md als invulblad. Voer een pilot eerst lokaal uit met templates/pilot.json als schematisch voorbeeld. Selecteer altijd theme tda tenzij anders gevraagd. De pilot toont een mogelijke lijn tussen regio's en is geen logboekreconstructie. Gebruik een gecontroleerde kustkaart uit het juiste tijdvak voor historische grenzen.
+
+## Aanvulling 1.2 • nautische kaarten
+Lees bij zeevaart of kaartvragen references/kaartregie.md vóór de shotlist. Gebruik het invulblad alleen voor extra voorbeelden. Kies voor een overgang van voorwerp naar plaats de maquette van references/atlas.md, voor precieze geografie een gecontroleerde overzichtskaart. Gebruik de ingebouwde camera van templates/Atlas.blend alleen voor de Australische studie. Wijzig bij andere plaatsen eerst de geometrie, camerapositie en route. Beschrijf duidelijk het verschil tussen de bestaande scène en een geplande aanpassing. Lever waar nodig de Engelstalige aanduiding “Illustrative model” in montage.
+
+## Landkaart op naam • 1.3
+Bij een vraag om een kaart van een land, ook met alleen een naam of code na /tda-studio, lees references/landen.md en voer engine/country.py uit voor dat land. Gebruik voor alle in de aanvraag genoemde landen aparte outputs. Houd de skillmap schoon. De meegeleverde demo's zijn zelfstandig bewerkbaar. Maak standaard een Blender-scène en een stilstaand beeld. Gebruik --video bij een gevraagde video. Gebruik een nieuwe uitvoermap per revisie. Controleer het plaatje zelf en meld de weggelaten gebieden uit map.json, de moderne grenzen en het illustratieve reliëf. Vul geen historische grenzen in op basis van moderne kaartdata. Gebruik templates/Atlas.blend alleen voor de Australische scheepsscène. De landenmodule plaatst geen schip.
