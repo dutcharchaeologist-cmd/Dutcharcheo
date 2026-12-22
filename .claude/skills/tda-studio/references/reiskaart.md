@@ -19,4 +19,13 @@ Getest met de Blender 5.3-module voor Python, niet met het losse programma Blend
 - De hoogtes en kusten zijn modern. Nederland toont dus polders en Flevoland, geen zeventiende-eeuws landschap. De kustdata sluit het IJsselmeer niet uit van het land. Gebruik deze kaart niet voor uitspraken over de Zuiderzee.
 - De vaarlijn is een vloeiende lijn door de opgegeven punten, geen logboek. Zet “Approximate route” in beeld. routes_over_land in kaart-info.json waarschuwt als de lijn land raakt.
 - Controleer spelling en jaartal van elke historische naam op een kaart of document uit die tijd. De namen in templates/reiskaart.json zijn voorstellen die nog gecontroleerd moeten worden.
-- Het schip is een symbolisch model, geen replica. De schaal klopt niet.
+- Het schip is een symbolisch model, geen replica. De schaal klopt niet. Zet “Illustrative model” in beeld.
+
+## Het VOC-schip hergebruiken
+templates/Schip.blend bevat VOC-schip en VOC-vlag (wappert vanzelf). Beide zijn in elke Blender-scène te laden via File > Append > Object. engine/reis.py doet dit automatisch. Boeg wijst naar +X, kiel op z = 0.
+
+    blender -b --factory-startup -P engine/voc_schip.py -- NIEUW.blend --vlag prinsen --test MAP --shot achter
+
+- --vlag prinsen geeft oranje-wit-blauw, passend bij het begin van de zeventiende eeuw. --vlag rwb geeft rood-wit-blauw voor latere verhalen. Controleer de vlag per periode.
+- Houtsnijwerk, eikenhout en zeildoek in engine/schip-texturen zijn met AI gemaakt (Higgsfield). De versiering is bedacht en geen afbeelding van een bestaand schip.
+- Het model past bij een groot retourschip uit het begin van de zeventiende eeuw. Gebruik het niet ongewijzigd voor een jacht of een achttiende-eeuws schip.

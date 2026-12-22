@@ -4,6 +4,7 @@ from mathutils import Vector
 from PIL import Image
 A=sys.argv; OUT,RX,SP,FR=A[1],int(A[2]),int(A[3]),eval(A[4])
 R='/home/user/Dutcharcheo/.claude/skills/tda-studio/templates/Atlas.blend'
+SHIP='/home/user/Dutcharcheo/.claude/skills/tda-studio/templates/Schip.blend'
 T='/tmp/claude-0/s/482401277063/scratchpad/map3d/tiles'
 bpy.ops.wm.open_mainfile(filepath=R,use_scripts=False)
 S=bpy.context.scene;O=bpy.data.objects
@@ -83,15 +84,11 @@ t=k.n.new('ShaderNodeBsdfTranslucent');nt.links.new(c,t.inputs[0]);mx=k.n.new('S
 ou=next(x for x in nt.nodes if x.type=='OUTPUT_MATERIAL');nt.links.new(p.outputs[0],mx.inputs[1]);nt.links.new(t.outputs[0],mx.inputs[2]);nt.links.new(mx.outputs[0],ou.inputs[0])
 k.bump(k.noise(5,4),p,.4,.03);sail=m
 ship=O['Miniature']
-for o in list(ship.children):
-  if o.type!='MESH' and o.type!='CURVE': continue
-  nm=o.data.materials[0].name if o.data.materials else ''
-  if o.name.startswith('Canvas'):
-    swap(o,sail);o.data.polygons.foreach_set('use_smooth',np.ones(len(o.data.polygons),bool));q=o.modifiers.new('s','SUBSURF');q.levels=q.render_levels=2
-  elif nm.startswith('Walnut'): swap(o,walnut)
-  elif o.name.startswith('Deck'): swap(o,walnut)
-  if o.name.startswith('Strakes'):
-    q=o.modifiers.new('b','BEVEL');q.width=.004;q.segments=2
+for o in list(ship.children): bpy.data.objects.remove(o)
+with bpy.data.libraries.load(SHIP) as (src,dst): dst.objects=['VOC-schip','VOC-vlag']
+for o in dst.objects:
+  S.collection.objects.link(o)
+  if o.name.startswith('VOC-schip'): o.parent=ship;o.scale=(.92,)*3;o.location=(.05,0,-.05)
 # zacht deinen
 ship.rotation_mode='XYZ'
 for f in range(1,289,6):
@@ -117,7 +114,7 @@ for f in range(1,292,3):
 S.world.color=(.012,.014,.022)
 if S.world.node_tree:
   for x in S.world.node_tree.nodes:
-    if x.type=='BACKGROUND': x.inputs[0].default_value=(.10,.16,.22,1);x.inputs[1].default_value=.10
+    if x.type=='BACKGROUND': x.inputs[0].default_value=(.035,.032,.034,1);x.inputs[1].default_value=.12
 # ---------- stof in het licht
 m,nt,p=new('Stof');p.inputs['Base Color'].default_value=(1,.8,.5,1);p.inputs['Emission Color'].default_value=(1,.62,.3,1);p.inputs['Emission Strength'].default_value=.8
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1);d0=bpy.context.object;d0.data.materials.append(m);dm=d0.data;bpy.data.objects.remove(d0)
@@ -125,17 +122,13 @@ for i in range(110):
   o=bpy.data.objects.new('stof',dm);S.collection.objects.link(o);r=random.uniform(.0022,.0055);o.scale=(r,r,r)
   a=Vector((random.uniform(-4,4),random.uniform(-4.5,4),random.uniform(.3,3)));o.location=a;o.keyframe_insert('location',frame=1)
   o.location=a+Vector((random.uniform(-.5,.2),random.uniform(-.3,.3),random.uniform(-.1,.45)));o.keyframe_insert('location',frame=288);o.visible_shadow=False
-# ---------- schip als los onderdeel
-if OUT=='lib':
-  dg=bpy.context.evaluated_depsgraph_get();dg.update();inv=ship.matrix_world.inverted();new_=[]
-  for o in ship.children:
-    if o.type not in('MESH','CURVE'): continue
-    e=o.evaluated_get(dg);me=bpy.data.meshes.new_from_object(e,depsgraph=dg);me.transform(inv@o.matrix_world)
-    q=bpy.data.objects.new('deel',me);S.collection.objects.link(q);new_.append(q)
-  bpy.ops.object.select_all(action='DESELECT')
-  for q in new_: q.select_set(True)
-  bpy.context.view_layer.objects.active=new_[0];bpy.ops.object.join();q=bpy.context.object;q.name='VOC-schip';q.data.name='VOC-schip'
-  bpy.data.libraries.write(os.path.abspath('Schip.blend'),{q},compress=True,fake_user=True);print('LIB',len(q.data.polygons),q.dimensions,[m.name for m in q.data.materials]);sys.exit()
+# ---------- camera: begin dicht bij de spiegel
+cam=S.camera
+for f,pos,to in((1,(-5.15,-3.75,1.75),(-2.55,-.95,1.02)),(70,(-4.0,-6.6,2.6),(-2.0,-.85,.95))):
+  cam.location=pos;cam.rotation_euler=(Vector(to)-Vector(pos)).to_track_quat('-Z','Y').to_euler();cam.data.dof.focus_distance=3.25 if f==1 else (Vector(to)-Vector(pos)).length
+  cam.keyframe_insert('location',frame=f);cam.keyframe_insert('rotation_euler',frame=f);cam.data.dof.keyframe_insert('focus_distance',frame=f)
+cam.data.dof.aperture_fstop=1.3
+l=bpy.data.lights.new('Vulling','AREA');l.energy=95;l.color=(1,.78,.55);l.size=2.2;o=bpy.data.objects.new('Vulling',l);S.collection.objects.link(o);o.location=(-6.2,-4.6,3.2);o.rotation_euler=(Vector((-2,-.8,.7))-o.location).to_track_quat('-Z','Y').to_euler()
 # ---------- render
 c=S.cycles;c.samples=SP;c.use_denoising=True;c.max_bounces=4;c.transmission_bounces=2;c.adaptive_threshold=.03
 S.render.use_persistent_data=True

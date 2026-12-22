@@ -17,7 +17,7 @@ hoogtedata (Terrain Tiles).
 ## Verfraaide scheepsscène
 `schip-mooi.py` opent `templates/Atlas.blend` uit de skill en vervangt papier, hout, zeilen,
 kaarslicht en reliëf (gemeten hoogtes). Pas bovenin de paden R en T aan.
-`python schip-mooi.py film 960 14 "list(range(1,289,2))"`. Zet “Illustrative model” in beeld.
+`python schip-mooi.py film 1280 14 "list(range(1,289,2))"`. Zet “Illustrative model” in beeld.
 
 ## Reiskaart
 De kaart met vaarlijn, schip en namen staat in de skill: `engine/reis.py`, `templates/reiskaart.json`

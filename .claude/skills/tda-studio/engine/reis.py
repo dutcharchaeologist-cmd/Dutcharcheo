@@ -203,13 +203,13 @@ for ri,r in enumerate(C.get('routes',[])):
    for g,v in((1,True),(f,False)):o.hide_render=v;o.keyframe_insert('hide_render',frame=g)
  if r.get('ship',True):
   if shipmesh is None:
-   with bpy.data.libraries.load(a.ship) as (src,dst):dst.objects=['VOC-schip']
-   shipmesh=dst.objects[0].data
-  o=bpy.data.objects.new('Schip '+r.get('name',str(ri)),shipmesh);link(o);sz=r.get('ship_size',.42);o.scale=(sz,)*3;F_=np.arange(1,LAST+1);X=np.interp((F_-1)/FPS,ts,es)*599
+   with bpy.data.libraries.load(a.ship) as (src,dst):dst.objects=['VOC-schip','VOC-vlag']
+   shipmesh=dst.objects
+  o=bpy.data.objects.new('Schip '+r.get('name',str(ri)),shipmesh[0].data);link(o);vl=shipmesh[1].copy();link(vl);vl.parent=o;vl.location=(0,0,0);sz=r.get('ship_size',.42);o.scale=(sz,)*3;F_=np.arange(1,LAST+1);X=np.interp((F_-1)/FPS,ts,es)*599
   hd=[atan2(*(A[min(599,int(x)+10)]-A[max(0,int(x)-10)])[::-1]) for x in X];hd=np.unwrap(hd);kw=np.exp(-.5*(np.arange(-24,25)/9.)**2);kw/=kw.sum();hd=np.convolve(np.pad(hd,24,'edge'),kw,'valid')
   for f in list(range(1,LAST+1,2)):
    x=X[f-1];P=[float(np.interp(x,range(600),A[:,k])) for k in(0,1)]
-   o.location=(*P,.02);o.rotation_euler=(.05*sin(f/24*2+ri),.025*sin(f/24*1.4+ri),hd[f-1]);o.keyframe_insert('location',frame=f);o.keyframe_insert('rotation_euler',frame=f)
+   o.location=(*P,.012-.12*sz);o.rotation_euler=(.05*sin(f/24*2+ri),.025*sin(f/24*1.4+ri),hd[f-1]);o.keyframe_insert('location',frame=f);o.keyframe_insert('rotation_euler',frame=f)
 # ---- licht en camera
 def lamp(kind,at_,to,e,c,**k):
  l=bpy.data.lights.new(kind,kind);l.energy=e;l.color=c
