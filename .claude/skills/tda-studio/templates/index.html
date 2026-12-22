@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TDA • Bantam</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091922}main{width:1920px;height:1080px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 68% 32%,#193642,#091922 76%);color:#f2ecde;font:36px Arial,sans-serif}
+article{position:absolute;inset:0;padding:145px 160px}
+header,footer{font:29px Arial,sans-serif;letter-spacing:6px;color:#d6b275}
+h1{font:normal 126px Georgia,serif;margin:140px 0 34px}
+i{display:block;width:510px;height:4px;background:#d6b275;transform-origin:left}
+p{font-size:51px;margin-top:55px}footer{position:absolute;bottom:115px;color:#b9c9cd;font-size:24px}
+</style></head><body>
+<main data-composition-id="tda-bantam" data-start="0" data-width="1920" data-height="1080" data-duration="8" data-track-index="0">
+<article id="detail" class="clip" data-start="0" data-duration="8" data-track-index="1">
+<header>WESTERN AUSTRALIA　 /　 27 OCTOBER 1616</header>
+<h1>NA BANTVM</h1><i></i><p>Bound for Bantam, Java.</p>
+<footer>THE DUTCH ARCHAEOLOGIST　 /　 HARTOG PLATE · TRANSCRIPTION</footer>
+</article></main>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.from('h1',{opacity:0,y:18,duration:1,ease:'power2.out'},0.25)
+.from('i',{scaleX:0,duration:1.1,ease:'power2.inOut'},1.55)
+.from('p',{opacity:0,duration:0.65},2.75)
+.to('#detail',{opacity:0,duration:0.6},7.4);
+window.__timelines['tda-bantam']=tl;
+</script></body></html>

@@ -1,0 +1,15 @@
+TDA DOCUMENTARY STUDIO • 1.0 • Claude Code
+Pak de zip uit. Kopieer de map tda-studio in .claude/skills/ van je project. Controleer het pad .claude/skills/tda-studio/SKILL.md. Voor alle projecten kun je ook ~/.claude/skills/ gebruiken. Kies één locatie. Als de twee eerdere skills ook geïnstalleerd zijn, roep deze versie rechtstreeks aan met /tda-studio. De originele pakketten blijven ongewijzigd.
+
+Start in Claude Code in je videoproject
+/tda-studio Maak een visueel plan voor Why Australia Never Became Dutch. Gebruik mijn tda-referenties.md en de pilot. Maak een proef van de eerste 30 seconden. Geef duidelijk aan welke beelden nog ontbreken. Gebruik geen betaalde diensten.
+
+Kopieer templates/tda-referenties.md naar je project. Vul één of meer regels in. De 12 seconden lange proef in templates/pilot.json bevat een illustratieve route, geen officiële reisgegevens. templates/index.html is een aparte HyperFrames-opzet en gebruikt GSAP via CDN. Het CSV-plan voor 30 seconden is voor de volledige opening.
+Een nieuwe technische proef vanuit deze skillmap met Python 3 en Node met @napi-rs/canvas
+python engine/check_project.py templates/pilot.json
+node engine/node_render.js stills templates/pilot.json --scenes --out test.jpg
+Voor de optionele browserkit
+python engine/build_kit.py templates/pilot.json proef.html
+Zie references/productie.md voor montage, vereisten en videoclips. Voor invoegen van clips zijn FFmpeg en FFprobe vereist. Clips worden centraal bijgesneden tot beeldvullend. Gebruik hiervoor bij voorkeur 16:9.
+
+Gebaseerd op het door de gebruiker aangeleverde Viral Doc Studio van Money Degree met de oorspronkelijke engine en handleidingen, aangevuld met TDA-regie, een aangepast thema, projectvalidatie en een videoinvoegtool. Licenties van meegeleverde bibliotheken staan in engine/lib. Externe diensten, HyperFrames, Three.js, mediamateriaal en betaalde accounts zijn niet inbegrepen.
