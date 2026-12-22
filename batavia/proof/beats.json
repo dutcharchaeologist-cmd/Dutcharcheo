@@ -1,0 +1,1487 @@
+[
+{
+"n": 1,
+"start": 0.6,
+"end": 2.2,
+"cue": 0.6,
+"place": "Open zee",
+"hero": "De zeekaart komt op uit het donker",
+"text": "JUNE 1629"
+},
+{
+"n": 2,
+"start": 2.9,
+"end": 5.82,
+"cue": 3.14,
+"place": "Open zee",
+"hero": "Eén stipje land, verder niets",
+"text": ""
+},
+{
+"n": 3,
+"start": 6.52,
+"end": 9.54,
+"cue": 6.52,
+"place": "Beacon Island",
+"hero": "Het kale eiland van dichtbij",
+"text": ""
+},
+{
+"n": 4,
+"start": 10.24,
+"end": 13.18,
+"cue": 12.54,
+"place": "Beacon Island",
+"hero": "Lichtpuntjes op het strand: elk puntje is één mens",
+"text": ""
+},
+{
+"n": 5,
+"start": 13.68,
+"end": 15.08,
+"cue": 14.66,
+"place": "Rif",
+"hero": "Gebroken scheepssilhouet op de achtergrond",
+"text": ""
+},
+{
+"n": 6,
+"start": 15.58,
+"end": 17.14,
+"cue": 15.58,
+"place": "Beacon Island",
+"hero": "De puntjes komen tot rust in warm licht",
+"text": ""
+},
+{
+"n": 7,
+"start": 17.86,
+"end": 21.5,
+"cue": 18.54,
+"place": "Beacon Island",
+"hero": "Eén puntje tussen de andere wordt zwart",
+"text": ""
+},
+{
+"n": 8,
+"start": 22.12,
+"end": 23.3,
+"cue": 22.12,
+"place": "Beacon Island",
+"hero": "Het zwarte puntje (camera kruipt dichterbij)",
+"text": ""
+},
+{
+"n": 9,
+"start": 24.06,
+"end": 26.1,
+"cue": 25.64,
+"place": "Beacon Island",
+"hero": "Een apothekersflesje landt op die plek",
+"text": ""
+},
+{
+"n": 10,
+"start": 26.76,
+"end": 30.66,
+"cue": 29.14,
+"place": "Beacon Island",
+"hero": "De schaduw van het flesje valt over de puntjes",
+"text": "WHO LIVES?"
+},
+{
+"n": 11,
+"start": 32.39,
+"end": 34.33,
+"cue": 33.929,
+"place": "Texel",
+"hero": "Camera trekt over de halve wereld terug naar de Nederlandse kust",
+"text": "THE NETHERLANDS"
+},
+{
+"n": 12,
+"start": 35.27,
+"end": 39.23,
+"cue": 38.849,
+"place": "Texel",
+"hero": "Scheepsprent valt op de kaart (1)",
+"text": ""
+},
+{
+"n": 13,
+"start": 39.75,
+"end": 41.17,
+"cue": 40.589,
+"place": "Texel",
+"hero": "De scheepsnaam, groot over het water",
+"text": "BATAVIA"
+},
+{
+"n": 14,
+"start": 41.87,
+"end": 46.35,
+"cue": 45.129,
+"place": "Texel → Java",
+"hero": "Camera stijgt op tot de hele route in beeld is, een lijn trekt naar de overkant",
+"text": ""
+},
+{
+"n": 15,
+"start": 47.11,
+"end": 49.21,
+"cue": 48.509,
+"place": "Texel → Java",
+"hero": "De stad aan het eind van de lijn, vanuit dezelfde hoogte",
+"text": "JAKARTA"
+},
+{
+"n": 16,
+"start": 50.01,
+"end": 53.13,
+"cue": 51.169,
+"place": "Texel",
+"hero": "Camera daalt weer naar de haven, lichtpuntjes stromen het schip in",
+"text": "341"
+},
+{
+"n": 17,
+"start": 53.65,
+"end": 57.29,
+"cue": 53.649,
+"place": "Texel",
+"hero": "De puntjes verdelen zich in vijf groepen, één per woord",
+"text": ""
+},
+{
+"n": 18,
+"start": 58.05,
+"end": 60.79,
+"cue": 59.189,
+"place": "Texel",
+"hero": "Twaalf kisten schuiven in een rij",
+"text": "12 CHESTS"
+},
+{
+"n": 19,
+"start": 61.31,
+"end": 61.87,
+"cue": 61.469,
+"place": "Texel",
+"hero": "Eén kist gaat open: zilveren munten",
+"text": ""
+},
+{
+"n": 20,
+"start": 62.63,
+"end": 66.63,
+"cue": 63.909,
+"place": "Texel",
+"hero": "VOC-lakzegel: het voorwerp van Pelsaert",
+"text": "PELSAERT"
+},
+{
+"n": 21,
+"start": 67.35,
+"end": 70.81,
+"cue": 68.049,
+"place": "Texel",
+"hero": "Navigatiepasser: het voorwerp van Jacobsz",
+"text": "JACOBSZ"
+},
+{
+"n": 22,
+"start": 71.41,
+"end": 72.47,
+"cue": 71.41,
+"place": "Texel",
+"hero": "Zegel en passer naast elkaar",
+"text": ""
+},
+{
+"n": 23,
+"start": 72.95,
+"end": 75.07,
+"cue": 73.449,
+"place": "Texel",
+"hero": "Ze schuiven van elkaar weg",
+"text": ""
+},
+{
+"n": 24,
+"start": 75.79,
+"end": 79.73,
+"cue": 77.429,
+"place": "Texel",
+"hero": "Een beker valt om, wijn loopt over het papier",
+"text": ""
+},
+{
+"n": 25,
+"start": 79.73,
+"end": 83.09,
+"cue": 80.809,
+"place": "Texel",
+"hero": "Het zegel slaat hard neer",
+"text": ""
+},
+{
+"n": 26,
+"start": 84.15,
+"end": 87.15,
+"cue": 84.769,
+"place": "Route",
+"hero": "Een scheepsomtrek sluit zich om zegel en passer",
+"text": ""
+},
+{
+"n": 27,
+"start": 87.15,
+"end": 88.15,
+"cue": 87.829,
+"place": "Route",
+"hero": "Het schip vertrekt langs de routelijn",
+"text": ""
+},
+{
+"n": 28,
+"start": 89.62,
+"end": 91.24,
+"cue": 90.082,
+"place": "Atlantische Oceaan",
+"hero": "Het flesje schuift in beeld",
+"text": ""
+},
+{
+"n": 29,
+"start": 91.82,
+"end": 93.14,
+"cue": 91.822,
+"place": "Atlantische Oceaan",
+"hero": "Zijn naam",
+"text": "CORNELISZ"
+},
+{
+"n": 30,
+"start": 93.44,
+"end": 97.3,
+"cue": 95.342,
+"place": "Atlantische Oceaan",
+"hero": "Een schuldbrief naast het flesje (zachte grijze regels)",
+"text": ""
+},
+{
+"n": 31,
+"start": 97.96,
+"end": 101.06,
+"cue": 97.96,
+"place": "Atlantische Oceaan",
+"hero": "Het flesje, camera draait er langzaam omheen",
+"text": ""
+},
+{
+"n": 32,
+"start": 101.6,
+"end": 102.92,
+"cue": 102.602,
+"place": "Kaap de Goede Hoop",
+"hero": "Het flesje schuift stil richting de passer",
+"text": ""
+},
+{
+"n": 33,
+"start": 103.58,
+"end": 106.5,
+"cue": 105.322,
+"place": "Kaap de Goede Hoop",
+"hero": "De passer trilt",
+"text": "HATE"
+},
+{
+"n": 34,
+"start": 107.08,
+"end": 108.86,
+"cue": 108.562,
+"place": "Kaap de Goede Hoop",
+"hero": "Flesje en passer raken elkaar",
+"text": ""
+},
+{
+"n": 35,
+"start": 109.64,
+"end": 112.62,
+"cue": 112.242,
+"place": "Kaap de Goede Hoop",
+"hero": "De routelijn buigt af en lost op in zee",
+"text": "DISAPPEAR"
+},
+{
+"n": 36,
+"start": 113.5,
+"end": 115.14,
+"cue": 114.862,
+"place": "Indische Oceaan",
+"hero": "Eén vonk in het donker",
+"text": ""
+},
+{
+"n": 37,
+"start": 115.92,
+"end": 119.6,
+"cue": 119.282,
+"place": "Indische Oceaan",
+"hero": "Een lantaarn dooft",
+"text": ""
+},
+{
+"n": 38,
+"start": 120.18,
+"end": 122.14,
+"cue": 121.002,
+"place": "Indische Oceaan",
+"hero": "Haar naam in het laatste licht",
+"text": "LUCRETIA"
+},
+{
+"n": 39,
+"start": 122.76,
+"end": 128.16,
+"cue": 125.142,
+"place": "Indische Oceaan",
+"hero": "Het lakzegel hangt boven de puntjes, klaar om neer te komen",
+"text": ""
+},
+{
+"n": 40,
+"start": 128.74,
+"end": 129.92,
+"cue": 129.642,
+"place": "Indische Oceaan",
+"hero": "Het zegel blijft stil hangen",
+"text": ""
+},
+{
+"n": 41,
+"start": 130.52,
+"end": 131.58,
+"cue": 130.662,
+"place": "Indische Oceaan",
+"hero": "Een deel van de puntjes kleurt rood",
+"text": "MUTINY"
+},
+{
+"n": 42,
+"start": 132.02,
+"end": 133.26,
+"cue": 132.02,
+"place": "Indische Oceaan",
+"hero": "De rode puntjes, gespannen stil",
+"text": ""
+},
+{
+"n": 43,
+"start": 133.88,
+"end": 135.22,
+"cue": 134.002,
+"place": "Indische Oceaan",
+"hero": "Een golf rolt over de kaart",
+"text": ""
+},
+{
+"n": 44,
+"start": 137.11,
+"end": 139.79,
+"cue": 137.311,
+"place": "Rif",
+"hero": "Het schip vaart in het maanlicht",
+"text": "4 JUNE"
+},
+{
+"n": 45,
+"start": 140.37,
+"end": 142.39,
+"cue": 141.211,
+"place": "Rif",
+"hero": "Een witte streep schuim voor de boeg",
+"text": ""
+},
+{
+"n": 46,
+"start": 142.95,
+"end": 145.73,
+"cue": 144.511,
+"place": "Rif",
+"hero": "De maan spiegelt op het water",
+"text": ""
+},
+{
+"n": 47,
+"start": 146.41,
+"end": 147.05,
+"cue": 146.811,
+"place": "Rif",
+"hero": "Het schuim blijkt koraal",
+"text": ""
+},
+{
+"n": 48,
+"start": 147.93,
+"end": 150.21,
+"cue": 149.111,
+"place": "Rif",
+"hero": "Inslag: de hele kaart schokt",
+"text": "REEF"
+},
+{
+"n": 49,
+"start": 150.77,
+"end": 153.83,
+"cue": 151.391,
+"place": "Rif",
+"hero": "Kanonnen vallen overboord",
+"text": ""
+},
+{
+"n": 50,
+"start": 154.37,
+"end": 157.35,
+"cue": 155.231,
+"place": "Rif",
+"hero": "De grote mast valt",
+"text": ""
+},
+{
+"n": 51,
+"start": 157.99,
+"end": 159.51,
+"cue": 159.091,
+"place": "Rif",
+"hero": "Veertig puntjes doven in het water",
+"text": "40 DROWNED"
+},
+{
+"n": 52,
+"start": 160.27,
+"end": 162.69,
+"cue": 160.871,
+"place": "Beacon Island",
+"hero": "Puntjes steken over naar het eiland",
+"text": ""
+},
+{
+"n": 53,
+"start": 163.53,
+"end": 164.51,
+"cue": 164.191,
+"place": "Beacon Island",
+"hero": "Eén brood",
+"text": ""
+},
+{
+"n": 54,
+"start": 164.51,
+"end": 166.47,
+"cue": 166.051,
+"place": "Beacon Island",
+"hero": "Een vat, de laatste druppel valt",
+"text": ""
+},
+{
+"n": 55,
+"start": 167.31,
+"end": 169.87,
+"cue": 168.611,
+"place": "Beacon Island",
+"hero": "Het lakzegel ligt tussen eiland en open zee",
+"text": ""
+},
+{
+"n": 56,
+"start": 170.57,
+"end": 173.91,
+"cue": 171.191,
+"place": "Beacon Island",
+"hero": "De sloep, met zegel en passer erin",
+"text": ""
+},
+{
+"n": 57,
+"start": 174.77,
+"end": 176.41,
+"cue": 174.771,
+"place": "Beacon Island",
+"hero": "Achtenveertig puntjes stappen in",
+"text": "48 LEAVE"
+},
+{
+"n": 58,
+"start": 177.03,
+"end": 178.67,
+"cue": 177.791,
+"place": "Australische kust",
+"hero": "De sloep vaart langs een droge kust",
+"text": ""
+},
+{
+"n": 59,
+"start": 179.17,
+"end": 181.69,
+"cue": 180.751,
+"place": "Australische kust",
+"hero": "De sloep draait van de kust weg",
+"text": ""
+},
+{
+"n": 60,
+"start": 181.69,
+"end": 185.91,
+"cue": 183.451,
+"place": "Naar Java",
+"hero": "De lijn loopt noordwaarts, dag voor dag",
+"text": "33 DAYS"
+},
+{
+"n": 61,
+"start": 186.67,
+"end": 190.11,
+"cue": 189.871,
+"place": "Beacon Island",
+"hero": "Lege aanlegplek, puntjes staan aan het water",
+"text": ""
+},
+{
+"n": 62,
+"start": 191.63,
+"end": 193.43,
+"cue": 191.63,
+"place": "Rif",
+"hero": "Het wrak, met één zwart puntje",
+"text": ""
+},
+{
+"n": 63,
+"start": 193.97,
+"end": 197.81,
+"cue": 196.247,
+"place": "Rif",
+"hero": "Het zwarte puntje klampt zich vast terwijl water stijgt",
+"text": ""
+},
+{
+"n": 64,
+"start": 198.55,
+"end": 201.41,
+"cue": 199.227,
+"place": "Rif",
+"hero": "Het wrak breekt, het puntje spoelt weg",
+"text": ""
+},
+{
+"n": 65,
+"start": 201.97,
+"end": 202.55,
+"cue": 202.247,
+"place": "Beacon Island",
+"hero": "Het flesje ligt nat op het zand",
+"text": ""
+},
+{
+"n": 66,
+"start": 202.99,
+"end": 204.31,
+"cue": 203.567,
+"place": "Beacon Island",
+"hero": "De lichtpuntjes komen eromheen staan",
+"text": ""
+},
+{
+"n": 67,
+"start": 204.71,
+"end": 208.33,
+"cue": 205.887,
+"place": "Beacon Island",
+"hero": "Het flesje staat nu rechtop, hoger dan de rest",
+"text": "IN COMMAND"
+},
+{
+"n": 68,
+"start": 209.05,
+"end": 210.41,
+"cue": 209.827,
+"place": "Beacon Island",
+"hero": "De puntjes buigen naar het flesje toe",
+"text": ""
+},
+{
+"n": 69,
+"start": 211.13,
+"end": 213.55,
+"cue": 211.307,
+"place": "Beacon Island",
+"hero": "Brood, zwaard en bootje schuiven één voor één naar het flesje",
+"text": ""
+},
+{
+"n": 70,
+"start": 214.09,
+"end": 216.13,
+"cue": 215.847,
+"place": "Beacon Island",
+"hero": "Turfstreepjes worden op de kaart gekrast",
+"text": ""
+},
+{
+"n": 71,
+"start": 216.75,
+"end": 218.77,
+"cue": 216.907,
+"place": "Beacon Island",
+"hero": "De streepjes lopen door tot voorbij het laatste vat",
+"text": "TOO MANY"
+},
+{
+"n": 72,
+"start": 219.29,
+"end": 220.75,
+"cue": 220.267,
+"place": "Beacon Island",
+"hero": "Een leeg stuk horizon",
+"text": ""
+},
+{
+"n": 73,
+"start": 221.37,
+"end": 225.13,
+"cue": 221.727,
+"place": "Beacon Island",
+"hero": "Een zeil verschijnt en verdwijnt, als gedachte",
+"text": ""
+},
+{
+"n": 74,
+"start": 225.51,
+"end": 227.01,
+"cue": 226.647,
+"place": "Beacon Island",
+"hero": "Het flesje wijst naar de horizon",
+"text": ""
+},
+{
+"n": 75,
+"start": 227.71,
+"end": 231.31,
+"cue": 227.707,
+"place": "Beacon Island",
+"hero": "Om de plek van het zeil wordt een cirkel getrokken",
+"text": "CAPTURE"
+},
+{
+"n": 76,
+"start": 231.93,
+"end": 233.41,
+"cue": 232.567,
+"place": "Archipel",
+"hero": "Camera omhoog: alle eilanden, puntjes vallen uiteen",
+"text": ""
+},
+{
+"n": 77,
+"start": 233.79,
+"end": 236.87,
+"cue": 235.127,
+"place": "Seal Island",
+"hero": "Bootjes brengen puntjes naar de overkant",
+"text": "SEAL ISLAND"
+},
+{
+"n": 78,
+"start": 237.45,
+"end": 238.47,
+"cue": 237.887,
+"place": "Seal Island",
+"hero": "Een droge, lege put",
+"text": ""
+},
+{
+"n": 79,
+"start": 239.13,
+"end": 243.03,
+"cue": 240.227,
+"place": "West Wallabi",
+"hero": "Een groep puntjes met pieken vaart naar het westen",
+"text": ""
+},
+{
+"n": 80,
+"start": 243.03,
+"end": 246.63,
+"cue": 244.287,
+"place": "West Wallabi",
+"hero": "De pieken blijven achter, de puntjes gaan alleen",
+"text": ""
+},
+{
+"n": 81,
+"start": 247.33,
+"end": 248.89,
+"cue": 247.547,
+"place": "Beacon Island",
+"hero": "Het flesje, alleen bovenaan",
+"text": ""
+},
+{
+"n": 82,
+"start": 249.57,
+"end": 251.69,
+"cue": 251.227,
+"place": "Beacon Island",
+"hero": "Stille zee bij nacht",
+"text": ""
+},
+{
+"n": 83,
+"start": 252.23,
+"end": 255.13,
+"cue": 253.467,
+"place": "Beacon Island",
+"hero": "Een vlot vertrekt vol en komt leeg terug",
+"text": ""
+},
+{
+"n": 84,
+"start": 255.87,
+"end": 257.71,
+"cue": 256.287,
+"place": "Beacon Island",
+"hero": "Tent met licht erin, het licht gaat uit",
+"text": ""
+},
+{
+"n": 85,
+"start": 258.37,
+"end": 260.35,
+"cue": 259.367,
+"place": "Beacon Island",
+"hero": "Steeds meer puntjes doven",
+"text": ""
+},
+{
+"n": 86,
+"start": 260.97,
+"end": 264.57,
+"cue": 261.267,
+"place": "Beacon Island",
+"hero": "Eén tent apart",
+"text": "21 JULY"
+},
+{
+"n": 87,
+"start": 265.19,
+"end": 267.55,
+"cue": 265.387,
+"place": "Beacon Island",
+"hero": "Zeven puntjes doven één voor één",
+"text": ""
+},
+{
+"n": 88,
+"start": 268.33,
+"end": 271.45,
+"cue": 269.567,
+"place": "Beacon Island",
+"hero": "Twee puntjes blijven over",
+"text": ""
+},
+{
+"n": 89,
+"start": 272.25,
+"end": 273.73,
+"cue": 272.247,
+"place": "Beacon Island",
+"hero": "De lantaarn van Lucretia brandt zwak",
+"text": ""
+},
+{
+"n": 90,
+"start": 274.49,
+"end": 276.37,
+"cue": 275.287,
+"place": "Beacon Island",
+"hero": "De schaduw van het flesje valt over de lantaarn",
+"text": ""
+},
+{
+"n": 91,
+"start": 277.25,
+"end": 280.51,
+"cue": 278.547,
+"place": "Beacon Island",
+"hero": "Rode stof met gouden rand rolt uit over het zand",
+"text": ""
+},
+{
+"n": 92,
+"start": 281.17,
+"end": 284.27,
+"cue": 282.107,
+"place": "Beacon Island",
+"hero": "Het hele eiland, klein in beeld",
+"text": ""
+},
+{
+"n": 93,
+"start": 284.79,
+"end": 286.65,
+"cue": 285.807,
+"place": "Beacon Island",
+"hero": "Prent van de moorden uit 1647 landt op de kaart (2)",
+"text": ""
+},
+{
+"n": 94,
+"start": 287.21,
+"end": 290.43,
+"cue": 289.107,
+"place": "Beacon Island",
+"hero": "Het getal over het donkere eiland",
+"text": "100+ MURDERED"
+},
+{
+"n": 95,
+"start": 290.91,
+"end": 293.23,
+"cue": 290.907,
+"place": "Beacon Island",
+"hero": "Drie laatste puntjes, één per woord",
+"text": ""
+},
+{
+"n": 96,
+"start": 294.78,
+"end": 296.78,
+"cue": 296.343,
+"place": "Beacon Island",
+"hero": "Het flesje; de camera glijdt er al vandaan",
+"text": ""
+},
+{
+"n": 97,
+"start": 297.3,
+"end": 299.04,
+"cue": 298.643,
+"place": "West Wallabi",
+"hero": "Een groep puntjes gloeit op in het westen",
+"text": "ALIVE"
+},
+{
+"n": 98,
+"start": 299.82,
+"end": 303.16,
+"cue": 302.183,
+"place": "West Wallabi",
+"hero": "Een rookkolom stijgt op",
+"text": ""
+},
+{
+"n": 99,
+"start": 303.76,
+"end": 304.62,
+"cue": 304.303,
+"place": "West Wallabi",
+"hero": "De rook, van verder weg",
+"text": ""
+},
+{
+"n": 100,
+"start": 305.22,
+"end": 306.5,
+"cue": 306.023,
+"place": "West Wallabi",
+"hero": "Een bron vult zich met helder water",
+"text": "WATER"
+},
+{
+"n": 101,
+"start": 306.5,
+"end": 309.94,
+"cue": 307.123,
+"place": "West Wallabi",
+"hero": "Vogels vliegen op van het eiland",
+"text": ""
+},
+{
+"n": 102,
+"start": 310.74,
+"end": 312.6,
+"cue": 312.163,
+"place": "West Wallabi",
+"hero": "Eén puntje stapt naar voren",
+"text": ""
+},
+{
+"n": 103,
+"start": 313.34,
+"end": 315.16,
+"cue": 314.523,
+"place": "West Wallabi",
+"hero": "Zijn naam",
+"text": "HAYES"
+},
+{
+"n": 104,
+"start": 315.6,
+"end": 318.68,
+"cue": 318.263,
+"place": "West Wallabi",
+"hero": "Een kale houten stok: het voorwerp van Hayes",
+"text": ""
+},
+{
+"n": 105,
+"start": 319.42,
+"end": 322.18,
+"cue": 321.343,
+"place": "West Wallabi",
+"hero": "Losse puntjes bereiken de kust",
+"text": ""
+},
+{
+"n": 106,
+"start": 322.18,
+"end": 324.7,
+"cue": 323.743,
+"place": "West Wallabi",
+"hero": "Een stuk wrakhout met één puntje erop",
+"text": ""
+},
+{
+"n": 107,
+"start": 324.7,
+"end": 326.62,
+"cue": 326.063,
+"place": "West Wallabi",
+"hero": "De puntjes komen om de stok staan",
+"text": ""
+},
+{
+"n": 108,
+"start": 327.3,
+"end": 328.64,
+"cue": 328.303,
+"place": "West Wallabi",
+"hero": "De stok wordt in de grond gezet",
+"text": ""
+},
+{
+"n": 109,
+"start": 329.1,
+"end": 329.58,
+"cue": 329.203,
+"place": "West Wallabi",
+"hero": "De eerste steen valt op zijn plek",
+"text": "HE BUILDS"
+},
+{
+"n": 110,
+"start": 330.32,
+"end": 332.0,
+"cue": 331.563,
+"place": "West Wallabi",
+"hero": "Een ijzeren hoepel wordt een kling",
+"text": ""
+},
+{
+"n": 111,
+"start": 332.7,
+"end": 334.22,
+"cue": 333.823,
+"place": "West Wallabi",
+"hero": "Spijkers slaan door een plank",
+"text": ""
+},
+{
+"n": 112,
+"start": 334.96,
+"end": 336.74,
+"cue": 336.463,
+"place": "West Wallabi",
+"hero": "De stenen muur sluit",
+"text": ""
+},
+{
+"n": 113,
+"start": 337.68,
+"end": 340.78,
+"cue": 338.783,
+"place": "West Wallabi",
+"hero": "Rode puntjes lopen op de muur en wijken",
+"text": ""
+},
+{
+"n": 114,
+"start": 341.32,
+"end": 343.92,
+"cue": 341.883,
+"place": "West Wallabi",
+"hero": "Tweede golf, van dichterbij, wijkt weer",
+"text": ""
+},
+{
+"n": 115,
+"start": 344.7,
+"end": 347.32,
+"cue": 345.923,
+"place": "West Wallabi",
+"hero": "Het flesje komt zelf naar het strand",
+"text": ""
+},
+{
+"n": 116,
+"start": 347.94,
+"end": 350.22,
+"cue": 349.823,
+"place": "West Wallabi",
+"hero": "Een rol stof en een wijnkan voor de muur",
+"text": ""
+},
+{
+"n": 117,
+"start": 350.98,
+"end": 352.22,
+"cue": 351.903,
+"place": "West Wallabi",
+"hero": "De stok, stil",
+"text": ""
+},
+{
+"n": 118,
+"start": 352.74,
+"end": 353.7,
+"cue": 353.383,
+"place": "West Wallabi",
+"hero": "De stok slaat neer en sluit het flesje in",
+"text": "CAPTURED"
+},
+{
+"n": 119,
+"start": 354.52,
+"end": 356.86,
+"cue": 355.563,
+"place": "West Wallabi",
+"hero": "Het flesje ligt op zijn kant",
+"text": ""
+},
+{
+"n": 120,
+"start": 356.86,
+"end": 358.18,
+"cue": 356.863,
+"place": "West Wallabi",
+"hero": "De stop rolt eruit",
+"text": ""
+},
+{
+"n": 121,
+"start": 359.7,
+"end": 361.16,
+"cue": 359.876,
+"place": "West Wallabi",
+"hero": "Ochtendlicht over de muur",
+"text": "17 SEPTEMBER"
+},
+{
+"n": 122,
+"start": 361.7,
+"end": 365.82,
+"cue": 365.216,
+"place": "West Wallabi",
+"hero": "Twee musketten schuiven in beeld",
+"text": ""
+},
+{
+"n": 123,
+"start": 366.28,
+"end": 368.02,
+"cue": 367.716,
+"place": "West Wallabi",
+"hero": "Puntjes achter de muur doven",
+"text": ""
+},
+{
+"n": 124,
+"start": 368.46,
+"end": 371.0,
+"cue": 370.716,
+"place": "Open zee",
+"hero": "Een zeil op de horizon",
+"text": ""
+},
+{
+"n": 125,
+"start": 371.62,
+"end": 372.82,
+"cue": 372.536,
+"place": "Open zee",
+"hero": "Het schip met het lakzegel in top",
+"text": ""
+},
+{
+"n": 126,
+"start": 373.4,
+"end": 376.64,
+"cue": 373.396,
+"place": "Open zee",
+"hero": "Camera omhoog: schip in het midden, beide eilanden in beeld",
+"text": ""
+},
+{
+"n": 127,
+"start": 377.36,
+"end": 380.52,
+"cue": 377.756,
+"place": "Open zee",
+"hero": "Rode lijn van de muiters richting het schip",
+"text": ""
+},
+{
+"n": 128,
+"start": 380.9,
+"end": 383.38,
+"cue": 381.136,
+"place": "Open zee",
+"hero": "Lichte lijn van Hayes richting het schip",
+"text": ""
+},
+{
+"n": 129,
+"start": 384.04,
+"end": 385.58,
+"cue": 384.036,
+"place": "Open zee",
+"hero": "Twee bootjes, zij aan zij in de race",
+"text": "THE RACE"
+},
+{
+"n": 130,
+"start": 386.14,
+"end": 387.36,
+"cue": 387.036,
+"place": "Open zee",
+"hero": "De lichte lijn raakt het schip het eerst",
+"text": ""
+},
+{
+"n": 131,
+"start": 387.36,
+"end": 391.54,
+"cue": 389.356,
+"place": "Open zee",
+"hero": "Hayes' bootje onder de hoge scheepswand",
+"text": "TURN AROUND"
+},
+{
+"n": 132,
+"start": 392.42,
+"end": 396.18,
+"cue": 395.676,
+"place": "Open zee",
+"hero": "Een rij kanonlopen",
+"text": ""
+},
+{
+"n": 133,
+"start": 396.84,
+"end": 397.34,
+"cue": 397.036,
+"place": "Open zee",
+"hero": "De rode puntjes verliezen hun kleur",
+"text": "SURRENDER"
+},
+{
+"n": 134,
+"start": 398.93,
+"end": 400.31,
+"cue": 399.95,
+"place": "Seal Island",
+"hero": "Het lakzegel landt op het eiland",
+"text": ""
+},
+{
+"n": 135,
+"start": 400.85,
+"end": 403.39,
+"cue": 401.55,
+"place": "Seal Island",
+"hero": "Het vonnis: vel papier met grijze regels",
+"text": "GUILTY"
+},
+{
+"n": 136,
+"start": 404.31,
+"end": 407.05,
+"cue": 404.59,
+"place": "Seal Island",
+"hero": "Galg in silhouet tegen de lucht",
+"text": "2 OCTOBER"
+},
+{
+"n": 137,
+"start": 407.65,
+"end": 409.63,
+"cue": 409.27,
+"place": "Seal Island",
+"hero": "Twee lege handschoenen vallen op het zand",
+"text": ""
+},
+{
+"n": 138,
+"start": 410.19,
+"end": 413.17,
+"cue": 410.87,
+"place": "Seal Island",
+"hero": "Zeven touwen, het flesje breekt",
+"text": ""
+},
+{
+"n": 139,
+"start": 413.89,
+"end": 415.91,
+"cue": 413.89,
+"place": "Australische kust",
+"hero": "Twee puntjes apart in een bootje",
+"text": ""
+},
+{
+"n": 140,
+"start": 416.63,
+"end": 418.97,
+"cue": 416.89,
+"place": "Australische kust",
+"hero": "De twee puntjes op een enorme lege kust",
+"text": "LEFT BEHIND"
+},
+{
+"n": 141,
+"start": 419.65,
+"end": 422.71,
+"cue": 420.17,
+"place": "Australische kust",
+"hero": "De lege kustlijn, camera trekt weg",
+"text": ""
+},
+{
+"n": 142,
+"start": 423.45,
+"end": 425.01,
+"cue": 423.45,
+"place": "Australische kust",
+"hero": "Wind wist hun voetstappen uit",
+"text": ""
+},
+{
+"n": 143,
+"start": 425.91,
+"end": 429.25,
+"cue": 427.03,
+"place": "Naar Java",
+"hero": "Tien kisten in een rij, twee lege plekken",
+"text": ""
+},
+{
+"n": 144,
+"start": 429.93,
+"end": 431.51,
+"cue": 431.19,
+"place": "Naar Java",
+"hero": "Het lakzegel krijgt een barst",
+"text": ""
+},
+{
+"n": 145,
+"start": 432.29,
+"end": 434.19,
+"cue": 433.91,
+"place": "Java",
+"hero": "Het zegel breekt, de was dooft",
+"text": ""
+},
+{
+"n": 146,
+"start": 435.05,
+"end": 438.01,
+"cue": 437.01,
+"place": "Java",
+"hero": "Alle puntjes van het begin, nu bijna allemaal uit",
+"text": ""
+},
+{
+"n": 147,
+"start": 438.69,
+"end": 441.27,
+"cue": 439.49,
+"place": "Java",
+"hero": "Alleen het laatste deel brandt nog",
+"text": "1 IN 3"
+},
+{
+"n": 148,
+"start": 442.66,
+"end": 445.88,
+"cue": 443.557,
+"place": "Rif",
+"hero": "De zee sluit zich over het wrak, het licht wordt modern",
+"text": ""
+},
+{
+"n": 149,
+"start": 446.44,
+"end": 450.08,
+"cue": 447.177,
+"place": "Rif",
+"hero": "Duikersfoto van het wrak valt op de kaart (3)",
+"text": "1963"
+},
+{
+"n": 150,
+"start": 450.76,
+"end": 453.9,
+"cue": 451.717,
+"place": "Rif",
+"hero": "Foto van munten en kanon (4)",
+"text": ""
+},
+{
+"n": 151,
+"start": 454.44,
+"end": 457.8,
+"cue": 455.097,
+"place": "Rif",
+"hero": "Foto van de poort (5)",
+"text": ""
+},
+{
+"n": 152,
+"start": 458.38,
+"end": 460.88,
+"cue": 460.577,
+"place": "Beacon Island",
+"hero": "Camera glijdt van het rif terug naar het eiland",
+"text": ""
+},
+{
+"n": 153,
+"start": 461.54,
+"end": 464.94,
+"cue": 462.237,
+"place": "Beacon Island",
+"hero": "Een kwast veegt zand opzij",
+"text": ""
+},
+{
+"n": 154,
+"start": 465.52,
+"end": 469.26,
+"cue": 467.397,
+"place": "Beacon Island",
+"hero": "Zes omtrekken naast elkaar in het zand (6)",
+"text": ""
+},
+{
+"n": 155,
+"start": 470.0,
+"end": 473.66,
+"cue": 471.977,
+"place": "Beacon Island",
+"hero": "Titelpagina van het boek uit 1647 (7)",
+"text": ""
+},
+{
+"n": 156,
+"start": 474.4,
+"end": 476.3,
+"cue": 475.237,
+"place": "Beacon Island",
+"hero": "De zes omtrekken lichten op als puntjes",
+"text": ""
+},
+{
+"n": 157,
+"start": 477.02,
+"end": 479.4,
+"cue": 479.137,
+"place": "Rif",
+"hero": "Het schip, heel, op kalme zee",
+"text": ""
+},
+{
+"n": 158,
+"start": 479.9,
+"end": 481.64,
+"cue": 480.777,
+"place": "Rif",
+"hero": "Het schip breekt op het rif",
+"text": ""
+},
+{
+"n": 159,
+"start": 482.24,
+"end": 483.4,
+"cue": 482.237,
+"place": "Beacon Island",
+"hero": "Het flesje en zijn schaduw over het eiland",
+"text": "PEOPLE DID"
+},
+{
+"n": 160,
+"start": 483.82,
+"end": 487.3,
+"cue": 485.637,
+"place": "West Wallabi",
+"hero": "De stok van Hayes staat nog overeind",
+"text": ""
+},
+{
+"n": 161,
+"start": 487.96,
+"end": 488.58,
+"cue": 487.96,
+"place": "Beacon Island",
+"hero": "Eén lichtpuntje, alleen op het strand",
+"text": ""
+},
+{
+"n": 162,
+"start": 489.14,
+"end": 492.96,
+"cue": 490.397,
+"place": "Beacon Island",
+"hero": "Camera op ooghoogte van dat puntje, lege zee ervoor",
+"text": ""
+},
+{
+"n": 163,
+"start": 492.96,
+"end": 494.8,
+"cue": 494.097,
+"place": "Beacon Island",
+"hero": "De vraag, groot in beeld",
+"text": "WOULD YOU?"
+},
+{
+"n": 164,
+"start": 495.36,
+"end": 497.32,
+"cue": 496.237,
+"place": "Hele kaart",
+"hero": "Camera trekt terug tot de hele tafel zichtbaar is",
+"text": ""
+},
+{
+"n": 165,
+"start": 497.76,
+"end": 501.8,
+"cue": 497.757,
+"place": "Hele kaart",
+"hero": "Kaart onder een dun laagje zand; kanaalnaam blijft staan",
+"text": "THE DUTCH ARCHAEOLOGIST"
+}
+]
