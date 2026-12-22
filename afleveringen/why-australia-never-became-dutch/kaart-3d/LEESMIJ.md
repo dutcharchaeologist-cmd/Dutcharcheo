@@ -13,3 +13,12 @@ Reliëfkaart van Australië en Java met gloeiende randen, gemaakt in Blender.
 Let op: hoogtes zijn sterk overdreven. De route Shark Bay - Bantam is een schets,
 geen gereconstrueerde koers. Controleer voor publicatie de bronvermelding van de
 hoogtedata (Terrain Tiles).
+
+## Verfraaide scheepsscène
+`schip-mooi.py` opent `templates/Atlas.blend` uit de skill en vervangt papier, hout, zeilen,
+kaarslicht en reliëf (gemeten hoogtes). Pas bovenin de paden R en T aan.
+`python schip-mooi.py film 960 14 "list(range(1,289,2))"`. Zet “Illustrative model” in beeld.
+
+## Reiskaart
+De kaart met vaarlijn, schip en namen staat in de skill: `engine/reis.py`, `templates/reiskaart.json`
+en `references/reiskaart.md`.

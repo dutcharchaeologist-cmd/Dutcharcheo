@@ -35,3 +35,6 @@ Lees bij zeevaart of kaartvragen references/kaartregie.md vóór de shotlist. Ge
 
 ## Landkaart op naam • 1.3
 Bij een vraag om een kaart van een land, ook met alleen een naam of code na /tda-studio, lees references/landen.md en voer engine/country.py uit voor dat land. Gebruik voor alle in de aanvraag genoemde landen aparte outputs. Houd de skillmap schoon. De meegeleverde demo's zijn zelfstandig bewerkbaar. Maak standaard een Blender-scène en een stilstaand beeld. Gebruik --video bij een gevraagde video. Gebruik een nieuwe uitvoermap per revisie. Controleer het plaatje zelf en meld de weggelaten gebieden uit map.json, de moderne grenzen en het illustratieve reliëf. Vul geen historische grenzen in op basis van moderne kaartdata. Gebruik templates/Atlas.blend alleen voor de Australische scheepsscène. De landenmodule plaatst geen schip.
+
+## Reiskaart met vaarlijnen, schepen en gemeten hoogtes
+Bij een vraag om een vaarroute, varend schip, historische plaatsnamen of echt reliëf op een kaart, lees references/reiskaart.md en gebruik engine/reis.py met een eigen kopie van templates/reiskaart.json in de afleveringsmap. Gebruik engine/country.py alleen voor een snelle kaart zonder feitelijk reliëf.
