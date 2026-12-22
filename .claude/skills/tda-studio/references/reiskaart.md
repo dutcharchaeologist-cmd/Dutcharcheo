@@ -29,3 +29,6 @@ templates/Schip.blend bevat VOC-schip en VOC-vlag (wappert vanzelf). Beide zijn 
 - --vlag prinsen geeft oranje-wit-blauw, passend bij het begin van de zeventiende eeuw. --vlag rwb geeft rood-wit-blauw voor latere verhalen. Controleer de vlag per periode.
 - Houtsnijwerk, eikenhout en zeildoek in engine/schip-texturen zijn met AI gemaakt (Higgsfield). De versiering is bedacht en geen afbeelding van een bestaand schip.
 - Het model past bij een groot retourschip uit het begin van de zeventiende eeuw. Gebruik het niet ongewijzigd voor een jacht of een achttiende-eeuws schip.
+
+## Overgangen
+engine/waterverf.py (waterverf op oud papier), engine/duik.py (oude kaart wordt 3D-kaart) en engine/kaarsfilm.py (kaars uit, ander jaar) lezen een JSON-plan. Kies per video hooguit drie of vier soorten en herhaal ze. Laat echte foto's onbewerkt en scherp. Voorbeelden staan in de aflevering why-australia-never-became-dutch, map overgangen.
