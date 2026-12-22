@@ -61,7 +61,7 @@ class Tekst:
     def op(s,c,t):
         a,b=s.l['van'],s.l['tot']
         if t<=a:return c
-        q=s.x-60*U+(s.w+130*U)*min(1,(t-a)/(b-a));k=(s.m*ss(q-xx-RAG,0,46*U)*BL)[...,None];return c*(1-k)+s.c*k
+        q=s.x-60*U+(s.w+230*U)*min(1,(t-a)/(b-a));k=(s.m*ss(q-xx-RAG,0,46*U)*BL)[...,None];return c*(1-k)+s.c*k
 class Voorwerp:        # uitgesneden echte foto (rond of met eigen alfakanaal), blijft onbewerkt
     def __init__(s,l):
         im=Image.open(os.path.join(BASE,l['bron'])).convert('RGBA');a=np.asarray(im).astype(np.float32)/255
