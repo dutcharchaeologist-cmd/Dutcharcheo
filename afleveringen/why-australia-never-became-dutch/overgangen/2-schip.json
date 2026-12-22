@@ -1,0 +1,38 @@
+{
+ "film1": "schip-kaarslicht.mp4",
+ "film2": "reis-eendracht.mp4",
+ "begin1": 30,
+ "begin2": 144,
+ "match": 4.8,
+ "uitzoomen": 3.2,
+ "seconden": 13,
+ "houd": [
+  330,
+  230,
+  150
+ ],
+ "lijn1": [
+  [
+   260,
+   544
+  ],
+  [
+   637,
+   493
+  ]
+ ],
+ "lijn2": [
+  [
+   544,
+   531
+  ],
+  [
+   693,
+   467
+  ]
+ ],
+ "tekst1": "Illustrative model",
+ "tekst2": "Approximate route, relief exaggerated",
+ "tempo2": 0.8,
+ "letter": "../../../.claude/skills/tda-studio/templates/EBGaramond-Italic.ttf"
+}

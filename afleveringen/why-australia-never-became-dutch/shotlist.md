@@ -13,7 +13,7 @@ Status: klaar, maken of zoeken. Tijden volgen zodra de definitieve stem er is.
 | 5 | So we're going to follow six... | Zes vellen papier op tafel; het laatste blijft dicht | maken |
 | 6 | Start with what the plate... | Schotel dichtbij; licht volgt de namen | beeld klaar |
 | 7 | It makes no claim... | Kust van Dirk Hartog Island (Wirruwana) nu | zoeken |
-| 8 | Ships bound for Java... | Schepen bij de Kaap (1676), daarna schip op de 3D-route | bijna klaar |
+| 8 | Ships bound for Java... | Schepen bij de Kaap (1676), daarna schip op de 3D-route | klaar |
 | 9 | Turn too late... | De route schiet te ver door naar het oosten | maken |
 | 10 | Here is our first piece of paper | V: "1622", document 1/6 | klaar |
 | 11 | Look for gold, silver... | Lijst verschijnt; kruidnagel en nootmuskaat erbij | beeld klaar |

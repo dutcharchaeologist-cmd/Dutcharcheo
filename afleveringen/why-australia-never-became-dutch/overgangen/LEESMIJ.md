@@ -9,6 +9,7 @@ Elke overgang heeft een plan (.json). Tekst, jaartal, beeld en tempo pas je daar
 |---|---|---|
 | 0-waterverf | waterverf.py | Een nieuw jaar: beeld vloeit als waterverf uit over oud papier |
 | 1-duik | duik.py | Duik in de oude kaart, die verandert in de 3D-kaart |
+| 2-schip | zwenk.py | Het schip bij kaarslicht vaart de route op de 3D-kaart op |
 | 3-kaars | kaarsfilm.py | Kaars gaat uit en brandt weer in een ander jaar |
 | 4-schotel | waterverf.py | De schotel blijft staan, slot en opening vallen over elkaar |
 
