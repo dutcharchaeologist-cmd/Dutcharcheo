@@ -25,4 +25,4 @@ Zoekroute: Europeana API (Open Beelden, EUscreen, Nationaal Archief, Beeld & Gel
 - 1954: EUscreen, CC BY-NC-SA. Niet-commercieel, dus niet voor een gemonetiseerd kanaal.
 
 ## Conclusie
-Met vrij materiaal bestaat er geen bewegend beeld van de race van 1963 zelf. Die ±7 min open filmmateriaal kan alleen uit context en andere jaren komen. Dat haalt de norm van 75% niet zonder misleiding.
+Met vrij materiaal bestaat er geen bewegend beeld van de race van 1963 zelf. De ±7 minuten bewegend beeld die nodig zijn, zouden dan vrijwel geheel uit context en andere jaren moeten komen. Dat haalt de norm van 75% niet zonder misleiding.
