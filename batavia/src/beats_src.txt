@@ -1,0 +1,174 @@
+#1
+Open zee|De zeekaart komt op uit het donker|JUNE 1629|june
+Open zee|Eén stipje land, verder niets||speck
+Beacon Island|Het kale eiland van dichtbij||
+Beacon Island|Lichtpuntjes op het strand: elk puntje is één mens||ashore
+Rif|Gebroken scheepssilhouet op de achtergrond||shipwreck
+Beacon Island|De puntjes komen tot rust in warm licht||
+Beacon Island|Eén puntje tussen de andere wordt zwart||dangerous
+Beacon Island|Het zwarte puntje (camera kruipt dichterbij)||
+Beacon Island|Een apothekersflesje landt op die plek||medicine
+Beacon Island|De schaduw van het flesje valt over de puntjes|WHO LIVES?|lives
+#2
+Texel|Camera trekt over de halve wereld terug naar de Nederlandse kust|THE NETHERLANDS|netherlands
+Texel|Scheepsprent valt op de kaart (1)||ship
+Texel|De scheepsnaam, groot over het water|BATAVIA|batavia
+Texel → Java|Camera stijgt op tot de hele route in beeld is, een lijn trekt naar de overkant||far
+Texel → Java|De stad aan het eind van de lijn, vanuit dezelfde hoogte|JAKARTA|jakarta
+Texel|Camera daalt weer naar de haven, lichtpuntjes stromen het schip in|341|341
+Texel|De puntjes verdelen zich in vijf groepen, één per woord||sailors
+Texel|Twaalf kisten schuiven in een rij|12 CHESTS|12
+Texel|Eén kist gaat open: zilveren munten||fortune
+Texel|VOC-lakzegel: het voorwerp van Pelsaert|PELSAERT|francisco
+Texel|Navigatiepasser: het voorwerp van Jacobsz|JACOBSZ|sails
+Texel|Zegel en passer naast elkaar||
+Texel|Ze schuiven van elkaar weg||cannot
+Texel|Een beker valt om, wijn loopt over het papier||drunken
+Texel|Het zegel slaat hard neer||humiliated
+Route|Een scheepsomtrek sluit zich om zegel en passer||locked
+Route|Het schip vertrekt langs de routelijn||months
+#3
+Atlantische Oceaan|Het flesje schuift in beeld||third
+Atlantische Oceaan|Zijn naam|CORNELISZ|geronimus
+Atlantische Oceaan|Een schuldbrief naast het flesje (zachte grijze regels)||bankrupt
+Atlantische Oceaan|Het flesje, camera draait er langzaam omheen||
+Kaap de Goede Hoop|Het flesje schuift stil richting de passer||listen
+Kaap de Goede Hoop|De passer trilt|HATE|hates
+Kaap de Goede Hoop|Flesje en passer raken elkaar||whisper
+Kaap de Goede Hoop|De routelijn buigt af en lost op in zee|DISAPPEAR|disappear
+Indische Oceaan|Eén vonk in het donker||spark
+Indische Oceaan|Een lantaarn dooft||dark
+Indische Oceaan|Haar naam in het laatste licht|LUCRETIA|lucretia
+Indische Oceaan|Het lakzegel hangt boven de puntjes, klaar om neer te komen||punish
+Indische Oceaan|Het zegel blijft stil hangen||waits
+Indische Oceaan|Een deel van de puntjes kleurt rood|MUTINY|mutiny
+Indische Oceaan|De rode puntjes, gespannen stil||
+Indische Oceaan|Een golf rolt over de kaart||sea
+#4
+Rif|Het schip vaart in het maanlicht|4 JUNE|fourth
+Rif|Een witte streep schuim voor de boeg||white
+Rif|De maan spiegelt op het water||moonlight
+Rif|Het schuim blijkt koraal||not
+Rif|Inslag: de hele kaart schokt|REEF|reef
+Rif|Kanonnen vallen overboord||cannons
+Rif|De grote mast valt||main
+Rif|Veertig puntjes doven in het water|40 DROWNED|drown
+Beacon Island|Puntjes steken over naar het eiland||ferried
+Beacon Island|Eén brood||bread
+Beacon Island|Een vat, de laatste druppel valt||water
+Beacon Island|Het lakzegel ligt tussen eiland en open zee||choice
+Beacon Island|De sloep, met zegel en passer erin||longboat
+Beacon Island|Achtenveertig puntjes stappen in|48 LEAVE|48
+Australische kust|De sloep vaart langs een droge kust||looking
+Australische kust|De sloep draait van de kust weg||keeps
+Naar Java|De lijn loopt noordwaarts, dag voor dag|33 DAYS|33
+Beacon Island|Lege aanlegplek, puntjes staan aan het water||gone
+#5
+Rif|Het wrak, met één zwart puntje||
+Rif|Het zwarte puntje klampt zich vast terwijl water stijgt||clings
+Rif|Het wrak breekt, het puntje spoelt weg||breaks
+Beacon Island|Het flesje ligt nat op het zand||dead
+Beacon Island|De lichtpuntjes komen eromheen staan||welcome
+Beacon Island|Het flesje staat nu rechtop, hoger dan de rest|IN COMMAND|highest
+Beacon Island|De puntjes buigen naar het flesje toe||everything
+Beacon Island|Brood, zwaard en bootje schuiven één voor één naar het flesje||food
+Beacon Island|Turfstreepjes worden op de kaart gekrast||count
+Beacon Island|De streepjes lopen door tot voorbij het laatste vat|TOO MANY|many
+Beacon Island|Een leeg stuk horizon||problem
+Beacon Island|Een zeil verschijnt en verdwijnt, als gedachte||rescue
+Beacon Island|Het flesje wijst naar de horizon||plan
+Beacon Island|Om de plek van het zeil wordt een cirkel getrokken|CAPTURE|capture
+Archipel|Camera omhoog: alle eilanden, puntjes vallen uiteen||splits
+Seal Island|Bootjes brengen puntjes naar de overkant|SEAL ISLAND|islands
+Seal Island|Een droge, lege put||none
+West Wallabi|Een groep puntjes met pieken vaart naar het westen||soldiers
+West Wallabi|De pieken blijven achter, de puntjes gaan alleen||weapons
+Beacon Island|Het flesje, alleen bovenaan||nobody
+Beacon Island|Stille zee bij nacht||quiet
+Beacon Island|Een vlot vertrekt vol en komt leeg terug||raft
+Beacon Island|Tent met licht erin, het licht gaat uit||sick
+Beacon Island|Steeds meer puntjes doven||excuse
+Beacon Island|Eén tent apart|21 JULY|21st
+Beacon Island|Zeven puntjes doven één voor één||wife
+Beacon Island|Twee puntjes blijven over||eldest
+Beacon Island|De lantaarn van Lucretia brandt zwak||lucretia
+Beacon Island|De schaduw van het flesje valt over de lantaarn||claimed
+Beacon Island|Rode stof met gouden rand rolt uit over het zand||red
+Beacon Island|Het hele eiland, klein in beeld||strip
+Beacon Island|Prent van de moorden uit 1647 landt op de kaart (2)||killing
+Beacon Island|Het getal over het donkere eiland|100+ MURDERED|hundred
+Beacon Island|Drie laatste puntjes, één per woord||men
+#6
+Beacon Island|Het flesje; de camera glijdt er al vandaan||mistake
+West Wallabi|Een groep puntjes gloeit op in het westen|ALIVE|dead
+West Wallabi|Een rookkolom stijgt op||smoke
+West Wallabi|De rook, van verder weg||signal
+West Wallabi|Een bron vult zich met helder water|WATER|water
+West Wallabi|Vogels vliegen op van het eiland||birds
+West Wallabi|Eén puntje stapt naar voren||soldier
+West Wallabi|Zijn naam|HAYES|hayes
+West Wallabi|Een kale houten stok: het voorwerp van Hayes||guns
+West Wallabi|Losse puntjes bereiken de kust||reach
+West Wallabi|Een stuk wrakhout met één puntje erop||scraps
+West Wallabi|De puntjes komen om de stok staan||everything
+West Wallabi|De stok wordt in de grond gezet||run
+West Wallabi|De eerste steen valt op zijn plek|HE BUILDS|builds
+West Wallabi|Een ijzeren hoepel wordt een kling||blades
+West Wallabi|Spijkers slaan door een plank||spikes
+West Wallabi|De stenen muur sluit||wall
+West Wallabi|Rode puntjes lopen op de muur en wijken||attack
+West Wallabi|Tweede golf, van dichterbij, wijkt weer||again
+West Wallabi|Het flesje komt zelf naar het strand||himself
+West Wallabi|Een rol stof en een wijnkan voor de muur||gifts
+West Wallabi|De stok, stil||enough
+West Wallabi|De stok slaat neer en sluit het flesje in|CAPTURED|prisoner
+West Wallabi|Het flesje ligt op zijn kant||talked
+West Wallabi|De stop rolt eruit||except
+#7
+West Wallabi|Ochtendlicht over de muur|17 SEPTEMBER|17th
+West Wallabi|Twee musketten schuiven in beeld||muskets
+West Wallabi|Puntjes achter de muur doven||fall
+Open zee|Een zeil op de horizon||sail
+Open zee|Het schip met het lakzegel in top||back
+Open zee|Camera omhoog: schip in het midden, beide eilanden in beeld||both
+Open zee|Rode lijn van de muiters richting het schip||mutineers
+Open zee|Lichte lijn van Hayes richting het schip||hayes
+Open zee|Twee bootjes, zij aan zij in de race|THE RACE|two
+Open zee|De lichte lijn raakt het schip het eerst||first
+Open zee|Hayes' bootje onder de hoge scheepswand|TURN AROUND|turn
+Open zee|Een rij kanonlopen||guns
+Open zee|De rode puntjes verliezen hun kleur|SURRENDER|surrender
+#8
+Seal Island|Het lakzegel landt op het eiland||wait
+Seal Island|Het vonnis: vel papier met grijze regels|GUILTY|trial
+Seal Island|Galg in silhouet tegen de lucht|2 OCTOBER|2nd
+Seal Island|Twee lege handschoenen vallen op het zand||hands
+Seal Island|Zeven touwen, het flesje breekt||hanged
+Australische kust|Twee puntjes apart in een bootje||two
+Australische kust|De twee puntjes op een enorme lege kust|LEFT BEHIND|left
+Australische kust|De lege kustlijn, camera trekt weg||first
+Australische kust|Wind wist hun voetstappen uit||nobody
+Naar Java|Tien kisten in een rij, twee lege plekken||ten
+Naar Java|Het lakzegel krijgt een barst||name
+Java|Het zegel breekt, de was dooft||dead
+Java|Alle puntjes van het begin, nu bijna allemaal uit||people
+Java|Alleen het laatste deel brandt nog|1 IN 3|third
+#9
+Rif|De zee sluit zich over het wrak, het licht wordt modern||centuries
+Rif|Duikersfoto van het wrak valt op de kaart (3)|1963|1963
+Rif|Foto van munten en kanon (4)||coins
+Rif|Foto van de poort (5)||gateway
+Beacon Island|Camera glijdt van het rif terug naar het eiland||island
+Beacon Island|Een kwast veegt zand opzij||sand
+Beacon Island|Zes omtrekken naast elkaar in het zand (6)||six
+Beacon Island|Titelpagina van het boek uit 1647 (7)||words
+Beacon Island|De zes omtrekken lichten op als puntjes||ones
+Rif|Het schip, heel, op kalme zee||sea
+Rif|Het schip breekt op het rif||broke
+Beacon Island|Het flesje en zijn schaduw over het eiland|PEOPLE DID|people
+West Wallabi|De stok van Hayes staat nog overeind||refused
+Beacon Island|Eén lichtpuntje, alleen op het strand||
+Beacon Island|Camera op ooghoogte van dat puntje, lege zee ervoor||beach
+Beacon Island|De vraag, groot in beeld|WOULD YOU?|resisted
+Hele kaart|Camera trekt terug tot de hele tafel zichtbaar is||archaeologist
+Hele kaart|Kaart onder een dun laagje zand; kanaalnaam blijft staan|THE DUTCH ARCHAEOLOGIST|follow
