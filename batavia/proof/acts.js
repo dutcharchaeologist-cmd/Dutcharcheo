@@ -211,7 +211,7 @@ const crew=(n,fn,r=16)=>{for(let i=0;i<n;i++){const a=i*2.39996,q=Math.sqrt((i+.
 if(on(296.4,312)){veil(.34*ss(296.4,298.2,t)*(1-ss(305.2,306.2,t)*.45));const g=ss(cu(97)-.2,cu(97)+.9,t);loc(W,LS,()=>{add(()=>glow(0,120,1300,.16*g));crew(46,(x,y,i)=>[x*900+60,y*430+330,g*(t<306?1:.8)],lerp(17,12,ss(301,307,t)));if(t>301)loc([-100,150],1,()=>smoke(t,298.6,1700))});
   T2(W,LS,t,'ALIVE',0,-250,470,wd(97,'dead'),301.0);
   if(t>304.6)loc(at(W,700*LS,320*LS),LS,()=>{X.globalAlpha=ss(304.7,305.4,t);X.scale(.95,.95);waterWell(t,ss(305.2,cu(100)+.3,t));X.globalAlpha=1});
-  T2(W,LS,t,'WATER',700,60,190,cu(100),306.9);
+  T2(W,LS,t,'WATER',700,98,185,cu(100),307.0);
   if(t>306.5)loc(W,LS,()=>{const b=cu(101)-.15;for(let i=0;i<24;i++){const R=rng(i+20),u=(t-b-R()*.7)/3.8;if(u<=0||u>1)continue;const a=-1.9+R()*1.5;bird(-300+R()*1700+Math.cos(a)*u*1500*(.6+R()*.7),620-R()*900+Math.sin(a)*u*1500*(.6+R()*.6),(1.0+R()*.7)*(1+u*.5),t*13+i*2)}})}
 if(on(311,314.6))dropL(t,cu(102)-.05,W,LS,-600,-2350,-.045,1100,()=>printOf(A.soldier,800),.7);
 if(on(313.4,320.6)){T2(W,LS,t,'HAYES',1150,-2240,360,cu(103),317.4);dropL(t,wd(104,'guns')-.25,W,LS,1150,-2000,1.35,700,()=>stickArt(1000),.6)}
@@ -237,7 +237,7 @@ if(on(344.2,359.6)){loc(W,LS,()=>{const come=smooth((t-344.5)/1.6),cap=cu(118),d
     const fx=dn*110;X.save();X.translate(bx+fx,by);X.rotate(dn*1.52);X.save();X.filter=`blur(${8*S*LS}px)`;X.fillStyle='rgba(0,0,0,.55)';ell(30,8,110,20);X.fill();X.restore();sh(LS,20);bottleArt(LS,t<cu(120)-.05);X.restore();
     if(t>cu(120)-.06){const u=(t-cu(120)+.06),q=1-Math.exp(-u*1.5);X.save();X.translate(bx+fx+338+q*150,by+14+q*16);X.rotate(q*7);X.translate(0,337);sh(LS,8);corkArt();X.restore()}
     const u=clamp((t-(cap-.4))/.4);if(u>0){const e=u*u;for(const[i,x,r]of[[0,-140,.06],[1,140,-.05],[2,0,1.57],[3,0,1.52]]){X.save();X.globalAlpha=clamp(u*3)*(1-ss(354.9,355.5,t));X.translate(bx+(i<2?x:0),by-170+(i==2?-150:i==3?150:0)-(1-e)*620);X.rotate(r);sh(LS,22);stickArt(560);X.restore()}}});
-  T2(W,LS,t,'CAPTURED',640,200,215,cu(118)+.05,354.6)}
+  T2(W,LS,t,'CAPTURED',640,200,215*.93,cu(118)+.05,354.6)}
 // ================= 7: de race =================
 if(on(361.8,367))loc(at(W,-200*LS,1950*LS),LS,()=>{const a=smooth((t-(cu(122)-.95))/.95),b=smooth((t-(cu(122)-.7))/.95);X.save();X.translate(-(1-a)*1700,-150);X.rotate(-.10);sh(LS,34);img(A.musketB,1350);X.restore();X.save();X.translate((1-b)*1700,170);X.rotate(.09);X.scale(-1,1);sh(LS,34);img(A.musketB,1350);X.restore()});
 if(on(369.2,375.4)){dropL(t,cu(124),W,LS,3300,-4700,.03,1080,paint3(A.yacht,1330),.7);dropL(t,cu(125),W,LS,3300+560,-4700+430,.12,300,()=>{X.scale(.9,.9);sealArt()},.5)}
