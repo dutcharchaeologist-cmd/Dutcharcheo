@@ -227,7 +227,7 @@ function scene(ctx,w,h,t,c){X=ctx;W=w;H=h;CAMN=c;S=w/c.w;
   if(t<33&&c.w<2500){ // eilandscène
     if(t<4){const u=env(t,word(2,'speck')+.1,5.2,.35,1.2);X.save();X.globalCompositeOperation='lighter';glow(...I,c.w*.075,.7*u*ss(120,420,c.w));X.restore()}
     const lit=env(t,14.55,15.3,.7,1);veil(.50*env(t,12.6,30,2.8,1.2));if(t>9.5&&t<22)wreck(t);
-    veil(.16*env(t,18.5,24.6,1,.8)+.30*env(t,28.6,40,1.4));
+    veil(.16*env(t,18.5,24.6,1,.8)+.30*env(t,28.6,30.45,1.4,1.1));
     if(lit>0){X.save();X.beginPath();X.rect(c.x-c.w,c.y-c.w,c.w*2,c.w*2);X.restore()}
     survivors(t);bottle(t);
     if(lit>0){const b=isl(0,0);const g=X.createRadialGradient(...b,2,...b,26);g.addColorStop(0,rgba(5,10,13,.55*lit));g.addColorStop(.7,rgba(5,10,13,.5*lit));g.addColorStop(1,'rgba(5,10,13,0)');X.fillStyle=g;X.fillRect(b[0]-28,b[1]-28,56,56)}
@@ -242,7 +242,7 @@ function scene(ctx,w,h,t,c){X=ctx;W=w;H=h;CAMN=c;S=w/c.w;
     print(t);
     veil(.42*env(t,40.5,42.1,.7,.8));
     text('BATAVIA',T[0]-165,T[1]-632,62,t,word(13,'batavia'),42.4,{st:.035});
-    veil(.30*env(t,51,52.9,1,.7)+.46*env(t,54,57.5,.8,.6)*(t<57.9?1:0));
+    veil(.30*env(t,51,52.9,1,.7)+.46*env(t,54,57.5,.8,.6));
     if(t>49)boardShip2(t);
     people(t);
     text('341',T[0]-196,T[1]-22,74,t,word(16,'341')||51.17,53.2,{st:.07,sp:.02});
