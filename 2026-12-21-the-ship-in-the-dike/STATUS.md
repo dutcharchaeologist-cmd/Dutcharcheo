@@ -87,3 +87,12 @@
 - Geüpload bestand: kijkkopie 1080p, 4,9 Mbit/s, 346 MB. De master (839 MB) was te groot voor de tijdelijke hosting (HTTP 413).
 - De gekozen thumbnail B moet Jordy zelf in YouTube Studio instellen.
 - Tijdelijke kopie: Higgsfield media c3a73f8f, alleen gebruikt als bron voor Metricool. Metricool heeft het bestand zelf overgenomen.
+
+## Update 22-12 — privé upload staat online
+- Metricool meldt PUBLISHED. YouTube-id wLr32ws3PSs (https://www.youtube.com/watch?v=wLr32ws3PSs), zichtbaarheid privé. Jordy heeft bevestigd dat de video online staat.
+- Nog door Jordy te doen in YouTube Studio:
+  - Thumbnail B instellen.
+  - Ondertitels deliver/The-Ship-in-the-Dike.en.srt uploaden.
+  - Controleren dat hoofdstukken en het AI-label zichtbaar zijn.
+  - Na openbaar maken: de vastgezette reactie plaatsen.
+- Openbaar maken alleen met Jordy's toestemming. Overweeg de master (hogere bitrate) als nieuwe upload voor de openbare versie, want YouTube staat niet toe het bestand te vervangen.
