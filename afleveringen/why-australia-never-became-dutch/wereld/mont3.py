@@ -4,6 +4,7 @@ from PIL import Image
 from scipy import ndimage as nd
 A=sys.argv;OUT=A[1]
 m.CR[:]=[('Rijksmuseum, NG-NM-825',9.9,13.3),('N. Visscher, Orbis terrarum nova et accuratissima tabula · Rijksmuseum',14.3,17.4),('Relief exaggerated · illustrative model',18.0,21.3),('East India House, Amsterdam, 1663–64 · Rijksmuseum',23.0,26.2),('Batavia, c. 1662 · Rijksmuseum',28.0,30.3),('Illustrative model',36.6,39.2),('Illustrative documents',44.6,49)]
+m.TX[:]=[(s,g,x,y,a,34.35 if abs(b-35.1)<.01 else b,k,o) for s,g,x,y,a,b,k,o in m.TX]
 HIT=[(.5,7),(1.15,9),(1.8,14),(22.35,4),(27.75,5),(45.27,6),(56.12,8)]+[(t,3) for t in(42.55,42.85,43.15,43.45,43.75)]
 def beeld(f):
     t=f/24;c=m.ld(f'{B}wereld/fr/{f:04d}.jpg');sx=sy=0
