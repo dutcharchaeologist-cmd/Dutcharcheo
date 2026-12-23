@@ -9,7 +9,7 @@ const lin=(x0,y0,x1,y1,...c)=>{const g=X.createLinearGradient(x0,y0,x1,y1);c.for
 function finish(out,src,o={}){const w=out.width,h=out.height,g=out.getContext('2d');g.filter=`contrast(${o.con||1.05}) saturate(${o.sat||1.08}) brightness(${o.br||1.1})`;g.drawImage(src,0,0);g.filter='none';
   const s=new OffscreenCanvas(w>>3,h>>3),q=s.getContext('2d');q.filter=`blur(${w/8*.012}px)`;q.drawImage(src,0,0,s.width,s.height);q.filter='none';q.globalCompositeOperation='multiply';q.drawImage(s,0,0);g.globalCompositeOperation='screen';g.globalAlpha=.45;g.imageSmoothingQuality='high';g.drawImage(s,0,0,w,h);g.globalAlpha=1;
   g.globalCompositeOperation='multiply';const v=g.createRadialGradient(w*.5,h*.5,h*.45,w*.5,h*.5,w*.66);v.addColorStop(0,'#fff');v.addColorStop(1,'#6a6c74');g.fillStyle=v;g.fillRect(0,0,w,h);
-  g.globalCompositeOperation='overlay';g.globalAlpha=.10;g.fillStyle=g.createPattern(GRAIN[0],'repeat');g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  g.globalCompositeOperation='overlay';g.globalAlpha=o.grain??.10;g.fillStyle=g.createPattern(GRAIN[0],'repeat');g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
 const CREAM='#fbeccb',RED='#ff5232';
 function oval(k,cx,cy,h,z,dx,dy,o={}){ // de gouden lijst uit de film, met het portret ver ingezoomd
   const b=h/2,q=b*.82,f=h*.038;X.save();X.translate(cx,cy);X.rotate(o.rot||0);sh(1,90,o.sx??-.25,.35,.95);X.fillStyle='#140c06';ell(0,0,q+f,b+f);X.fill();noSh();
@@ -22,8 +22,9 @@ function oval(k,cx,cy,h,z,dx,dy,o={}){ // de gouden lijst uit de film, met het p
 const FING=[-.52,-.25,.0,.25,.52];
 const THUMBS={
   // A: hij beslist wie er leeft. Zijn schaduw valt als een hand over het eiland en dooft de lichtjes
-  a(ctx,w,h){const cw=72,c={x:I[0]+cw*.222,y:I[1]-cw*.128,w:cw,r:-.02};world(ctx,w,h,284,c,()=>{
-      loc(I,LS,()=>{const src=[640,-30];SURV.forEach(s=>{const dx=src[0]-s.x,dy=s.y-src[1],a=Math.atan2(dy,dx),f=Math.min(...FING.map(q=>Math.abs(a-q)));if(f>=.085)dot(s.x,s.y,s.r*2,1)});
+  a(ctx,w,h){const cw=80,c={x:I[0]+cw*.232,y:I[1]-cw*.145,w:cw,r:-.02};world(ctx,w,h,284,c,()=>{
+      const M=X.getTransform(),L0=new OffscreenCanvas(w,h);L0.getContext('2d').drawImage(ctx.canvas,0,0);X.setTransform(1,0,0,1,0,0);X.filter=`blur(${w*.0011}px) saturate(1.05)`;X.drawImage(L0,0,0);X.filter='none';X.fillStyle='rgba(4,8,11,.16)';X.fillRect(0,0,w,h);X.setTransform(M);
+      loc(I,LS,()=>{const src=[640,-30];SURV.forEach((s,i)=>{if(i%2)return;const dx=src[0]-s.x,dy=s.y-src[1],a=Math.atan2(dy,dx),f=Math.min(...FING.map(q=>Math.abs(a-q)));if(f>=.105+s.r*2.2/Math.hypot(dx,dy)-.02&&s.x>-470)dot(s.x,s.y,s.r*3.4,1)});
         X.save();X.filter=`blur(${9*S*LS}px)`;for(const q of FING){const L=1010-Math.abs(q)*420;X.save();X.translate(src[0]+110,src[1]);X.rotate(-q);X.fillStyle='rgba(3,4,5,.93)';X.beginPath();X.moveTo(0,-66);X.quadraticCurveTo(-L*.72,-74,-L,0);X.quadraticCurveTo(-L*.72,74,0,66);X.fill();X.restore()}X.restore()})});
     screen(w,h,()=>{lin(TW*.40,0,TW*.62,0,'rgba(4,6,8,0)','rgba(4,6,8,.80)');lin(0,0,0,TH*.55,'rgba(4,7,9,.60)','rgba(4,7,9,0)');
       oval('cor',1448,545,1190,1.42,-.015,.085,{side:-1,br:1.22});
@@ -40,4 +41,4 @@ const THUMBS={
       lin(0,0,TW*.62,0,'rgba(3,6,9,.80)','rgba(3,6,9,.42)','rgba(3,6,9,0)');lin(0,TH*.7,0,TH,'rgba(3,6,9,0)','rgba(3,6,9,.55)');
       big('THE',70,270,200,CREAM);big('EASY',62,560,330,RED);big('PART',62,850,330,CREAM)})}
 };
-async function thumb(k,out){const s=new OffscreenCanvas(out.width,out.height);THUMBS[k](s.getContext('2d'),out.width,out.height);finish(out,s)}
+async function thumb(k,out){const s=new OffscreenCanvas(out.width,out.height);THUMBS[k](s.getContext('2d'),out.width,out.height);finish(out,s,k==='a'?{grain:0}:{})}
