@@ -44,6 +44,9 @@ Het midden van de film (hoofdstuk 3) is het zwaarste moment: Nederlanders die op
 ## De wereld
 Eén grote tafel met twee oude kaarten. Onder ligt een kaart van Oost-Indië of Azië (Rijksmuseum, 1635 of ca. 1650), daarop een kaart van Japan (keuze uit drie Rijksmuseum-kaarten). De camera reist over de kaart van Hirado naar Nagasaki, naar Shimabara en naar Edo.
 
+## Eén doorlopend shot
+De hele film is weer één camerabeweging, waar dat kan. Moet een schilderij of een clip het hele beeld vullen, dan vliegt de camera erin tot het beeldvullend is en daarna er weer uit. Geen harde knip, tenzij het de film echt beter maakt.
+
 ## Het schip
 Het schip met de Nederlandse vlag uit de Australië-film vaart over de kaart naar Japan. Het komt terug bij de aankomst in 1600, bij de jaarlijkse vaart van Batavia naar Deshima en bij het kasteel in 1638. De Liefde stak in 1600 de Grote Oceaan over; die route tekenen we apart. In beeld staat klein "Illustrative model".
 
