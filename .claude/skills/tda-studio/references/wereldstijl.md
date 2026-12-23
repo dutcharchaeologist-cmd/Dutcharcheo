@@ -53,6 +53,7 @@ De meegeleverde plan.js is de complete Australië-film als voorbeeld. **Hergebru
 - Schilderijen laten leven doe je zelf met `engine/wereld/leef.py` (water golft, schepen drijven, wolkenschaduw, langzame camera). Een AI-clip met het schilderij als beginbeeld bewoog bij de proef bijna niet en veranderde details (grotere vlaggen, vagere huisjes, een extra wolk). Kun je een clip zelf niet zien bewegen, meet dan het verschil tussen beelden voordat je hem opstuurt.
 - De kaart moet kloppen. Bij de Japan-film keurde de maker een bonte oude kaart af waarop het land niet te herkennen was. Neem een rustige zeekaart, zet hem om naar bruin en teken het land er in zijn echte vorm op, met gemeten hoogtes die omhoogkomen zoals Australië. Trek de kompaslijnen door het nieuwe vlak heen. Voorbeeld: `afleveringen/japan-banned-every-european/wereld/film/kaartj.py`. Zet in beeld dat het land opnieuw getekend is.
 - Een bestand groter dan 500 MB kan niet naar de maker gestuurd worden. Maak voor het opsturen een versie van ongeveer 6 Mbit per seconde en zeg dat erbij.
+- Rekentijd in Full HD: zet lampen en kaarsen die ver buiten beeld staan uit (`visible=false`), en gebruik bij snelle bewegingen minder monsters voor de onscherpte per deelopname. Bij de Japan-film scheelde dat ruim een derde, zonder zichtbaar verschil. Meet eerst drie beelden voordat je een nacht laat rekenen.
 - Zware rekenklussen naast een lopende render gaan traag. Reken met vier keer zo lang.
 - Tijdsduur bij tien minuten film: proefversie ongeveer 3 uur, Full HD ongeveer 6 tot 9 uur.
 
