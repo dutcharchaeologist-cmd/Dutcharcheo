@@ -1,5 +1,5 @@
 # Japan Banned Every European. Why Not the Dutch?
-Videoplan · ongeveer 12 minuten · eerste versie, 23 december 2026
+Videoplan · ongeveer 12,5 minuut · tweede versie, met de vijfstappenmethode · 23 december 2026
 
 ## Het idee in één zin
 Rond 1640 waren de Spanjaarden en Portugezen verbannen en de Engelsen vertrokken. Alleen de Nederlanders mochten blijven, opgesloten op een eilandje van ruim honderd meter lang, en ze bleven er ruim tweehonderd jaar.
@@ -16,33 +16,50 @@ Rond 1640 waren de Spanjaarden en Portugezen verbannen en de Engelsen vertrokken
 
 Gemeten op 23 december 2026. Er zijn ook veel Japan-video's met bijna geen views. Titel, thumbnail en de eerste 30 seconden beslissen.
 
-## Titel, thumbnail en eerste zin
-| | Titel | Thumbnail | Eerste zin |
-|---|---|---|---|
-| **A (mijn keuze)** | Japan Banned Every European. Why Not the Dutch? | Het schilderij van Deshima, het eilandje fel uitgelicht in een donkere baai | "Look closely at this island. You can walk across it in about two minutes." |
-| B | The Dutch Lived in a Prison in Japan for 200 Years | De brug met de poort | "For two hundred years, this bridge was the only way out." |
-| C | What the Dutch Did to Stay in Japan | Nederlands schip voor een brandend kasteel | "In 1638, a Dutch ship opened fire on a castle full of Christians." |
+## Stap 1. Verpakking (titel, verwachting, eerste zin)
+**Titel:** Japan Banned Every European. Why Not the Dutch?
 
-## Opbouw
-De hoofdstuktitels zijn alleen voor de montage en worden niet uitgesproken, net als bij de Australië-film. Tijden zijn schattingen bij 150 woorden per minuut.
+**Wat de kijker verwacht na de klik:** een uitleg waarom juist de Nederlanders mochten blijven. De meeste kijkers kennen het korte antwoord al: handel en geen bekering.
 
-| # | Titel | Tijd | Vraag die opent | Echte stukken |
-|---|---|---|---|---|
-| 0 | Opening | 0:00 | Waarom alleen zij? | Schilderij Deshima, baai van Nagasaki, martelarenprent |
-| 1 | A Ship Called Charity | 1:05 | Hoe kwamen ze binnen? | Kaart "Iaponia" 1628, kamerscherm met schip, handelspas 1609, prent Hirado |
-| 2 | The Wrong God | 2:30 | Waarom moesten de anderen weg? | Martelarenprenten 1627, het vertrappen van het kruisbeeld |
-| 3 | The Test | 4:00 | Hoe bewijs je dat je anders bent? | Japans scherm van het beleg van Hara, met Nederlandse schepen |
-| 4 | Sixty-One | 5:40 | Wat gebeurde er als je terugkwam? | Portugees pamflet uit 1643 |
-| 5 | The Date on the Wall | 6:40 | Waren de Nederlanders nu veilig? | Prenten van Hirado |
-| 6 | The Fan-Shaped Island | 7:50 | Hoe leefde je daar? | De lange rol, plattegrond 1824, lakpaneel, tabaksdoos, hofreis-stoet, audiëntie bij de shogun |
-| 7 | The Window | 10:00 | Wat had Japan eraan? | Olifant 1813, kamelen, anatomieboek 1774, familie Blomhoff |
-| 8 | The Warning | 11:30 | Hoe eindigde het? | Stoombootprent, geschonken stoomschip 1855, foto's uit 1865 |
-| 9 | Slot | 12:40 | Antwoord op de openingsvraag | Lakpaneel met de namen van alle opperhoofden, terug naar het eiland |
+**De klik bevestigen (eerste zin):** "By 1640, the Dutch were the only Europeans left in Japan."
 
-Het midden van de film (hoofdstuk 3) is het zwaarste moment: Nederlanders die op christenen schieten om hun handel te redden.
+**De verwachting overtreffen (binnen 30 seconden):** ze kregen niet Japan maar één eilandje, en ze moesten hun onschuld drie keer bewijzen, elke keer duurder.
 
-## De wereld
-Eén grote tafel met twee oude kaarten. Onder ligt een kaart van Oost-Indië of Azië (Rijksmuseum, 1635 of ca. 1650), daarop een kaart van Japan (keuze uit drie Rijksmuseum-kaarten). De camera reist over de kaart van Hirado naar Nagasaki, naar Shimabara en naar Edo.
+**Thumbnail (los idee, later uitwerken met vidIQ):** het schilderij van Dejima, het eilandje fel uitgelicht in een donkere baai.
+
+Andere titels die we achter de hand houden: "The Dutch Lived in a Prison in Japan for 200 Years" en "What the Dutch Did to Stay in Japan".
+
+## Stap 2. Opzet: zijn de punten nieuw genoeg?
+Volgorde volgens de methode: het op één na sterkste punt eerst, het sterkste als tweede, daarna aflopend. De kijker voelt dan dat het steeds beter wordt.
+
+| Plek | Punt | Wat | Waarom het telt | Hoe het in het verhaal past | Sterkte |
+|---|---|---|---|---|---|
+| 1 | Sixty-One | 1640: gezanten uit Macau onthoofd, dertien teruggestuurd | Laat zien wat "verbannen" echt betekende | Zet de inzet neer: waarom de Nederlanders niet? | 2 |
+| 2 | The Test | 1638: Nederlanders schieten op christenen in kasteel Hara | Het bewijs dat ze alles deden voor de handel | Eerste proef; terugblik vanaf 1600 | 1 |
+| 3 | The Date on the Wall | 1640: eigen pakhuis gesloopt om het jaartal 1639 | Zelfs na de eerste proef waren ze niet veilig | Tweede proef, drie maanden na Macau | 3 |
+| 4 | The Fan-Shaped Island | 1641: naar Dejima; dansen voor de shogun | De prijs: hun vrijheid, ruim 200 jaar | Derde proef; het schilderij en de rol | 4 |
+| 5 | The Window | Nieuwsberichten, anatomieboek, olifant en kamelen | Waarom Japan hen wilde houden | De andere helft van de ruil | 5 |
+| 6 | The Warning | 1844 en 1852: Nederland waarschuwt; 1853 Perry | Zo eindigde het | Het venster gaat open; terug naar de brug | 6 |
+
+Elk punt heeft dezelfde drie lagen: eerst wat het is, dan het bewijs in beeld (een echt stuk), dan waarom het telt. Tussen de punten staat steeds een haakje naar het volgende, bijvoorbeeld "You would think it bought them safety. It did not."
+
+## Stap 3. Opening (ongeveer 1 minuut)
+| Onderdeel | Tekst begint met |
+|---|---|
+| Meteen duidelijk waar het over gaat | By 1640, the Dutch were the only Europeans left in Japan |
+| Overtreffen | And the Dutch did not get Japan. They got this. |
+| Wat iedereen denkt | You may know the usual explanation |
+| Het andere verhaal | That is true, but it skips the hard part |
+| Bewijs | We can follow it in what both sides left behind |
+| Plan en open eind | So here are the three tests ... remember that bridge |
+
+## Stap 4. Het midden
+Zie de tabel bij stap 2. Verwijzing naar de eigen Australië-video zit er natuurlijk in verwerkt: "In Australia it decided the answer was no, and that is a story for another video." Weglaten als die video nog niet online staat.
+
+## Stap 5. Slot
+De drie proeven kort op een rij, wat Japan ervoor kreeg, de kernzin ("It was never friendship. It was a bargain") en terug naar de brug uit de opening.
+
+De hoofdstuktitels zijn alleen voor de montage en worden niet uitgesproken, net als bij de Australië-film.
 
 ## Eén doorlopend shot
 De hele film is weer één camerabeweging, waar dat kan. Moet een schilderij of een clip het hele beeld vullen, dan vliegt de camera erin tot het beeldvullend is en daarna er weer uit. Geen harde knip, tenzij het de film echt beter maakt.
