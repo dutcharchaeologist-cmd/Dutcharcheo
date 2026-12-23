@@ -1,0 +1,43 @@
+// Thumbnails in de stijl van de film. Tekent met dezelfde wereld en portretten als scene.js/acts.js.
+const TW=1920,TH=1080;
+function world(ctx,w,h,t,c,f){X=ctx;W=w;H=h;CAMN=c;SWC=c;TS=t;S=w/c.w;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.filter='none';noSh();X.translate(w/2,h/2);X.rotate(c.r||0);X.scale(S,S);X.translate(-c.x,-c.y);table();sheet();map(t);island(t);paper();if(f)f()}
+function screen(w,h,f){X.setTransform(1,0,0,1,0,0);S=w/TW;X.scale(S,S);X.globalAlpha=1;X.globalCompositeOperation='source-over';noSh();f()}
+function big(s,x,y,size,col,o={}){X.save();X.translate(x,y);X.rotate(o.rot||0);X.font=`${size}px Fell`;X.textAlign=o.al||'left';X.textBaseline='alphabetic';X.lineJoin='round';if('letterSpacing' in X)X.letterSpacing=(o.ls??.01)*size*1+'px';
+  X.shadowColor='rgba(0,0,0,.95)';X.shadowBlur=size*.22*S;X.shadowOffsetY=size*.03*S;X.strokeStyle='#070605';X.lineWidth=size*.16;X.strokeText(s,0,0);noSh();
+  X.strokeStyle=col;X.lineWidth=size*.035;X.strokeText(s,0,0);X.fillStyle=col;X.fillText(s,0,0);X.restore()}
+const lin=(x0,y0,x1,y1,...c)=>{const g=X.createLinearGradient(x0,y0,x1,y1);c.forEach((q,i)=>g.addColorStop(i/(c.length-1),q));X.fillStyle=g;X.fillRect(0,0,TW,TH)};
+function finish(out,src,o={}){const w=out.width,h=out.height,g=out.getContext('2d');g.filter=`contrast(${o.con||1.05}) saturate(${o.sat||1.08}) brightness(${o.br||1.1})`;g.drawImage(src,0,0);g.filter='none';
+  const s=new OffscreenCanvas(w>>3,h>>3),q=s.getContext('2d');q.filter=`blur(${w/8*.012}px)`;q.drawImage(src,0,0,s.width,s.height);q.filter='none';q.globalCompositeOperation='multiply';q.drawImage(s,0,0);g.globalCompositeOperation='screen';g.globalAlpha=.45;g.imageSmoothingQuality='high';g.drawImage(s,0,0,w,h);g.globalAlpha=1;
+  g.globalCompositeOperation='multiply';const v=g.createRadialGradient(w*.5,h*.5,h*.45,w*.5,h*.5,w*.66);v.addColorStop(0,'#fff');v.addColorStop(1,'#6a6c74');g.fillStyle=v;g.fillRect(0,0,w,h);
+  g.globalCompositeOperation='overlay';g.globalAlpha=.10;g.fillStyle=g.createPattern(GRAIN[0],'repeat');g.fillRect(0,0,w,h);g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+const CREAM='#fbeccb',RED='#ff5232';
+function oval(k,cx,cy,h,z,dx,dy,o={}){ // de gouden lijst uit de film, met het portret ver ingezoomd
+  const b=h/2,q=b*.82,f=h*.038;X.save();X.translate(cx,cy);X.rotate(o.rot||0);sh(1,90,o.sx??-.25,.35,.95);X.fillStyle='#140c06';ell(0,0,q+f,b+f);X.fill();noSh();
+  X.fillStyle=lg(-q,-b,q,b,'#c08a42','#ffe6ab','#7a5526','#ebc27a','#4a2f13');ell(0,0,q+f,b+f);X.fill();X.fillStyle='#22150a';ell(0,0,q+f*.62,b+f*.62);X.fill();X.fillStyle=lg(-q,b,q,-b,'#9a7036','#ffe9b8','#6a4820');ell(0,0,q+f*.26,b+f*.26);X.fill();
+  ell(0,0,q,b);X.clip();const H1=h*z,W1=H1*.8;X.filter=`contrast(${o.con||1.14}) saturate(${o.sat||1.12}) brightness(${o.br||1.18})`;X.drawImage(FACE[k][0],-W1/2+dx*h,-H1/2+dy*h,W1,H1);X.filter='none';
+  const fill=(c,m)=>{X.globalCompositeOperation=m;X.fillStyle=c;X.fillRect(-b,-b,2*b,2*b);X.globalCompositeOperation='source-over'};
+  if(o.tint)fill(o.tint,'soft-light');
+  if(o.side)fill(o.side<0?lg(-q*.35,-b*.1,q*.95,b*.12,'#ffffff','#b9b0a8','#4a4442','#201d1d'):lg(q*.35,-b*.1,-q*.95,b*.12,'#ffffff','#c9c0b8','#5a5452','#2a2726'),'multiply');
+  fill(rg(0,0,b*.5,b*1.02,'rgba(0,0,0,0)','rgba(0,0,0,.18)','rgba(0,0,0,.72)'),'source-over');X.restore()}
+const FING=[-.52,-.25,.0,.25,.52];
+const THUMBS={
+  // A: hij beslist wie er leeft. Zijn schaduw valt als een hand over het eiland en dooft de lichtjes
+  a(ctx,w,h){const cw=72,c={x:I[0]+cw*.222,y:I[1]-cw*.128,w:cw,r:-.02};world(ctx,w,h,284,c,()=>{
+      loc(I,LS,()=>{const src=[640,-30];SURV.forEach(s=>{const dx=src[0]-s.x,dy=s.y-src[1],a=Math.atan2(dy,dx),f=Math.min(...FING.map(q=>Math.abs(a-q)));if(f>=.085)dot(s.x,s.y,s.r*2,1)});
+        X.save();X.filter=`blur(${9*S*LS}px)`;for(const q of FING){const L=1010-Math.abs(q)*420;X.save();X.translate(src[0]+110,src[1]);X.rotate(-q);X.fillStyle='rgba(3,4,5,.93)';X.beginPath();X.moveTo(0,-66);X.quadraticCurveTo(-L*.72,-74,-L,0);X.quadraticCurveTo(-L*.72,74,0,66);X.fill();X.restore()}X.restore()})});
+    screen(w,h,()=>{lin(TW*.40,0,TW*.62,0,'rgba(4,6,8,0)','rgba(4,6,8,.80)');lin(0,0,0,TH*.55,'rgba(4,7,9,.60)','rgba(4,7,9,0)');
+      oval('cor',1448,545,1190,1.42,-.015,.085,{side:-1,br:1.22});
+      big('WHO',56,264,250,CREAM);big('LIVES?',56,492,250,RED)})},
+  // B: de moordenaar tegenover de soldaat die weigerde
+  b(ctx,w,h){world(ctx,w,h,284,{x:I[0],y:I[1]+4,w:60,r:.02});
+    screen(w,h,()=>{X.fillStyle='rgba(4,6,8,.66)';X.fillRect(0,0,TW,TH);add(()=>{glow(480,400,900,.42,[200,34,16]);glow(1440,400,900,.36,[255,180,96])});
+      oval('cor',500,400,900,1.40,-.015,.08,{side:-1,tint:'rgba(214,30,8,.55)',br:1.12,sx:.1,rot:-.03});oval('hay',1420,400,900,1.34,.0,.035,{side:0,br:1.2,con:1.1,sx:.1,rot:.03});
+      lin(0,TH*.62,0,TH*.96,'rgba(4,6,8,0)','rgba(4,6,8,.92)');big('ONE',64,988,212,RED);big('REFUSED',622,988,212,CREAM)})},
+  // C: de storm (The Gust, Willem van de Velde de Jonge) met ironische tekst
+  c(ctx,w,h){world(ctx,w,h,284,{x:I[0],y:I[1],w:70});
+    screen(w,h,()=>{const k=TW/A.gust.width,gw=TW,gh=A.gust.height*k,gx=150,gy=-918;X.filter='contrast(1.22) saturate(1.25) brightness(.98)';X.drawImage(A.gust,gx,gy,gw,gh);X.save();X.translate(gx+1,0);X.scale(-1,1);X.drawImage(A.gust,0,gy,gw,gh);X.restore();X.filter='none';
+      X.save();X.globalCompositeOperation='soft-light';lin(0,0,0,TH,'rgba(20,60,80,.75)','rgba(10,40,54,.55)');X.restore();
+      lin(0,0,TW*.62,0,'rgba(3,6,9,.80)','rgba(3,6,9,.42)','rgba(3,6,9,0)');lin(0,TH*.7,0,TH,'rgba(3,6,9,0)','rgba(3,6,9,.55)');
+      big('THE',70,270,200,CREAM);big('EASY',62,560,330,RED);big('PART',62,850,330,CREAM)})}
+};
+async function thumb(k,out){const s=new OffscreenCanvas(out.width,out.height);THUMBS[k](s.getContext('2d'),out.width,out.height);finish(out,s)}
