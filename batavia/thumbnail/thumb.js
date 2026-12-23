@@ -41,4 +41,23 @@ const THUMBS={
       lin(0,0,TW*.62,0,'rgba(3,6,9,.80)','rgba(3,6,9,.42)','rgba(3,6,9,0)');lin(0,TH*.7,0,TH,'rgba(3,6,9,0)','rgba(3,6,9,.55)');
       big('THE',70,270,200,CREAM);big('EASY',62,560,330,RED);big('PART',62,850,330,CREAM)})}
 };
-async function thumb(k,out){const s=new OffscreenCanvas(out.width,out.height);THUMBS[k](s.getContext('2d'),out.width,out.height);finish(out,s,k==='a'?{grain:0}:{})}
+// De echte (nagebouwde) Batavia onder zeil: foto ADZee, publiek domein
+let SHIP;async function loadShip(){SHIP=await createImageBitmap(await(await fetch('batavia_schip.png')).blob())}
+function storm(){ // donkere stormlucht en zee met een gloed aan de horizon
+  lin(0,0,0,TH,'#050a0f','#0d1d27','#1c3a46','#3b4a45');X.save();X.globalCompositeOperation='overlay';for(const[sz,a,ox]of[[2.6,.9,0],[1.2,.55,300]]){const p=X.createPattern(NOISE,'repeat');p.setTransform(new DOMMatrix([sz*1.7,0,0,sz*.8,ox,0]));X.globalAlpha=a;X.fillStyle=p;X.fillRect(0,0,TW,TH)}X.restore()}
+function sea(y0){const g=X.createLinearGradient(0,y0,0,TH);g.addColorStop(0,'#31504f');g.addColorStop(.25,'#12272d');g.addColorStop(1,'#04090c');X.fillStyle=g;X.fillRect(0,y0,TW,TH-y0);
+  X.save();X.beginPath();X.rect(0,y0,TW,TH-y0);X.clip();const R=rng(5);for(let i=0;i<520;i++){const v=Math.pow(R(),1.6),y=y0+v*(TH-y0),w=(20+R()*70)*(.4+v*2.2),x=R()*TW;X.fillStyle=R()<.55?`rgba(150,190,190,${.05+.09*R()})`:`rgba(2,6,8,${.10+.16*R()})`;X.beginPath();X.ellipse(x,y,w,(1+v*5)*(.6+R()*.7),0,0,7);X.fill()}X.restore()}
+function realShip(cx,wl,h,o={}){ // cx = midden van het schip, wl = waterlijn, h = hoogte van kiel tot top
+  const PH=h/.885,PW=PH*4/3,x=cx-.495*PW,y=wl-.945*PH;X.save();
+  add(()=>{glow(cx,wl-h*.36,h*.95,o.gl??.5,[255,120,52]);glow(cx,wl-h*.10,h*.7,(o.gl??.5)*.8,[255,176,96])});
+  X.filter=`contrast(${o.con||1.22}) saturate(${o.sat||1.35}) brightness(${o.br||1.12})`;X.drawImage(SHIP,x,y,PW,PH);X.filter='none';
+  // spiegeling en schuim langs de romp
+  X.save();X.globalAlpha=.30;X.translate(0,2*wl);X.scale(1,-1);X.beginPath();X.rect(0,wl-h*.26,TW,h*.26);X.clip();X.filter='blur(5px) brightness(.55)';X.drawImage(SHIP,x,y,PW,PH);X.restore();X.filter='none';
+  const R=rng(8);X.filter=`blur(${2*S}px)`;for(let i=0;i<150;i++){const u=R(),fx=cx-h*.47+u*h*.80,fy=wl-6+R()*22;X.fillStyle=`rgba(226,238,236,${.10+.34*R()})`;X.beginPath();X.ellipse(fx,fy,10+R()*46,2+R()*5,0,0,7);X.fill()}X.restore()}
+// D: het echte schip en de man die het overnam
+THUMBS.d=(ctx,w,h)=>{X=ctx;W=w;H=h;screen(w,h,()=>{storm();sea(735);realShip(505,790,752,{gl:.55});lin(TW*.40,0,TW*.60,0,'rgba(4,6,8,0)','rgba(4,6,8,.70)');
+  oval('cor',1462,432,945,1.42,-.015,.085,{side:-1,br:1.22});lin(0,TH*.76,0,TH,'rgba(3,6,8,0)','rgba(3,6,8,.80)');big('WHO',58,1026,206,CREAM);big('LIVES?',662,1026,206,RED)})};
+// E: alleen het echte schip, heel groot
+THUMBS.e=(ctx,w,h)=>{X=ctx;W=w;H=h;screen(w,h,()=>{storm();sea(885);realShip(1385,955,915,{gl:.62});lin(0,0,TW*.55,0,'rgba(3,6,8,.72)','rgba(3,6,8,0)');
+  big('WHO',60,400,262,CREAM);big('LIVES?',60,645,262,RED)})};
+async function thumb(k,out){if('de'.includes(k)&&!SHIP)await loadShip();const s=new OffscreenCanvas(out.width,out.height);THUMBS[k](s.getContext('2d'),out.width,out.height);finish(out,s,k==='a'?{grain:0}:{})}
