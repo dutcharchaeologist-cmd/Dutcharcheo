@@ -33,11 +33,11 @@ const CAM=[
  [59.15,60.5,at(T,-90,-288),300,-.008],
  [61.6,62.2,at(T,-91,-254),124,.008],
  // 2 het schip
- Kk(63.7,66.5,OA,SEA,480,0,1950,-.01),Kk(67.9,70.6,OA,SEA,480,840,1950,.008),Kk(71.8,72.8,OA,SEA,150,420,2500,0),Kk(74.3,75.6,OA,SEA,150,420,2800,-.006),
- Kk(77.1,79.3,OA,SEA,1950,350,1500,.01),Kk(80.55,83.0,OA,SEA,3300,380,1500,-.01),Kk(84.7,86.4,OA,SEA,4700,380,2200,.004),Kk(87.75,88.9,OA,SEA,6100,380,1750,-.008),
+ Kk(63.7,66.5,OA,SEA,480,0,1950,-.01),Kk(67.9,70.6,OA,SEA,480,840,1950,.008),Kk(71.9,72.9,OA,SEA,150,420,2150,0),Kk(74.3,75.5,OA,SEA,150,420,2350,-.006),
+ Kk(77.1,79.3,OA,SEA,2090,-1150,2330,.01),Kk(80.6,83.0,OA,SEA,3330,380,1700,-.01),Kk(84.7,86.4,OA,SEA,4700,380,2200,.004),Kk(87.75,88.9,OA,SEA,6100,380,1750,-.008),
  // 3 het complot
- Kk(90.4,92.9,OB,SEA,400,-60,2050,.008),Kk(94.4,97.2,OB,SEA,300,1350,1750,-.012),Kk(98.7,101.2,OB,SEA,1500,1330,1150,.01),Kk(102.6,104.1,OB,SEA,2250,1350,1900,0),
- Kk(105.2,106.9,OB,SEA,2800,1260,1650,-.008),Kk(108.5,109.3,OB,SEA,2640,1400,1250,.006),[111.9,112.9,PX(4,-36),3300,.0],
+ Kk(90.4,92.9,OB,SEA,400,-60,2050,.008),Kk(94.4,97.2,OB,SEA,300,1350,1750,-.012),Kk(98.7,101.2,OB,SEA,1500,1330,1250,.01),Kk(102.6,104.1,OB,SEA,2250,1350,1900,0),
+ Kk(105.2,106.9,OB,SEA,2600,1255,1800,-.008),Kk(108.5,109.3,OB,SEA,2640,1335,1300,.006),[111.9,112.9,PX(4,-36),3300,.0],
  Kk(114.8,119.8,OD,SEA,0,0,1500,.01),Kk(121.1,122.3,OD,SEA,540,0,2000,-.006),Kk(124.4,129.4,OD,SEA,2600,0,1900,.006),Kk(130.8,132.5,OD,SEA,2600,60,1600,-.006),Kk(133.95,135.0,OD,SEA,4500,0,1900,.012),
  // 4 het rif
  Kk(137.3,139.6,I,LS,2400,-760,3000,-.006),Kk(141.1,142.5,I,LS,1650,-700,2000,.006),Kk(144.3,145.6,I,LS,2600,-2300,1900,-.01),Kk(146.95,147.7,I,LS,1450,-640,1150,.004),
@@ -57,9 +57,9 @@ const CAM=[
  // 6 de soldaat
  Kk(295.8,296.5,I,LS,-320,-60,1300,.004),Kk(298.7,300.9,OW,LS,0,-60,3400,-.006),Kk(302.2,303.4,OW,LS,0,-300,2600,.006),Kk(304.4,305.0,OW,LS,900,-200,6500,0),
  Kk(306.05,306.5,OW,LS,700,220,1050,-.006),Kk(307.5,310.3,OW,LS,400,-300,2300,.008),Kk(312.0,313.1,OW,LS,-600,-2350,1700,-.012),Kk(314.5,316.8,OW,LS,1150,-2320,1900,.006),
- Kk(318.0,319.0,OW,LS,1150,-2000,1600,-.004),Kk(321.1,321.9,OW,LS,1500,380,1500,.008),Kk(323.6,324.4,OW,LS,2500,520,1000,-.01),Kk(326.0,326.9,OW,LS,-200,40,1300,.004),
+ Kk(318.0,319.0,OW,LS,1080,-2230,1850,-.004),Kk(321.1,321.9,OW,LS,1500,380,1500,.008),Kk(323.6,324.4,OW,LS,2500,520,1000,-.01),Kk(326.0,326.9,OW,LS,-200,40,1300,.004),
  Kk(328.1,328.6,OW,LS,-200,20,1100,-.004),Kk(329.4,330.2,OW,LS,-200,270,1750,.004),Kk(331.6,332.4,OW,LS,-1900,1750,1200,-.01),Kk(333.8,334.6,OW,LS,-500,1750,1300,.01),
- Kk(336.4,337.3,OW,LS,-200,250,2000,-.004),Kk(338.9,340.8,OW,LS,100,380,2500,.006),Kk(342.0,343.9,OW,LS,50,400,1800,-.006),Kk(345.9,347.2,OW,LS,760,430,1700,.006),
+ Kk(336.4,337.3,OW,LS,-200,250,2000,-.004),Kk(338.9,340.8,OW,LS,100,380,2500,.006),Kk(342.0,343.9,OW,LS,0,330,1950,-.006),Kk(345.9,347.2,OW,LS,760,430,1700,.006),
  Kk(349.4,350.5,OW,LS,640,600,1400,-.008),Kk(351.8,352.3,OW,LS,-200,20,1000,.004),Kk(353.45,354.3,OW,LS,640,392,1530,-.006),Kk(355.5,356.3,OW,LS,860,610,1150,.01),Kk(357.0,358.8,OW,LS,1000,670,950,-.006),
  // 7 de race
  Kk(360.1,361.2,OW,LS,-200,190,2300,.004),Kk(364.0,366.0,OW,LS,-200,1950,1900,-.012),Kk(367.6,368.6,OW,LS,-200,130,1300,.006),Kk(370.4,372.7,OW,LS,3300,-4700,2100,-.01),
@@ -100,7 +100,7 @@ function camera(t){let s=0,o=[0,0,0,0];for(let j=-4;j<=4;j++){const g=Math.exp(-
   return{x:o[0]+w*kx+w*.0021*n(1.1,.3,2.1),y:o[1]+w*ky+w*.0019*n(1.27,1.9,.7),w,r:o[3]+.0016*n(.83,4,1.3)}}
 
 // ---------- hulpmiddelen ----------
-let A={},PATHS={},NOISE,GRAIN=[],WORDS=[],LINES=[];
+let A={},FACE={},PATHS={},NOISE,GRAIN=[],WORDS=[],LINES=[];
 const word=(line,w)=>{const L=LINES[line-1];const m=WORDS.find(q=>q[1]>=L.start-.03&&q[1]<=L.end+.03&&q[0].toLowerCase().replace(/[^a-z0-9]/g,'')===w);return m?m[1]:L.start};
 const toPath=rs=>{const p=new Path2D();for(const r of rs){p.moveTo(r[0][0],r[0][1]);for(let i=1;i<r.length;i++)p.lineTo(r[i][0],r[i][1]);p.closePath()}return p};
 function tile(n,oct,seed){ // naadloze ruis
@@ -112,6 +112,7 @@ async function init(){
   const im=async n=>createImageBitmap(await(await fetch('assets/'+n)).blob());
   [A.print,A.ship,A.hull,A.taler]=await Promise.all(['print.jpg','ship.png','hull.png','taler.png'].map(im));
   const N2=['gust','moon','haarlem','batavia','yacht','rough','soldier','wreckpaint','satwide','satb'].map(n=>n+'.jpg').concat(['musketB','lantern','glove','jug','nailB'].map(n=>n+'.png'));(await Promise.all(N2.map(im))).forEach((b,i)=>A[N2[i].split('.')[0]]=b);
+  for(const k of['pel','jac','cor','luc','hay']){const b=await(await fetch('assets/face_'+k+'.jpg')).blob();FACE[k]=await Promise.all([1600,800,400,200,100].map(h=>createImageBitmap(b,{resizeWidth:h*.8,resizeHeight:h,resizeQuality:'high'})))}
   BE=await(await fetch('beats.json')).json();
   const f=new FontFace('Fell','url(assets/fell-sc.woff2)');await f.load();document.fonts.add(f);
   const c=await(await fetch('assets/coast.json')).json();PATHS.w=toPath(c.w);PATHS.n=toPath(c.n);
