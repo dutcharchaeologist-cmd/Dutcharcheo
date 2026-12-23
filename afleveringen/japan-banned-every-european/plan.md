@@ -64,6 +64,16 @@ De hoofdstuktitels zijn alleen voor de montage en worden niet uitgesproken, net 
 ## Eén doorlopend shot
 De hele film is weer één camerabeweging, waar dat kan. Moet een schilderij of een clip het hele beeld vullen, dan vliegt de camera erin tot het beeldvullend is en daarna er weer uit. Geen harde knip, tenzij het de film echt beter maakt.
 
+## De kaart (aangepast op 23 december 2026, op verzoek van de maker)
+De eerste proef gebruikte de bonte kaart van Reland. Daarop was Japan niet te herkennen. De maker wil het zoals in de Australië-film: een rustige bruine zeekaart met het land in zijn echte vorm en met echt reliëf.
+
+- Ondergrond: de zeekaart "Nova et accurata Iaponiae, Terrae Esonis" van Janssonius, ca. 1658 (Rijksmuseum, NG-501-86), omgezet naar bruin.
+- Japan zelf is opnieuw getekend in zijn echte vorm, met gemeten hoogtes (Terrain Tiles, AWS Open Data). Het komt in de eerste seconden omhoog uit de kaart, met een gloeiende kustlijn, net als Australië. De oude tekening van Japan is weggehaald en de kompaslijnen zijn doorgetrokken.
+- Plaatsnamen staan in de spelling van de kaart zelf: Firando, Nangesaky, Meaco, Osacky, Iedo.
+- In beeld staat: "Sea chart by J. Janssonius, c. 1658 · Rijksmuseum · Japan redrawn in its true shape, modern elevation data".
+- De kust en de hoogtes zijn modern. Zeg er dus niets over wat in 1640 anders was. Deshima was toen een los eilandje; op de kaart is dat niet te zien.
+- Gemaakt met `wereld/film/kaartj.py`. De kaart van Reland blijft bruikbaar als los voorwerp op tafel.
+
 ## Het schip
 Het schip met de Nederlandse vlag uit de Australië-film vaart over de kaart naar Japan. Het komt terug bij de aankomst in 1600, bij de jaarlijkse vaart van Batavia naar Deshima en bij het kasteel in 1638. De Liefde stak in 1600 de Grote Oceaan over; die route tekenen we apart. In beeld staat klein "Illustrative model".
 

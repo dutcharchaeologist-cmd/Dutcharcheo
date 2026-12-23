@@ -1,17 +1,25 @@
-import * as T from 'three';import {DR,LJ,CAM,TIJD,FOC,KAARS} from './plan.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as T from 'three';import {DR,LJ,CAM,TIJD,FOC,KAARS,RISE,SCHIP} from './plan.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 // twee kaarten op tafel: Japan (boven) en Oost-Indie (linksonder, eronder)
-const U=150,KJ=[5670,4790],UA=140,KA=[4930,4726],AO=[-30,22],X=x=>(x-KJ[0]/2)/U,Z=y=>(y-KJ[1]/2)/U,V=(x,y,h=0)=>new T.Vector3(X(x),h,Z(y));
+const U=150,KJ=[5128,4900],UA=140,KA=[4930,4726],AO=[-30,22],X=x=>(x-KJ[0]/2)/U,Z=y=>(y-KJ[1]/2)/U,V=(x,y,h=0)=>new T.Vector3(X(x),h,Z(y));
 const W=window.BR||1280,H=W*9/16,ren=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setSize(W,H,false);document.body.append(ren.domElement);
 ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;ren.toneMapping=T.NoToneMapping;ren.outputColorSpace=T.LinearSRGBColorSpace;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(36,16/9,.05,160);S.background=new T.Color(.002,.002,.003);S.fog=new T.Fog(new T.Color(.004,.003,.002),20,60);
 const tl=new T.TextureLoader(),tx=(f,srgb=1)=>tl.loadAsync('tex/'+f).then(t=>{t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t});
 const ss=(x,a,b)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const [kaart,azie,papier]=await Promise.all([tx('kaart.jpg'),tx('azie.jpg'),tx('papier.png',0)]);
+const [kaart,azie,papier,hoogte]=await Promise.all([tx('kaart.jpg'),tx('azie.jpg'),tx('papier.png',0),tx('hoogte.png',0)]);
 const pb=(n)=>{const p=papier.clone();p.wrapS=p.wrapT=T.RepeatWrapping;p.repeat.set(n,n);p.needsUpdate=true;return p};
 const mat=(o)=>new T.MeshStandardMaterial({roughness:.82,metalness:0,...o});const add=(g,m,p)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;(p||S).add(o);return o};
 const hout=add(new T.PlaneGeometry(260,260),mat({color:0x140a05,roughness:.5,bumpMap:pb(52),bumpScale:2}));hout.rotation.x=-Math.PI/2;hout.position.y=-.16;
 function kaartvlak(tex,w,h,px,pz,y,kl){const g=new T.PlaneGeometry(w,h,120,100),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),z=a.getY(i);a.setZ(i,.025*Math.sin(x*.55+1+px)*Math.cos(z*.6)+.012*Math.sin(x*1.7+z*1.1))}g.computeVertexNormals();const m=add(g,mat({map:tex,color:kl,bumpMap:pb(18),bumpScale:1.6}));m.rotation.x=-Math.PI/2;m.position.set(px,y,pz);return m}
 kaartvlak(azie,KA[0]/UA,KA[1]/UA,AO[0],AO[1],-.09,new T.Color(.66,.55,.40));kaartvlak(kaart,KJ[0]/U,KJ[1]/U,0,0,0,new T.Color(.78,.66,.49));
+// Japan in zijn echte vorm, met gemeten hoogtes, komt omhoog uit de zeekaart
+const RG=[1040,3100,2180,4130],RN=[560,530],rg=new T.PlaneGeometry((RG[1]-RG[0])/U,(RG[3]-RG[2])/U,RN[0],RN[1]);rg.rotateX(-Math.PI/2);{const u=rg.attributes.uv;const k=[];for(let i=0;i<u.count;i++){const x=RG[0]+u.getX(i)*(RG[1]-RG[0]),y=RG[3]-u.getY(i)*(RG[3]-RG[2]);k.push(x/KJ[0],1-y/KJ[1])}rg.setAttribute('uvk',new T.Float32BufferAttribute(k,2))}
+const RU={op:{value:0},lk:{value:1},kaart:{value:kaart}};const rm=mat({color:0xffffff,roughness:.9});rm.onBeforeCompile=s=>{s.uniforms.op=RU.op;s.uniforms.lk=RU.lk;s.uniforms.hg={value:hoogte};s.uniforms.kaart=RU.kaart;
+ const pre='uniform float op;uniform sampler2D hg;attribute vec2 uvk;varying vec2 vk;varying vec2 vu;float hh(vec2 q){vec4 t=texture2D(hg,q);return (t.r*.36+smoothstep(.30,.75,t.g)*.045)*op;}\n';
+ s.vertexShader=pre+s.vertexShader.replace('#include <beginnormal_vertex>','vec2 e=vec2(1./EX.,1./EY.);vec3 objectNormal=normalize(vec3((hh(uv-vec2(e.x,0.))-hh(uv+vec2(e.x,0.)))/(2.*e.x*SX.),1.,(hh(uv+vec2(0.,e.y))-hh(uv-vec2(0.,e.y)))/(2.*e.y*SY.)));vk=uvk;vu=uv;').replace('#include <begin_vertex>','vec3 transformed=position+vec3(0.,hh(uv)+.012,0.);');
+ s.vertexShader=s.vertexShader.replace(/SX\./g,((RG[1]-RG[0])/U).toFixed(3)).replace(/SY\./g,((RG[3]-RG[2])/U).toFixed(3)).replace(/EX\./g,RN[0]+'.').replace(/EY\./g,RN[1]+'.');
+ s.fragmentShader='uniform sampler2D kaart;uniform sampler2D hg;uniform float op;uniform float lk;varying vec2 vk;varying vec2 vu;\n'+s.fragmentShader.replace('#include <map_fragment>','vec4 hq=texture2D(hg,vu);if(hq.g<.35||op<.004)discard;vec3 kc=texture2D(kaart,vk).rgb*vec3(.78,.66,.49);vec3 zand=mix(vec3(.50,.29,.13),vec3(.66,.54,.36),clamp(hq.r*1.6,0.,1.));float rand=smoothstep(.62,.37,hq.g);diffuseColor.rgb=mix(kc,zand*(.55+.75*dot(kc,vec3(.6))),op*.62);').replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=vec3(1.,.28,.05)*rand*op*1.5*lk;')};
+const rel=add(rg,rm);rel.castShadow=false;rel.position.set((X(RG[0])+X(RG[1]))/2,0,(Z(RG[2])+Z(RG[3]))/2);
 // papier dat licht krult
 function vel_(w,h,m,krul=.05,z=1){const g=new T.PlaneGeometry(w,h,24,24),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i)/w,y=a.getY(i)/h,c=Math.max(0,Math.abs(x)+Math.abs(y)-.62);a.setZ(i,krul*(c*c*9*(.6+.5*Math.sin(x*7+z)*Math.cos(y*5+z))+.12*(1+Math.sin(5*x+z)*Math.cos(4*y+z))))}g.computeVertexNormals();g.rotateX(-Math.PI/2);const o=new T.Group();add(g,m,o);m.side=T.DoubleSide;S.add(o);return o}
 const D={};const val=(n,o,x,y,r,t,h=0)=>{D[n]={o,p:V(x,y,h),r,t}};
@@ -61,14 +69,14 @@ const LN=LJ.map(l=>{const p=l.p.length>24?l.p:new T.CatmullRomCurve3(l.p.map(q=>
  const m=new T.Mesh(g,new T.ShaderMaterial({uniforms:u,side:T.DoubleSide,transparent:true,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float q,L,g,s;uniform vec3 k;void main(){float e=q*L;if(v.x>e)discard;float d=s>.5?smoothstep(.0,.04,abs(fract(v.x/.26)-.5)-.17):1.;d=s>.5?1.-d:1.;float a=d*(1.-smoothstep(.55,1.,abs(v.y)));gl_FragColor=vec4(k*(1.5+2.5*smoothstep(.5,.0,e-v.x))*g,a);}'}));m.frustumCulled=false;m.renderOrder=2;S.add(m);return {m,u,l}});
 window.film_=async t=>{};
 // ---------- camera: een doorlopende beweging. [t, kaart-x, kaart-y, hoogte doel, afstand, azimut, elevatie, rol]
-const C=CAM;
+const C=CAM,SCHIPKOERS=.6;
 function hermite(i){const n=C.length,t=C.map(c=>c[0]),y=C.map(c=>i==4?Math.log(c[4]):c[i]),d=[],m=[];for(let k=0;k<n-1;k++)d.push((y[k+1]-y[k])/(t[k+1]-t[k]));for(let k=0;k<n;k++){if(k==0)m.push(d[0]*.6);else if(k==n-1)m.push(d[n-2]*.5);else{const h0=t[k]-t[k-1],h1=t[k+1]-t[k];if(d[k-1]*d[k]>0){const w1=2*h1+h0,w2=h1+2*h0;m.push((w1+w2)/(w1/d[k-1]+w2/d[k]))}else m.push(0)}}
  return q=>{let k=0;while(k<n-2&&q>=t[k+1])k++;const h=t[k+1]-t[k],s=cl((q-t[k])/h);return y[k]*(1+2*s)*(1-s)**2+m[k]*h*s*(1-s)**2+y[k+1]*s*s*(3-2*s)+m[k+1]*h*s*s*(s-1)}}
 const F=[1,2,3,4,5,6,7].map(hermite),rd=Math.PI/180;
 const smooth=(f,t)=>{let a=0,w=0;for(let k=-3;k<=3;k++){const g=Math.exp(-k*k/4);a+=g*f(cl(t+k*.07,0,TIJD));w+=g}return a/w};
 function camera(t){const [x,y,h,ld,az,el,ro]=F.map(f=>smooth(f,t)),d=Math.exp(ld),g=V(x,y,h),n=(a,b,c)=>Math.sin(t*a+c)*.6+Math.sin(t*b+c*2.3)*.4,hd=.0032*d;const a=az*rd,e=el*rd,p=g.clone().add(new T.Vector3(Math.cos(e)*Math.sin(a),Math.sin(e),Math.cos(e)*Math.cos(a)).multiplyScalar(d));p.x+=n(1.1,2.3,1)*hd;p.y+=n(1.4,2.7,2)*hd;p.z+=n(.9,2.1,3)*hd;g.x+=n(1.3,2.9,4)*hd;g.z+=n(1.0,2.5,5)*hd;return {p,g,d,ro}}
 function licht(t){let k=.25+.75*ss(t,-.2,1.3);if(t>TIJD-3)k*=1-ss(t,TIJD-3,TIJD-.6);return k}
-function schepen(t){sch.visible=true;sch.scale.setScalar(.62);sch.position.copy(V(410,1520,.012+.012*Math.sin(t*1.3)));sch.rotation.set(.03*Math.sin(t*1.5),-.5,.022*Math.sin(t*1.1+1))}
+function schepen(t){let i=0;while(i<SCHIP.length-2&&t>=SCHIP[i+1][0])i++;const a=SCHIP[i],b=SCHIP[i+1],q=ss(t,a[0],b[0]),X_=a[1]+(b[1]-a[1])*q,Y_=a[2]+(b[2]-a[2])*q,vaart=q>0&&q<1?1:0,k=ss(t,40.6,42.2)*(1-ss(t,47.0,48.2));if(!sch.userData.l){sch.userData.l=new T.PointLight(new T.Color(1,.86,.66),0,5,2);S.add(sch.userData.l)}sch.userData.l.intensity=3.2*k;sch.userData.l.position.copy(V(X_,Y_,0)).add(new T.Vector3(.35,1.0,1.5));sch.visible=true;sch.scale.setScalar(.66+.26*k);sch.position.copy(V(X_,Y_,.012+.012*Math.sin(t*1.3)));sch.rotation.set(.03*Math.sin(t*1.5),SCHIPKOERS,.022*Math.sin(t*1.1+1))}
 function zet(t){const c=camera(t);{let l=0,k=0;for(const q of FC){const f=fw(q,t);l=Math.max(l,f>0?.10*f+Math.sin(.20*f)*q.H_*.5:0);k=Math.max(k,f)}const n=1+.13*k,v=c.p.clone().sub(c.g);c.g.y+=l*.95;c.p.copy(c.g).addScaledVector(v,n);c.d*=n}cam.position.copy(c.p);cam.up.set(0,1,0);cam.lookAt(c.g);cam.rotateZ(c.ro*rd);cam.fov=33+3*ss(c.d,1.4,3.6);cam.updateProjectionMatrix();const L=licht(t);
  const fl=s=>1+.06*Math.sin(t*11+s)+.045*Math.sin(t*23+2*s)+.035*Math.sin(t*41+s);
  K.forEach((k,i)=>{const n=fl(i*1.7)*L;k.p.intensity=4.2*k.s*n;k.f.visible=L>.05;k.f.scale.set(.15,.36*(.9+.12*fl(i*2.1)),1);k.f.material.rotation=.03*Math.sin(t*5+i)});
@@ -77,6 +85,7 @@ function zet(t){const c=camera(t);{let l=0,k=0;for(const q of FC){const f=fw(q,t
  for(const i of INK){const q=ss(t,i.t0,i.t1);if(i.u){i.u.value=q;i.e.visible=q>0}else{i.g.visible=q>0;i.g.scale.x=Math.max(.001,q*i.b)}}for(const l of LN){l.u.q.value=ss(t,l.l.t,l.l.e);l.u.g.value=(.12+.88*L)*(1-ss(t,l.l.z||9e9,(l.l.z||9e9)+2));l.m.visible=t>l.l.t&&t<(l.l.z||9e9)+2}
  for(const n in D){const d=D[n];if(d.weg&&t>d.weg){d.o.visible=false;continue}if(d.t<t-3){d.o.visible=true;d.o.position.set(d.p.x,d.p.y+.055,d.p.z);d.o.rotation.set(0,d.r,0);continue}const v=.62,q=(t-(d.t-v))/v;d.o.visible=q>0;const h=q<1?1-Math.pow(cl(q),1.7):0,b=q>=1?.05*Math.exp(-(q-1)*3.2)*Math.abs(Math.sin((q-1)*5.5)):0;if(d.zij){const s=q<1?1-Math.pow(cl(q),1.5):0;d.o.position.set(d.p.x-1.75*c.d*s,d.p.y+.055+.30*c.d*Math.sin(Math.PI*s*.75)+b*.4,d.p.z+.25*s);d.o.rotation.set(-.10*s,d.r+.35*s,.12*s+b*.15);continue}d.o.position.set(d.p.x-.8*h,d.p.y+.055+9.5*h+b*.5,d.p.z+1.1*h);d.o.rotation.set(-.75*h,d.r-.6*h,.45*h+b*.25)}
  focus(t,L);{const k=1-.52*FM;key.intensity*=k;hem.intensity*=1-.35*FM;str.intensity*=1-.6*FM;for(const c_ of K)c_.p.intensity*=1-.45*FM}
+ RU.lk.value=.10+.90*L;RU.op.value=RISE(t);rel.visible=RU.op.value>.004;
  schepen(t);leven(t,c);return c}
 // ---------- beeld: diepte, gloed en bewegingsonscherpte
 const HF=T.HalfFloatType,rt=new T.WebGLRenderTarget(W,H,{type:HF,samples:4,depthTexture:new T.DepthTexture(W,H)}),ac=new T.WebGLRenderTarget(W,H,{type:T.FloatType}),g1=new T.WebGLRenderTarget(W/4,H/4,{type:HF}),g2=new T.WebGLRenderTarget(W/4,H/4,{type:HF});
