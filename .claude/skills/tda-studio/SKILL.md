@@ -38,3 +38,6 @@ Bij een vraag om een kaart van een land, ook met alleen een naam of code na /tda
 
 ## Reiskaart met vaarlijnen, schepen en gemeten hoogtes
 Bij een vraag om een vaarroute, varend schip, historische plaatsnamen of echt reliëf op een kaart, lees references/reiskaart.md en gebruik engine/reis.py met een eigen kopie van templates/reiskaart.json in de afleveringsmap. Gebruik engine/country.py alleen voor een snelle kaart zonder feitelijk reliëf.
+
+## Wereldstijl: standaard voor lange video's
+Lees references/wereldstijl.md bij elke nieuwe lange video en bij vragen als "in de stijl van Australië", "één doorlopende camera" of "wereldstijl". Dit is de door de maker gekozen stijl: één doorlopende camerabeweging over een oude kaart of ander tafereel, met echte schilderijen, prenten en papieren die als voorwerpen neervallen en eruit springen. Zet de techniek klaar met engine/wereld/start.sh. Volg de goedkeuringsmomenten in dat bestand en laat eerst de opening zien. Het meegeleverde draaiboek is een voorbeeld. Geef elke aflevering een eigen wereld en eigen voorwerpen.
