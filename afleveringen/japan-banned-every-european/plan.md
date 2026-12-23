@@ -1,5 +1,5 @@
 # Japan Banned Every European. Why Not the Dutch?
-Videoplan · ongeveer 13 minuten · eerste versie, 23 december 2026
+Videoplan · ongeveer 12 minuten · eerste versie, 23 december 2026
 
 ## Het idee in één zin
 Rond 1640 waren de Spanjaarden en Portugezen verbannen en de Engelsen vertrokken. Alleen de Nederlanders mochten blijven, opgesloten op een eilandje van ruim honderd meter lang, en ze bleven er ruim tweehonderd jaar.
@@ -24,7 +24,7 @@ Gemeten op 23 december 2026. Er zijn ook veel Japan-video's met bijna geen views
 | C | What the Dutch Did to Stay in Japan | Nederlands schip voor een brandend kasteel | "In 1638, a Dutch ship opened fire on a castle full of Christians." |
 
 ## Opbouw
-Hoofdstuktitels worden uitgesproken ("Chapter one. …"). Tijden zijn schattingen bij 150 woorden per minuut.
+De hoofdstuktitels zijn alleen voor de montage en worden niet uitgesproken, net als bij de Australië-film. Tijden zijn schattingen bij 150 woorden per minuut.
 
 | # | Titel | Tijd | Vraag die opent | Echte stukken |
 |---|---|---|---|---|
