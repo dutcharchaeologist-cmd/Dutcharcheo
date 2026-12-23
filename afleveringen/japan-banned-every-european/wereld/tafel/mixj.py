@@ -16,7 +16,7 @@ def bed(x,t0,t1,pts):
     y=np.tile(x,(n//len(x)+1,1))[:n];tt=t0+np.arange(n)/SR;M[int(t0*SR):int(t0*SR)+n]+=y*db(np.interp(tt,[p[0] for p in pts],[p[1] for p in pts]))[:,None]
 zee=norm(S('zee'),-6);dr=norm(S('drone','highpass=f=45'),-6);bo=norm(S('boem'),-3);w1,w2=[norm(S(x),-6) for x in('w1','w2')];v=[norm(S(x),-6) for x in('vel1','vel2','vel3')];pk=(.367,.23,.32);P_=norm(S('papier'),-6)
 exec(open(D+'tafel/geluidj.py').read())
-G=M.copy();V=ld(D+'voice/vo.wav')[:N];V=np.pad(V,((0,N-len(V)),(0,0)));f=np.ones(N,np.float32);k=int(1.2*SR);f[-k:]=np.linspace(1,0,k) if E<400 else 1
+G=M.copy();V=ld(D+'voice/vo.wav')[:N];V=np.pad(V,((0,N-len(V)),(0,0)));f=np.ones(N,np.float32);k=int(1.2*SR);k=int((1.2 if E<400 else 2.6)*SR);f[-k:]=np.linspace(1,0,k)
 for n_,x in(('mix',G+V),('los-stem',V),('los-geluiden',G)):
     y=np.tanh(x*1.02)*f[:,None];wavfile.write(D+f'tafel/{n_}.wav',SR,(np.clip(y,-1,1)*32767).astype(np.int16))
 print('piek',round(float(np.abs(G+V).max()),2),'geluiden',round(float(np.abs(G).max()),2))

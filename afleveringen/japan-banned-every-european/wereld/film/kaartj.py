@@ -94,8 +94,8 @@ def maak():
     gc[:]=gc*(1-Mc)+new*Mc
     out=sepia(g);Image.fromarray((np.clip(out,0,1)*255+.5).astype(np.uint8)).save('tex/kaart.jpg',quality=93);print('kaart',W,H)
     # hoogtebeeld: rood = hoogte, groen = land
-    TW=1120;TH=round(TW*hh/ww);rz=lambda a:np.asarray(Image.fromarray(a.astype(np.float32)).resize((TW,TH),Image.BILINEAR))
-    R=np.clip(rz(nd.gaussian_filter(hl,1.2))/2600.,0,1)**.8;G=np.clip(nd.gaussian_filter(rz(land.astype(np.float32)),.9),0,1)
+    TW=2048;TH=round(TW*hh/ww);rz=lambda a:np.asarray(Image.fromarray(a.astype(np.float32)).resize((TW,TH),Image.BILINEAR))
+    R=np.clip(rz(nd.gaussian_filter(hl,1.2))/2600.,0,1)**.8;G=np.clip(nd.gaussian_filter(rz(land.astype(np.float32)),1.3),0,1)
     Image.fromarray(np.stack([R*255,G*255,np.zeros_like(R)],-1).astype(np.uint8)).save('tex/hoogte.png');json.dump(dict(RG=RG,tex=[TW,TH],S=S,C=C,X0=X0,Y0=Y0,L0=L0,B0=B0),open('tex/hoogte.json','w'));print('hoogte',TW,TH)
 def azie():
     if not os.path.exists('tex/azie_kleur.jpg'):os.rename('tex/azie.jpg','tex/azie_kleur.jpg')
