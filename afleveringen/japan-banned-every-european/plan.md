@@ -42,7 +42,16 @@ Hoofdstuktitels worden uitgesproken ("Chapter one. …"). Tijden zijn schattinge
 Het midden van de film (hoofdstuk 3) is het zwaarste moment: Nederlanders die op christenen schieten om hun handel te redden.
 
 ## De wereld
-Eén grote tafel met een oude kaart van Japan (keuze uit drie Rijksmuseum-kaarten). De camera reist over de kaart van Hirado naar Nagasaki, naar Shimabara en naar Edo.
+Eén grote tafel met twee oude kaarten. Onder ligt een kaart van Oost-Indië of Azië (Rijksmuseum, 1635 of ca. 1650), daarop een kaart van Japan (keuze uit drie Rijksmuseum-kaarten). De camera reist over de kaart van Hirado naar Nagasaki, naar Shimabara en naar Edo.
+
+## Het schip
+Het schip met de Nederlandse vlag uit de Australië-film vaart over de kaart naar Japan. Het komt terug bij de aankomst in 1600, bij de jaarlijkse vaart van Batavia naar Deshima en bij het kasteel in 1638. De Liefde stak in 1600 de Grote Oceaan over; die route tekenen we apart. In beeld staat klein "Illustrative model".
+
+## AI-beelden (Higgsfield), alleen waar het echt helpt
+- Eerste keuze: een echt schilderij zacht laten bewegen (golven, schepen, vlaggen). Het schilderij blijft het beginbeeld. In beeld staat "Animated from the original painting".
+- Tweede keuze: een nieuw beeld voor een moment waar niets van bestaat. In beeld staat "AI reconstruction".
+- Nooit: een nagemaakt document, een executie of een gezicht van een echt persoon.
+- Kosten per clip van 5 seconden (gemeten 23 december 2026): 12,5 credits met MAGI-2 in Full HD, 35 credits met het standaardmodel in 720p, 80 credits in Full HD. Eerst één proefclip, daarna pas meer. Altijd vooraf vragen.
 
 ## Wat er beter wordt dan in de Australië-film
 1. **Veel meer echt materiaal.** Doel: minstens 60 echte museumstukken (vorige film ongeveer 30). Lege vellen met tekst alleen nog voor echte citaten.
