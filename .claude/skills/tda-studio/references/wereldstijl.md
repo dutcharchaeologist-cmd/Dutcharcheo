@@ -50,6 +50,8 @@ De meegeleverde plan.js is de complete Australië-film als voorbeeld. **Hergebru
 - Controleer altijd: overzichtsplaat van de hele film, zwarte beelden (blackdetect), sprongen tussen beelden, tekst over tekst, geluid.
 - Alleen de geraakte beelden opnieuw maken scheelt uren.
 - De machine kan herstarten. `bash wereld/film/hervat_hd.sh` gaat verder waar het bleef. Plan zelf een controle in.
+- Schilderijen laten leven doe je zelf met `engine/wereld/leef.py` (water golft, schepen drijven, wolkenschaduw, langzame camera). Een AI-clip met het schilderij als beginbeeld bewoog bij de proef bijna niet en veranderde details (grotere vlaggen, vagere huisjes, een extra wolk). Kun je een clip zelf niet zien bewegen, meet dan het verschil tussen beelden voordat je hem opstuurt.
+- Zware rekenklussen naast een lopende render gaan traag. Reken met vier keer zo lang.
 - Tijdsduur bij tien minuten film: proefversie ongeveer 3 uur, Full HD ongeveer 6 tot 9 uur.
 
 ## Zo praat je met de maker

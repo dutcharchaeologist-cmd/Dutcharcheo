@@ -50,11 +50,14 @@ De hele film is weer één camerabeweging, waar dat kan. Moet een schilderij of 
 ## Het schip
 Het schip met de Nederlandse vlag uit de Australië-film vaart over de kaart naar Japan. Het komt terug bij de aankomst in 1600, bij de jaarlijkse vaart van Batavia naar Deshima en bij het kasteel in 1638. De Liefde stak in 1600 de Grote Oceaan over; die route tekenen we apart. In beeld staat klein "Illustrative model".
 
-## AI-beelden (Higgsfield), alleen waar het echt helpt
-- Eerste keuze: een echt schilderij zacht laten bewegen (golven, schepen, vlaggen). Het schilderij blijft het beginbeeld. In beeld staat "Animated from the original painting".
-- Tweede keuze: een nieuw beeld voor een moment waar niets van bestaat. In beeld staat "AI reconstruction".
+## Schilderijen laten leven (goedgekeurd op 23 december 2026)
+We laten de echte schilderijen zelf bewegen met `wereld/leef.py`: golvend en glinsterend water, drijvende schepen, een wolkenschaduw en een langzame camera. Er wordt niets bij verzonnen en het kost geen credits. De maker heeft de proef met de baai van Nagasaki goedgekeurd.
+
+## AI-beelden (Higgsfield), alleen waar geen beeld van bestaat
+- Proef met MAGI-2 op het schilderij van de baai (12,5 credits): er bewoog bijna niets, en de AI maakte de vlaggen groter, de huisjes vager en zette er een wolk bij. Voor schilderijen gebruiken we dus geen AI.
+- Alleen nog voor een moment waar helemaal geen beeld van bestaat. In beeld staat dan "AI reconstruction".
 - Nooit: een nagemaakt document, een executie of een gezicht van een echt persoon.
-- Kosten per clip van 5 seconden (gemeten 23 december 2026): 12,5 credits met MAGI-2 in Full HD, 35 credits met het standaardmodel in 720p, 80 credits in Full HD. Eerst één proefclip, daarna pas meer. Altijd vooraf vragen.
+- Kosten per clip van 5 seconden (gemeten 23 december 2026): 12,5 credits met MAGI-2 in Full HD, 35 credits met het standaardmodel in 720p, 80 credits in Full HD. Altijd vooraf vragen.
 
 ## Wat er beter wordt dan in de Australië-film
 1. **Veel meer echt materiaal.** Doel: minstens 60 echte museumstukken (vorige film ongeveer 30). Lege vellen met tekst alleen nog voor echte citaten.
