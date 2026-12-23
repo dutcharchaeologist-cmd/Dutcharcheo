@@ -53,14 +53,12 @@ Deze tekst niet inspreken. De voice-over staat in `script-en.txt` (ongeveer 1860
 - "In my reading, what mattered was that they had fired at all." Spreek dit uit als jouw oordeel. Pas het aan als je het anders ziet.
 - "It was never friendship. It was a bargain." Idem.
 
-## Nog nakijken voor de opname
-Deze zinnen staan in het script, maar hebben nog een betere bron nodig (zie `bronnen.csv`, status "nog controleren"):
-- "hundreds of thousands of Christians" (J38)
-- "Christianity was banned" (J39)
-- de prent van 1627 toont 1597 (J40)
-- de opstand van Shimabara: belastingen, aantallen, afloop (J41)
-- juli 1853, vier schepen (J42)
-- het schilderij van het beleg met de Nederlandse schepen: het beeld zelf heb ik nog niet kunnen bekijken, omdat Wikimedia tijdelijk te veel verzoeken weigerde
+## Nagekeken op 23 december 2026
+De vijf open feiten zijn bevestigd en staan in `bronnen.csv` (J38 tot en met J42). Twee zinnen zijn daardoor aangepast:
+- De kruisiging van 1597 gebeurde vóór het verbod van 1614. Het script vertelt het nu in die volgorde.
+- Bij de val van kasteel Hara staat geen getal meer, alleen dat de verdedigers zijn afgeslacht.
+
+Nog open: de rechten van het schilderij van het beleg (Wikimedia) en van de andere Wikimedia-beelden.
 
 ## Bewust weggelaten
 - De naam van het schip bij Hara en het getal van 426 schoten. Ze staan alleen op Wikipedia.
