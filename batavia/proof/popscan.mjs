@@ -1,0 +1,21 @@
+// Plofdetector: vergelijkt het beeld net voor en net na elke tijd- of zoomgrens in de code.
+// node popscan.mjs            met de zachte schakelaar (lijst SOFT in scene.js)
+// RAW=1 node popscan.mjs      zonder: zo vind je nieuwe tijden voor SOFT
+// IMG=1 node popscan.mjs      schrijft voor-en-na-beelden naar ./pops
+import http from 'http';import fs from 'fs';import path from 'path';import {createRequire} from 'module';
+const require=createRequire(import.meta.url);const{chromium}=require('playwright');
+const root=path.dirname(new URL(import.meta.url).pathname);const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('Content-Type',f.endsWith('.js')?'text/javascript':f.endsWith('.html')?'text/html':'application/octet-stream');fs.createReadStream(f).pipe(r)}).listen(0);
+const src=fs.readFileSync(root+'/scene.js','utf8')+'\n'+fs.readFileSync(root+'/acts.js','utf8');
+const E='(?:-?\\d+(?:\\.\\d+)?|(?:cu|st0|wd|word)\\([^()]*\\))(?:[+-](?:\\d*\\.?\\d+|cu\\(\\d+\\)))?';const ex=new Set();
+for(const m of src.matchAll(new RegExp('\\bon\\(('+E+'),('+E+')\\)','g'))){ex.add(m[1]);ex.add(m[2])}
+for(const m of src.matchAll(new RegExp('\\bTS[<>]=?('+E+')','g')))ex.add(m[1]);
+const sp=new Set();for(const m of src.matchAll(/\b(?:SWC)\.(w|x|y)([<>]=?)(\d+)/g))sp.add(m[1]+':'+m[3]);
+const jobs=[];let pages=[];
+for(let i=0;i<4;i++){const br=await chromium.launch({args:['--disable-gpu']});const p=await br.newPage();p.on('pageerror',e=>console.log('FOUT',e.message));await p.addInitScript(r=>{window.RAW=r},!!process.env.RAW);await p.goto(`http://localhost:${srv.address().port}/index.html`);await p.evaluate(async()=>{await init();window.O=new OffscreenCanvas(480,270);window.G=O.getContext('2d',{willReadFrequently:true});
+ window.shot=t=>{(window.RAW?plain:softScene)(G,480,270,t,camera(t));return G.getImageData(0,0,480,270).data};
+ window.cmp=t=>{const e=2e-5,A=shot(t-e),B=shot(t+e),C=shot(t+3*e),D=shot(t-3*e);const tw=30,th=17;const M=(p,q)=>{const r=new Float32Array(tw*th);for(let y=0;y<270;y++)for(let x=0;x<480;x++){const i=(y*480+x)*4;r[(y>>4)*tw+(x>>4)]+=Math.max(Math.abs(p[i]-q[i]),Math.abs(p[i+1]-q[i+1]),Math.abs(p[i+2]-q[i+2]))/256}return r};
+  const m=M(A,B),n=M(B,C),o=M(D,A);let k=0,mx=0,j=0;for(let i=0;i<m.length;i++){const v=m[i]-1.5*Math.max(n[i],o[i]);if(v>1.2)k++;if(v>mx){mx=v;j=i}}return[k,+mx.toFixed(1),(j%tw)*16+8,(j/tw|0)*16+8]}});pages.push([br,p])}
+const T=await pages[0][1].evaluate(([ex,sp])=>{const r=[];for(const e of ex){let v;try{v=(0,eval)(e)}catch(_){try{v=eval(e)}catch(q){continue}}if(v>0&&v<503.8)r.push([v,e])}
+ for(const s of sp){const[k,q]=s.split(':'),z=+q;let p=camera(0)[k];for(let i=1;i<15114;i++){const v=camera(i/30)[k];if((v>z)!==(p>z)){let a=(i-1)/30,b=i/30;for(let j=0;j<40;j++){const m=(a+b)/2;((camera(m)[k]>z)===(p>z))?a=m:b=m}r.push([(a+b)/2,s])}p=v}}return r},[[...ex],[...sp]]);
+T.push(...await pages[0][1].evaluate(()=>{const f=t=>{const C=camera(t);return C.x-C.w*.53>1575&&C.x+C.w*.53<2690&&C.y+C.w*.32<1200},r=[];let p=f(0);for(let i=1;i<15114;i++){const v=f(i/30);if(v!==p){let a=(i-1)/30,b=i/30;for(let j=0;j<40;j++){const m=(a+b)/2;f(m)===p?a=m:b=m}r.push([(a+b)/2,'nl'])}p=v}return r}));T.sort((a,b)=>a[0]-b[0]);let k=0;const R=[];await Promise.all(pages.map(async([br,p])=>{while(k<T.length){const[t,e]=T[k++];const r=await p.evaluate(t=>cmp(t),t);if(r[0]>=1){R.push([t,e,...r]);if(process.env.IMG&&(r[0]>=2||r[1]>=5)){const u=await p.evaluate(async([t,X_,Y_])=>{const c=new OffscreenCanvas(964,270),g=c.getContext('2d');for(let i=0;i<2;i++){shot(t+(i?1:-1)*2e-5);g.drawImage(O,i*484,0);g.strokeStyle='#f00';g.strokeRect(i*484+X_-18,Y_-18,36,36)}g.fillStyle='#ff0';g.font='16px sans-serif';g.fillText(t.toFixed(2),4,16);const b=await c.convertToBlob({type:'image/png'});return Array.from(new Uint8Array(await b.arrayBuffer()))},[t,r[2],r[3]]);fs.mkdirSync('pops',{recursive:true});fs.writeFileSync('pops/'+t.toFixed(3).padStart(7,'0')+'.png',Buffer.from(u))}}}await br.close()}));
+R.sort((a,b)=>a[0]-b[0]);console.log('grenzen',T.length,'verschil',R.length);for(const r of R)console.log(r[0].toFixed(5),'f'+Math.round(r[0]*30),r[1],'tegels',r[2],'max',r[3],'bij',r[4]+','+r[5]);srv.close()

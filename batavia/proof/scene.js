@@ -156,30 +156,30 @@ function text(s,x,y,size,t,cue,out=1e9,o={}){ // letters verschijnen op het woor
   X.translate(0,0);
   [...s].forEach((c,i)=>{const u=outC((t-(cue-.1)-i*(o.st??.022))/.34);if(u>0){X.globalAlpha=u*fade;X.shadowColor='rgba(4,8,10,.85)';X.shadowBlur=size*S*.16;X.shadowOffsetY=size*S*.02;X.fillStyle=o.col||'#f3e6c8';X.fillText(c,cx,y+(1-u)*size*.10)}cx+=w[i]+sp});X.restore()}
 function table(){X.fillStyle='#0d0907';X.fillRect(CAMN.x-CAMN.w,CAMN.y-CAMN.w,CAMN.w*2,CAMN.w*2);
-  if(CAMN.w>3000){X.save();X.globalAlpha=.5;const R=rng(4);for(let i=0;i<16;i++){const y=-2600+i*900;X.fillStyle=rgba(58+R()*16,36+R()*8,20,.42);X.fillRect(-6000,y,24000,880);X.strokeStyle='rgba(0,0,0,.7)';X.lineWidth=16;X.beginPath();X.moveTo(-6000,y);X.lineTo(18000,y);X.stroke();
+  if(SWC.w>3000){X.save();X.globalAlpha=.5;const R=rng(4);for(let i=0;i<16;i++){const y=-2600+i*900;X.fillStyle=rgba(58+R()*16,36+R()*8,20,.42);X.fillRect(-6000,y,24000,880);X.strokeStyle='rgba(0,0,0,.7)';X.lineWidth=16;X.beginPath();X.moveTo(-6000,y);X.lineTo(18000,y);X.stroke();
     X.strokeStyle='rgba(14,7,3,.28)';X.lineWidth=7;for(let k=0;k<9;k++){const q=y+60+k*92+R()*30,p=R()*6;X.beginPath();for(let u=-6000;u<18000;u+=400)X.lineTo(u,q+Math.sin(u/1900+p)*26);X.stroke()}}X.restore()}}
-function sheet(){const m=330;X.save();if(CAMN.w>2000){X.shadowColor='rgba(0,0,0,.9)';X.shadowBlur=260*S;X.shadowOffsetX=70*S;X.shadowOffsetY=110*S}X.fillStyle='#6f5d40';X.fillRect(-m,-m,MAPW+2*m,MAPH+2*m);X.restore();X.fillStyle='#23363b';X.fillRect(0,0,MAPW,MAPH)}
+function sheet(){const m=330;X.save();if(SWC.w>2000){X.shadowColor='rgba(0,0,0,.9)';X.shadowBlur=260*S;X.shadowOffsetX=70*S;X.shadowOffsetY=110*S}X.fillStyle='#6f5d40';X.fillRect(-m,-m,MAPW+2*m,MAPH+2*m);X.restore();X.fillStyle='#23363b';X.fillRect(0,0,MAPW,MAPH)}
 function map(t){
   X.save();X.beginPath();X.rect(0,0,MAPW,MAPH);X.clip();
   // kompaslijnen
   X.lineWidth=px(2.2);X.strokeStyle='rgba(214,190,140,.13)';X.beginPath();for(const c of [[1900,5900],[7300,6300],[1100,2700]])for(let k=0;k<32;k++){const a=k*Math.PI/16;X.moveTo(c[0],c[1]);X.lineTo(c[0]+Math.cos(a)*14000,c[1]+Math.sin(a)*14000)}X.stroke();
-  const nl=CAMN.x-CAMN.w*.53>1575&&CAMN.x+CAMN.w*.53<2690&&CAMN.y+CAMN.w*.32<1200, far=CAMN.w<200&&!(t>412&&t<428);
+  const nl=SWC.x-SWC.w*.53>1575&&SWC.x+SWC.w*.53<2690&&SWC.y+SWC.w*.32<1200, far=SWC.w<200&&!(TS>412&&TS<428)&&!(TS>88&&TS<112);
   if(!far){const P=nl?PATHS.n:PATHS.w;X.lineJoin='round';
     for(const[w,a]of[[64,.05],[38,.07],[18,.12]]){X.lineWidth=px(w)*(nl?1.2:1);X.strokeStyle=rgba(190,205,190,a);X.stroke(P)}
     const g=X.createLinearGradient(PX(113,0)[0],0,PX(131,0)[0],0);
     X.fillStyle='#927a50';X.fill(P);
     X.save();X.beginPath();X.rect(0,0,MAPW,MAPH);X.clip();X.lineWidth=px(3.4);X.strokeStyle='rgba(30,20,10,.85)';X.stroke(P);
     X.restore();
-    if(CAMN.x<5200){X.fillStyle='#23363b';X.fill(PATHS.z);X.lineWidth=px(18);X.strokeStyle='rgba(190,205,190,.08)';X.stroke(PATHS.z);X.lineWidth=px(3.4);X.strokeStyle='rgba(30,20,10,.85)';X.stroke(PATHS.z);
+    if(SWC.x<5200){X.fillStyle='#23363b';X.fill(PATHS.z);X.lineWidth=px(18);X.strokeStyle='rgba(190,205,190,.08)';X.stroke(PATHS.z);X.lineWidth=px(3.4);X.strokeStyle='rgba(30,20,10,.85)';X.stroke(PATHS.z);
       X.lineWidth=px(9);X.strokeStyle='#23363b';const a=PX(4.99,52.955),b=PX(5.35,53.12);X.beginPath();X.moveTo(...a);X.quadraticCurveTo((a[0]+b[0])/2,(a[1]+b[1])/2-2,...b);X.stroke();
       X.fillStyle='#927a50';const u=PX(5.6,52.66);X.beginPath();X.ellipse(u[0],u[1],1.1,.8,0,0,7);X.fill()}
     // Australie was in 1628 nauwelijks bekend: de kaart loopt daar leeg
     if(!nl){const x0=PX(110,0)[0],y0=PX(0,-9.8)[1];const q=X.createLinearGradient(PX(115.5,0)[0],0,PX(127,0)[0],0);q.addColorStop(0,'rgba(35,54,59,0)');q.addColorStop(1,'rgba(35,54,59,1)');X.fillStyle=q;X.beginPath();X.moveTo(x0,PX(0,-12)[1]);X.lineTo(PX(129,0)[0],PX(0,-11.2)[1]);X.lineTo(PX(140,0)[0],PX(0,-9.6)[1]);X.lineTo(MAPW,PX(0,-9.6)[1]);X.lineTo(MAPW,MAPH);X.lineTo(x0,MAPH);X.fill()}
   }
   // windroos
-  if(CAMN.w>1200)local([1900,5900],.8,()=>{for(let k=0;k<16;k++){const a=k*Math.PI/8,L=k%4==0?560:k%2==0?400:250;for(const s of[-1,1]){X.fillStyle=s>0?'rgba(222,196,142,.62)':'rgba(16,22,24,.7)';X.beginPath();X.moveTo(0,0);X.lineTo(Math.cos(a)*L,Math.sin(a)*L);X.lineTo(Math.cos(a+s*.2)*L*.28,Math.sin(a+s*.2)*L*.28);X.fill()}}});
+  if(SWC.w>1200)local([1900,5900],.8,()=>{for(let k=0;k<16;k++){const a=k*Math.PI/8,L=k%4==0?560:k%2==0?400:250;for(const s of[-1,1]){X.fillStyle=s>0?'rgba(222,196,142,.62)':'rgba(16,22,24,.7)';X.beginPath();X.moveTo(0,0);X.lineTo(Math.cos(a)*L,Math.sin(a)*L);X.lineTo(Math.cos(a+s*.2)*L*.28,Math.sin(a+s*.2)*L*.28);X.fill()}}});
   X.restore();
-  if(CAMN.w>2500){X.strokeStyle='rgba(28,18,8,.8)';X.lineWidth=14;X.strokeRect(-60,-60,MAPW+120,MAPH+120);X.lineWidth=5;X.strokeRect(-20,-20,MAPW+40,MAPH+40);X.fillStyle='rgba(28,18,8,.75)';for(let i=0;i<188/5;i+=2){X.fillRect(i*300,-54,300,30);X.fillRect(i*300,MAPH+24,300,30)}}
+  if(SWC.w>2500){X.strokeStyle='rgba(28,18,8,.8)';X.lineWidth=14;X.strokeRect(-60,-60,MAPW+120,MAPH+120);X.lineWidth=5;X.strokeRect(-20,-20,MAPW+40,MAPH+40);X.fillStyle='rgba(28,18,8,.75)';for(let i=0;i<188/5;i+=2){X.fillRect(i*300,-54,300,30);X.fillRect(i*300,MAPH+24,300,30)}}
 }
 function paper(){ // papierstructuur op elke zoomhoogte, overlopend tussen schalen
   X.save();X.globalCompositeOperation='overlay';const lv=Math.log2(CAMN.w/1400);const b=Math.floor(lv),f=lv-b;
@@ -271,12 +271,12 @@ function scene(ctx,w,h,t,c){X=ctx;W=w;H=h;CAMN=c;S=w/c.w;
   X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.globalCompositeOperation='source-over';X.filter='none';X.shadowColor='transparent';
   X.translate(w/2,h/2);X.rotate(c.r);X.scale(S,S);X.translate(-c.x,-c.y);
   table();sheet();map(t);
-  if(c.x>7000||c.w>3000)island(t);
+  if(SWC.x>7000||SWC.w>3000)island(t);
   paper();
   route(t);
-  if(t<33&&c.w<2500){ // eilandscène
-    if(t<4){const u=env(t,word(2,'speck')+.1,5.2,.35,1.2);X.save();X.globalCompositeOperation='lighter';glow(...I,c.w*.075,.7*u*ss(120,420,c.w));X.restore()}
-    const lit=env(t,14.55,15.3,.7,1);veil(.50*env(t,12.6,30,2.8,1.2));if(t>9.5&&t<22)wreck(t);
+  if(TS<33&&SWC.w<2500){ // eilandscène
+    if(TS<4){const u=env(t,word(2,'speck')+.1,5.2,.35,1.2);X.save();X.globalCompositeOperation='lighter';glow(...I,c.w*.075,.7*u*ss(120,420,c.w));X.restore()}
+    const lit=env(t,14.55,15.3,.7,1);veil(.50*env(t,12.6,30,2.8,1.2));if(TS>9.5&&TS<22)wreck(t);
     veil(.16*env(t,18.5,24.6,1,.8)+.30*env(t,28.6,30.45,1.4,1.1));
     if(lit>0){X.save();X.beginPath();X.rect(c.x-c.w,c.y-c.w,c.w*2,c.w*2);X.restore()}
     survivors(t);bottle(t);
@@ -285,7 +285,7 @@ function scene(ctx,w,h,t,c){X=ctx;W=w;H=h;CAMN=c;S=w/c.w;
   text('JUNE 1629',I[0]-262,I[1]+30,84,t,word(1,'june')+.12,2.95,{st:.035,fo:.8});
   {const q=isl(215,-352);text('WHO LIVES?',q[0],q[1],4.9,t,word(10,'lives'),30.3,{fo:.6})}
   // Nederland
-  if((c.x<4500||c.w>3000)&&t<66){
+  if((SWC.x<4500||SWC.w>3000)&&TS<66){
     const nl=env(t,33.9,37.2,.9,1.0);if(nl>0){X.save();X.globalCompositeOperation='lighter';glow(...at(T,20,40),190,.30*nl);X.restore()}
     text('THE NETHERLANDS',T[0]-55,T[1]-62,37,t,word(11,'netherlands'),37.0,{st:.016,sp:.03});
     veil(.34*env(t,38.6,39.9,.8,.6));
@@ -293,26 +293,33 @@ function scene(ctx,w,h,t,c){X=ctx;W=w;H=h;CAMN=c;S=w/c.w;
     veil(.42*env(t,40.5,42.1,.7,.8));
     text('BATAVIA',T[0]-165,T[1]-632,62,t,word(13,'batavia'),42.4,{st:.035});
     veil(.30*env(t,51,52.9,1,.7)+.46*env(t,54,57.5,.8,.6));
-    if(t>49)boardShip2(t);
+    if(TS>49)boardShip2(t);
     people(t);
     text('341',T[0]-196,T[1]-22,74,t,word(16,'341')||51.17,53.2,{st:.07,sp:.02});
     veil(.40*env(t,58.4,99,.7));
     chests(t);
     text('12 CHESTS',CO[0],CO[1]-32,38,t,word(18,'12'),60.6,{st:.022});
   }
-  if(t>61.5)acts(t,c);
+  if(TS>61.5)acts(t,c);
   text('JAKARTA',PX(75.5,0)[0],PX(0,-21)[1],610,t,word(15,'jakarta'),49.45,{st:.03,fo:.7});
 }
 function boardShip2(t){boardShip(t);const d=.62*ss(53.3,54.2,t);if(d>0){const g=X.createRadialGradient(SHO[0],SHO[1],20,SHO[0],SHO[1],100);g.addColorStop(0,rgba(5,10,13,d));g.addColorStop(.75,rgba(5,10,13,d));g.addColorStop(1,'rgba(5,10,13,0)');X.fillStyle=g;X.fillRect(SHO[0]-100,SHO[1]-100,200,200)}}
 
 // ---------- frame: bewegingsonscherpte + afwerking ----------
 let CA,CB,CS;
+// Zachte schakelaar: rond een vaste grens (iets begint of stopt terwijl het in beeld is) vloeien 'net ervoor' en 'erna' in elkaar over.
+let TS=0,SWC=null,CL;const SOFT=[ // [tijd, duur] gevonden met popscan.mjs
+ [4,0.35],[9.5,0.35],[33.40786,0.35],[42.98698,0.35],[43.68980,0.35],[43.80711,0.35],[50.68713,0.35],[62.78931,0.35],[66,0.6],[76.4,0.35],[83,0.35],[87.4,0.35],[98.5,0.35],[110.94866,0.35],[124.94200,0.35],[136.81588,0.35],[155.13100,0.15],[169.6,0.35],[170.3,0.2],[170.9,0.35],[177.30078,0.35],[180.3,0.35],[184.6,0.35],[188.4,0.35],[190.4,0.35],[191.6,0.6],[200.6,0.35],[201.8,0.35],[239.8,0.35],[242.9,0.35],[246.2,0.35],[247,0.35],[252.3,0.35],[255,0.35],[260,0.35],[260.4,0.35],[271.9,0.7],[278,0.35],[281,0.7],[284.2,0.35],[295.8,0.35],[301,0.35],[306,0.6],[311,0.35],[312,0.6],[322.4,0.35],[328.8,0.35],[353.2,0.35],[355.4,0.35],[359.6,0.35],[387,0.12],[394.2,0.35],[395.2,0.35],[403,0.6],[404.2,0.35],[407.8,0.35],[409,0.6],[409.4,0.6],[417.4,0.35],[419.43341,0.35],[422.65777,0.35],[423.09474,0.35],[450.2,0.35]];
+function plain(ctx,w,h,t,c){TS=t;SWC=c;scene(ctx,w,h,t,c)}
+function softScene(ctx,w,h,t,c){const Q=SOFT.filter(q=>t>=q[0]&&t<q[0]+q[1]);if(!Q.length)return plain(ctx,w,h,t,c);
+  if(!CL||CL.width!==w||CL.height!==h)CL=new OffscreenCanvas(w,h);TS=Q[0][0]-.002;SWC=camera(TS);scene(ctx,w,h,t,c);const l=CL.getContext('2d');
+  Q.forEach((q,i)=>{TS=i+1<Q.length?Q[i+1][0]-.002:t;SWC=TS===t?c:camera(TS);scene(l,w,h,t,c);ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowColor='transparent';ctx.globalAlpha=ss(q[0],q[0]+q[1],t);ctx.drawImage(CL,0,0);ctx.globalAlpha=1})}
 const FPS=30, DUR=503.8;
 function speed(t){const a=camera(t-.25/FPS),b=camera(t+.25/FPS);const s=3840/a.w;return Math.hypot((b.x-a.x)*s,(b.y-a.y)*s)+Math.abs(Math.log(b.w/a.w))*1500+Math.abs(b.r-a.r)*1500}
 function renderAt(t,out){const w=out.width,h=out.height,o=out.getContext('2d');
   if(!CA||CA.width!==w){CA=new OffscreenCanvas(w,h);CB=new OffscreenCanvas(w,h);CS=new OffscreenCanvas(w>>3,h>>3)}
   const a=CA.getContext('2d'),b=CB.getContext('2d');const v=speed(t),n=v<2.5?1:Math.min(18,Math.ceil(v/6)+1);
-  for(let i=0;i<n;i++){const tt=t+(n>1?(i/(n-1)-.5)*.5/FPS:0);scene(a,w,h,tt,camera(tt));b.globalAlpha=1/(i+1);b.drawImage(CA,0,0)}b.globalAlpha=1;
+  for(let i=0;i<n;i++){const tt=t+(n>1?(i/(n-1)-.5)*.5/FPS:0);softScene(a,w,h,tt,camera(tt));b.globalAlpha=1/(i+1);b.drawImage(CA,0,0)}b.globalAlpha=1;
   o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-over';o.globalAlpha=1;o.drawImage(CB,0,0);
   // zachte gloed
   const s=CS.getContext('2d');s.globalCompositeOperation='source-over';s.filter=`blur(${w/8*.012}px)`;s.drawImage(CB,0,0,CS.width,CS.height);s.filter='none';s.globalCompositeOperation='multiply';s.drawImage(CS,0,0);
