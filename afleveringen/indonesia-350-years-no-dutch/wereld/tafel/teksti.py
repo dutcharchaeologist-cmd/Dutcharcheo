@@ -1,7 +1,7 @@
 # Grote woorden (J), bronregels (CR) en tikjes bij het landen (HIT). Tijden in de film. Wordt ingelezen door monti.py.
 RM='Rijksmuseum';KAART='Sea chart by W.J. Blaeu, 1635 · '+RM+' · islands redrawn in their true shape, modern elevation data'
 ILL='Illustrative reconstruction'
-J('350 years',2.5,6.9,200,x=.58,y=.60)
+J('350 years',2.5,6.9,170,x=.34,y=.60)
 for s,a,b,g in [('1930',8.0,10.6,190),('60 million people',11.1,13.0,140),('3 in 1,000',14.5,18.4,190),('350 years',38.6,43.0,180),('1641',46.3,49.5,190),('a language of their own',782.2,786.6,130)]:J(s,a,b,g)
 CR+=[(KAART,1.6,8.4),
 ('Illustrative counters: 1,000, three left standing · Census of 1930, vol. VIII, table 14 · relief exaggerated',9.4,19.6),
