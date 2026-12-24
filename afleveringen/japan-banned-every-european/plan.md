@@ -150,3 +150,8 @@ Volledig nagebouwd Deshima, kasteel Hara, de vloot van Perry en het moderne Naga
 - `wereld/film/helden.js`: kanon met rook en terugslag, gevelsteen, pakhuis (blokken, balken, pannen), pionnen, poort met deuren.
 - Nieuw soort voorwerp in `plan.js`: `ding`. Met `op_` staat het op een schilderij en beweegt het mee.
 - Camera na de wijziging gemeten met `snelheid.mjs`: hoogstens 2,9 schermbreedtes per seconde, draaien hoogstens 12 graden per seconde.
+
+## Nacontrole Full HD (24 december 2026)
+- Hele film nagekeken op overzichtsvellen (elke 8 seconden), zwarte beelden, sprongen en geluid. Geen zwart behalve de uitfade aan het eind; geluid gemiddeld -20 dB, piek -3,5 dB.
+- Gevonden: bij zeven vallende prenten (boeren, martelaren, kruisbeeld, scherm, kulmus, kamelen, stoomschip) ging het vel één beeldje lang vlak voor de lens langs, waardoor het beeld kort donker flitste.
+- Opgelost: die zeven prenten hebben in `plan.js` de vlag `ver:1` en schuiven nu laag over de kaart van de overkant het beeld in (`wereld.js`). De zes stukken waarin ze vallen zijn opnieuw gerekend.

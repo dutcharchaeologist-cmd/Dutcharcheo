@@ -19,13 +19,13 @@ export const DR=[
 {s:'prent',n:'pas',f:'pas.jpg',a:.6943,w:3.4,x:3560,y:3190,d:.03,t:58.0},
 {s:'prent',n:'kaempfer',f:'kaempfer.jpg',a:1.6223,w:2.2,x:4290,y:3210,d:-.04,t:60.8},
 // --- 1 Sixty-One
-{s:'prent',n:'boeren',f:'boeren.jpg',a:0.8384,w:3.4,x:3480,y:1150,d:.03,t:95.6},
-{s:'prent',n:'martelaren',f:'martelaren.jpg',a:.7973,w:4.4,x:3520,y:1790,d:-.03,t:103.0},
-{s:'prent',n:'kruisbeeld',f:'kruisbeeld.jpg',a:1.2883,w:2.5,x:4260,y:1800,d:.04,t:116.0},
+{s:'prent',n:'boeren',f:'boeren.jpg',a:0.8384,w:3.4,x:3480,y:1150,d:.03,t:95.6,ver:1},
+{s:'prent',n:'martelaren',f:'martelaren.jpg',a:.7973,w:4.4,x:3520,y:1790,d:-.03,t:103.0,ver:1},
+{s:'prent',n:'kruisbeeld',f:'kruisbeeld.jpg',a:1.2883,w:2.5,x:4260,y:1800,d:.04,t:116.0,ver:1},
 {s:'naam',n:'macau',tx:'Macau',w:1.3,k:1.3,x:-1740,y:4860,d:-.04,t:149.9,h:AZ},
 {s:'naam',n:'nagasaki2',tx:'Nagasaki',w:1.5,k:1.1,x:-700,y:4190,d:.04,t:159.4,h:AZ},
 // --- 2 The Test
-{s:'prent',n:'scherm',f:'scherm.jpg',a:.9604,w:3.2,x:2010,y:3990,d:-.03,t:213.8},
+{s:'prent',n:'scherm',f:'scherm.jpg',a:.9604,w:3.2,x:2010,y:3990,d:-.03,t:213.8,ver:1},
 {s:'prent',n:'hirado2',f:'hirado2.jpg',a:.54,w:3.6,x:1500,y:3200,d:.03,t:236.2},
 {s:'prent',n:'plaat',f:'plaat.jpg',a:1,w:2.2,x:560,y:4540,d:-.05,t:247.6},
 {s:'prent',n:'hollander',f:'hollander.jpg',a:1.3819,w:2.2,x:610,y:3640,d:.04,t:256.2},
@@ -46,16 +46,16 @@ export const DR=[
 {s:'blad',n:'citaat',v:1,a:1.1,w:2.7,x:4810,y:3560,d:.04,t:514.4,r:[R('Kaempfer at court, 1691',-1.17,-1.14,.19,515.2,517.2),R('“to walk, to stand still,',-1.17,-.60,.215,520.4,522.2),R('to compliment each other,',-1.17,-.25,.215,522.3,523.7),R('to dance, to jump,',-1.17,.10,.215,523.8,525.5),R('to play the drunkard”',-1.17,.45,.215,525.6,527.0,RO)]},
 // --- 5 The Window
 {s:'prent',n:'schepen',f:'schepen.jpg',a:.7312,w:3.4,x:1220,y:4520,d:.03,t:552.2},
-{s:'prent',n:'kulmus',f:'kulmus.jpg',a:1.3569,w:2.3,x:3820,y:4540,d:-.04,t:568.2},
+{s:'prent',n:'kulmus',f:'kulmus.jpg',a:1.3569,w:2.3,x:3820,y:4540,d:-.04,t:568.2,ver:1},
 {s:'prent',n:'siebold',f:'siebold.jpg',a:1.1871,w:2.4,x:4290,y:4540,d:.04,t:592.4},
 {s:'prent',n:'familie',f:'familie.jpg',a:.5212,w:3.0,x:4810,y:2300,d:.03,t:604.4},
 {s:'prent',n:'olifant',f:'olifant.jpg',a:1.4523,w:2.0,x:4840,y:2680,d:-.04,t:605.8},
-{s:'prent',n:'kamelen',f:'kamelen.jpg',a:.5608,w:3.0,x:4810,y:3060,d:.03,t:607.0},
+{s:'prent',n:'kamelen',f:'kamelen.jpg',a:.5608,w:3.0,x:4810,y:3060,d:.03,t:607.0,ver:1},
 // --- 6 The Warning
 {s:'blad',n:'brief',v:0,a:1.2,w:2.6,x:2960,y:3955,d:-.04,t:638.6,r:[R('The Hague, 1844',-1.1,-1.15,.22,639.6,641.2),R('To the shogun of Japan',-1.1,-.72,.2,641.4,643.0),R('Advice from a friend:',-1.1,-.12,.2,644.0,645.8),R('open your country.',-1.1,.26,.24,646.9,649.2,RO)]},
 {s:'naam',n:'uraga',tx:'Uraga, July 1853',w:2.3,k:.95,x:3020,y:3325,d:.03,t:666.0,h:.02},
 {s:'prent',n:'stoomboot',f:'stoomboot.jpg',a:.7031,w:3.0,x:800,y:1310,d:-.03,t:685.2},
-{s:'prent',n:'stoomschip',f:'stoomschip.jpg',a:.64,w:3.0,x:790,y:1700,d:.04,t:687.0},
+{s:'prent',n:'stoomschip',f:'stoomschip.jpg',a:.64,w:3.0,x:790,y:1700,d:.04,t:687.0,ver:1},
 {s:'prent',n:'foto1',f:'foto1.jpg',a:.6381,w:3.2,x:790,y:2090,d:-.03,t:691.0},
 {s:'prent',n:'foto2',f:'foto2.jpg',a:.7977,w:3.0,x:790,y:2510,d:.03,t:696.3},
 // --- slot
