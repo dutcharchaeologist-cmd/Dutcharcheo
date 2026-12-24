@@ -125,3 +125,28 @@ We laten de echte schilderijen zelf bewegen met `wereld/leef.py`: golvend en gli
 - `bronnen.csv`: 32 beweringen met bron en status.
 - `beelden.csv`: 75 gevonden beelden, 64 uit het Rijksmuseum (publiek domein).
 - `beelden-eerste-keuze.jpg`: overzicht van de mooiste stukken.
+
+## Versie 2: de vier sterke punten (24 december 2026)
+De maker stuurde een uitgebreide regie (`regie-drie-proeven.md`). Samen gekozen: alleen de vier punten die veel opleveren voor weinig werk. Stem, tekst en timing zijn niet veranderd.
+
+1. **Drie voorwerpen die terugkomen.** Een scheepskanon boven het schilderij van Hara, een stuk gevel met 1639 boven de prent van Hirado, en de poort als klein bouwwerk op het schilderij van Deshima. Ze liggen er vanaf de opening en komen terug in elk hoofdstuk en in het slot.
+2. **De brugregel.** De camera komt telkens tot de poort en stopt (456 s, 536 s). In 1855 gaan de deuren open (680 s). Pas bij "Anyone can cross it now" (748 s) gaat de camera over de brug en de poort het eiland op.
+3. **De 74 opvarenden.** 74 houten pionnen bij Macau op de kaart van Azië. 61 vallen om, 13 schuiven weg (162 tot 186 s).
+4. **Het pakhuis.** Het wordt blok voor blok opgebouwd rond de steen (364 s), de camera komt tot voor het jaartal, en het wordt weer afgebroken tot alleen de steen overblijft (404 tot 410 s). Het kanon vuurt bij "fired on the castle" (315 s), met rook over het schilderij.
+
+Alles wat nagebouwd is, staat in beeld als "Illustrative reconstruction" of "illustrative model".
+
+### Wat we weten en niet weten (onderzoek 24 december 2026)
+- **Kanonnen bij Hara:** brieven van Koeckebacker (Geerts, Transactions of the Asiatic Society of Japan XI, 1883): vijf van de grootste stukken van het schip de Ryp aan land, 426 kogels in vijftien dagen (24 februari tot 12 maart 1638). Kaliber en metaal zijn niet bekend. Daarom staat er in beeld dat type en maat niet zijn overgeleverd.
+- **Pakhuis Hirado:** stenen pakhuizen uit 1637 en 1639, afbraak bevolen op 9 november 1640 (Hirado Dutch Trading Post, hirado-shoukan.jp; NDL). Hoe het jaartal er precies uitzag is niet overgeleverd. De herbouw toont een zandstenen plaat in de gevel; die vorm is hier gevolgd en in beeld als onzeker benoemd.
+- **Poort en brug van Deshima:** houten brug uit 1636, in 1678 vervangen door een stenen boogbrug van ongeveer 4,5 bij 4,5 meter; wachters bij de poort (Nagasaki, opgravingsverslag 2026; nagasakidejima.jp). Het poortgebouw is nagebouwd naar het schilderij van Kawahara Keiga zelf.
+- **Nieuwe brug:** geopend op 24 november 2017, 38,5 meter lang (Bridgeweb; Nagasaki).
+- **Schip uit Macau in 1640:** 61 onthoofd, 13 teruggestuurd (Boxer, The Christian Century in Japan, p. 385). Samen 74.
+
+### Niet gedaan, met reden
+Volledig nagebouwd Deshima, kasteel Hara, de vloot van Perry en het moderne Nagasaki. Dat kost dagen en wordt minder mooi en minder echt dan de schilderijen en foto's die er al in zitten.
+
+### Techniek
+- `wereld/film/helden.js`: kanon met rook en terugslag, gevelsteen, pakhuis (blokken, balken, pannen), pionnen, poort met deuren.
+- Nieuw soort voorwerp in `plan.js`: `ding`. Met `op_` staat het op een schilderij en beweegt het mee.
+- Camera na de wijziging gemeten met `snelheid.mjs`: hoogstens 2,9 schermbreedtes per seconde, draaien hoogstens 12 graden per seconde.

@@ -1,4 +1,4 @@
-import * as T from 'three';import {DR,LJ,CAM,TIJD,FOC,KAARS,RISE,SCHIP,SMAAT} from './plan.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as T from 'three';import {DR,LJ,CAM,TIJD,FOC,KAARS,RISE,SCHIP,SMAAT} from './plan.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {HELD,vuur} from './helden.js';const DING=[];
 // twee kaarten op tafel: Japan (boven) en Oost-Indie (linksonder, eronder)
 const U=150,KJ=[5128,4900],UA=140,KA=[4930,4726],AO=[-30,22],X=x=>(x-KJ[0]/2)/U,Z=y=>(y-KJ[1]/2)/U,V=(x,y,h=0)=>new T.Vector3(X(x),h,Z(y));
 const W=window.BR||1280,H=W*9/16,ren=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.setSize(W,H,false);document.body.append(ren.domElement);
@@ -54,6 +54,7 @@ for(const d of DR){let o;const w=d.w,h=w*(d.a||1),n=d.n||('d'+DR.indexOf(d));d.n
  if(d.s=='prent')o=vel_(w,h,PM(await laad(d.f)),.08,(d.x%7+7)%7);
  else if(d.s=='doek'||d.s=='leef'){o=new T.Group();const q=add(new T.PlaneGeometry(w,h).rotateX(-Math.PI/2),mat({map:d.s=='leef'?await leef_(d):await laad(d.f),roughness:.72,color:new T.Color(1.12,1.04,.92).multiplyScalar(d.l||1)}),o);q.position.y=.09;lijst(o,w,h,d.e||.14);S.add(o)}
  else if(d.s=='rol'){o=new T.Group();const n=4,ww=w/n;for(let k=0;k<n;k++){const tx_=await laad(d.f+k+'.jpg');tx_.wrapS=tx_.wrapT=T.ClampToEdgeWrapping;const q=add(new T.PlaneGeometry(ww,h).rotateX(-Math.PI/2),mat({map:tx_,roughness:.75,color:new T.Color(1.0,.94,.84),emissive:new T.Color(1,.96,.9),emissiveMap:tx_,emissiveIntensity:.30}),o);q.position.set(-w/2+ww*(k+.5),.03,0);q.castShadow=false}const hm=mat({color:0x2a1409,roughness:.4,metalness:.1});for(const s_ of [-1,1]){const c=add(new T.CylinderGeometry(.07,.07,h+.3,20).rotateX(Math.PI/2),hm,o);c.position.set(s_*(w/2+.06),.07,0)}const rug=add(new T.PlaneGeometry(w+.1,h+.12).rotateX(-Math.PI/2),mat({color:0x8a7250,roughness:.9}),o);rug.position.y=.012;S.add(o)}
+ else if(d.s=='ding'){o=new T.Group();const q=HELD[d.m](d);if(d.schot)vuur(q,d);q.scale.setScalar(d.w);o.add(q);if(q.userData.zet)DING.push(q);if(d.op_){q.position.set(d.lx,d.ly,d.lz);D[d.op_].o.add(q);continue}S.add(o)}
  else if(d.s=='blad'){o=vel_(w,h,mat({map:LG[d.v||0],color:new T.Color(1,.90,.74),bumpMap:pb(2),bumpScale:.5}),.035,(d.x%5+5)%5);for(const z of d.r||[])regel(o,z.s,z.x,z.y,z.h,z.t,z.e,z.kl)}
  else if(d.s=='munt'){o=new T.Group();const m=mat({map:await laad(d.f),alphaTest:.5,roughness:.36,metalness:.35,side:T.DoubleSide});for(let k=0;k<5;k++){const q=add(new T.PlaneGeometry(w,h).rotateX(-Math.PI/2),m,o);q.position.y=.012+k*.009}S.add(o)}
  else if(d.s=='naam'){const k=d.k||1;o=vel_(w,.30*k,mat({map:LG[1],color:new T.Color(1,.92,.78)}),.02,3);const b=regel(o,d.tx,-w/2+.07*k,0,.27*k,d.t,d.t+.9);if(d.st){const m=new T.Mesh(new T.PlaneGeometry(1,.034*k).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x8a1206,roughness:.8,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-12}));m.renderOrder=4;const g=new T.Group();g.add(m);m.position.x=.5;g.position.set(-w/2+.03,.036,.012*k);g.rotation.y=.025;o.add(g);INK.push({g,b:b+.10*k,t0:d.st,t1:d.st+.5})}}
@@ -89,6 +90,7 @@ function zet(t){const c=camera(t);{let l=0,k=0;for(const q of FC){const f=fw(q,t
  focus(t,L);{const k=1-.52*FM;key.intensity*=k;hem.intensity*=1-.35*FM;str.intensity*=1-.6*FM;for(const c_ of K)c_.p.intensity*=1-.45*FM}
  RU.lk.value=.10+.90*L;RU.op.value=RISE(t);rel.visible=RU.op.value>.004;
  schepen(t);for(const k of K){k.p.visible=Math.hypot(k.g.position.x-c.g.x,k.g.position.z-c.g.z)<14+c.d*1.3}str.visible=str.intensity>.002;lamp.visible=lamp.intensity>.002;{const l=sch.userData.l;l.visible=l.intensity>.002&&Math.hypot(l.position.x-c.g.x,l.position.z-c.g.z)<10+c.d*1.3}
+ for(const q of DING)q.userData.zet(t);
  schepen(t);if(window.LEEFNU!==false)leven(t,c);return c}
 // ---------- beeld: diepte, gloed en bewegingsonscherpte
 const HF=T.HalfFloatType,rt=new T.WebGLRenderTarget(W,H,{type:HF,samples:(window.DBG&4)?0:4,depthTexture:new T.DepthTexture(W,H)}),ac=new T.WebGLRenderTarget(W,H,{type:T.FloatType}),g1=new T.WebGLRenderTarget(W/4,H/4,{type:HF}),g2=new T.WebGLRenderTarget(W/4,H/4,{type:HF});
