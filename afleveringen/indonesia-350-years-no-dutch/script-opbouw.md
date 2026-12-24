@@ -2,17 +2,17 @@
 Engels script in `script-en.txt` (tweede versie; de eerste staat in `script-en-v1.txt`). 2067 woorden, ongeveer 13,5 minuut. Geschreven op 24 december 2026 volgens de vijfstappenmethode uit `plan.md`.
 De hoofdstuktitels hieronder worden niet uitgesproken. Ze zijn voor YouTube en voor de montage.
 
-## Hoofdstukken (tijden geschat, definitief na de voice-over)
-| Nr | Hoofdstuk | Begint rond | Woorden |
-|---|---|---|---|
-| 1 | Opening | 0:00 | 215 |
-| 2 | The Hat | 1:26 | 390 |
-| 3 | Harmless Books | 4:02 | 376 |
-| 4 | Three in a Thousand | 6:32 | 205 |
-| 5 | The Language They Prayed In | 7:54 | 246 |
-| 6 | The Ban | 9:32 | 169 |
-| 7 | What Is Left | 10:40 | 224 |
-| 8 | 350 Years | 12:10 | 242 |
+## Hoofdstukken (tijden uit de voice-over)
+| Nr | Hoofdstuk | Begint op |
+|---|---|---|
+| 1 | Opening | 0:00 |
+| 2 | The Hat | 1:24 |
+| 3 | Harmless Books | 3:55 |
+| 4 | Three in a Thousand | 6:19 |
+| 5 | The Language They Prayed In | 7:47 |
+| 6 | The Ban | 9:23 |
+| 7 | What Is Left | 10:35 |
+| 8 | 350 Years | 12:10 |
 
 ## De vijf stappen in dit script
 1. **Verpakking.** De eerste zin herhaalt de titel. Binnen een halve minuut komt het getal van 1930: drie op de duizend.
