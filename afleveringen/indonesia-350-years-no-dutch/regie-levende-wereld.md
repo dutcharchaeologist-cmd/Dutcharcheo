@@ -73,3 +73,13 @@ Alleen het eerste deel van de voice-over is opnieuw ingesproken (2,99 credits). 
 - Geen brandende boeken of ander drama dat niet in de bronnen staat.
 - Geen nagebouwde mensen met gezichten; pionnen en echte foto's.
 - Geen rook of vuur: daar is in dit verhaal geen aanleiding voor.
+
+## 8. Tweede proef: zes verbeterpunten uit de beoordeling (24 december 2026)
+1. **Eerste seconden.** De film begint heel dichtbij op een echt voorwerp: een koperen noodmunt van de VOC, geslagen in Batavia in 1644 (Rijksmuseum, NG-VG-1-744), met het VOC-monogram. Daarna trekt de camera omhoog en rijst de archipel op. Voor de kust van Java ligt het VOC-schip.
+2. **De schooldeur.** Verweerd pleisterwerk met scheuren en plekken blote baksteen, een afdak van pannen, donker hardhout, zware scharnieren, een slotplaat met ring. Binnen brandt licht. De deur staat open en valt dicht bij "they did not want Indonesians to learn Dutch".
+3. **De documenten.** De camera komt dichtbij en de regel over de hoed licht op in het Plakaatboek, met een Engelse weergave eronder (onze vertaling, zonder aanhalingstekens). Daarna lichten de regel met 187 708 in de volkstelling en de kop van de krant van 1957 op.
+4. **De drie pionnen.** Twee zakken weg. Achter de ene die blijft komt een echte foto omhoog: Soekarno als scholier van de HBS in Soerabaja, 1916 (KITLV 142736, Universiteit Leiden, publiek domein).
+5. **De hoed.** Vilt met vezels en slijtplekken, een rij steken langs de rand, een leren band met stiksel en gesp, een deuk in de bol, stofjes in het licht.
+6. **Geluid.** Lage klap bij de munt, tikkende pionnen, omvallende pionnen, papier, krakende deur en grendel, schuivend hout en een klok bij de meetlat, omklappende kaartjes in het slot. Geen muziek: die doet de maker zelf.
+
+De foto's van Soekarno uit het Rijksmuseum (1948 tot 1950) zijn auteursrechtelijk beschermd en worden niet gebruikt.
