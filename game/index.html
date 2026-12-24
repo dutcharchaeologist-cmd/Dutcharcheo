@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kaper</title>
+<meta name="claude:search" content="Kaper is a 3D sailing adventure game set on a 17th-century Dutch sea. Pick a sloop, brigantine or galleon, sail by the wind, fight privateers, dig up real historical objects on the Wadden islands and bring them home. Includes a shipyard with cosmetic sets. English and Dutch. A pirate game in the spirit of Sea of Thieves, for one player.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="title">
+<canvas id="view" aria-label="Game"></canvas>
+
+<div id="load"><b>Kaper</b><p id="loadtxt">Rigging the ship…</p><i><u id="loadbar"></u></i></div>
+
+<main id="start" hidden>
+  <header><h1>Kaper</h1><p data-t="tagline"></p></header>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">English</button><button data-lang="nl">Nederlands</button></div>
+  <section id="ships"></section>
+  <nav><button class="go" id="play" data-t="play"></button><button data-open="shop" data-t="shop"></button><button data-open="cabinet" data-t="cabinet"></button><button data-open="help" data-t="help"></button></nav>
+</main>
+
+<div id="hud" hidden>
+  <div id="top"><canvas id="compass" width="720" height="84" aria-hidden="true"></canvas><p id="goal"></p></div>
+  <div id="purse"><span id="coins"></span><span id="rank"></span></div>
+  <div id="tools"><button data-open="map" aria-label="Map" id="bmap"></button><button data-open="menu" aria-label="Menu" id="bmenu"></button></div>
+  <div id="ship"><svg id="rose" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><path class="hull" d="M0-27C11-16 12 4 9 24H-9C-12 4-11-16 0-27z"/><g id="windarrow"><path d="M0 46V30M-8 38 0 28 8 38"/></g></svg>
+    <dl><div id="rowsail"><dt data-t="sail"></dt><dd><i><u id="sailbar"></u></i></dd></div><div id="rowwater"><dt data-t="water"></dt><dd><i class="w"><u id="waterbar"></u></i></dd></div><div class="n"><dt data-t="shot"></dt><dd id="shot"></dd></div><div class="n"><dt data-t="aboard"></dt><dd id="hold"></dd></div></dl></div>
+  <div id="cross"></div>
+  <button id="act" hidden><kbd>E</kbd><span id="acttxt"></span><i id="actbar"></i></button>
+  <p id="toast" role="status"></p>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="pads"><button id="pup" aria-label="More sail"></button><button id="pdown" aria-label="Less sail"></button><button id="pfire" aria-label="Fire"></button></div>
+</div>
+
+<div id="panel" hidden><div id="sheet" role="dialog" aria-modal="true" tabindex="-1"><header><h2 id="ptitle"></h2><button id="pclose" aria-label="Close"></button></header><div id="pbody"></div></div></div>
+<div id="fade"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
