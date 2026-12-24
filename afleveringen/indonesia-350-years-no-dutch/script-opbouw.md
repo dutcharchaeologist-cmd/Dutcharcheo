@@ -1,0 +1,67 @@
+# Script: opbouw en bronnen
+Engels script in `script-en.txt`. 2009 woorden, ongeveer 13 minuten. Geschreven op 24 december 2026 volgens de vijfstappenmethode uit `plan.md`.
+De hoofdstuktitels hieronder worden niet uitgesproken. Ze zijn voor YouTube en voor de montage.
+
+## Hoofdstukken (tijden geschat, definitief na de voice-over)
+| Nr | Hoofdstuk | Begint rond | Woorden |
+|---|---|---|---|
+| 1 | Opening | 0:00 | 225 |
+| 2 | The Hat | 1:30 | 356 |
+| 3 | Harmless Books | 3:52 | 376 |
+| 4 | Three in a Thousand | 6:22 | 219 |
+| 5 | The Language They Prayed In | 7:50 | 244 |
+| 6 | The Ban | 9:28 | 159 |
+| 7 | What Is Left | 10:31 | 217 |
+| 8 | 350 Years | 11:58 | 213 |
+
+## De vijf stappen in dit script
+1. **Verpakking.** De eerste zin herhaalt de titel. Binnen een halve minuut komt het getal van 1930: drie op de duizend.
+2. **Opzet.** Het op één na sterkste punt eerst (de hoed), het sterkste als tweede (de onschadelijke boeken). Daarna de volkstelling, de taal waarin ze baden, het verbod, en wat er over is.
+3. **Opening.** Waar het over gaat, het getal, wat iedereen denkt ("ze gaven alleen om geld"), het andere verhaal (eerst mislukt, daarna niet meer gewild), het bewijs (vier echte stukken), het plan en een open eind (de 350 jaar).
+4. **Midden.** Elk punt heeft: wat het is, het echte stuk in beeld, waarom het telt. Tussen de punten een haakje:
+   - na de hoed: "You would expect them to try harder. They did the opposite."
+   - na de boeken: "But a language is hard to lock away."
+   - na de volkstelling: "Now look at who those three in a thousand were."
+   - na de eed: "Then it ended, faster than anyone expected."
+   - na het verbod: "So what is left?"
+5. **Slot.** Terug naar de 350 jaar uit de titel, het citaat van 1936, en als laatste beeld de hoed van 1641.
+
+Verwijzing naar eigen video's: bij Batavia ("ships to Japan, and along the coast of Australia").
+
+## Bronnen per onderdeel (nummers uit `bronnen.csv`)
+| Onderdeel | Bronnen |
+|---|---|
+| Opening: volkstelling 1930 | I22, I23 |
+| Batavia 1619, Portugees van de slaven | I41, I46 |
+| De hoed, juni 1641 | I01, I02, I03, I04 |
+| Minder dan 4 op de 100, klacht van 1674, opgeven in 1786 | I05, I07, I09 |
+| 1800, ambtenaren leren Maleis en Javaans | I41, I11 |
+| Onschadelijke boeken, 1854 | I13, I28 |
+| Raad van Indië 1864, elite toegelaten, minder dan 100 rond 1870 | I14, I15, I16 |
+| Circulaire 1890 en de krant | I17, I18 |
+| Kartini | I19, I20, I47 |
+| Ethische politiek, vraag, kosten en angst, bevriezing 1930 | I21, I26, I48 |
+| 95 procent analfabeet | I25 |
+| Soekarno | I29 |
+| Yamin 1926, eed 1928, Maleis minder dan 5 procent | I30, I32 |
+| 1942: schatting en Japans verbod, Indonesisch in de plaats | I24, I33, I49 |
+| 1945, 1950, 1 december 1957 | I41, I34, I35, I50 |
+| Leenwoorden, wetboeken, universiteiten | I36, I37, I38 |
+| Suriname | I39, I40 |
+| 350 jaar, Atjeh, Resink, Soekarno, De Jonge | I41, I42, I43, I44, I45 |
+
+## Citaten
+- **Letterlijk Engels, mag zo in beeld:** Soekarno ("It became the language in which I did my thinking. Even today I automatically curse in Dutch. When I pray to God, I pray in Dutch."), verteld aan Cindy Adams, 1965.
+- **Eigen vertaling uit het Nederlands, in het script als weergave en niet als letterlijk citaat:** de toelichting van 1854, de Raad van Indië 1864, de circulaire en de krant van 1890, Kartini, de vrees voor een "witteboordenproletariaat", De Jonge 1936. In beeld laten we het Nederlandse origineel zien met een Engelse weergave erbij, gemerkt als vertaling.
+
+## Bewust weggelaten om de lengte (kan terug als de maker dat wil)
+- De kerkenraad van 1780 (vrouwen volgen de preek niet meer). I08.
+- De opleiding in Delft (1842) en Rochussen over het Maleis (1848). I11, I12.
+- Tabrani, 1929: "wij denken en spreken in het Hollands". I31.
+- Zuid-Bali 1906 tot 1908. I45.
+- Het trouwverbod uit de regel van 1641. I02.
+
+## Nog nakijken voor de opname
+- I50: de ruzie over Nieuw-Guinea als aanleiding in december 1957. Algemeen bekend, maar nog niet zelf in een bron nagelezen.
+- Het jaartal van het schilderij van het kasteel van Batavia (in het script "around 1662").
+- Uitspraak: Batavia, Banten, Aceh, Kartini, Sukarno, Mohammad Yamin, kantor, handuk, knalpot, Suriname.
