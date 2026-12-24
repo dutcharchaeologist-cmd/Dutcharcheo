@@ -144,8 +144,8 @@ export function groep(d){const G=new T.Group(),N=d.n_,K=d.kol,sp=d.sp||.2,R=Math
 export function staven(d){const G=new T.Group(),B=.36,H=d.hoog||1.5,S=[];d.st.forEach((q,i)=>{const x=(i-(d.st.length-1)/2)*.72,hh=H*q.pct/100,hout=nerf(['#8a5a2b','#74491f','#a8743a'][i%3],200),g=new T.Group();
    const blok=add(g,new T.BoxGeometry(B,hh,B),M({map:hout,roughness:.55}));blok.position.y=hh/2;
    const tk=doek(512,300,(c,w,h)=>{c.fillStyle='#eadcb9';c.fillRect(0,0,w,h);korrel(c,w,h,1200,.10,'90,60,20');c.fillStyle='#1c0d04';c.textAlign='center';c.font='150px EB';c.fillText(q.pct+'%',w/2,150);let f=64;c.font=f+'px EB';while(c.measureText(q.naam).width>w-40){f-=4;c.font=f+'px EB'}c.fillText(q.naam,w/2,245)},1);
-   const kaart=add(G,new T.BoxGeometry(.62,.014,.36),M({map:tk,roughness:.9}));kaart.position.set(x,.008,.52);g.position.x=x;G.add(g);S.push({g,kaart,q,hh})});
- G.userData.zet=t=>{for(const s of S){const f=ss(t,s.q.t,s.q.t+1.0);s.g.position.y=-(1-f)*(s.hh+.02);s.g.visible=f>.002;s.kaart.visible=f>.3}};return G}
+   const kaart=add(G,new T.BoxGeometry(.66,.014,.38),M({map:tk,roughness:.9}));kaart.position.set(x,.13,.50);kaart.rotation.x=.62;g.position.x=x;G.add(g);S.push({g,kaart,q,hh})});
+ G.userData.zet=t=>{for(const s of S){const f=ss(t,s.q.t,s.q.t+1.0)*(d.weg?1-ss(t,d.weg,d.weg+1.4):1);s.g.position.y=-(1-f)*(s.hh+.02);s.g.visible=f>.002;s.kaart.visible=f>.3}};return G}
 
 // ---------- vier leenwoorden als voorwerp met een kaartje. d = {k, woord, nl}
 export function leen(d){const G=new T.Group(),hout=M({map:nerf('#6b4423'),roughness:.6}),ijzer=M({color:0x2a2826,roughness:.4,metalness:.8}),chroom=M({color:0xb9b6ae,roughness:.22,metalness:.95});
@@ -164,4 +164,8 @@ export function leen(d){const G=new T.Group(),hout=M({map:nerf('#6b4423'),roughn
 export function latje(d){const G=new T.Group(),L=d.len,D=.34,hout=nerf('#c08a46',160);hout.repeat.set(Math.max(1,L/3),1);add(G,new T.BoxGeometry(L,.06,D),M({map:hout,roughness:.5})).position.y=.03;
  const t=doek(1024,Math.round(1024*D/L),(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(24,11,3,.95)';for(let i=0;i<=20;i++)g.fillRect(i/20*(w-6),0,i%5==0?6:3,i%5==0?h*.3:h*.16);let f=h*.5;g.font=f+'px EB';while(g.measureText(d.tekst).width>w-60){f-=3;g.font=f+'px EB'}g.textAlign='center';g.fillText(d.tekst,w/2,h*.84)},1);
  const p=new T.Mesh(new T.PlaneGeometry(L,D).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.6,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}));p.position.y=.0605;p.renderOrder=3;G.add(p);return G}
-export const HELD={pionnen,hoed,lat,kaartje,deur,foto,boek,groep,staven,leen,latje};
+// ---------- woordkaartjes die neerdwarrelen. d = {w:[woorden], g:[x0,z0,x1,z1] rond het midden, kol, t:[a,b]}
+export function woorden(d){const G=new T.Group(),K=[],rij=Math.ceil(d.lijst.length/d.kol);d.lijst.forEach((s,i)=>{const tk=doek(256,96,(g,w,h)=>{g.fillStyle=['#eadcb9','#e3d3ab','#efe3c6'][i%3];g.fillRect(0,0,w,h);korrel(g,w,h,300,.10,'90,60,20');g.fillStyle='#1c0d04';g.textAlign='center';let f=60;g.font=f+'px EB';while(g.measureText(s).width>w-22){f-=3;g.font=f+'px EB'}g.fillText(s,w/2,66)},1);
+  const m=add(G,new T.BoxGeometry(.27,.005,.10),M({map:tk,roughness:.9}));K.push({m,i,x:d.g[0]+(d.g[2]-d.g[0])*((i%d.kol)+.5+(rnd(i+3)-.5)*.6)/d.kol,z:d.g[1]+(d.g[3]-d.g[1])*(Math.floor(i/d.kol)+.5+(rnd(i+11)-.5)*.6)/rij,r:(rnd(i+5)-.5)*.8,t0:d.tt[0]+rnd(i+23)*(d.tt[1]-d.tt[0]-1.3)})});
+ G.userData.zet=t=>{for(const k of K){const f=ss(t,k.t0,k.t0+1.3),q=1-f;k.m.visible=f>.001;k.m.position.set(k.x+.35*q*Math.sin(k.i*1.7+t*3.1),.004+k.i*.0003+1.7*q,k.z+.25*q*Math.cos(k.i*2.3+t*2.7));k.m.rotation.set(q*1.4*Math.sin(t*5+k.i),k.r+q*2.2,q*1.1*Math.cos(t*4.2+k.i*1.3))}};return G}
+export const HELD={pionnen,hoed,lat,kaartje,deur,foto,boek,groep,staven,leen,latje,woorden};
