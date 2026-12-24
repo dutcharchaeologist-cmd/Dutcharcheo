@@ -5,7 +5,7 @@ const ss=(x,a,b)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const K=(nl,id,x,y,om,b=2.2,d=0)=>({s:'ding',m:'kaartje',n:'k_'+nl.replace(/\W/g,''),w:1,x,y,d,t:-99,nl,id,om,b});
 export const DR=[
 // --- voorwerpen die de hele film blijven
-{s:'munt',n:'duit',f:'duit.png',a:1,w:.42,x:2215,y:2985,d:.35,t:-99,bump:2.5,dik:.0016,met:.6,ruw:.40},
+{s:'munt',n:'duit',f:'duit.png',a:1,w:.42,x:2215,y:2985,h:-.058,d:.35,t:-99,bump:2.5,dik:.0016,met:.6,ruw:.40,rand:0x2a170c},
 {s:'ding',m:'pionnen',n:'pion',w:1,x:2465,y:2363,t:-99,op:[[9.6,12.5]],neer:[[14.3,16.9]],bij:[-1.30,10.38],stap:32.9,alleen:32.3},
 {s:'ding',m:'foto',n:'soek',w:1,x:2359,y:3186,t:-99,f:'soekarno.jpg',a:1.2902,b:.5,op:[33.6,35.0]},
 {s:'ding',m:'hoed',n:'hoed',w:.9,x:2125,y:3070,t:-99},
