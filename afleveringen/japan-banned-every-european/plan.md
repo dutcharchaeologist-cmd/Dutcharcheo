@@ -155,3 +155,8 @@ Volledig nagebouwd Deshima, kasteel Hara, de vloot van Perry en het moderne Naga
 - Hele film nagekeken op overzichtsvellen (elke 8 seconden), zwarte beelden, sprongen en geluid. Geen zwart behalve de uitfade aan het eind; geluid gemiddeld -20 dB, piek -3,5 dB.
 - Gevonden: bij zeven vallende prenten (boeren, martelaren, kruisbeeld, scherm, kulmus, kamelen, stoomschip) ging het vel één beeldje lang vlak voor de lens langs, waardoor het beeld kort donker flitste.
 - Opgelost: die zeven prenten hebben in `plan.js` de vlag `ver:1` en schuiven nu laag over de kaart van de overkant het beeld in (`wereld.js`). De zes stukken waarin ze vallen zijn opnieuw gerekend.
+
+## YouTube (24 december 2026)
+- De Full HD-versie 2 staat privé op het kanaal: https://www.youtube.com/watch?v=jXTfnxU_wcI (zonder muziek).
+- Titel, beschrijving en hoofdstukken staan erbij; de beschrijving staat in `beschrijving-youtube.txt`.
+- Nog te doen voor openbaar: muziek (doet de maker zelf), titelplaatje, en daarna pas openbaar zetten na akkoord.
