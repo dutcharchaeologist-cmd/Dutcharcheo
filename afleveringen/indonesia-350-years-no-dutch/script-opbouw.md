@@ -1,18 +1,18 @@
 # Script: opbouw en bronnen
-Engels script in `script-en.txt`. 2009 woorden, ongeveer 13 minuten. Geschreven op 24 december 2026 volgens de vijfstappenmethode uit `plan.md`.
+Engels script in `script-en.txt` (tweede versie; de eerste staat in `script-en-v1.txt`). 2067 woorden, ongeveer 13,5 minuut. Geschreven op 24 december 2026 volgens de vijfstappenmethode uit `plan.md`.
 De hoofdstuktitels hieronder worden niet uitgesproken. Ze zijn voor YouTube en voor de montage.
 
 ## Hoofdstukken (tijden geschat, definitief na de voice-over)
 | Nr | Hoofdstuk | Begint rond | Woorden |
 |---|---|---|---|
-| 1 | Opening | 0:00 | 225 |
-| 2 | The Hat | 1:30 | 356 |
-| 3 | Harmless Books | 3:52 | 376 |
-| 4 | Three in a Thousand | 6:22 | 219 |
-| 5 | The Language They Prayed In | 7:50 | 244 |
-| 6 | The Ban | 9:28 | 159 |
-| 7 | What Is Left | 10:31 | 217 |
-| 8 | 350 Years | 11:58 | 213 |
+| 1 | Opening | 0:00 | 215 |
+| 2 | The Hat | 1:26 | 390 |
+| 3 | Harmless Books | 4:02 | 376 |
+| 4 | Three in a Thousand | 6:32 | 205 |
+| 5 | The Language They Prayed In | 7:54 | 246 |
+| 6 | The Ban | 9:32 | 169 |
+| 7 | What Is Left | 10:40 | 224 |
+| 8 | 350 Years | 12:10 | 242 |
 
 ## De vijf stappen in dit script
 1. **Verpakking.** De eerste zin herhaalt de titel. Binnen een halve minuut komt het getal van 1930: drie op de duizend.
@@ -21,9 +21,10 @@ De hoofdstuktitels hieronder worden niet uitgesproken. Ze zijn voor YouTube en v
 4. **Midden.** Elk punt heeft: wat het is, het echte stuk in beeld, waarom het telt. Tussen de punten een haakje:
    - na de hoed: "You would expect them to try harder. They did the opposite."
    - na de boeken: "But a language is hard to lock away."
-   - na de volkstelling: "Now look at who those three in a thousand were."
+   - na de volkstelling: "Now look at who those three in a thousand were. Because this is where the plan backfired."
    - na de eed: "Then it ended, faster than anyone expected."
-   - na het verbod: "So what is left?"
+   - na het verbod: "So is anything left?"
+   - voor Suriname: "But could it have gone differently? There is a way to test that."
 5. **Slot.** Terug naar de 350 jaar uit de titel, het citaat van 1936, en als laatste beeld de hoed van 1641.
 
 Verwijzing naar eigen video's: bij Batavia ("ships to Japan, and along the coast of Australia").
@@ -65,3 +66,14 @@ Verwijzing naar eigen video's: bij Batavia ("ships to Japan, and along the coast
 - I50: de ruzie over Nieuw-Guinea als aanleiding in december 1957. Algemeen bekend, maar nog niet zelf in een bron nagelezen.
 - Het jaartal van het schilderij van het kasteel van Batavia (in het script "around 1662").
 - Uitspraak: Batavia, Banten, Aceh, Kartini, Sukarno, Mohammad Yamin, kantor, handuk, knalpot, Suriname.
+
+## Tweede versie: de methode nog eens strenger toegepast (24 december 2026)
+| Stap | Wat was zwak | Wat is veranderd |
+|---|---|---|
+| 1. Verpakking | De verwachting werd pas na 40 seconden overtroffen. | Het getal van 1930 komt eerder, en meteen erbij: een van die drie was de man die Indonesië onafhankelijk maakte, en hij bad in het Nederlands. |
+| 3. Opening | Het tegenverhaal was te voorzichtig ("partly true"). | Nu één heldere stelling: de Nederlanders wilden lange tijd niet dat Indonesiërs Nederlands leerden, en schreven op waarom. |
+| 4. Eerste punt | Eerst 80 woorden uitleg over Batavia, dan pas de hoed. | Het punt begint met de hoed zelf ("Start with a hat"), daarna de vraag waarom, dan de uitleg. |
+| 4. Waarom het telt | Drie punten hadden geen slotzin die zegt wat het betekent. | Toegevoegd: na de hoed ("They did bother. It just did not work."), na de volkstelling ("Dutch was rationed."), na het verbod ("It took fifteen years to pull it out."). |
+| 4. Haakjes | Twee overgangen waren vlak. | Scherper voor Soekarno ("this is where the plan backfired") en voor Suriname ("could it have gone differently?"). |
+| 5. Slot | Geen korte terugblik op het antwoord. | Eerst het antwoord in drie zinnen (konden niet, wilden niet, eigen taal gekozen), dan de hoed als laatste beeld. |
+| Verwijzing | "Stories from other videos" was vaag. | "Both of those stories are on this channel." |
