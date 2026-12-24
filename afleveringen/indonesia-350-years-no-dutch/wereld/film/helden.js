@@ -23,7 +23,7 @@ export async function pionnen(d){const J=await (await fetch('tex/pionnen.json'))
  const cyc=(t,f,r)=>{let v=0;for(let k=0;k<d.op.length;k++){const a=d.op[k],b=d.neer[k],u=ss(t,a[0]+(a[1]-a[0]-.5)*f,a[0]+(a[1]-a[0]-.5)*f+.5),w=b?ss(t,b[0]+(b[1]-b[0]-.6)*r,b[0]+(b[1]-b[0]-.6)*r+.6):0;v=Math.max(v,u*(1-w))}return v};
  G.userData.zet=t=>{I.forEach((p,i)=>{const v=cyc(t,p.f*.85+p.r1*.15,p.r1);o.position.set(p.x,p.y-(1-v)*H,p.z);o.scale.setScalar(v>.002?1:0);o.rotation.set(0,p.r2*6.28,0);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.instanceMatrix.needsUpdate=true;
   const a=d.op[0],v3=ss(t,a[0]+(a[1]-a[0]-.5)*.5,a[0]+(a[1]-a[0]-.5)*.5+.5),alleen=d.neer[0]?ss(t,d.neer[0][0],d.neer[0][1]):0,st=d.stap?ss(t,d.stap,d.stap+1.1):0;
-  const w2=d.alleen?ss(t,d.alleen,d.alleen+1.3):0;L3.forEach((q,k)=>{const p=q.userData.p,v=k==1?v3:v3*(1-w2);q.position.set(p[0],p[2]*.30+.042-(1-v)*H,p[1]+(k==1?st*.16:0));q.scale.setScalar(v>.002?1:0)});lm.emissiveIntensity=.10*alleen;const c=L3[1].position;licht.position.set(c.x-.1,c.y+.6,c.z+.35);licht.intensity=.55*alleen};
+  let w2=0;for(const q of (d.alleen||[]))w2=Math.max(w2,ss(t,q[0],q[0]+1.3)*(1-ss(t,q[1],q[1]+1.3)));L3.forEach((q,k)=>{const p=q.userData.p,v=k==1?v3:v3*(1-w2);q.position.set(p[0],p[2]*.30+.042-(1-v)*H,p[1]+(k==1?st*.16:0));q.scale.setScalar(v>.002?1:0)});lm.emissiveIntensity=.10*alleen;const c=L3[1].position;licht.position.set(c.x-.1,c.y+.6,c.z+.35);licht.intensity=.55*alleen};
  G.userData.drie=L3;return G}
 
 // ---------- de hoed van 1641, op een houten standaard, met het briefje. d = {brief:t, af:[a,b]}
@@ -53,8 +53,8 @@ export function hoed(d){const G=new T.Group();
  const br=add(G,new T.PlaneGeometry(.46,.27).rotateX(-Math.PI/2),M({map:bt,roughness:.9,side:T.DoubleSide}));br.castShadow=false;
  const NS=220,sp=new Float32Array(NS*3),sb=[];for(let i=0;i<NS;i++)sb.push([(rnd(i)-.5)*2.6,.05+rnd(i+300)*1.5,(rnd(i+600)-.5)*2.6,rnd(i+900)*6.28,.4+rnd(i+1200)]);
  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));const stof=new T.Points(sg,new T.PointsMaterial({color:new T.Color(1.6,1.25,.8),size:.006,transparent:true,opacity:.38,depthWrite:false,blending:T.AdditiveBlending}));stof.frustumCulled=false;G.add(stof);
- G.userData.zet=t=>{const b=d.brief==null?1:ss(t,d.brief,d.brief+1.2);br.position.set(.66-.36*b,.012,.34-.16*b);br.rotation.y=.5-.3*b;br.visible=d.brief==null||t>d.brief-.02;
-  const a=d.af?ss(t,d.af[0],d.af[1]):0;hg.position.set(a*1.6,.36+Math.sin(Math.PI*Math.min(1,a*1.4))*.5,-a*.9);hg.rotation.z=-a*.5;hg.visible=a<.995;
+ const BK=d.bk||[[0,0]];G.userData.zet=t=>{let i=0;while(i<BK.length-2&&t>=BK[i+1][0])i++;const k0=BK[i],k1=BK[Math.min(i+1,BK.length-1)],v=BK.length>1?k0[1]+(k1[1]-k0[1])*ss(t,k0[0],k1[0]):k0[1];if(v>=0)br.position.set(.30-.20*v,.012,.18-.13*v);else br.position.set(.30+1.7*(-v),.012,.18+.6*(-v));br.rotation.y=.2+.4*Math.max(0,-v);
+  const a=d.af?ss(t,d.af[0],d.af[1])*(d.terug?1-ss(t,d.terug[0],d.terug[1]):1):0;hg.position.set(a*1.6,.36+Math.sin(Math.PI*Math.min(1,a*1.4))*.5,-a*.9);hg.rotation.z=-a*.5;hg.visible=a<.995;
   for(let i=0;i<NS;i++){const q=sb[i];sp[i*3]=q[0]+.06*Math.sin(t*.21*q[4]+q[3]);sp[i*3+1]=q[1]+.05*Math.sin(t*.17*q[4]+q[3]*2)-((t*.012*q[4])%.3);sp[i*3+2]=q[2]+.06*Math.cos(t*.19*q[4]+q[3])}sg.attributes.position.needsUpdate=true};
  return G}
 
@@ -117,5 +117,51 @@ export async function foto(d){const G=new T.Group(),w=d.b||.5,h=w*d.a,tx=await n
  const k=new T.Group();add(k,new T.BoxGeometry(w,h,.012),M({color:0xd8ccb0,roughness:.9})).position.y=h/2;const v=add(k,new T.PlaneGeometry(w,h),M({map:tx,roughness:.75,emissive:new T.Color(1,.96,.9),emissiveMap:tx,emissiveIntensity:.16}));v.position.set(0,h/2,.0065);v.castShadow=false;
  const st=add(k,new T.BoxGeometry(.03,h*.8,.03),M({map:nerf('#5c3a1e'),roughness:.6}));st.position.set(0,h*.38,-.1);st.rotation.x=.28;
  k.rotation.x=-.16;G.add(k);const li=new T.PointLight(new T.Color(1,.82,.6),0,3,2);li.position.set(.2,h*.8,.9);G.add(li);
- G.userData.zet=t=>{const q=ss(t,d.op[0],d.op[1]);k.position.y=-(1-q)*(h+.05);k.visible=q>.002;li.intensity=.9*q};return G}
-export const HELD={pionnen,hoed,lat,kaartje,deur,foto};
+ G.userData.zet=t=>{let q=0;d.op.forEach((o,i)=>{const n=(d.neer||[])[i];q=Math.max(q,ss(t,o[0],o[1])*(n?1-ss(t,n[0],n[1]):1))});k.position.y=-(1-q)*(h+.05);k.visible=q>.002;li.intensity=.9*q};return G}
+// ---------- een boek dat openklapt. d = {l, r (bladzijden), a, b, op:[a,b], hl:[[u0,v0,u1,v1,t0,t1],..]}
+export async function boek(d){const G=new T.Group(),b=d.b||1.25,h=b*d.a,L=new T.TextureLoader(),tl=async f=>{const t=await L.loadAsync('tex/'+f);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t},[tl_,tr_]=await Promise.all([tl(d.l),tl(d.r)]);
+ const leer=doek(512,720,(g,w,hh)=>{g.fillStyle='#3a1c12';g.fillRect(0,0,w,hh);korrel(g,w,hh,9000,.25,'10,4,2');korrel(g,w,hh,4000,.12,'170,110,70');g.strokeStyle='rgba(196,150,70,.8)';g.lineWidth=4;g.strokeRect(34,34,w-68,hh-68);g.lineWidth=1.5;g.strokeRect(48,48,w-96,hh-96);g.fillStyle='rgba(196,150,70,.85)';g.font='42px EB';g.textAlign='center';for(const [t,y] of d.kaft||[])g.fillText(t,w/2,y)},1);
+ const kaft=M({map:leer,roughness:.6,bumpMap:leer,bumpScale:.8}),snee=M({color:0xd9cdb0,roughness:.9}),pap=M({color:0xe9dcc0,roughness:.92});
+ const rechts=add(G,new T.BoxGeometry(b,.08,h),snee);rechts.position.set(b/2,.04,0);const rug=add(G,new T.BoxGeometry(b+.04,.012,h+.06),kaft);rug.position.set(b/2+.005,.006,0);
+ const U=(d.hl||[]).map(r=>({u:{value:0},r})),pr=M({map:tr_,roughness:.9});pr.onBeforeCompile=z=>{U.forEach((q,i)=>z.uniforms['hq'+i]=q.u);z.fragmentShader=U.map((q,i)=>`uniform float hq${i};`).join('')+'\n'+z.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nfloat dim=0.,lit=0.;'+U.map((q,i)=>{const r=q.r,f=x=>x.toFixed(4);return `{float m=smoothstep(${f(r[0]-.02)},${f(r[0]+.02)},vMapUv.x)*smoothstep(${f(r[2]+.02)},${f(r[2]-.02)},vMapUv.x)*smoothstep(${f(r[1]-.008)},${f(r[1]+.008)},vMapUv.y)*smoothstep(${f(r[3]+.008)},${f(r[3]-.008)},vMapUv.y);dim=max(dim,hq${i});lit=max(lit,m*hq${i});}`}).join('')+'diffuseColor.rgb*=(1.-.62*dim+.62*lit)*(1.+.28*lit);')};
+ const blr=add(G,new T.PlaneGeometry(b,h).rotateX(-Math.PI/2),pr);blr.position.set(b/2,.0815,0);blr.castShadow=false;
+ const links=add(G,new T.BoxGeometry(b,.03,h),snee);links.position.set(-b/2,.015,0);
+ const sc=new T.Group();sc.position.set(0,.082,0);const blok=add(sc,new T.BoxGeometry(b,.05,h),snee);blok.position.set(b/2,.027,0);const kv=add(sc,new T.BoxGeometry(b+.04,.012,h+.06),kaft);kv.position.set(b/2+.005,.058,0);
+ const bll=add(sc,new T.PlaneGeometry(b,h).rotateX(-Math.PI/2),M({map:tl_,roughness:.9}));bll.rotation.z=Math.PI;bll.position.set(b/2,.0012,0);bll.castShadow=false;G.add(sc);
+ G.userData.zet=t=>{const q=ss(t,d.op[0],d.op[1]);sc.rotation.z=Math.PI*q;sc.position.y=.082+.012*Math.sin(Math.PI*q);links.visible=q>.5;for(const x of U)x.u.value=ss(t,x.r[4],x.r[4]+.7)*(1-ss(t,x.r[5]-.7,x.r[5]))};return G}
+
+// ---------- een groep pionnen die in delen uiteenvalt. d = {n, kol, sp, in:[a,b], kl, delen:[{n,kant,naar:[dx,dz],t:[a,b],kl}], weg:[a,b,dx,dz]}
+export function groep(d){const G=new T.Group(),N=d.n_,K=d.kol,sp=d.sp||.2,R=Math.ceil(N/K),sch=d.maat||1.25,geo=new T.LatheGeometry(PP,14);geo.scale(sch,sch,sch);
+ const m=new T.InstancedMesh(geo,M({color:0xffffff,roughness:.55}),N);m.castShadow=m.receiveShadow=true;G.add(m);const o=new T.Object3D(),c0=new T.Color(d.kl||0xb98a52),c1=new T.Color(),c=new T.Color();
+ const I=[...Array(N).keys()].map(i=>({x:(i%K-(K-1)/2)*sp+(rnd(i+7)-.5)*.02,z:(Math.floor(i/K)-(R-1)/2)*sp+(rnd(i+19)-.5)*.02,r1:rnd(i+31),r2:rnd(i+47),deel:-1}));
+ let vrij=I.slice();for(const [k,q] of (d.delen||[]).entries()){vrij.sort((a,b)=>q.kant=='links'?a.x-b.x||a.z-b.z:q.kant=='rechts'?b.x-a.x||a.z-b.z:a.r2-b.r2);vrij.splice(0,q.n).forEach(p=>p.deel=k)}
+ G.userData.zet=t=>{I.forEach((p,i)=>{const a=ss(t,d.in[0]+p.r1*(d.in[1]-d.in[0]-.4),d.in[0]+p.r1*(d.in[1]-d.in[0]-.4)+.4);let x=p.x,z=p.z,y=(1-a)*.45,s=a>.002?1:0;c.copy(c0);
+   if(p.deel>=0){const q=d.delen[p.deel],f=ss(t,q.t[0]+p.r2*(q.t[1]-q.t[0]-.9),q.t[0]+p.r2*(q.t[1]-q.t[0]-.9)+.9);x+=q.naar[0]*f;z+=q.naar[1]*f;y+=.10*Math.sin(Math.PI*f);if(q.kl){c1.set(q.kl);c.lerp(c1,f)}}
+   if(d.weg){const f=ss(t,d.weg[0]+p.r2*1.6,d.weg[1]-1.6+p.r2*1.6);x+=d.weg[2]*f;z+=d.weg[3]*f;if(f>.97)s=0}
+   c.multiplyScalar(.85+.3*p.r1);o.position.set(x,y,z);o.rotation.set(0,p.r2*6.28,0);o.scale.setScalar(s);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c)});m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true};return G}
+
+// ---------- staven die uit de tafel omhoog komen. d = {st:[{pct,naam,t}], hoog}
+export function staven(d){const G=new T.Group(),B=.36,H=d.hoog||1.5,S=[];d.st.forEach((q,i)=>{const x=(i-(d.st.length-1)/2)*.72,hh=H*q.pct/100,hout=nerf(['#8a5a2b','#74491f','#a8743a'][i%3],200),g=new T.Group();
+   const blok=add(g,new T.BoxGeometry(B,hh,B),M({map:hout,roughness:.55}));blok.position.y=hh/2;
+   const tk=doek(512,300,(c,w,h)=>{c.fillStyle='#eadcb9';c.fillRect(0,0,w,h);korrel(c,w,h,1200,.10,'90,60,20');c.fillStyle='#1c0d04';c.textAlign='center';c.font='150px EB';c.fillText(q.pct+'%',w/2,150);let f=64;c.font=f+'px EB';while(c.measureText(q.naam).width>w-40){f-=4;c.font=f+'px EB'}c.fillText(q.naam,w/2,245)},1);
+   const kaart=add(G,new T.BoxGeometry(.62,.014,.36),M({map:tk,roughness:.9}));kaart.position.set(x,.008,.52);g.position.x=x;G.add(g);S.push({g,kaart,q,hh})});
+ G.userData.zet=t=>{for(const s of S){const f=ss(t,s.q.t,s.q.t+1.0);s.g.position.y=-(1-f)*(s.hh+.02);s.g.visible=f>.002;s.kaart.visible=f>.3}};return G}
+
+// ---------- vier leenwoorden als voorwerp met een kaartje. d = {k, woord, nl}
+export function leen(d){const G=new T.Group(),hout=M({map:nerf('#6b4423'),roughness:.6}),ijzer=M({color:0x2a2826,roughness:.4,metalness:.8}),chroom=M({color:0xb9b6ae,roughness:.22,metalness:.95});
+ if(d.k=='kantor'){add(G,new T.BoxGeometry(.56,.03,.32),hout).position.y=.30;for(const [x,z] of [[-.25,-.13],[.25,-.13],[-.25,.13],[.25,.13]])add(G,new T.BoxGeometry(.035,.30,.035),hout).position.set(x,.15,z);add(G,new T.BoxGeometry(.2,.09,.28),hout).position.set(.16,.245,0);
+  const pp=add(G,new T.BoxGeometry(.17,.004,.22),M({color:0xe9dcc0,roughness:.9}));pp.position.set(-.1,.318,.01);pp.rotation.y=.15;add(G,new T.CylinderGeometry(.022,.026,.04,12),ijzer).position.set(.2,.335,-.08);const veer=add(G,new T.ConeGeometry(.006,.2,6),M({color:0xd8d0c0}));veer.position.set(.215,.42,-.07);veer.rotation.z=-.35}
+ else if(d.k=='handuk'){const st=doek(256,256,(g,w,h)=>{g.fillStyle='#e8e0cf';g.fillRect(0,0,w,h);korrel(g,w,h,4000,.14,'120,110,90');g.fillStyle='rgba(150,40,30,.8)';for(const y of [28,44,h-44,h-28])g.fillRect(0,y,w,7)},1),doekm=M({map:st,roughness:.95,bumpMap:ruw(),bumpScale:2});
+  [[.44,.05,.30,0,.025,0,0],[.42,.05,.28,.01,.077,.005,.04],[.40,.05,.27,-.01,.129,0,-.03]].forEach(([w,h,dd,x,y,z,r])=>{const q=add(G,new T.BoxGeometry(w,h,dd,6,1,4),doekm);q.position.set(x,y,z);q.rotation.y=r})}
+ else if(d.k=='gratis'){const tk=doek(512,256,(g,w,h)=>{g.fillStyle='#e6cf9a';g.fillRect(0,0,w,h);korrel(g,w,h,1500,.12,'90,60,20');g.strokeStyle='#5a1a10';g.lineWidth=6;g.strokeRect(16,16,w-32,h-32);g.setLineDash([8,8]);g.beginPath();g.moveTo(120,16);g.lineTo(120,h-16);g.stroke();g.setLineDash([]);g.fillStyle='#5a1a10';g.font='120px EB';g.textAlign='center';g.fillText('GRATIS',w/2+50,h/2+40)},1);
+  const q=add(G,new T.BoxGeometry(.5,.25,.008),M({map:tk,roughness:.85}));q.position.set(0,.14,0);q.rotation.x=-.5;const st=add(G,new T.BoxGeometry(.03,.2,.03),hout);st.position.set(0,.08,-.09);st.rotation.x=.5}
+ else{const p=[[0,0],[.03,0],[.05,.03],[.062,.06],[.062,.36],[.05,.40],[.03,.44],[.022,.46],[0,.46]].map(q=>new T.Vector2(...q)),dm=add(G,new T.LatheGeometry(p,24),chroom);dm.rotation.z=Math.PI/2;dm.position.set(.25,.09,0);
+  const sch=add(G,new T.CylinderGeometry(.066,.066,.2,24,1,true,-.9,1.8),ijzer);sch.rotation.z=Math.PI/2;sch.position.set(.02,.095,0);const bocht=add(G,new T.TorusGeometry(.16,.022,10,24,1.5),chroom);bocht.rotation.set(Math.PI/2,0,Math.PI/2+.05);bocht.position.set(-.21,.09,-.16);add(G,new T.BoxGeometry(.05,.07,.02),ijzer).position.set(.05,.04,0)}
+ const tk=doek(640,330,(g,w,h)=>{g.fillStyle='#eadcb9';g.fillRect(0,0,w,h);korrel(g,w,h,1500,.10,'90,60,20');g.strokeStyle='rgba(60,34,12,.55)';g.lineWidth=4;g.strokeRect(10,10,w-20,h-20);g.fillStyle='#1c0d04';g.textAlign='center';g.font='120px EB';try{g.letterSpacing='10px'}catch(e){}g.fillText(d.woord.toUpperCase(),w/2,160);try{g.letterSpacing='0px'}catch(e){}g.fillStyle='rgba(60,30,12,.8)';g.font='64px EB';g.fillText('Dutch: '+d.nl,w/2,270)},1);
+ const kaart=add(G,new T.BoxGeometry(.60,.014,.31),M({map:tk,roughness:.9}));kaart.position.set(0,.008,.36);kaart.rotation.y=(rnd(d.woord.length)-.5)*.12;return G}
+
+// ---------- een kort latje op dezelfde schaal als de meetlat. d = {len, tekst}
+export function latje(d){const G=new T.Group(),L=d.len,D=.34,hout=nerf('#c08a46',160);hout.repeat.set(Math.max(1,L/3),1);add(G,new T.BoxGeometry(L,.06,D),M({map:hout,roughness:.5})).position.y=.03;
+ const t=doek(1024,Math.round(1024*D/L),(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='rgba(24,11,3,.95)';for(let i=0;i<=20;i++)g.fillRect(i/20*(w-6),0,i%5==0?6:3,i%5==0?h*.3:h*.16);let f=h*.5;g.font=f+'px EB';while(g.measureText(d.tekst).width>w-60){f-=3;g.font=f+'px EB'}g.textAlign='center';g.fillText(d.tekst,w/2,h*.84)},1);
+ const p=new T.Mesh(new T.PlaneGeometry(L,D).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:t,transparent:true,roughness:.6,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}));p.position.y=.0605;p.renderOrder=3;G.add(p);return G}
+export const HELD={pionnen,hoed,lat,kaartje,deur,foto,boek,groep,staven,leen,latje};
