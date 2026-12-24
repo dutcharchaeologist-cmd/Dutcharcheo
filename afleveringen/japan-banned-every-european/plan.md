@@ -131,7 +131,7 @@ De maker stuurde een uitgebreide regie (`regie-drie-proeven.md`). Samen gekozen:
 
 1. **Drie voorwerpen die terugkomen.** Een scheepskanon boven het schilderij van Hara, een stuk gevel met 1639 boven de prent van Hirado, en de poort als klein bouwwerk op het schilderij van Deshima. Ze liggen er vanaf de opening en komen terug in elk hoofdstuk en in het slot.
 2. **De brugregel.** De camera komt telkens tot de poort en stopt (456 s, 536 s). In 1855 gaan de deuren open (680 s). Pas bij "Anyone can cross it now" (748 s) gaat de camera over de brug en de poort het eiland op.
-3. **De 74 opvarenden.** 74 houten pionnen bij Macau op de kaart van Azië. 61 vallen om, 13 schuiven weg (162 tot 186 s).
+3. **De 74 opvarenden.** 74 houten pionnen bij Nagasaki op de kaart van Azië. 61 vallen om, 13 schuiven weg (162 tot 186 s).
 4. **Het pakhuis.** Het wordt blok voor blok opgebouwd rond de steen (364 s), de camera komt tot voor het jaartal, en het wordt weer afgebroken tot alleen de steen overblijft (404 tot 410 s). Het kanon vuurt bij "fired on the castle" (315 s), met rook over het schilderij.
 
 Alles wat nagebouwd is, staat in beeld als "Illustrative reconstruction" of "illustrative model".
