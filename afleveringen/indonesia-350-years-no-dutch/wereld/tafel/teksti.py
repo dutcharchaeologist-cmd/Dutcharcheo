@@ -5,7 +5,7 @@ def S(s,a,b,x=.07,y=.86):
     # ondertitel: zo groot als past, nooit breder dan het beeld
     ws=s.split(' ');g=66
     while g>34 and sum(ImageFont.truetype(F_,g).getlength(w) for w in ws)+g*.24*(len(ws)-1)>1280*(1-x-.06):g-=2
-    J(s,a,b,g,k=IV,x=x,y=y)
+    rij([(w,a+i*.07) for i,w in enumerate(ws)],g,x,y,b,kl=IV)
 J('350 years',3.6,7.2,170,x=.34,y=.60)
 for s,a,b,g in [('1930',8.0,10.6,190),('60 million people',11.1,13.0,140),('3 in 1,000',14.5,18.4,190),('Sukarno, 1916',34.8,37.3,120),('350 years',38.6,43.0,180),
  ('June 1641',46.3,50.6,170),('no Dutch, no freedom',67.2,70.2,120),('Batavia · Jakarta',72.8,76.2,140),('1619',77.4,80.6,190),('c. 1662',94.0,96.6,170),('Portuguese',112.6,115.4,170),
