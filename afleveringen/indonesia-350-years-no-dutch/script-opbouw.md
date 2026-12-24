@@ -63,7 +63,7 @@ Verwijzing naar eigen video's: bij Batavia ("ships to Japan, and along the coast
 - Het trouwverbod uit de regel van 1641. I02.
 
 ## Nog nakijken voor de opname
-- Nagekeken op 24 december 2026: I50 klopt. De krant van 2 december 1957 (Het Parool) zegt zelf dat de maatregelen volgden op de afwijzing van Indonesië's aanspraak op Nieuw-Guinea door de Verenigde Naties.
+- Nagekeken op 24 december 2026: I50 klopt. De krant van 2 december 1957 (Nieuw Utrechts Dagblad, een uitgave van de Stichting Het Parool) zegt zelf dat de maatregelen volgden op de afwijzing van Indonesië's aanspraak op Nieuw-Guinea door de Verenigde Naties.
 - Nagekeken op 24 december 2026: het Rijksmuseum dateert het schilderij van het kasteel van Batavia (Andries Beeckman, SK-A-19) op ongeveer 1662. "Around 1662" in het script blijft staan.
 - Het aantal van ongeveer 46.000 Nederlanders komt van Ricklefs. Andere bronnen noemen 'tienduizenden' of 50.000. Op het scherm: "about 46,000 (Ricklefs)".
 - Uitspraak: Batavia, Banten, Aceh, Kartini, Sukarno, Mohammad Yamin, kantor, handuk, knalpot, Suriname.
