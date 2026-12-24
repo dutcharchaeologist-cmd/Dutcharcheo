@@ -85,3 +85,6 @@ Terug naar het getal uit de titel. In 1936 zei gouverneur-generaal De Jonge in d
 4. Voice-over: eerst de kosten in credits noemen en toestemming vragen.
 
 De bronnen staan in `bronnen.csv` (45 punten, vooral Kees Groeneboer, *Weg tot het Westen*, 1993).
+
+## Aanvulling 24 december 2026: de levende wereld
+Na de beoordeling van de Japan-film is de regie aangescherpt. Zie `regie-levende-wereld.md`: het slotbeeld is eerst ontworpen (naamkaartjes klappen om van Nederlandse naar Indonesische namen), er komen negen 3D-gebeurtenissen (onder meer duizend pionnen, de schooldeur die terugkomt, boeken die openklappen en de meetlat van 350 jaar), en er ligt een voorstel voor een opening van ongeveer 43 seconden in plaats van 1 minuut 24.
