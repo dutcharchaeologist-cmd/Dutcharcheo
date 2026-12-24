@@ -83,7 +83,7 @@ De maker keurde de opening goed en vroeg om meteen de definitieve versie in Full
 - Het titelblad van de Kaitai Shinsho is niet gelukt (Wikimedia weigerde de aanvraag). In plaats daarvan: het portret van Kulmus, de schrijver van het anatomieboek, en de schildering van Von Siebold op Deshima.
 - Voor de vier Amerikaanse schepen van 1853 is geen beeld gebruikt. De Japanse prent van een stoomboot heeft Nederlandse vlaggen en staat daarom bij het geschonken stoomschip van 1855.
 - De brief van 1844 en het bordje "Anno 1639" zijn illustraties en staan zo in beeld. De raad van de koning is een samenvatting, geen citaat.
-- Nog open: herkomst en rechten van het schilderij van het beleg van Hara (Wikimedia Commons).
+- Nagekeken op 24 december 2026: het schilderij van het beleg van Hara staat op Wikimedia Commons als anoniem Japans schilderij uit de jaren 1630, publiek domein; de bron van de foto is het boek "Sekai to Nihon", bladzijde 37. De pagina noemt geen museum (wel de categorie Matsura Historical Museum). De handelspas van 1609 komt van het Nationaal Archief en is publiek domein.
 
 ## Het schip
 Het schip met de Nederlandse vlag uit de Australië-film vaart over de kaart naar Japan. Het komt terug bij de aankomst in 1600, bij de jaarlijkse vaart van Batavia naar Deshima en bij het kasteel in 1638. De Liefde stak in 1600 de Grote Oceaan over; die route tekenen we apart. In beeld staat klein "Illustrative model".
