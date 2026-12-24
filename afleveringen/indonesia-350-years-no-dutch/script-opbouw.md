@@ -66,6 +66,10 @@ Verwijzing naar eigen video's: bij Batavia ("ships to Japan, and along the coast
 - Nagekeken op 24 december 2026: I50 klopt. De krant van 2 december 1957 (Nieuw Utrechts Dagblad, een uitgave van de Stichting Het Parool) zegt zelf dat de maatregelen volgden op de afwijzing van Indonesië's aanspraak op Nieuw-Guinea door de Verenigde Naties.
 - Nagekeken op 24 december 2026: het Rijksmuseum dateert het schilderij van het kasteel van Batavia (Andries Beeckman, SK-A-19) op ongeveer 1662. "Around 1662" in het script blijft staan.
 - Het aantal van ongeveer 46.000 Nederlanders komt van Ricklefs. Andere bronnen noemen 'tienduizenden' of 50.000. Op het scherm: "about 46,000 (Ricklefs)".
+- Nagekeken op 24 december 2026: het getal van de volkstelling staat letterlijk in de bron zelf. Volkstelling 1930, deel VIII, tabel 14, bladzijde 111: 187 708 "Nederlandsch-schrijvenden" onder de inheemse bevolking, dat is 0,32 per 100. "Three in a thousand" klopt.
+- De gevonden druk van het Burgerlijk Wetboek voor Nederlandsch-Indië is de officiële uitgave van 1846 (Amsterdam, Johannes Müller). Het script zegt "go back to 1847" (het jaar van afkondiging). Op het scherm bij het titelblad: "printed 1846".
+- De brief van Kartini is door mij gelezen als "Japara 13-8-1900" aan "Hooggeachte Mevrouw Abendanon"; Leiden geeft zelf geen datum bij het stuk. Op het scherm: "Letter by Kartini, 1900, Leiden University Libraries".
+- Van het congres van 1928 is geen foto gevonden. Wel twee kranten uit 1928 met het bericht en de drie beloften in druk.
 - Uitspraak: Batavia, Banten, Aceh, Kartini, Sukarno, Mohammad Yamin, kantor, handuk, knalpot, Suriname.
 
 ## Tweede versie: de methode nog eens strenger toegepast (24 december 2026)
