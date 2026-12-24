@@ -7,6 +7,17 @@ Gekozen en goedgekeurd door de maker bij "Why Australia Never Became Dutch" (dec
 
 Schilderijen, prenten en foto's moeten eruit springen: ze komen omhoog van tafel, krijgen een eigen lamp en echte kleuren, de omgeving wordt donkerder. Lijsten zijn donker hout met een gouden rand.
 
+## Vaste regie van de maker (24 december 2026, hoogste voorrang)
+Eén doorlopende camera is het herkenningsteken van The Dutch Archaeologist. Dit geldt voor elke lange video en gaat voor op andere aanwijzingen.
+
+- Geen knip, geen sprong, geen overvloeier, geen losse B-roll, geen diavoorstelling, geen losse beeldvullende plaatjes. Alles ligt in dezelfde wereld en de camera reist er echt naartoe.
+- Afwisseling komt uit hoogte, kijkhoek, camerapad, licht, beweging in de wereld, voorgrond en achtergrond, en wisseling van schaal. Niet uit knippen.
+- Overgangen binnen de wereld: een vlakke kaart rijst op tot landschap; een miniatuurschip wordt groot als de camera er laag langs vliegt; een schilderij wordt een plek waar de camera in gaat; de camera kan een miniatuurstad in en keert vanzelf terug naar de kaarttafel.
+- Rustige camera: geen overdreven snelheid, niet steeds draaien. Bij belangrijke momenten mag de camera bijna stilstaan.
+- Verre reizen: eerst omhoog, dan reizen, dan weer zakken. Meet het met `snelheid.mjs` (zie de Japan-aflevering): na de opening hooguit ongeveer 3 schermbreedtes per seconde, draaien hooguit ongeveer 15 graden per seconde.
+- De opening, de vertelling, de timing en de opbouw van een goedgekeurde film blijven staan. Verbeter de wereld eromheen.
+- Controleer vóór het rekenen dat de hele film één ononderbroken camerareis is (één camerapad, geen dubbele tijden), en na het rekenen dat er geen harde beeldsprongen in zitten.
+
 ## Volgorde, met de momenten waarop de maker kiest
 1. Onderwerp, belofte en bronnen. Bronnentabel met rechten. **Maker keurt het idee goed.**
 2. Script in het Engels volgens references/script.md. **Maker keurt het script goed.**

@@ -54,7 +54,7 @@ CR+=[(KAART,1.6,12.6),
 ('E. Kaempfer, Beschryving van Japan, title print, 1729 · '+RM,507.8,514.0),
 ('E. Kaempfer, The History of Japan, transl. J.G. Scheuchzer, 1727 · illustrative sheet',516.8,529.2),
 (DES,533.0,539.4),
-('Illustrative model',550.6,553.2),
+('Illustrative model',550.6,554.4),
 ('Foreign ships in Nagasaki harbour, Japanese print, 1800–1850 · '+RM,553.8,560.6),
 ('J.A. Kulmus, author of the anatomy book, print by J. Houbraken, 1743 · '+RM,568.4,591.2),
 ('Ph.F. von Siebold at Deshima, painting by Obunsai, 1823–1830 · '+RM,594.0,599.2),
@@ -71,4 +71,4 @@ CR+=[(KAART,1.6,12.6),
 ('Siege of Hara Castle · Hirado, 1832 · Deshima, 1823–1825 · '+RM+' and Wikimedia Commons',714.8,725.4),
 ('Lacquer panel with the names of the chiefs of Deshima, c. 1850 · '+RM,728.2,737.0),
 (DES+' · water animated',740.6,753.2)]
-HIT+=[(t,3) for t in(30.6,33.5,48.1,48.9,49.7,58.0,60.8,95.6,103.0,116.0,213.8,236.2,247.6,256.2,370.4,514.4,552.2,568.2,592.4,604.4,605.8,607.0,638.6,685.2,691.0,696.3,726.4)]
+HIT+=[(t,3) for t in(30.6,33.5,48.1,48.9,49.7,58.0,60.8,95.6,103.0,116.0,213.8,236.2,247.6,256.2,370.4,514.4,552.2,568.2,592.4,604.4,605.8,607.0,638.6,685.2,687.0,691.0,696.3,726.4)]
