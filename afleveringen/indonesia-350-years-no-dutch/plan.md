@@ -1,4 +1,4 @@
-# The Dutch Ruled Indonesia for 350 Years. Why Does Nobody There Speak Dutch?
+# The Dutch Were in Indonesia for 350 Years. Why Does Nobody There Speak Dutch?
 Videoplan · ongeveer 12 minuten · eerste versie, met de vijfstappenmethode · 23 december 2026
 
 ## Het idee in één zin
@@ -19,7 +19,9 @@ De Nederlanders waren ruim drie eeuwen in Indonesië, maar bij de volkstelling v
 Gemeten op 23 december 2026. Een paar kleine kanalen maakten dit recent na en bleven onder de 1.200 views. Wij moeten dus iets toevoegen: echte stukken, en een antwoord dat verder gaat dan "ze deden geen moeite".
 
 ## Stap 1. Verpakking (titel, verwachting, eerste zin)
-**Titel:** The Dutch Ruled Indonesia for 350 Years. Why Does Nobody There Speak Dutch?
+**Titel:** The Dutch Were in Indonesia for 350 Years. Why Does Nobody There Speak Dutch?
+
+(Gewijzigd op 24 december 2026, goedgekeurd door de maker. De eerste titel was "The Dutch Ruled Indonesia for 350 Years...". "Ruled" klopt niet voor de hele archipel: grote delen kwamen pas rond 1900 onder Nederlands gezag. De nieuwe titel is letterlijk de eerste zin van het script.)
 
 **Wat de kijker verwacht na de klik:** een uitleg waarom het Nederlands niet is blijven hangen, terwijl Spaans, Frans en Engels dat elders wel deden.
 
