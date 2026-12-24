@@ -54,8 +54,8 @@ De kaartjes met Nederlandse namen liggen er dus de hele film. Het slot gebruikt 
 ## 5. Niet te lang op één beeld
 Geen beeld staat langer dan acht seconden zonder dat er iets gebeurt: de camera reist over details, er klapt iets open, of er komt een tweede voorwerp bij.
 
-## 6. Nieuwe opening (voorstel, nog goed te keuren)
-De opening duurt nu 1 minuut 24. De nieuwe is ongeveer 43 seconden.
+## 6. Nieuwe opening (goedgekeurd en ingesproken op 24 december 2026)
+De opening duurde 1 minuut 24. De nieuwe duurt 42 seconden; op 0:44 begint het verhaal met "Start with a hat."
 
 | Tijd | Functie | Tekst | Beeld |
 |---|---|---|---|
@@ -67,7 +67,7 @@ De opening duurt nu 1 minuut 24. De nieuwe is ongeveer 43 seconden.
 
 Wat eruit gaat: de vergelijking met Brazilië en Mexico, en de opsomming van de vier stukken. De zin "never bothered" blijft, want daar komt het script later op terug ("They did bother. It just did not work.").
 
-Gevolg: alleen het eerste deel van de voice-over moet opnieuw (ongeveer 3 credits). De rest blijft zoals hij is. De film wordt ongeveer 13 minuten.
+Alleen het eerste deel van de voice-over is opnieuw ingesproken (2,99 credits). De rest is ongewijzigd. De film duurt nu 13 minuten 4.
 
 ## 7. Wat we niet doen
 - Geen brandende boeken of ander drama dat niet in de bronnen staat.
