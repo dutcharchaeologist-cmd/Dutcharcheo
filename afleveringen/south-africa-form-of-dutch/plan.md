@@ -1,29 +1,30 @@
-# Why Do Millions of South Africans Speak a Form of Dutch?
+# Why South Africa Speaks a Kind of Dutch
 
-Plan, 24 december 2026. Nog niet goedgekeurd. Vervolg op de Indonesië-film.
+Plan, versie 2 (25 december 2026). Nog niet goedgekeurd. Vervolg op de Indonesië-film.
+In deze versie zijn de lessen uit de beoordeling van de Indonesië-film verwerkt (zie onderaan wat er per les is veranderd).
 
 ## Het idee in één zin
 
-In Indonesië hielden de Nederlanders hun taal 350 jaar voor zichzelf en bleef er bijna niets van over; aan de Kaap had niemand de taal in de hand, en juist daardoor werd hij van iedereen en groeide hij uit tot een nieuwe taal: het Afrikaans.
+De Nederlanders kwamen naar de Kaap voor een moestuin en wilden er geen kolonie; toch groeide juist daar uit hun taal een nieuwe taal, het Afrikaans, gemaakt door heel andere mensen dan je denkt.
 
 ## Waarom dit onderwerp
 
-- Het is het spiegelbeeld van de vorige film. Wie Indonesië heeft gezien, wil weten waarom het aan de Kaap andersom ging. In het slot van de Indonesië-film kunnen we ernaar verwijzen.
+- Het is het spiegelbeeld van de Indonesië-film: daar bleef de taal niet hangen, hier wel.
 - Er is een sterk raadsel voor de opening: een boek uit 1877 in Arabische letters dat geen Arabisch is.
+- Er is een sterke tegenstelling: de taal die het gezicht van de apartheid werd, is begonnen bij mensen onderaan, en de meeste sprekers van vandaag zijn niet wit.
 - Er is veel echt beeld, vrij te gebruiken: de grote kaart van Zuid-Afrika van Robert Jacob Gordon (1786, Rijksmuseum), honderden tekeningen van Gordon, het portret van Jan van Riebeeck en zijn commandostaf.
-- De bronnen zijn goed: het dagregister van Van Riebeeck, het reisjournaal van Van Reede (1685), wetten en volkstellingen.
 
 ## Stap 1. Verpakking (titel, thumbnail, eerste zin)
 
-| | Titel | Thumbnail | Eerste zin |
+De titel is kort, zodat het nieuwsgierig makende deel niet wordt afgebroken. De thumbnail zegt iets anders dan de titel, in twee woorden, in dezelfde stijl als Australië, Japan en Indonesië: donkerblauwe kaart, het land in rood-wit-blauw, een VOC-schip.
+
+| | Titel | Thumbnail (twee woorden) | Eerste zin |
 |---|---|---|---|
-| A | Why Do Millions of South Africans Speak a Form of Dutch? | De bladzijde in Arabische letters, schuin op de oude kaart, met de tekst "NOT ARABIC" | "This book was printed in 1877, in Arabic letters. But it is not Arabic." |
-| B | The Dutch Never Wanted South Africa. So Why Do Millions There Speak Their Language? | Zuid-Afrika in rood-wit-blauw op een donkere kaart, tekst "STILL DUTCH?" | "In 1652 the Dutch came to the Cape to grow vegetables." |
-| C | Afrikaans: The Language Nobody Planned | Een VOC-schip bij de Tafelberg, tekst "NOBODY PLANNED THIS" | "In 1685 a Dutch official wrote down a warning about the way children spoke at the Cape." |
+| A | Why South Africa Speaks a Kind of Dutch | STILL DUTCH? | "This book was printed in 1877, in Arabic letters. But it is not Arabic." |
+| B | The Dutch Language Nobody Planned | NOT ARABIC (met de bladzijde in beeld) | dezelfde |
+| C | Why Do South Africans Speak Dutch? | 7 MILLION | dezelfde |
 
-**Keuze: A.** De titel stelt de vraag die mensen echt hebben, en de eerste zin laat meteen een voorwerp zien dat je niet verwacht. De thumbnail van B ("STILL DUTCH?") is een goede tweede; die kunnen we tegen A testen.
-
-Let op bij de titel: het Afrikaans is een eigen taal, geen slecht Nederlands. "A form of Dutch" is de vraag van de kijker; de film antwoordt: een dochter van het Nederlands, door heel andere mensen gemaakt dan je denkt.
+**Keuze: A.** 39 tekens, eerlijk ("a kind of Dutch" klopt: een dochtertaal), en de thumbnail vult de titel aan. C trekt waarschijnlijk meer kliks maar belooft iets wat niet klopt, want Afrikaans is geen Nederlands. B is de reserve voor een test.
 
 ## Stap 2. Zijn de punten nieuw genoeg?
 
@@ -33,87 +34,108 @@ Wat de film laat zien:
 
 1. De VOC wilde geen kolonie, alleen een tussenstop met een moestuin.
 2. De taal veranderde doordat mensen die hem niet van huis uit spraken hem moesten leren: de Khoekhoe en tot slaaf gemaakte mensen uit Afrika, Madagaskar, India en Indonesië. Een hoge VOC-bestuurder schreef dat al in 1685 op.
-3. De mensen die deze taal als eersten serieus opschreven voor hun kinderen waren Kaapse moslims, in Arabische letters.
+3. De mensen die deze taal als eersten voor hun kinderen opschreven waren Kaapse moslims, in Arabische letters.
 4. Pas daarna maakten witte Afrikaners er een nationale taal van, en uiteindelijk de taal van de apartheid.
 5. Vandaag zijn zes op de tien mensen die thuis Afrikaans spreken niet wit.
 
-## Stap 3. Opening (binnen 45 seconden bij de vraag)
+## Stap 3. Opening (het sterkste verhaal in de eerste 20 seconden)
 
-Vier handelingen:
+Les uit Indonesië: het beste menselijke verhaal kwam daar pas na zeven minuten. Hier zit het vooraan.
 
-1. **Aanwijzing.** Heel dichtbij: inkt, Arabische letters. "This book was printed in 1877, in Arabic letters. But it is not Arabic."
-2. **Detail lezen.** De camera volgt één regel, van rechts naar links. Eronder verschijnen de klanken in gewone letters. Een Nederlander herkent de woorden.
-3. **Eerste antwoord.** Het is de taal van de Kaap, opgeschreven door moslims in Kaapstad. Vandaag heet die taal Afrikaans en spreken miljoenen mensen hem thuis.
-4. **De grotere vraag.** De camera trekt terug: het boek ligt op de grote kaart van Zuid-Afrika. "In Indonesia the Dutch stayed for three and a half centuries and left almost no Dutch behind. Here they only wanted a vegetable garden. So why did their language stay here?"
+| Tijd | Beeld | Stem (richting, nog geen script) |
+|---|---|---|
+| 0–6 s | Heel dichtbij: inkt, Arabische letters. De camera volgt één regel van rechts naar links. | "This book was printed in 1877, in Arabic letters. But it is not Arabic." |
+| 6–14 s | Onder de regel verschijnen de klanken in gewone letters. Achter het boek komt het portret van de schrijver omhoog, Abu Bakr Effendi. | Het is de taal van de Kaap. Opgeschreven door een moslimgeleerde, voor de kinderen van mensen die de Nederlanders in ketenen hierheen hadden gebracht. |
+| 14–22 s | Tien pionnen komen op: vijf, vier en één, in drie kleuren. | Vandaag heet die taal Afrikaans. Miljoenen mensen spreken hem thuis, en zes op de tien van hen zijn niet wit. |
+| 22–40 s | De camera trekt terug: het boek ligt op de grote kaart van Zuid-Afrika. Aan de Tafelbaai ligt een commandostaf. | De Nederlanders hadden dit nooit bedoeld. Ze kwamen hier voor een moestuin. Hoe is hun taal dan hier terechtgekomen, in deze letters en in deze monden? |
 
-## Stap 4. Het midden
+Geen verwijzing naar andere video's in de opening of het midden. Die komt alleen in het slot en op het eindscherm.
 
-Per hoofdstuk: de vraag, het bewijs, het gevolg, en waarom je doorkijkt.
+## Stap 4. Het midden: één mens per hoofdstuk, weinig jaartallen
 
-**1. Een moestuin (1652 tot ongeveer 1700)**
+Les uit Indonesië: in drie minuten kwamen daar elf jaartallen voorbij, en dat is de plek waar kijkers afhaken. Daarom hier:
+
+- **Hooguit negen jaartallen groot in beeld**, over de hele film: 1652, 1685, 1806, 1822, 1877, 1875, 1925, 1976 en de telling van 2011. Alle andere jaartallen worden hooguit gezegd, of vallen weg.
+- **Elk hoofdstuk hangt aan één mens**, die vroeg in het hoofdstuk in beeld komt.
+- **Elke bron krijgt zijn eigen jaartal in dezelfde zin.** Nooit "that same year" (de fout uit de Indonesië-film).
+- **Lengte**: ongeveer 12 minuten, 1.700 tot 1.750 woorden. Dat is een minuut korter dan Indonesië.
+
+**1. Een moestuin** (ongeveer 0:40–2:30). Mens: **Krotoa**.
 - Vraag: wat kwamen de Nederlanders hier doen?
-- Bewijs: de VOC wilde een verversingspost voor schepen naar Azië (K01). De commandostaf en het portret van Van Riebeeck. Negen vrijburgers in 1657 (K02). In 1658 de eerste schepen met tot slaaf gemaakte mensen (K03). Over anderhalve eeuw ongeveer 63.000 mensen, uit vier windstreken (K04). Krotoa, een Khoekhoe-meisje, leert Nederlands en wordt tolk (K06).
+- Bewijs: de VOC wilde een verversingspost (K01). De staf en het portret van Van Riebeeck. In zijn huis woont Krotoa, een Khoekhoe-meisje dat Nederlands leert en zijn tolk wordt (K06). Dan komen de schepen met tot slaaf gemaakte mensen, uit vier windstreken (K03, K04).
 - Gevolg: bijna niemand aan de Kaap sprak Nederlands van huis uit, maar iedereen moest het met elkaar doen.
-- Doorkijken: in Batavia won in zo'n situatie het Portugees (de hoed uit de vorige film). Waarom hier niet?
+- Doorkijken: wat gebeurt er met een taal als bijna niemand hem als kind heeft geleerd?
 
-**2. Een gebroken spraak (1685 tot 1806)**
-- Vraag: wat gebeurt er met een taal als volwassenen hem van elkaar leren?
-- Bewijs: Van Reede schrijft in 1685 dat de kinderen een "gebroken spraek" overnemen "die onmogelijck sal wesen naederhand te verwinnen" (K08), en dat kinderen "soo wit als swart" hem spreken "sonder eenigh onderscheijt" (K09). De Franse Hugenoten gaan er binnen twee generaties in op (K07). Mentzel, rond 1735: de taal van de boeren staat ver van zuiver Nederlands (K11). In 1711 zijn er evenveel slaven als vrije burgers (K05).
-- Gevolg: op papier blijft het Nederlands (Bijbel, kerk, wet), maar gesproken wordt iets nieuws. Niemand bewaakt het.
+**2. Een gebroken spraak** (2:30–4:20). Mens: **commissaris Van Reede**, en de jonge **Hendrik Biebouw**.
+- Bewijs: Van Reede schrijft in 1685 dat de kinderen een "gebroken spraek" overnemen "die onmogelijck sal wesen naederhand te verwinnen" (K08), en dat kinderen "soo wit als swart" hem spreken "sonder eenigh onderscheijt" (K09). In Stellenbosch roept een jongen dat hij een "Africaander" is (K10, met voorbehoud). De Franse Hugenoten gaan er binnen twee generaties in op (K07).
+- Hier, en niet in de opening, één zin over Batavia: daar hield dezelfde Compagnie haar taal voor zichzelf. Hier lette niemand op.
+- Gevolg: op papier blijft het Nederlands, maar gesproken wordt iets nieuws.
 - Doorkijken: dan komt er een rijk dat een andere taal meebrengt.
 
-**3. Engels (1806 tot ongeveer 1870)**
-- Vraag: wat doet een nieuwe baas met de taal?
-- Bewijs: de Britten nemen de Kaap in 1806 (K13). In 1822 bepaalt de gouverneur dat het Engels "exclusively" wordt gebruikt (K14). Boeren trekken het binnenland in (K42, nog na te kijken). De spreektaal krijgt minachtende namen: de taal van straat en keuken (K15).
-- Gevolg: de taal heeft geen status en geen schrift. Wie hem opschrijft, doet dat niet uit trots maar omdat het nodig is.
-- Doorkijken: wie waren dat?
+**3. Engels** (4:20–5:40). Mens: **gouverneur Somerset**.
+- Bewijs: de Britten nemen de Kaap in 1806 (K13). In 1822 bepaalt Somerset dat het Engels "exclusively" wordt gebruikt (K14). De spreektaal krijgt minachtende namen: de taal van straat en keuken (K15).
+- Gevolg: de taal heeft geen status en geen schrift.
+- Doorkijken: wie schreef hem dan toch op?
 
-**4. De eersten die het opschreven (1845 tot 1877)**
-- Vraag: terug naar het boek van de opening. Wie schreef dit, en waarom?
-- Bewijs: schoolschriften van Kaapse moslims, door de historicus Achmat Davids gedateerd vanaf 1845 (K16). Abu Bakr Effendi komt in 1863 uit het Ottomaanse rijk, schrijft zijn boek in 1869 in de taal die zijn leerlingen spreken, en laat het in 1877 in Istanbul drukken (K17, K18). Er zijn 74 van zulke teksten bekend (K19). In gewone letters: de samenspraken van Meurant, 1861 (K20).
+**4. De eersten die het opschreven** (5:40–7:30). Mens: **Abu Bakr Effendi**. Dit is het hart van de film.
+- Bewijs: terug naar het boek van de opening. Schoolschriften van Kaapse moslims (K16). Effendi komt uit het Ottomaanse rijk, schrijft zijn boek in de taal die zijn leerlingen spreken en laat het in 1877 in Istanbul drukken (K17, K18). Er zijn 74 van zulke teksten bekend (K19).
 - Gevolg: de taal die geen naam mocht hebben, stond al op papier voordat iemand hem een vlag gaf.
 - Doorkijken: en dan krijgt hij een vlag.
 
-**5. Een taal met een vlag (1875 tot 1933)**
-- Vraag: hoe wordt keukentaal een officiële taal?
-- Bewijs: Paarl, 14 augustus 1875 (K21). Het manifest over Engelse, Hollandse en Afrikaanse harten (K22). De oorlog van 1899-1902 en de verengelsing daarna (K23). 1914: toegestaan op school (K24). 1925: de wet zegt dat het woord "Dutch" ook Afrikaans omvat (K26). 1933: de Bijbel (K27).
+**5. Een taal met een vlag** (7:30–9:20). Mens: **S.J. du Toit**, de dominee uit Paarl.
+- Bewijs: Paarl, 1875 (K21). Het manifest over Engelse, Hollandse en Afrikaanse harten (K22). De oorlog en de verengelsing daarna (K23), kort. In 1925 zegt de wet dat het woord "Dutch" ook Afrikaans omvat (K26).
 - Gevolg: de taal is nu van een volk en een staat. Maar niet van iedereen die hem spreekt (K43, nog na te kijken).
 - Doorkijken: wat gebeurt er als een taal van de staat wordt?
 
-**6. De taal van de staat (1948 tot 1976)**
-- Vraag: wat kostte dat?
-- Bewijs: 1948, apartheid (K29). 1974: zwarte scholieren in Transvaal moeten rekenen en sociale vakken in het Afrikaans leren (K30). 16 juni 1976, Soweto (K31). 575 doden in de maanden daarna, volgens de officiële commissie (K32). Voor de scholieren was het de taal van de onderdrukker (K33).
-- Gevolg: de taal die onderaan begon, is nu voor miljoenen het gezicht van de macht.
+**6. De taal van de staat** (9:20–10:50). Mens: **Hector Pieterson**, twaalf jaar.
+- Bewijs: apartheid (K29). Zwarte scholieren moeten rekenen in het Afrikaans leren (K30). 16 juni 1976, Soweto (K31). 575 doden in de maanden daarna, volgens de officiële commissie (K32). Voor de scholieren was het de taal van de onderdrukker (K33).
+- Beeld: geen foto (auteursrecht). Een lege schoolbank met een lei, sober.
 - Doorkijken: is dat het einde van het verhaal?
 
 ## Stap 5. Slot (eerst ontworpen)
 
-**7. Van wie is deze taal?**
+**7. Van wie is deze taal?** (10:50–12:00)
 
-- De volkstelling van 2011: 6,86 miljoen mensen spreken thuis Afrikaans, de derde taal van het land (K34). Van elke tien is er vijf kleurling, vier wit, één zwart (K36). Sinds 1996 is het één van elf officiële talen (K37).
-- Beeld: tien pionnen komen op bij de Kaap, in drie kleuren. De camera gaat langs de voorwerpen die op de kaart zijn blijven liggen: het boek in Arabische letters, de krant uit Paarl, de wet van 1925. Helemaal aan de rand ligt de commandostaf, klein.
-- Laatste gedachte: de Compagnie bracht de taal mee, maar heeft hem nooit bezeten. In Indonesië hielden de Nederlanders hun taal achter een deur. Hier stond de deur open, en de mensen die erdoor kwamen maakten er hun eigen taal van.
+- De tien pionnen van de opening komen terug, nu met de cijfers erbij: 6,86 miljoen mensen, de derde taal van het land (K34); vijf kleurling, vier wit, één zwart (K36).
+- De camera gaat langs de voorwerpen die op de kaart zijn blijven liggen: het boek in Arabische letters, de krant uit Paarl, de wet van 1925, de lege schoolbank. Helemaal aan de rand ligt de commandostaf, klein.
+- Eén zin als samenvatting, zoals "could not, would not" in de Indonesië-film. Richting: "The Company brought the language. It never owned it."
 - De camera eindigt op de eerste regel van het boek. De kijker kan hem nu lezen.
+- Pas hier, in één zin en op het eindscherm: de verwijzing naar de Indonesië-film, waar het andersom ging.
 
-## De wereld en de stijl
+## De wereld en het beeld
 
-Eén doorlopende camerareis, zoals bij de vorige films, met de lessen van de Indonesië-film.
+Eén doorlopende camerareis over de kaart van Gordon uit 1786. Dat blijft het herkenningsteken. Nieuw is de verdeling van het beeld, om het middenstuk filmischer te maken:
 
-- **De tafel**: de kaart van Zuid-Afrika van Gordon uit 1786, met de hand getekend, met olifanten, giraffen, dorpen en onderaan de Tafelberg vanaf zee. Ruim tienduizend punten breed.
-- **De rest van de wereld**: de kaart van Gordon houdt op bij de Oranjerivier. De Boerenrepublieken liggen op een latere kaart ernaast (1862). Aan de verre kant van de tafel ligt de zeekaart uit de Indonesië-film: daar komen de schepen en een deel van de mensen vandaan.
-- **Opening op een voorwerp**: de bladzijde, heel dichtbij.
-- **Minstens vijf gebeurtenissen in 3D**:
-  1. Het fort en de moestuin rijzen op aan de Tafelbaai; schepen varen langs.
-  2. Honderd pionnen komen in vier kleuren over de tafel aanschuiven uit vier richtingen (K04).
-  3. Een Kaapse keuken met een pot op het vuur; woordkaartjes stijgen op als damp (piesang, kierie, gogga, sambreel: K39).
-  4. Een zwaar zegel drukt "ENGLISH" op een vel (1822).
-  5. Ossenwagens trekken het binnenland in, van de kaart af.
-  6. Een drukpers in Paarl; de krant komt eruit (1876).
-  7. Een rij schoolbanken met leien (1976), sober.
-  8. Tien pionnen in drie kleuren (slot).
-- **Voorwerpen doen iets met elkaar**: de staf ligt eerst groot in beeld en raakt steeds verder van de camera; het boek komt drie keer terug en wordt elke keer beter leesbaar.
-- **Geen beeld langer dan acht seconden zonder dat er iets gebeurt.**
+| Soort beeld | Doel | Wat het hier wordt |
+|---|---|---|
+| Echte foto's, schilderijen en tekeningen | 30% | Gordon (Kaapstad vanaf zee, boerderijen, Khoekhoe), Brandes, Van Riebeeck, de staf, foto's van Kaapstad en de oorlog |
+| Filmische reconstructies | 25% | Zes kleine taferelen op de tafel waar de camera in vliegt (zie hieronder) |
+| Bewegende kaart | 20% | De kaart van Gordon met reliëf; schepen, lijnen uit vier windstreken, wagens het binnenland in |
+| Voorwerpen die bewegen | 15% | Het boek, de staf, de pionnen, het zegel, de drukpers, de lei |
+| Documenten en cijfers | 10% | Van Reede 1685, de proclamatie van 1822, de wet van 1925, de volkstelling |
+
+**De zes taferelen** (nagebouwd, in beeld gemerkt als "Illustrative reconstruction"):
+
+1. De Tafelbaai in 1652: het fort, de moestuin, schepen voor anker.
+2. Het huis van de commandeur: Krotoa aan tafel tussen twee talen.
+3. Een Kaapse keuken: vuur, pot, mensen uit vier windstreken; woordkaartjes stijgen op als damp (K39).
+4. De madrassa van Effendi in Kaapstad: kinderen op de grond met hun schriften, een lamp.
+5. De drukkerij in Paarl: de pers, de eerste krant komt eruit.
+6. Een klaslokaal in Soweto: banken, leien, één bank leeg.
+
+Mensen in deze taferelen worden houten figuurtjes, in dezelfde stijl als de pionnen. Dat kan ik zelf bouwen en kost geen credits.
+
+Een stap verder is mogelijk: bewegende beelden van echte mensen, gemaakt met Higgsfield, als "levend schilderij" in een lijst op de tafel. Dat kost credits en moet in beeld als "AI-generated reconstruction" staan. Ik maak daarvoor eerst een kostenopgave en doe niets zonder akkoord.
+
+**Vaste regels uit de vorige film:**
+- Geen beeld langer dan acht seconden zonder dat er iets gebeurt.
+- Voorwerpen doen iets met elkaar: de staf raakt steeds verder van de camera; het boek komt drie keer terug en is elke keer beter leesbaar.
 - Nederlandse en Afrikaanse citaten staan letterlijk in beeld, met onze Engelse weergave eronder ("translation ours").
+- Vóór het rekenen: het camerapad per beeldje nakijken, zodat de camera nergens door een voorwerp vliegt. Na het rekenen: zoeken naar donkere flitsen. (Bij Indonesië ging dat op twee plekken mis.)
+
+## Een Short uit de film
+
+Het sterkste moment krijgt een eigen korte video van ongeveer 40 seconden: het boek in Arabische letters dat geen Arabisch is. Die maken we uit hetzelfde materiaal, staand formaat.
 
 ## Dit zeggen we niet
 
@@ -128,13 +150,29 @@ Eén doorlopende camerareis, zoals bij de vorige films, met de lessen van de Ind
 - Tot slaaf gemaakte mensen noemen we zo. De bron uit 1658 telt mensen als "stucx"; dat tonen we als bron en nemen we niet over.
 - "Coloured" is een officiële Zuid-Afrikaanse categorie; dat leggen we één keer uit in beeld.
 
+## Wat er per les uit de beoordeling is veranderd
+
+| Les uit de Indonesië-film | Wat er in dit plan mee is gedaan |
+|---|---|
+| Het sterkste menselijke verhaal kwam pas na zeven minuten | Effendi en de tegenstelling "zes op de tien niet wit" staan in de eerste 22 seconden |
+| Andere video's werden te vroeg genoemd (1:20) | Verwijzing alleen in het slot en op het eindscherm |
+| Te veel jaartallen achter elkaar in het midden | Hooguit negen jaartallen groot in beeld; één mens per hoofdstuk |
+| Kartini kwam te laat | Krotoa komt in het eerste hoofdstuk, binnen de eerste anderhalve minuut |
+| Beeld mag filmischer, met een vaste verdeling | Verdeling 30/25/20/15/10 en zes taferelen waar de camera in vliegt |
+| "That same year" bij een bron uit een ander jaar | Elke bron krijgt zijn eigen jaartal in dezelfde zin; dat kijk ik in het script na |
+| De titel was te lang en werd afgebroken | Titel van 39 tekens; thumbnail van twee woorden die iets anders zegt |
+| Tempo 7,5 | Een minuut korter: ongeveer 12 minuten |
+| Het Sukarno-moment verdient een Short | Een Short van het boek in Arabische letters staat in het plan |
+| Sterk: opening op een voorwerp, het voorwerp komt terug, één zin als samenvatting | Behouden: het boek opent en sluit de film; slotzin in dezelfde vorm |
+
 ## Nog te doen
 
-1. **Maker keurt het idee goed** (dit plan).
+1. **Maker keurt dit plan goed.**
 2. Een goede scan van een bladzijde uit de Bayân al-Dîn of een koples-boek. Ik heb geen vrije scan gevonden. Mogelijkheden: aanvragen bij het Afrikaanse Taalmuseum in Paarl of het archief in Kaapstad (dat moet de maker zelf doen, per e-mail), of als noodoplossing het pamflet van 1872 van Wikimedia Commons, dat klein is.
 3. Een regel uit dat boek met een betrouwbare omzetting naar gewone letters (uitgave Van Selms 1979).
-4. K42 (Grote Trek) en K43 (wie buiten de taalbeweging viel) met een bron nakijken.
-5. Rechten per beeld nakijken; betere scan van de eerste Patriot.
-6. Script in het Engels, daarna de stem, daarna de opening als proef.
+4. Het portret van Effendi: herkomst en rechten nakijken.
+5. K42 (Grote Trek), K43 (wie buiten de taalbeweging viel) en K44 (herkomst van de Kaapse moslimgemeenschap) met een bron nakijken.
+6. Rechten per beeld nakijken; betere scan van de eerste Patriot.
+7. Script in het Engels, daarna de stem, daarna de opening als proef.
 
-Bronnen: `bronnen.csv` (43 beweringen). Beelden: `beelden.csv` (22 stukken).
+Bronnen: `bronnen.csv`. Beelden: `beelden.csv`.
