@@ -8,16 +8,16 @@ import { inHand } from './people.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, rand = (a, b) => a + Math.random() * (b - a), wrap = a => { a = (a + Math.PI) % (2 * Math.PI); return (a < 0 ? a + 2 * Math.PI : a) - Math.PI; };
 // seconds: how long the sword goes up (your warning), the cut, and the moment he is open
-const SAILOR = { hp: 3, dmg: 13, wind: .68, rest: .85, cool: [.8, 2.0], skill: .34 }, CAPTAIN = { hp: 7, dmg: 18, wind: .56, rest: .70, cool: [.6, 1.5], skill: .52 }, MATE = { hp: 9, dmg: 0, wind: .6, rest: .7, cool: [1.3, 3.0], skill: .5 };
+export const SAILOR = { hp: 3, dmg: 13, wind: .68, rest: .85, cool: [.8, 2.0], skill: .34 }, CAPTAIN = { hp: 7, dmg: 18, wind: .56, rest: .70, cool: [.6, 1.5], skill: .52 }, MATE = { hp: 9, dmg: 0, wind: .6, rest: .7, cool: [1.3, 3.0], skill: .5 };
 const A = V(0, 0, 0), B = V(0, 0, 0), C = V(0, 0, 0), UP = V(0, 1, 0), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S3 = V(1, 1, 1);
 
-function arm(h, m) { // a sword in the right hand
+export function arm(h, m) { // a sword in the right hand
   if (!h.blade) { h.blade = model('sword', { steel: mat('blade') }); h.blade.traverse(o => o.layers.set(1)); } h.blade.visible = true; inHand(h, h.blade);
 }
 export class Boarding {
   /** ctx: scene, P (you), me(), view, sfx, toast, spark(p, n), hurt(dmg, yaw) -> 'hit' | 'parry' | 'perfect', ok(ship, x, z, y, px, pz), won() */
   constructor(ctx, foe) {
-    this.ctx = ctx; this.foe = foe; this.me = ctx.me(); this.t = 0; this.phase = 'throw'; this.looted = false; const me = this.me, [lx, lz] = me.toLocal(foe.x, foe.z); this.sd = lx >= 0 ? 1 : -1; this.dz = clamp(lz, -2, 2); this.fs = foe.toLocal(me.x, me.z)[0] >= 0 ? 1 : -1; this.turn = Math.abs(wrap(foe.yaw - me.yaw)) < Math.PI / 2 ? 0 : Math.PI;
+    if (!foe) { this.ctx = ctx; this.me = ctx.me(); return; } this.ctx = ctx; this.foe = foe; this.me = ctx.me(); this.t = 0; this.phase = 'throw'; this.looted = false; const me = this.me, [lx, lz] = me.toLocal(foe.x, foe.z); this.sd = lx >= 0 ? 1 : -1; this.dz = clamp(lz, -2, 2); this.fs = foe.toLocal(me.x, me.z)[0] >= 0 ? 1 : -1; this.turn = Math.abs(wrap(foe.yaw - me.yaw)) < Math.PI / 2 ? 0 : Math.PI;
     if (this.turn === 0) this.fs = -this.sd; else this.fs = this.sd; foe.crew.busy = true; foe.steer = 0; me.steer = 0;
     // ropes, hooks and plank
     this.g = new THREE.Group(); ctx.scene.add(this.g); this.ropes = new THREE.InstancedMesh(new THREE.CylinderGeometry(.022, .022, 1, 6).translate(0, .5, 0), new THREE.MeshStandardMaterial({ color: '#a88a5c', roughness: .95 }), 12); this.ropes.frustumCulled = false; this.ropes.castShadow = true;
@@ -36,12 +36,12 @@ export class Boarding {
     for (const q of F) arm(q.h); this.total = F.length;
   }
   fighter(h, side, k) { h.fs = 'guard'; h.fu = 0; h.mv = 0; return { h, side, k, hp: k.hp, st: 'guard', t: 0, cool: rand(...k.cool), turn: Math.random() < .5 ? 1 : -1, kx: 0, kz: 0, tgt: null, slot: Math.random() }; }
-  get left() { return this.men.filter(m => m.st !== 'yield').length; }
+  get left() { return this.men.filter(m => m.st !== 'dead').length; }
 
   /** Your sailors jump over after you. */
   land_(n = 0) { for (const m of this.mates) { const h = m.h; this.foe.m.body.add(h.g); const z = this.land.z + (n % 2 ? 1 : -1) * (1.7 + n * .4); n++; h.g.position.set(this.land.x, this.foe.H.walk(this.land.x, z), z); h.deck = this.foe.m; arm(h); m.st = 'guard'; m.t = 0; } this.phase = 'fight'; this.pair(); }
   pair() { // every mate takes on one sailor, the others come for you
-    const free = this.men.filter(m => m.st !== 'yield' && !m.boss); for (const m of this.men) m.tgt = 'you'; let i = 0; for (const a of this.mates) { const e = free[free.length - 1 - i]; if (e && free.length - i > 1) { a.tgt = e; e.tgt = a; } else a.tgt = this.men.find(m => m.st !== 'yield') || null; i++; }
+    const free = this.men.filter(m => m.st !== 'dead' && !m.boss); for (const m of this.men) m.tgt = 'you'; let i = 0; for (const a of this.mates) { const e = free[free.length - 1 - i]; if (e && free.length - i > 1) { a.tgt = e; e.tgt = a; } else a.tgt = this.men.find(m => m.st !== 'dead') || null; i++; }
   }
   set(m, st) { m.st = st; m.t = 0; m.hit = false; }
   at(m) { if (m === 'you') return this.ctx.P; return m ? m.h.g.position : null; }
@@ -68,9 +68,9 @@ export class Boarding {
   tick(m, dt) {
     const { h, k } = m, g = h.g.position, you = this.ctx.P; m.t += dt; m.cool -= dt; h.mv = 0; const done = this.phase === 'won';
     g.y = lerp(g.y, this.foe.H.walk(g.x, g.z), Math.min(1, dt * 8)); // also when he gives up halfway down the stairs
-    if (m.st === 'yield') { this.upright(h, this.foe); h.update(dt, 'yield', Math.hypot(you.x - g.x, you.z - g.z) < 5 ? { x: you.x, y: you.y + 1.6, z: you.z } : null); return; } if (m.st === 'cheer') { this.upright(h, this.foe); h.update(dt, m.t < 5 ? 'wave' : 'idle'); return; }
+    if (m.st === 'dead') { this.upright(h, this.foe); const was = h.die || 0; h.die = was + dt; if (was < .75 && h.die >= .75) this.ctx.sfx.thud(this.ctx.far(this.foe.toWorld(g.x, g.y, g.z))); if (was < 2.5) h.update(dt, 'dead'); return; } if (m.st === 'cheer') { this.upright(h, this.foe); h.update(dt, m.t < 5 ? 'wave' : 'idle'); return; }
     if (m.st === 'watch') { if (this.left <= Math.ceil(this.total / 2) || Math.hypot(you.x - g.x, you.z - g.z) < 3.2) { this.set(m, 'guard'); this.ctx.toast('tCaptain', true); } else { h.face(Math.atan2(you.x - g.x, you.z - g.z), dt, 3); this.upright(h, this.foe); h.update(dt, 'watch'); return; } }
-    if (m.tgt !== 'you' && (!m.tgt || m.tgt.st === 'yield')) { if (m.side > 0) m.tgt = 'you'; else m.tgt = this.men.filter(e => e.st !== 'yield' && e.st !== 'watch').sort((a, b) => (a.tgt !== 'you') - (b.tgt !== 'you') || Math.random() - .5)[0] || null; }
+    if (m.tgt !== 'you' && (!m.tgt || m.tgt.st === 'dead')) { if (m.side > 0) m.tgt = 'you'; else m.tgt = this.men.filter(e => e.st !== 'dead' && e.st !== 'watch').sort((a, b) => (a.tgt !== 'you') - (b.tgt !== 'you') || Math.random() - .5)[0] || null; }
     const T = this.at(m.tgt); if (!T || done) { this.upright(h, this.foe); h.fs = 'guard'; h.update(dt, 'fight'); return; } const dx = T.x - g.x, dz = T.z - g.z, d = Math.hypot(dx, dz) || .01, level = Math.abs(T.y - g.y) < .8; if (!m.stairs) h.face(Math.atan2(dx, dz), dt, m.st === 'cut' ? 1.5 : 7);
     // pushed back by a blow
     if (Math.abs(m.kx) + Math.abs(m.kz) > .05) { const nx = g.x + m.kx * dt, nz = g.z + m.kz * dt; if (this.ctx.ok(this.foe, nx, nz, g.y, g.x, g.z)) { g.x = nx; g.z = nz; } const q = Math.exp(-dt * 6); m.kx *= q; m.kz *= q; }
@@ -85,17 +85,17 @@ export class Boarding {
   }
   strike(m, d) {
     const g = m.h.g.position; if (m.tgt === 'you') { const r = this.ctx.hurt(m.k.dmg, Math.atan2(g.x - this.ctx.P.x, g.z - this.ctx.P.z)); if (r !== 'hit') { this.clash(this.ctx.P, g); if (r === 'perfect') { this.set(m, 'stagger'); m.long = true; } } return; }
-    const e = m.tgt; if (!e) return; if (m.side < 0 && e.st !== 'yield' && Math.random() < .40) this.wound(e, g, false); else { this.clash(e.h.g.position, g); if (e.st === 'guard') this.set(e, 'parry'); }
+    const e = m.tgt; if (!e) return; if (m.side < 0 && e.st !== 'dead' && Math.random() < .40) this.wound(e, g, false); else { this.clash(e.h.g.position, g); if (e.st === 'guard') this.set(e, 'parry'); }
   }
   clash(a, b) { const p = this.foe.toWorld((a.x + b.x) / 2, (a.y + b.y) / 2 + 1.30, (a.z + b.z) / 2); this.ctx.spark(p, 14); this.ctx.sfx.clang(this.ctx.far(p)); }
-  wound(e, from, mine) { if (mine) { e.run = (e.run || 0) + 1; e.cool = rand(.25, .7); } const g = e.h.g.position, dx = g.x - from.x, dz = g.z - from.z, d = Math.hypot(dx, dz) || 1; e.hp -= 1; e.kx = dx / d * 3.2; e.kz = dz / d * 3.2; e.h.jolt = .8; this.ctx.sfx.cut(mine ? 0 : this.ctx.far(this.foe.toWorld(g.x, g.y + 1.2, g.z))); if (e.hp <= 0) this.yield_(e); else this.set(e, 'stagger'); if (mine && e.tgt !== 'you' && !e.boss) { const old = e.tgt; e.tgt = 'you'; if (old) old.tgt = null; } }
-  yield_(e) { this.set(e, 'yield'); const h = e.h, s = h.blade, g = h.g.position; if (s) { this.foe.m.body.add(s); s.position.set(g.x + rand(-.5, .5), this.foe.H.walk(g.x, g.z) + .03, g.z + rand(-.5, .5)); s.rotation.set(Math.PI / 2, 0, rand(0, 6)); } this.ctx.sfx.drop(); }
+  wound(e, from, mine) { if (mine) { e.run = (e.run || 0) + 1; e.cool = rand(.25, .7); } const g = e.h.g.position, dx = g.x - from.x, dz = g.z - from.z, d = Math.hypot(dx, dz) || 1; e.hp -= 1; e.kx = dx / d * 3.2; e.kz = dz / d * 3.2; e.h.jolt = .8; this.ctx.sfx.cut(mine ? 0 : this.ctx.far(this.foe.toWorld(g.x, g.y + 1.2, g.z))); if (e.hp <= 0) this.die(e); else this.set(e, 'stagger'); if (mine && e.tgt !== 'you' && !e.boss) { const old = e.tgt; e.tgt = 'you'; if (old) old.tgt = null; } }
+  die(e) { this.set(e, 'dead'); e.h.die = 0; e.h.fall = Math.random() < .5 ? 1 : -1; const h = e.h, s = h.blade, g = h.g.position; if (s) { this.foe.m.body.add(s); s.position.set(g.x + rand(-.5, .5), this.foe.H.walk(g.x, g.z) + .03, g.z + rand(-.5, .5)); s.rotation.set(Math.PI / 2, 0, rand(0, 6)); } this.ctx.sfx.drop(); }
   /** Your cut lands. Returns how many you reached. */
   cut(yaw) {
-    const P = this.ctx.P, L = []; for (const e of this.men) { if (e.st === 'yield') continue; const g = e.h.g.position, dx = g.x - P.x, dz = g.z - P.z, d = Math.hypot(dx, dz); if (d < 2.3 && Math.abs(g.y - P.y) < 1.2 && (d < .6 || Math.cos(Math.atan2(dx, dz) - yaw) > .42)) L.push([d, e]); } L.sort((a, b) => a[0] - b[0]);
+    const P = this.ctx.P, L = []; for (const e of this.men) { if (e.st === 'dead') continue; const g = e.h.g.position, dx = g.x - P.x, dz = g.z - P.z, d = Math.hypot(dx, dz); if (d < 2.3 && Math.abs(g.y - P.y) < 1.2 && (d < .6 || Math.cos(Math.atan2(dx, dz) - yaw) > .42)) L.push([d, e]); } L.sort((a, b) => a[0] - b[0]);
     for (const [, e] of L.slice(0, 2)) { if (e.st === 'watch') this.set(e, 'guard'); const ready = (e.st === 'guard' && Math.random() < e.k.skill) || (e.run >= 2 && e.st !== 'rest'); if (ready) { e.run = 0; this.set(e, 'parry'); this.clash(e.h.g.position, P); e.cool = Math.min(e.cool, .5); } else this.wound(e, P, true); } return L.length;
   }
-  apart(dt) { const all = [...this.men, ...this.mates].filter(m => m.st !== 'yield'); for (let i = 0; i < all.length; i++) { const a = all[i].h.g.position; const push = (b, r, w) => { const dx = a.x - b.x, dz = a.z - b.z, d = Math.hypot(dx, dz); if (d > r || d < .001) return; const q = (r - d) * Math.min(1, dt * 6) * w, nx = a.x + dx / d * q, nz = a.z + dz / d * q; if (this.ctx.ok(this.foe, nx, nz, a.y, a.x, a.z)) { a.x = nx; a.z = nz; } }; for (let j = 0; j < all.length; j++) if (j !== i) push(all[j].h.g.position, .85, .5); push(this.ctx.P, all[i].side < 0 ? 1.75 : .95, 1); } } // your own men keep out of your sight
+  apart(dt) { const all = [...this.men, ...this.mates].filter(m => m.st !== 'dead'); for (let i = 0; i < all.length; i++) { const a = all[i].h.g.position; const push = (b, r, w) => { const dx = a.x - b.x, dz = a.z - b.z, d = Math.hypot(dx, dz); if (d > r || d < .001) return; const q = (r - d) * Math.min(1, dt * 6) * w, nx = a.x + dx / d * q, nz = a.z + dz / d * q; if (this.ctx.ok(this.foe, nx, nz, a.y, a.x, a.z)) { a.x = nx; a.z = nz; } }; for (let j = 0; j < all.length; j++) if (j !== i) push(all[j].h.g.position, .85, .5); push(this.ctx.P, all[i].side < 0 ? 1.75 : .95, 1); } } // your own men keep out of your sight
 
   // ropes hang between the rails, the plank rests on both
   lines(dt) {
@@ -105,6 +105,6 @@ export class Boarding {
   }
   /** how: 'won' | 'fled' | 'lost' */
   end(how) {
-    this.over = how; this.ctx.scene.remove(this.g); this.ropes.dispose(); for (const m of this.mates) { const h = m.h; h.away = false; h.deck = null; if (h.blade) h.blade.removeFromParent(); this.me.m.body.add(h.g); const [x, z] = this.me.crew.spot(h.i, this.me.crew.men.length); h.g.position.set(x, this.me.H.walk(x, z), z); h.job = null; } if (how !== 'won') { this.chest.removeFromParent(); for (const m of this.men) { m.h.blade?.removeFromParent(); m.h.job = null; } if (this.foe.crew.cap) this.foe.crew.cap.g.position.set(0, this.foe.m.helm.y, this.foe.m.helm.z - .1); this.foe.crew.busy = false; } else { this.foe.crew.busy = false; this.foe.crew.tamed = true; }
+    this.over = how; this.ctx.scene.remove(this.g); this.ropes.dispose(); for (const m of this.mates) { const h = m.h; h.away = false; h.deck = null; if (h.blade) h.blade.removeFromParent(); this.me.m.body.add(h.g); const [x, z] = this.me.crew.spot(h.i, this.me.crew.men.length); h.g.position.set(x, this.me.H.walk(x, z), z); h.job = null; } if (how !== 'won') { this.chest.removeFromParent(); for (const m of this.men) { m.h.blade?.removeFromParent(); m.h.job = null; } for (const m of this.men) m.h.die = 0; if (this.foe.crew.cap) this.foe.crew.cap.g.position.set(0, this.foe.m.helm.y, this.foe.m.helm.z - .1); this.foe.crew.busy = false; } else { this.foe.crew.busy = false; this.foe.crew.taken(); }
   }
 }

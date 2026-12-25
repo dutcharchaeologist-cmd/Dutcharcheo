@@ -8,7 +8,7 @@ import { Trader } from './vessel.js';
 import * as snd from './audio.js';
 
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), rand = (a, b) => a + Math.random() * (b - a);
-const ROUND = [[-730, 470], [-590, 90], [-330, -190], [150, -420], [430, -520], [860, -430], [640, 130], [180, 420], [-140, 560], [-330, 480], [-640, 540]], NAMES = ['De Goede Hoop', 'De Vrouw Maria', 'Het Lam', 'De Jonge Tobias'];
+const ROUND = [[-730, 470], [-590, 90], [-330, -190], [150, -420], [430, -490], [680, -290], [960, -200], [690, 180], [180, 420], [-140, 560], [-330, 480], [-640, 540]], NAMES = ['De Goede Hoop', 'De Vrouw Maria', 'Het Lam', 'De Jonge Tobias'];
 
 export function makeLife(scene, fx, many) {
   const layer = o => { o.traverse(q => q.layers.set(1)); return o; };

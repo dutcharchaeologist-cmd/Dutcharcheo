@@ -56,6 +56,9 @@ function city(x, z, y) {
 export function bridgeH(x, z) { const [a, b] = inCity(x, z); for (const [ma, mb, L, W, dir, up] of BRIDGES) { const u = dir ? b - mb : a - ma, v = dir ? a - ma : b - mb; if (Math.abs(u) < L / 2 && Math.abs(v) < W / 2) return CITY.y + .06 + up * (1 - (2 * u / L) ** 2) ** .8; } return -9; }
 for (const i of ISLANDS) if (i.light) i.flats.push({ x: i.x, z: i.z, r: 11, y: 3.6 });
 
+// ---------- forts: a square yard behind walls, the gate looks towards local +z ----------
+export const FORTS = ISLANDS.filter(i => i.fort).map(i => { const S = [0, 12.5, 15.5, 19][i.fort], y = 4.1, f = { isle: i, id: i.id, lvl: i.fort, S, y, x: i.x, z: i.z, ry: Math.atan2(toWorld({ ...i, x: 0, z: 0 }, 0, 1)[0], toWorld({ ...i, x: 0, z: 0 }, 0, 1)[1]) }; i.flats.push({ x: i.x, z: i.z, y, c: i.c, s: i.s, half: [S + 2.5, S + 2.5] }); f.at = (u, v) => toWorld(i, u, v); f.local = (x, z) => toLocal(i, x, z); return i.court = f; });
+
 // ---------- hamlets, laid out by Wave Function Collapse ----------
 export const SQ = 7; // one square in metres
 export const HAMLETS = [['wieringen', -4, 2, 7, 5, 6, 9, 2], ['urk', 0, 0, 6, 5, 6, 9, 2], ['marken', 0, 0, 6, 5, 6, 9, 2], ['schokland', 0, 0, 4, 9, 5, 9, 1], ['ameland', -12, 4, 6, 4, 4, 7, 2], ['terschelling', 40, 2, 6, 4, 4, 7, 2], ['texel', 10, -6, 7, 6, 7, 11, 2]].map(([id, u, v, cols, rows, lo, hi, side]) => {
@@ -77,7 +80,7 @@ const green = (y, x, z) => ss(2.0, 3.0, y + (noise(x * .13, z * .13) - .5) * 2.0
 /** What the ground is like: out = [height, how green 0..1, path (above 0 cobbles, below 0 crushed shells), wash (gully above 0, drift sand below 0)]. */
 export function soil(i, x, z, out = [0, 0, 0, 0]) {
   const y = isleH(i, x, z); out[0] = y; out[1] = out[2] = out[3] = 0; if (y < .2) return out; let q = green(y, x, z); if (i.main) q = Math.max(q, ss(.012, .05, 1 - edge(i, x, z)) * (.72 + .5 * noise(x * .021, z * .021))); const w = wash(i, x, z); out[3] = w; q = Math.max(0, Math.min(1, q - Math.max(0, -w - .25) * .9));
-  if (i.port) { const s = street(x, z, q); out[2] = Math.max(0, -s); q = Math.max(0, s); } else if (i.hamlet) { const d = lane(i, x, z); if (d < .9) { const p = 1 - ss(-.35, .9, d); out[2] = -p * ss(.7, 1.3, y); q *= 1 - p; } } out[1] = q; return out;
+  if (i.port) { const s = street(x, z, q); out[2] = Math.max(0, -s); q = Math.max(0, s); } else if (i.court) { const [u, v] = toLocal(i, x, z), S = i.court.S, a = Math.max(Math.abs(u), Math.abs(v)) - S, road = Math.max(Math.abs(u + Math.sin(v * .12) * 1.4 * ss(S, S + 14, v)) - 1.7, S - 2 - v); if (a < 1) { const p = 1 - ss(-.4, 1, a); out[2] = p; q *= 1 - p; } else if (road < 1) { const p = (1 - ss(-.5, 1, road)) * ss(.7, 1.3, y); out[2] = -p; q *= 1 - p; } } else if (i.hamlet) { const d = lane(i, x, z); if (d < .9) { const p = 1 - ss(-.35, .9, d); out[2] = -p * ss(.7, 1.3, y); q *= 1 - p; } } out[1] = q; return out;
 }
 const S4 = [0, 0, 0, 0];
 // how green is it here, for planting grass? [height, 0..1]

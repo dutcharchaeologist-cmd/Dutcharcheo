@@ -48,6 +48,10 @@ export const ISLANDS = [
   { id: 'urk', name: 'Urk', x: 340, z: 685, rx: 50, rz: 42, rot: 0, h: 9, seed: 27.4, farm: true },
   { id: 'schokland', name: 'Schokland', x: 590, z: 770, rx: 32, rz: 76, rot: 0.1, h: 3.5, seed: 31.6, farm: true },
   { id: 'marken', name: 'Marken', x: -520, z: 720, rx: 54, rz: 46, rot: 0.5, h: 3.5, seed: 35.2, farm: true },
+  // sandbanks with a fort on them. The names are real, the forts are invented. fort = how strong
+  { id: 'engelsmanplaat', name: 'Engelsmanplaat', x: 825, z: -455, rx: 64, rz: 54, rot: 0.2, h: 3.5, seed: 39.7, fort: 1 },
+  { id: 'breezand', name: 'Breezand', x: 430, z: 95, rx: 74, rz: 62, rot: -0.3, h: 4, seed: 43.3, fort: 2 },
+  { id: 'rottum', name: 'Rottumeroog', x: 1270, z: -300, rx: 94, rz: 78, rot: 0.1, h: 5, seed: 47.9, fort: 3 },
   // the mainland of Holland, with Amsterdam on its shore. Keep it last: the erosion maps only cover the islands above.
   { id: 'amsterdam', name: 'Amsterdam', x: -1560, z: 560, rx: 680, rz: 900, rot: 0, h: 1.1, seed: 3.3, port: true, main: true }
 ];
