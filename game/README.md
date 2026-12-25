@@ -31,7 +31,7 @@ Deel je de game via een host die `.glb` niet aan iedereen geeft, zoals een openb
 
 ## Ruwere of rustigere zee
 
-Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven, schuim, schepen en geluid gaan mee. Boven ongeveer 2 komt er bij het statenjacht water op het dek.
+Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven, schuim, schepen en geluid gaan mee. Bij 1.75 blijft het dek van het statenjacht net droog; controleer dat als je hoger gaat.
 
 ## Een vondst toevoegen
 
