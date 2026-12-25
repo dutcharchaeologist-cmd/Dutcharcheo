@@ -87,3 +87,7 @@ kbd{font:800 14px var(--txt);display:inline-grid;place-items:center;min-width:29
 #act2{position:absolute;left:calc(19px + var(--sl));bottom:calc(310px + var(--sb));pointer-events:auto;display:flex;align-items:center;gap:9px;padding:0 14px 0 9px;min-height:36px;border-radius:10px;background:#f4ead0e6;color:var(--ink);box-shadow:0 0 0 2px var(--ink);font-weight:700;font-size:.88em;text-shadow:none;white-space:nowrap;touch-action:none}#act2[hidden]{display:none}.touch #act2{padding:0 14px;bottom:calc(326px + var(--sb))}.touch #act2 kbd{display:none}
 @media(orientation:portrait){.touch #act2{bottom:calc(232px + var(--sb))}}@media(max-height:560px){#act2{bottom:calc(264px + var(--sb))}.touch #act2{bottom:calc(222px + var(--sb))}}
 @media(orientation:portrait){.touch #ship:not([hidden])~#toast{top:calc(376px + var(--st))}}
+/* room for extra information, under the buttons at the top right */
+#slotR{position:absolute;top:calc(68px + var(--st));right:calc(12px + var(--sr));display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}#slotR>*{pointer-events:auto}.chip{background:rgba(13,48,56,.78);color:#fff;border-radius:10px;padding:6px 11px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;box-shadow:0 0 0 2px #0005}
+/* inside a room */
+#hud.in #top,#hud.in #guns,#hud.in #ship,#hud.in #cross{display:none}

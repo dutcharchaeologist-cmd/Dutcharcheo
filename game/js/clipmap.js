@@ -2,11 +2,11 @@
 // The rings slide along with you in steps. Heights live in a texture; when a ring moves only the new strips are worked out.
 import * as THREE from '../vendor/three.module.min.js';
 import { ISLANDS } from './data.js';
-import { soil, edge, setGrow, isleRaw, DEEP } from './terrain.js';
+import { soil, edge, setGrow, isleRaw, seabed } from './terrain.js';
 
 const O = [0, 0, 0, 0], near = [];
 /** Height, green, path and wash at any place: the highest land wins. */
-export function landAt(x, z, out) { out[0] = DEEP; out[1] = out[2] = out[3] = 0; for (const i of near) { const dx = x - i.x, dz = z - i.z, R = Math.max(i.rx, i.rz) * 1.62, q = dx * dx + dz * dz; if (q > R * R) { if (q < i.reach * i.reach) out[0] = Math.max(out[0], isleRaw(i, x, z)); continue; } soil(i, x, z, O); if (O[0] > out[0]) { out[0] = O[0]; out[1] = O[1]; out[2] = O[2]; out[3] = O[3]; } } return out; }
+export function landAt(x, z, out) { out[0] = seabed(x, z); out[1] = out[2] = out[3] = 0; for (const i of near) { const dx = x - i.x, dz = z - i.z, R = Math.max(i.rx, i.rz) * 1.62, q = dx * dx + dz * dz; if (q > R * R) { if (q < i.reach * i.reach) out[0] = Math.max(out[0], isleRaw(i, x, z)); continue; } soil(i, x, z, O); if (O[0] > out[0]) { out[0] = O[0]; out[1] = O[1]; out[2] = O[2]; out[3] = O[3]; } } return out; }
 
 export function makeClipmap(scene, material, high) {
   const M = high ? 128 : 64, C = high ? 120 : 56, S0 = high ? .4 : .9, LV = high ? 6 : 5, data = new Float32Array(M * M * 4 * LV), tex = new THREE.DataArrayTexture(data, M, M, LV); tex.type = THREE.FloatType; tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.needsUpdate = true; near.push(...ISLANDS);

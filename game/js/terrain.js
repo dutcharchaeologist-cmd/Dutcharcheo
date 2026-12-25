@@ -1,6 +1,6 @@
 // The shape of the land. No graphics here, so blender/erosion.mjs can use the same formulas.
 // Height = coast + dunes + what rain and wind took away or put down (erosion map) + flat places for houses.
-import { ISLANDS } from './data.js';
+import { ISLANDS, WRECKS } from './data.js';
 import { hamlet } from './wfc.js';
 
 export const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -37,7 +37,9 @@ export function isleRaw(i, x, z) {
 }
 const flatD = (f, x, z) => { if (!f.half) return Math.hypot(x - f.x, z - f.z) - f.r; const dx = x - f.x, dz = z - f.z, u = Math.abs(dx * f.c + dz * f.s) - f.half[0], v = Math.abs(-dx * f.s + dz * f.c) - f.half[1]; return Math.hypot(Math.max(0, u), Math.max(0, v)); };
 export function isleH(i, x, z) { let y = isleRaw(i, x, z); if (i.port) return city(x, z, y); if (y <= 0) return y; const dry = y; if (relief && !i.main) y += pick(relief[ISLANDS.indexOf(i)].h, i, x, z); for (const f of i.flats) { const d = flatD(f, x, z); if (d < 26) y = lerp(dry, y, ss(4, 26, d)); if (d < 14) y = lerp(f.y, y, ss(0, 14, d)); } return y; }
-export function terrainH(x, z) { let h = DEEP; for (const i of ISLANDS) if (Math.abs(x - i.x) < i.reach && Math.abs(z - i.z) < i.reach) h = Math.max(h, isleH(i, x, z)); return h; }
+/** The bottom away from the islands: deep, but shallower where a wreck lies. */
+export function seabed(x, z) { let h = DEEP; for (const w of WRECKS) { const d = Math.hypot(x - w.x, z - w.z); if (d < w.r * 2.6) h = Math.max(h, lerp(w.y + (noise(x * .13, z * .13) - .5) * .7, DEEP, ss(w.r, w.r * 2.6, d))); } return h; }
+export function terrainH(x, z) { let h = seabed(x, z); for (const i of ISLANDS) if (Math.abs(x - i.x) < i.reach && Math.abs(z - i.z) < i.reach) h = Math.max(h, isleH(i, x, z)); return h; }
 export function nearestIsle(x, z) { let b = ISLANDS[0], m = 1e9; for (const i of ISLANDS) { const d = edge(i, x, z), q = (d - 1) * Math.min(i.rx, i.rz); if (q < m) { m = q; b = i; } } return { i: b, d: m }; }
 
 // ---------- the port of Amsterdam: jetty towards the east ----------

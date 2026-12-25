@@ -11,6 +11,7 @@ const T = {
   sIntro: ['In 1651 De Gouden Reiger sank on her way home from the East, with a golden heron on board. The skipper tore his chart into five pieces. Find them all, and find the wreck before Zwarte Geert does.', 'In 1651 verging De Gouden Reiger op de thuisreis uit de Oost, met een gouden reiger aan boord. De schipper scheurde zijn kaart in vijf stukken. Zoek ze alle vijf, en vind het wrak voordat Zwarte Geert dat doet.'], sBegin: ['Begin the story', 'Begin het verhaal'], sGo: ['Continue', 'Verder'], sLog: ['Open the logbook', 'Open het logboek'],
   sChap: ['Chapter {0} of {1}', 'Hoofdstuk {0} van {1}'], sDone: ['Chapter {0} done', 'Hoofdstuk {0} gehaald'], sNext: ['What now', 'Wat nu'], sMap: ['Pieces of the chart: {0} of {1}', 'Stukken van de kaart: {0} van {1}'], sReal: ['Really true', 'Echt waar'], sPast: ['Done so far', 'Al gehaald'], sZones: ['Free the sea', 'Bevrijd de zee'], sZonesT: ['Beat privateers and take their forts. Where the sea is free, few of them dare to return.', 'Versla kapers en neem hun forten in. Waar de zee vrij is, durven er weinig terug te komen.'], sFree: ['Free', 'Vrij'], sZoneN: ['{0} of {1} privateers', '{0} van {1} kapers'], sZoneK: ['{0} of {1} forts', '{0} van {1} forten'], sEnd: ['The story is finished. The Gouden Reiger rests, and the heron is home.', 'Het verhaal is uit. De Gouden Reiger rust, en de reiger is thuis.'], sFiction: ['The ship, the forts and Zwarte Geert are invented. The islands are real.', 'Het schip, de forten en Zwarte Geert zijn verzonnen. De eilanden zijn echt.'], sStory: ['Reward for the story', 'Beloning van het verhaal'], kLog: ['Logbook', 'Logboek'],
   aRow: ['Row back to your ship', 'Roei terug naar je schip'], aIsle: ['Go ashore on {0}', 'Aan wal op {0}'], aMoor: ['Moor in Amsterdam', 'Aanleggen in Amsterdam'],
+  aOut: ['Go outside', 'Naar buiten'],
   shop: ['Shipyard', 'Scheepswerf'], cabinet: ['Cabinet of finds', 'Rariteitenkabinet'], map: ['Sea chart', 'Zeekaart'],
   voyages: ['Voyages', 'Reizen'], menu: ['Menu', 'Menu'], help: ['How to play', 'Uitleg'], close: ['Close', 'Sluiten'],
   speed: ['Speed', 'Snelheid'], turn: ['Turning', 'Wendbaarheid'], power: ['Firepower', 'Vuurkracht'],
@@ -81,6 +82,8 @@ export const t = (k, ...a) => {
   a.forEach((v, i) => { s = s.replace(`{${i}}`, v); });
   return s;
 };
+/** More texts, from the extra parts: { key: ['English', 'Nederlands'] }. {0}, {1} are filled in. */
+export const addTexts = o => Object.assign(T, o);
 export const L = o => o[save.lang] ?? o.en;
 export const eur = n => new Intl.NumberFormat(save.lang === 'nl' ? 'nl-NL' : 'en-IE', { style: 'currency', currency: 'EUR' }).format(n);
 export const sec = n => new Intl.NumberFormat(save.lang === 'nl' ? 'nl-NL' : 'en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n) + ' s';

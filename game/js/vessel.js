@@ -16,7 +16,8 @@ export function elevation(R, dy = 0) { return .5 * Math.asin(clamp(G * R / (V0 *
 
 const w1 = [0, 0, 0], g1 = [0, 0, 0];
 export class Vessel {
-  constructor(scene, type, look, foe = false) { Object.assign(this, { scene, type, foe, d: SHIPS[type], x: 0, z: 0, y: 0, yaw: 0, speed: 0, sail: 0, sailNow: 0, steer: 0, rudder: 0, anchor: true, water: 0, pitch: 0, roll: 0, sinking: 0, dead: false, grounded: 0, hp: SHIPS[type].hp, fixT: 0, capSpin: 0, pumpT: 0, hold: [] }); this.dress(look); this.wake = new Wake(scene, this.d.B); }
+  // k = what a shipyard can improve: factors for speed, turning, reloading and repairs, armor = the chance that a ball bounces off, shot = extra balls on board
+  constructor(scene, type, look, foe = false) { Object.assign(this, { scene, type, foe, d: SHIPS[type], x: 0, z: 0, y: 0, yaw: 0, speed: 0, sail: 0, sailNow: 0, steer: 0, rudder: 0, anchor: true, water: 0, pitch: 0, roll: 0, sinking: 0, dead: false, grounded: 0, hp: SHIPS[type].hp, fixT: 0, capSpin: 0, pumpT: 0, hold: [] }); this.k = { speed: 1, turn: 1, reload: 1, armor: 0, fix: 1, shot: 0 }; this.dress(look); this.wake = new Wake(scene, this.d.B); }
   dress(look) { const open = this.m?.holes.map(h => h.open); this.m?.group.parent?.remove(this.m.group); this.look = look; this.m = buildShip(this.type, look, this.foe, Vessel.many); this.H = this.m.H; this.crew = new Crew(this.m, this.foe, Vessel.many, this.foe ? undefined : this.skipper); this.scars = []; this.m.tear.value = this.tear || 0; this.scene.add(this.m.group); open?.forEach((o, i) => { if (this.m.holes[i]) this.setHole(i, o); }); this.pose(0); }
   drop() { this.m.group.parent?.remove(this.m.group); this.wake.drop(); }
   setHole(i, o) { // the leak is a real hole in the side; a repair leaves two planks nailed across
@@ -37,15 +38,15 @@ export class Vessel {
     const d = this.d;
     if (this.sinking) { this.sinking += dt; this.sail = 0; this.speed *= 1 - dt * .5; if (this.sinking > 11) this.dead = true; }
     this.sailNow += clamp(this.sail - this.sailNow, -dt * .45, dt * .38); const wf = this.wind();
-    const want = this.anchor ? 0 : d.speed * this.sailNow * wf * env.windS * (1 - .6 * this.water) * (1 - .18 * (this.tear || 0)); this.m.tear.value += ((this.tear || 0) - this.m.tear.value) * Math.min(1, dt * 6); this.speed += (want - this.speed) * (this.anchor ? 1.3 : want > this.speed ? d.accel : d.accel * .6) * dt;
-    this.rudder += (this.steer - this.rudder) * Math.min(1, dt * 2.6); if (!this.anchor && !this.sinking) this.yaw -= this.rudder * d.turn * (.18 + .82 * clamp(Math.abs(this.speed) / 6, 0, 1)) * dt; this.yaw = wrap(this.yaw);
+    const want = this.anchor ? 0 : d.speed * this.k.speed * this.sailNow * wf * env.windS * (1 - .6 * this.water) * (1 - .18 * (this.tear || 0)); this.m.tear.value += ((this.tear || 0) - this.m.tear.value) * Math.min(1, dt * 6); this.speed += (want - this.speed) * (this.anchor ? 1.3 : want > this.speed ? d.accel : d.accel * .6) * dt;
+    this.rudder += (this.steer - this.rudder) * Math.min(1, dt * 2.6); if (!this.anchor && !this.sinking) this.yaw -= this.rudder * d.turn * this.k.turn * (.18 + .82 * clamp(Math.abs(this.speed) / 6, 0, 1)) * dt; this.yaw = wrap(this.yaw);
     const s = Math.sin(this.yaw), c = Math.cos(this.yaw); this.x += s * this.speed * dt; this.z += c * this.speed * dt;
     // running aground, and fenders against the jetty
     if (!this.sinking) { let nx = 0, nz = 0; for (const [a, b] of [[0, .46], [0, -.42], [.42, .1], [-.42, .1], [0, 0]]) { const px = this.x + s * b * d.L + c * a * d.B, pz = this.z + c * b * d.L - s * a * d.B, h = terrainH(px, pz); if (h > -d.draft * .85) { nx += terrainH(px - 3, pz) - terrainH(px + 3, pz); nz += terrainH(px, pz - 3) - terrainH(px, pz + 3); } }
       for (let a = 0; a < JETTY.len; a += 3) for (const q of a > JETTY.len - 5 ? [-4.5, 0, 4.5] : [0]) { const [px, pz] = jettyPoint(a, q), [lx, lz] = this.toLocal(px, pz), r = 1.4; if (Math.abs(lx) < d.B / 2 + r && Math.abs(lz) < d.L / 2 + r) { const e = this.x - px, f = this.z - pz, n = Math.hypot(e, f) || 1; nx += e / n; nz += f / n; } }
       const n = Math.hypot(nx, nz); if (n > .001) { const hard = Math.abs(this.speed); if (!this.grounded && hard > 1.5) { cb.ground?.(hard); } this.grounded = 1; this.x += nx / n * 5 * dt; this.z += nz / n * 5 * dt; this.speed *= Math.exp(-dt * 4.5); } else this.grounded = Math.max(0, this.grounded - dt * .5); }
     if (!this.foe) { // leaks, crew helping out
-      this.water = clamp(this.water + this.leaks * .0056 * dt - (this.leaks ? .0016 : .012) * d.crew * dt * .6, 0, 1); if (this.leaks) { this.fixT += dt * d.crew; if (this.fixT > 26) { this.fixT = 0; const i = this.m.holes.findIndex(h => h.open); if (i >= 0) { this.setHole(i, false); cb.fixed?.(); } } } if (this.water >= 1 && !this.sinking) { this.sinking = .01; cb.sunk?.(); } }
+      this.water = clamp(this.water + this.leaks * .0056 * dt - (this.leaks ? .0016 : .012) * d.crew * this.k.fix * dt * .6, 0, 1); if (this.leaks) { this.fixT += dt * d.crew * this.k.fix; if (this.fixT > 26) { this.fixT = 0; const i = this.m.holes.findIndex(h => h.open); if (i >= 0) { this.setHole(i, false); cb.fixed?.(); } } } if (this.water >= 1 && !this.sinking) { this.sinking = .01; cb.sunk?.(); } }
     this.pose(dt); this.wake.update(dt, this.x, this.z, this.yaw, this.speed, d.L);
   }
 

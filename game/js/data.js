@@ -64,6 +64,13 @@ export const ZONES = [
   { id: 'oost', name: { en: 'Eastern Wadden', nl: 'Oostelijke Wadden' }, isles: ['schier', 'engelsmanplaat', 'rottum'], foes: 3, forts: ['engelsmanplaat', 'rottum'] }
 ];
 
+// Places where a wreck lies on the bottom. There the bottom is less deep: y = depth, r = size of the flat part (m).
+export const WRECKS = [
+  { id: 'reiger', x: 905, z: 215, y: -15, r: 34 },
+  { id: 'palmhout', x: -610, z: 118, y: -9, r: 24 },
+  { id: 'beurtschip', x: 455, z: 590, y: -8, r: 22 }
+];
+
 export const RARITY = {
   common: { en: 'Common', nl: 'Gewoon', w: 60, pay: 90, xp: 20, col: '#5E7F6A' },
   rare: { en: 'Rare', nl: 'Zeldzaam', w: 32, pay: 220, xp: 45, col: '#2D6CB5' },
