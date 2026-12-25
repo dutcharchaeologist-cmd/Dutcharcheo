@@ -96,7 +96,15 @@ Alle stappen na het 3D-beeld staan in `js/gfx.js`: gloed (`uBloom`), contrast (d
 
 `js/audio.js` maakt bijna alle geluid zelf. Alleen kanonnen en zwaarden zijn opnames in `assets/snd/`. Een schot klinkt verder weg zachter, doffer en later. Wil je een ander geluid, vervang dan het bestand en houd de naam gelijk.
 
-**Let op bij verkoop:** controleer van elke opname of de licentie commercieel gebruik toestaat en of je de maker moet noemen. Een van de kanonnen komt van SoundBible.com.
+Herkomst (nagekeken op 25 december 2026):
+
+| Bestand | Bron | Verkopen? |
+| --- | --- | --- |
+| `cannon1.mp3` | [SoundBible 909, "Cannon"](https://soundbible.com/909-Cannon.html), nps.gov, publiek domein | Ja |
+| `sword-whoosh.mp3` | [Myinstants, "Whoosh Wind"](https://www.myinstants.com/en/instant/whoosh-wind-64105/), geen licentie vermeld | Eerst vervangen |
+| `cannon2.mp3`, `cannon3.mp3`, `sword-hit.mp3`, `sword-clash.mp3` | Myinstants, maker en licentie onbekend | Eerst vervangen |
+
+Myinstants laat bezoekers geluiden uploaden en zegt niet dat je ze commercieel mag gebruiken.
 
 ## Storm
 
