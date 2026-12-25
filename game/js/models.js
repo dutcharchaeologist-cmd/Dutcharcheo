@@ -3,6 +3,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { twigTex } from './art.js';
 import { GLTFLoader } from '../vendor/GLTFLoader.js';
+import { clone as cloneRig } from '../vendor/SkeletonUtils.js';
 
 const base = new URL('../assets/', import.meta.url), T = {}, lib = {}, S = THREE.MeshStandardMaterial;
 export const night = { glass: [], lamp: [] };
@@ -11,7 +12,7 @@ function tex(n) { if (T[n]) return T[n]; const t = new THREE.TextureLoader().loa
 // name: [colour, texture, roughness, metalness, normal strength]
 const M = {
   oak: ['#b57f4b', 'wood', .74, 0, 1], bottom: ['#d3c7a2', 'wood', .8, 0, .7], dark: ['#3a2c22', 'wood', .62, 0, .8], paint: ['#2f5d46', 'wood', .55, 0, .5], gold: ['#e3a93f', null, .34, .55], deck: ['#d9b988', 'deck', .82, 0, 1], iron: ['#3e4549', null, .46, .6], red: ['#b23224', 'wood', .6, 0, .5], rope: ['#a88a5c', null, .95], spar: ['#b98f60', 'wood', .6, 0, .5], inner: ['#9c4a30', 'wood', .7, 0, .8], white: ['#f3ecdc', null, .7], black: ['#0b0908', null, .9], timber: ['#6b4a30', 'wood', .85, 0, 1],
-  bark: ['#8d7a64', 'wood', .95, 0, 1.4], steel: ['#b3b8ba', null, .55, .15], skin: ['#e2ab86', null, .62], cloth: ['#f3ecdc', 'cloth', .9, 0, .5], coat: ['#2d5a8a', 'cloth', .88, 0, .6], hat: ['#2a2421', 'cloth', .9, 0, .5], hair: ['#6b4327', null, .85], breech: ['#54483a', 'cloth', .9, 0, .5], leather: ['#5e3b25', null, .6], wool: ['#f1eadc', 'cloth', .98, 0, 1], feather: ['#b83224', 'cloth', .85, 0, .4], blackwool: ['#2c2724', null, .95],
+  bark: ['#8d7a64', 'wood', .95, 0, 1.4], steel: ['#74797a', null, .5, .25], skin: ['#e2ab86', null, .62], cloth: ['#f3ecdc', 'cloth', .9, 0, .5], coat: ['#2d5a8a', 'cloth', .88, 0, .6], hat: ['#2a2421', 'cloth', .9, 0, .5], hair: ['#6b4327', null, .85], breech: ['#54483a', 'cloth', .9, 0, .5], leather: ['#5e3b25', null, .6], wool: ['#f1eadc', 'cloth', .98, 0, 1], feather: ['#b83224', 'cloth', .85, 0, .4], blackwool: ['#2c2724', null, .95],
   brick: ['#ffffff', 'brick', .9, 0, 1], brick2: ['#e8c3a4', 'brick', .9, 0, 1], brick3: ['#fff6e2', 'brickY', .9, 0, 1], plaster: ['#f6ead0', 'plaster', .92, 0, .7], stone: ['#d9d0bb', 'plaster', .85, 0, 1], tiles: ['#cf6a3f', 'tiles', .72, 0, 1.2], tiles2: ['#5b6a76', 'tiles', .5, .1, 1.2], thatch: ['#b39a70', 'thatch', .98, 0, 1.2], trim: ['#f4ecd9', 'wood', .6, 0, .3], shut: ['#bf2f23', 'wood', .55, 0, .4], door: ['#2f5d46', 'wood', .5, 0, .5], clap: ['#2f5d53', 'wood', .7, 0, .8], moss: ['#76854a', null, .95], sail: ['#efe3c6', 'cloth', .92, 0, 1], signface: ['#ffffff', null, .8]
 };
 const shared = {}; export const wetU = { value: 0 }, swayU = { value: 0 };
@@ -27,6 +28,23 @@ export function mat(n, colour) {
   if (t) { m.map = tex(t); if (!small || ['deck', 'brick', 'oak', 'tiles'].includes(n)) { m.normalMap = tex(t + '_n'); m.normalScale.set(ns, -ns); } } if (!['skin', 'cloth', 'wool', 'hair'].includes(n)) wet(m, ['oak', 'bottom', 'dark', 'timber', 'paint'].includes(n)); return shared[k] = m;
 }
 // Some hosts do not hand out .glb files to every visitor. Then the same model is read from a .json copy (see blender/to_json.mjs).
+// ----- people: one picture per person, plus hair -----
+const folk = {}; export const FOLK = ['sailor1', 'sailor2', 'captain', 'guide', 'scholar', 'wright', 'woman1', 'woman2'];
+const DETAIL = `#include <map_fragment>
+vec3 wv=texture2D(tD,vMapUv*11.).rgb; diffuseColor.rgb*=mix(1.,wv.g*1.35,.55);`;
+const SKIN = `#include <lights_fragment_end>
+#if NUM_DIR_LIGHTS > 0
+float nl=dot(normal,directionalLights[0].direction); reflectedLight.directDiffuse+=directionalLights[0].color*diffuseColor.rgb*RECIPROCAL_PI*vec3(.34,.10,.05)*smoothstep(-.4,.2,nl)*(1.-smoothstep(.05,.6,nl));
+#endif`; // a little light goes through skin, which gives the red edge of a shadow
+function folkMat(n, part, coat) {
+  const k = 'folk' + n + part + (coat || ''); if (shared[k]) return shared[k]; const m = new S({ roughness: { skin: .56, eye: .07, strand: .62 }[part] || .9, vertexColors: part === 'strand' }); if (part !== 'skin' && part !== 'eye') m.side = THREE.DoubleSide;
+  if (part === 'strand') { m.map = tex('folk/strand'); m.alphaTest = small ? .4 : .3; m.alphaToCoverage = !small; m.color.set('#ffffff').multiplyScalar(1.5); return shared[k] = m; }
+  m.map = tex('folk/' + n); if (!small && part !== 'eye') { m.normalMap = tex('folk/' + n + '_n'); m.normalScale.set(1.25, -1.25); } m.color.set(coat || '#ffffff'); if (coat) m.color.lerp(new THREE.Color('#6b6458'), .18).multiplyScalar(1.12);
+  if (part === 'skin') m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', SKIN); }; else if (part !== 'eye' && !small) { m.onBeforeCompile = s => { s.uniforms.tD = { value: tex('cloth') }; s.fragmentShader = 'uniform sampler2D tD;\n' + s.fragmentShader.replace('#include <map_fragment>', DETAIL); }; }
+  return shared[k] = m;
+}
+export async function loadFolk(names, low) { small = low; const L = new GLTFLoader(); await Promise.all(names.filter(n => !lib[n]).map(async n => { const g = await L.parseAsync(await fetchModel('folk/' + n), ''), o = g.scene.getObjectByName(n) || g.scene.children[0]; o.traverse(m => { if (m.isMesh) { m.userData.part = m.material.name.split('.')[0]; m.castShadow = m.receiveShadow = true; } }); folk[n] = 1; lib[n] = o; })); }
+export function person(n, coat) { const o = cloneRig(lib[n]); o.traverse(m => { if (m.isMesh) m.material = folkMat(n, m.userData.part, m.userData.part === 'coat' ? coat || '#8a8272' : null); }); return o; }
 async function fetchModel(f) {
   const r = await fetch(new URL(f + '.glb', base)).catch(() => null); if (r?.ok) return r.arrayBuffer();
   const j = await (await fetch(new URL(f + '.json', base))).json(), s = atob(j.glb), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer;

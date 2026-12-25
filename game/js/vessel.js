@@ -5,6 +5,8 @@ import { buildShip } from './ships.js';
 import { env, seaHeight } from './sea.js';
 import { terrainH, JETTY, jettyPoint } from './world.js';
 import { Wake } from './fx.js';
+import { Crew } from './people.js';
+import { holeTex } from './art.js';
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
 export const wrap = a => { a = (a + Math.PI) % (2 * Math.PI); return (a < 0 ? a + 2 * Math.PI : a) - Math.PI; };
@@ -14,9 +16,13 @@ export function elevation(R, dy = 0) { return .5 * Math.asin(clamp(G * R / (V0 *
 
 export class Vessel {
   constructor(scene, type, look, foe = false) { Object.assign(this, { scene, type, foe, d: SHIPS[type], x: 0, z: 0, y: 0, yaw: 0, speed: 0, sail: 0, sailNow: 0, steer: 0, rudder: 0, anchor: true, water: 0, pitch: 0, roll: 0, sinking: 0, dead: false, grounded: 0, hp: SHIPS[type].hp, fixT: 0, capSpin: 0, pumpT: 0, hold: [] }); this.dress(look); this.wake = new Wake(scene, this.d.B); }
-  dress(look) { const open = this.m?.holes.map(h => h.open); this.m?.group.parent?.remove(this.m.group); this.look = look; this.m = buildShip(this.type, look, this.foe); this.H = this.m.H; this.scene.add(this.m.group); open?.forEach((o, i) => { if (this.m.holes[i]) this.setHole(i, o); }); this.pose(0); }
+  dress(look) { const open = this.m?.holes.map(h => h.open); this.m?.group.parent?.remove(this.m.group); this.look = look; this.m = buildShip(this.type, look, this.foe); this.H = this.m.H; this.crew = new Crew(this.m, this.foe, Vessel.many, this.foe ? undefined : this.skipper); this.scars = []; this.m.tear.value = this.tear || 0; this.scene.add(this.m.group); open?.forEach((o, i) => { if (this.m.holes[i]) this.setHole(i, o); }); this.pose(0); }
   drop() { this.m.group.parent?.remove(this.m.group); this.wake.drop(); }
   setHole(i, o) { const h = this.m.holes[i]; h.open = o; h.mesh.visible = o; }
+  /** A cannonball leaves a mark on the outside of the hull and tears the sails. */
+  scar(p) { const l = this.m.group.worldToLocal(p.clone()), d = this.d, z = clamp(l.z, -d.L * .42, d.L * .36), s = l.x < 0 ? -1 : 1, y = clamp(l.y, .35, this.H.sheer(clamp(z / d.L + .5, .02, .98)) - .3), k = .75 + Math.random() * .5, m = new THREE.Mesh(SCAR, SCARM ||= new THREE.MeshLambertMaterial({ map: holeTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); m.scale.set(k, k * .8, 1); m.position.set(s * (this.H.half(z, y) + .07), y, z); m.rotation.set(0, s * Math.PI / 2 + s * Math.atan2(this.H.half(z - .5, y) - this.H.half(z + .5, y), 1) * -1, Math.random() * .6 - .3); this.m.body.add(m); this.scars.push(m); if (this.scars.length > 14) this.scars.shift().removeFromParent(); }
+  rip(k) { this.tear = clamp((this.tear || 0) + k, 0, 1); }
+  mend() { this.tear = 0; for (const m of this.scars) m.removeFromParent(); this.scars = []; }
   get leaks() { return this.m.holes.filter(h => h.open).length; }
   wind() { const r = Math.abs(wrap(this.yaw - env.windA)), P = POLAR(this.d.up); let i = 0; while (i < P.length - 2 && r > P[i + 1][0]) i++; return lerp(P[i][1], P[i + 1][1], clamp((r - P[i][0]) / (P[i + 1][0] - P[i][0]), 0, 1)); }
   toWorld(x, y, z, out = new THREE.Vector3()) { return this.m.group.localToWorld(out.set(x, y, z)); }
@@ -27,7 +33,7 @@ export class Vessel {
     const d = this.d;
     if (this.sinking) { this.sinking += dt; this.sail = 0; this.speed *= 1 - dt * .5; if (this.sinking > 11) this.dead = true; }
     this.sailNow += clamp(this.sail - this.sailNow, -dt * .45, dt * .38); const wf = this.wind();
-    const want = this.anchor ? 0 : d.speed * this.sailNow * wf * env.windS * (1 - .6 * this.water); this.speed += (want - this.speed) * (this.anchor ? 1.3 : want > this.speed ? d.accel : d.accel * .6) * dt;
+    const want = this.anchor ? 0 : d.speed * this.sailNow * wf * env.windS * (1 - .6 * this.water) * (1 - .18 * (this.tear || 0)); this.m.tear.value += ((this.tear || 0) - this.m.tear.value) * Math.min(1, dt * 6); this.speed += (want - this.speed) * (this.anchor ? 1.3 : want > this.speed ? d.accel : d.accel * .6) * dt;
     this.rudder += (this.steer - this.rudder) * Math.min(1, dt * 2.6); if (!this.anchor && !this.sinking) this.yaw -= this.rudder * d.turn * (.18 + .82 * clamp(Math.abs(this.speed) / 6, 0, 1)) * dt; this.yaw = wrap(this.yaw);
     const s = Math.sin(this.yaw), c = Math.cos(this.yaw); this.x += s * this.speed * dt; this.z += c * this.speed * dt;
     // running aground, and fenders against the jetty
@@ -56,10 +62,20 @@ export class Vessel {
     for (const f of m.flags) f.rotation.y = rel + Math.PI + Math.sin(t * .9 + f.position.y) * .10; m.tm.rotation.z = this.rudder * 3.4;
     this.capSpin *= Math.exp(-dt * 1.2); m.cap.rotation.y += this.capSpin * dt; this.pumpT = Math.max(0, this.pumpT - dt); m.lever.rotation.x = this.pumpT > 0 ? Math.sin(t * 7) * .38 : -.12;
     for (const g of m.cannons) { g.load = Math.max(0, g.load - dt); g.kick *= Math.exp(-dt * 3.2); g.mesh.position.z = -g.kick * .75; }
-    for (const q of m.crew) { q.m.rotation.y = q.a + Math.sin(t * .5 + q.p * 2) * .5; q.m.rotation.z = -this.roll * .7 + Math.sin(t * 1.1 + q.p) * .02; q.m.rotation.x = 0; }
     m.stern.material.emissiveIntensity = .08 + env.night * .25;
   }
   hitTest(p) { const [x, z] = this.toLocal(p.x, p.z), d = this.d; if (Math.abs(z) > d.L / 2) return false; const y = p.y - this.y, u = clamp(z / d.L + .5, .001, .999); return y > -1.2 && y < this.H.sheer(u) + .35 && Math.abs(x) < this.H.half(z, Math.max(0, y)) + .3; }
+}
+
+const SCAR = new THREE.PlaneGeometry(1.1, 1.1); let SCARM;
+/** Dutch merchant on a fixed round past the islands. Peaceful, and greets you. */
+export class Trader extends Vessel {
+  constructor(scene, type, look, route, name) { super(scene, type, look); this.skipper = '#33475a'; this.dress(look); const [x, z] = route[0]; Object.assign(this, { x, z, route, name, n: 1, anchor: false, sail: .75, hello: 0 }); this.yaw = Math.atan2(route[1][0] - x, route[1][1] - z); this.pose(0); }
+  think(dt) {
+    const g = this.route[this.n]; if (Math.hypot(g[0] - this.x, g[1] - this.z) < 70) this.n = (this.n + 1) % this.route.length; let aim = Math.atan2(g[0] - this.x, g[1] - this.z); this.sail = env.storm > .4 ? .35 : .75; this.hello -= dt;
+    const clear = a => { for (const r of [24, 46, 72]) if (terrainH(this.x + Math.sin(a) * r, this.z + Math.cos(a) * r) > -this.d.draft - 1.2) return r; return 99; }; if (clear(this.yaw) < 99) { const l = clear(this.yaw + .8), r = clear(this.yaw - .8); aim = this.yaw + (l >= r ? 1 : -1) * 1.4; }
+    this.steer = clamp(wrap(this.yaw - aim) * 1.8, -1, 1);
+  }
 }
 
 /** Dunkirk privateer: patrols, chases, turns its side towards you and fires. */

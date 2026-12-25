@@ -83,7 +83,7 @@ export function makeSea(R, scene, high) {
   const waves = `const vec4 W[5]=vec4[5](${W.map(w => `vec4(${w.x.toFixed(6)},${w.z.toFixed(6)},${w.w.toFixed(6)},${w.a.toFixed(4)})`).join(',')});`, N = isl.length;
   const shore = `uniform vec4 uIsl[${N}]; uniform vec3 uRot[${N}];
     float shoreD(vec2 p){ float m=81.; for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; m=min(m,dot(q,q)); } return sqrt(m); }
-    float depthAt(vec2 p){ float m=81.; vec2 b=vec2(9.); vec3 e=vec3(0.); for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float k=dot(q,q); if(k<m){ m=k; b=q; e=vec3(min(uIsl[i].z,uIsl[i].w),uRot[i].z,0.); } }
+    float depthAt(vec2 p){ float m=1e9; vec2 b=vec2(9.); vec3 e=vec3(0.); for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float k=dot(q,q); if(k<m){ m=k; b=q; e=vec3(min(uIsl[i].z,uIsl[i].w),uRot[i].z,0.); } }
       float a=atan(b.y,b.x), d=sqrt(m)*(1.+.055*sin(3.*a+e.y)+.035*sin(5.*a+e.y*2.)+.02*sin(9.*a+e.y*3.)); return (d-1.)*e.x*(d>1.?.30:.13); }`;
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, premultipliedAlpha: true, defines: high ? { HIGH: 1 } : {},

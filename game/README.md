@@ -23,6 +23,8 @@ Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, 
 | `js/sea.js`, `js/world.js`, `js/ships.js` | Zee en lucht, eilanden, schepen |
 | `js/gfx.js`, `js/clouds.js`, `js/grass.js` | Belichting en nabewerking, wolken met volume, gras |
 | `js/storm.js` | Onweer |
+| `js/people.js` | Mensen: skelet, houdingen, bemanning, haven en je eigen lijf |
+| `js/life.js` | Zeehonden, bruinvissen, koopvaarder, brand op verslagen schepen |
 | `js/art.js` | Getekende zeilen, vlaggen, spiegels en vondsten |
 | `assets/` | Modellen en materialen uit Blender |
 | `blender/` | De bron daarvan. `./build.sh` maakt alles opnieuw |
@@ -34,6 +36,10 @@ Deel je de game via een host die `.glb` niet aan iedereen geeft, zoals een openb
 ## Ruwere of rustigere zee
 
 Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven, schuim, schepen en geluid gaan mee. Bij 1.75 blijft het dek van het statenjacht net droog; controleer dat als je hoger gaat.
+
+## Mensen
+
+`blender/people.py` maakt acht personages. De lichamen komen uit het vrije basismodel van MakeHuman (CC0, dus vrij te gebruiken, ook commercieel). De kleding valt met een stofsimulatie en wordt samen met de plooien in één afbeelding per persoon gebakken. Beweging is niet opgenomen: `js/people.js` buigt de gewrichten en stuurt de handen naar het wiel, de pomp of het gereedschap. Een personage toevoegen doe je onderaan in `who()`.
 
 ## Beeldkwaliteit
 

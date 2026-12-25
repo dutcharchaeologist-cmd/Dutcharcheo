@@ -16,7 +16,8 @@ PLAIN = {'brick', 'brick2', 'brick3', 'plaster', 'stone', 'tiles', 'tiles2', 'th
 SOFT = {'skin': .74, 'hair': .45, 'cloth': .45, 'sail': .82, 'trim': .3, 'plaster': .3}
 class Kit:
     def __init__(self, seed=1):
-        self.v, self.f, self.m, self.k, self.uv, self.smooth, self.mats = [], [], [], [], [], [], []
+        self.v, self.f, self.m, self.k, self.uv, self.smooth, self.mats, self.wt = [], [], [], [], [], [], [], []
+        self.tag = None  # point -> {bone: weight}, for figures with a skeleton
         self.r = random.Random(seed)
     def mat(self, n):
         if n not in self.mats: self.mats.append(n)
@@ -26,7 +27,7 @@ class Kit:
         o = len(self.v); mi = self.mat(mat)
         P = [M @ Vector(p) for p in verts] if M else [Vector(p) for p in verts]
         flip = M is not None and M.to_3x3().determinant() < 0
-        self.v += P; j = var * (1 + self.r.uniform(-jitter, jitter)); off = (self.r.random() * 7, self.r.random() * 7)
+        self.v += P; self.wt += [self.tag(p) if self.tag else None for p in P]; j = var * (1 + self.r.uniform(-jitter, jitter)); off = (self.r.random() * 7, self.r.random() * 7)
         for n, f in enumerate(faces):
             ff = f[::-1] if flip else f
             if uvs: u = [uvs[i] for i in ff]
@@ -111,11 +112,13 @@ class Kit:
         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); me2 = bpy.data.meshes.new_from_object(o2.evaluated_get(dg)); bpy.data.objects.remove(o2)
         self.raw([v.co.copy() for v in me2.vertices], [list(p.vertices) for p in me2.polygons], mat, var, None, M, True); bpy.data.meshes.remove(me2)
 
-    def build(self, name, ao=True, dist=2.2, ground=None, samples=40, angle=38, power=1.15, floor=.16):
+    def build(self, name, ao=True, dist=2.2, ground=None, samples=40, angle=38, power=1.15, floor=.16, flat=None, bones=None):
         """Blender mesh with materials, uv and baked ambient occlusion in the vertex colours."""
         me = bpy.data.meshes.new(name); me.from_pydata([(p.x, -p.z, p.y) for p in self.v], [], self.f)
-        for n in self.mats: me.materials.append(bpy.data.materials.get(n) or newmat(n))
-        me.polygons.foreach_set('material_index', self.m); me.polygons.foreach_set('use_smooth', self.smooth)
+        # flat = {material: colour}: colours go into the vertices and one material is enough. Materials not in flat keep their own.
+        names = self.mats if flat is None else ['folk'] + [n for n in self.mats if n not in flat]; idx = self.m if flat is None else [names.index(self.mats[i]) if self.mats[i] in names else 0 for i in self.m]
+        for n in names: me.materials.append(bpy.data.materials.get(n) or newmat(n))
+        me.polygons.foreach_set('material_index', idx); me.polygons.foreach_set('use_smooth', self.smooth)
         u = me.uv_layers.new(name='UV'); u.data.foreach_set('uv', [c for f in self.uv for q in f for c in q])
         ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); me.set_sharp_from_angle(angle=math.radians(angle))
         col = me.color_attributes.new(name='Col', type='BYTE_COLOR', domain='CORNER'); me.color_attributes.active_color = col
@@ -126,16 +129,31 @@ class Kit:
                 gm = bpy.data.meshes.new('g'); R = 60; gm.from_pydata([(-R, -R, ground), (R, -R, ground), (R, R, ground), (-R, R, ground)], [], [[0, 1, 2, 3]]); g = bpy.data.objects.new('g', gm); bpy.context.collection.objects.link(g)
             bpy.context.view_layer.update()
             for o in bpy.context.view_layer.objects:
-                if o: o.select_set(o == ob)
+                if o: o.select_set(o == ob); o.hide_render = o not in (ob, g)  # other models at the same spot must not cast shadow
             bpy.context.view_layer.objects.active = ob; bpy.ops.object.bake(type='AO', target='VERTEX_COLORS'); c = np.empty(nl * 4, np.float32); col.data.foreach_get('color', c); a = np.clip(c.reshape(-1, 4)[:, 0], 0, 1)
+            for o in bpy.data.objects: o.hide_render = False
             if g: bpy.data.objects.remove(g)
         li = np.empty(nl, np.int32); me.loops.foreach_get('vertex_index', li)
         # average per vertex to remove bake noise, and keep faces and cloth light
         s = np.bincount(li, a, len(me.vertices)) / np.maximum(1, np.bincount(li, minlength=len(me.vertices))); a = .5 * a + .5 * s[li]
         mats = np.repeat(np.array(self.m), [len(f) for f in self.f]); soft = np.array([SOFT.get(n, 0) for n in self.mats], np.float32)[mats]; a = soft + (1 - soft) * a
         var = np.repeat(np.array(self.k, np.float32), [len(f) for f in self.f]); a = floor + (1 - floor) * np.power(a, power); a = np.clip(a * var * .86, 0, 1)
-        warm = np.stack([a, a * (.94 + .06 * a), a * (.87 + .13 * a), np.ones(nl)], 1).astype(np.float32); col.data.foreach_set('color', warm.reshape(-1)); return ob
+        warm = np.stack([a, a * (.94 + .06 * a), a * (.87 + .13 * a), np.ones(nl)], 1).astype(np.float32)
+        if flat is not None: warm[:, :3] *= np.array([flat.get(n, (1, 1, 1)) for n in self.mats], np.float32)[mats]
+        col.data.foreach_set('color', np.clip(warm, 0, 1).reshape(-1))
+        if bones: return skin(ob, self.wt, bones)
+        return ob
 
+def skin(ob, wt, bones):
+    """Skeleton whose bones all point straight up, so every joint starts without rotation in the game."""
+    ar = bpy.data.armatures.new(ob.name + '_rig'); rig = bpy.data.objects.new(ob.name, ar); ob.name += '_mesh'; rig.name = ob.name[:-5]; bpy.context.collection.objects.link(rig); bpy.context.view_layer.update(); bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
+    for n, (p, parent) in bones.items(): e = ar.edit_bones.new(n); e.head = (p[0], -p[2], p[1]); e.tail = (p[0], -p[2], p[1] + .08); e.roll = 0; e.parent = ar.edit_bones.get(parent) if parent else None
+    bpy.ops.object.mode_set(mode='OBJECT'); g = {n: ob.vertex_groups.new(name=n) for n in bones}
+    for i, w in enumerate(wt):
+        t = sum(w.values())
+        for n, x in w.items():
+            if x / t > .02: g[n].add([i], x / t, 'REPLACE')
+    ob.parent = rig; m = ob.modifiers.new('rig', 'ARMATURE'); m.object = rig; return rig
 COL = dict(oak=(.40, .22, .10), bottom=(.62, .56, .42), dark=(.035, .025, .02), paint=(.05, .16, .09), gold=(.80, .48, .10), deck=(.62, .43, .24), iron=(.06, .07, .08), red=(.45, .06, .04), rope=(.36, .27, .16), glass=(.9, .62, .25), spar=(.55, .34, .15), inner=(.42, .15, .08), stern=(.05, .16, .09), lamp=(1, .8, .4), white=(.85, .8, .7), black=(.01, .008, .006))
 def newmat(n):
     m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF'); c = COL.get(n, (.6, .6, .6)); vc = m.node_tree.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Col'; mx = m.node_tree.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; mx.inputs[6].default_value = (*c, 1); m.node_tree.links.new(vc.outputs[0], mx.inputs[7]); m.node_tree.links.new(mx.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .35 if n == 'gold' else .7; return m
@@ -143,9 +161,10 @@ def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 def export(objs, path):
     bpy.context.view_layer.update()
+    objs = objs + [c for o in objs for c in o.children]
     for o in bpy.context.view_layer.objects:
         if o: o.select_set(o in objs)
-    bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_materials='EXPORT', export_image_format='NONE', export_animations=False, export_apply=False, export_extras=False)
+    bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_yup=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_materials='EXPORT', export_image_format='NONE', export_animations=False, export_skins=True, export_def_bones=False, export_apply=False, export_extras=False)
 def preview(path, cam, look, size=(1100, 700), samples=24, fov=45, sun=(.9, .25, .5)):
     s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.samples = samples; s.cycles.use_denoising = False; s.render.resolution_x, s.render.resolution_y = size; s.view_settings.view_transform = 'AgX'
     w = s.world or bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; bg = w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value = (.5, .62, .78, 1); bg.inputs[1].default_value = .8

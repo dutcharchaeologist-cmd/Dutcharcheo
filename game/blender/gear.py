@@ -1,4 +1,4 @@
-"""Loose gear, people and animals. Usage: python gear.py <out.glb> [preview.png]"""
+"""Loose gear and sheep. Usage: python gear.py <out.glb> [preview.png]"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 from ship_models import barrel_mesh
@@ -64,43 +64,6 @@ def cargo():
     K = Kit(19)  # spade: wooden with an iron edge
     K.tube([V(0, -.62, 0), V(0, .1, .01), V(0, .55, 0)], .021, 'spar', 10); K.rod(V(-.085, -.63, 0), V(.085, -.63, 0), .02, 'spar', n=9); K.poly([(-.095, .5), (.095, .5), (.105, .66), (.10, .78), (.06, .85), (0, .87), (-.06, .85), (-.10, .78), (-.105, .66)], .022, 'steel', None, .006); K.box(.05, .16, .04, 'spar', T(0, .53, 0), .012, .9); done(K, 'spade', 10, dist=.5)
 
-def person(n, x, hat='wide', beard=True, apron=False, cape=False, belly=1.0, ruff=False, pose=0):
-    K = Kit(20 + int(x)); R = K.r
-    for s in (1, -1):
-        fx = s * .115; K.lathe([(.062, .06), (.052, .13), (.07, .3), (.062, .42), (.075, .47)], 10, 'cloth', T(fx, 0, .0)); K.blob([(fx, .055, .02, .06, 1, .8, 1.3), (fx, .05, .12, .055, 1, .75, 1.3)], 'leather', None, .025, 260); K.box(.115, .035, .29, 'leather', T(fx, .02, .07), .014, .7); K.box(.055, .015, .05, 'gold', T(fx, .105, .10, .4), .004)
-        K.lathe([(.075, .44), (.1, .47), (.135, .56), (.15, .68), (.14, .8), (.1, .9)], 12, 'breech', T(s * .1, 0, 0)); K.torus(.082, .014, 'feather', T(fx, .465, 0), 12, 5)
-    # coat with folds and a flared skirt
-    def coat(i, j):
-        a = i * math.tau; y = lerp(.60 if not apron else .72, 1.42, j); w = [(.60, .285), (.72, .262), (.86, .225), (.96, .205 * belly), (1.12, .215 * belly), (1.28, .205), (1.37, .15), (1.42, .085)]; q = 0
-        while q < len(w) - 2 and y > w[q + 1][0]: q += 1
-        rr = lerp(w[q][1], w[q + 1][1], ss((y - w[q][0]) / (w[q + 1][0] - w[q][0]))); f = clamp((.95 - y) / .35, 0, 1); rr *= 1 + f * (.055 * math.cos(a * 9) + .03 * math.cos(a * 5 + 1)); front = clamp(math.sin(a), 0, 1)
-        return V(math.cos(a) * rr * 1.06, y, math.sin(a) * rr * (.80 + (.1 * (belly - 1) * 5 * front if .85 < y < 1.2 else 0)))
-    K.grid(coat, 40, 18, 'coat', lambda c: V(c.x, 0, c.z), 1, lambda i, j, p: (i * 2, j))
-    K.torus(.222 * belly, .026, 'leather', T(0, .945, 0, 0, 0, 0, (1.05, 1.3, .85)), 22, 6); K.box(.075, .07, .02, 'gold', T(0, .945, .19 * belly + .008), .012)
-    for i in range(5): K.ball(.014, 'gold', T(0, 1.03 + i * .075, (.176 if i < 3 else .155 - (i - 3) * .02) * (belly if i < 3 else 1)), 6)
-    if apron: K.grid(lambda i, j: V(lerp(-.17, .17, i) * (1 - j * .12), lerp(.5, .95, j), .20 + math.cos((i - .5) * 3) * .035 + .012 * math.sin(i * 19) * (1 - j)), 14, 8, 'leather', V(0, 0, 1), 1.5)
-    # arms
-    for s in (1, -1):
-        e = V(s * .33, 1.08, -.03) if pose == 0 else V(s * .34, 1.08, .02); h = {0: V(s * .30, .87, .13), 1: V(s * .17, 1.06, .27), 2: V(s * .10, 1.0, .36)}[pose]; sh = V(s * .205, 1.335, 0); K.tube([sh, sh.lerp(e, .5) + V(s * .02, .01, 0), e, e.lerp(h, .55), e.lerp(h, .82)], lambda q: lerp(.085, .055, q) + .008 * math.sin(q * 30), 'coat', 12, var=1); K.lathe([(.062, -.035), (.075, 0), (.066, .035)], 12, 'cloth', Matrix.Translation(e.lerp(h, .84)) @ V(0, 1, 0).rotation_difference(h - e).to_matrix().to_4x4())
-        d = (h - e).normalized(); K.blob([(*(h), .042, 1, 1, 1), (*(h + d * .045), .032), (*(h + d * .035 + V(-s * .035, 0, .015)), .018), (*(h + d * .075), .024)], 'skin', None, .018, 240); K.blob([(*(sh + V(-s * .02, 0, 0)), .1, 1, .9, 1)], 'coat', None, .035, 220)
-    # collar, neck, head
-    if ruff: K.grid(lambda i, j: (lambda a, rr: V(math.cos(a) * rr, 1.435 + .022 * math.sin(a * 16) * j - .02 * j, math.sin(a) * rr * .95 + .01))(i * math.tau, lerp(.07, .205, j)), 96, 3, 'cloth', V(0, 1, 0), 1.1)
-    else: K.grid(lambda i, j: (lambda a, rr: V(math.cos(a) * rr, 1.44 - .055 * j - .03 * max(0, math.sin(a)) * j, math.sin(a) * rr * .9 + .01))(i * math.tau, lerp(.068, .172, j)), 28, 3, 'cloth', V(0, 1, 0), 1.08)
-    K.rod(V(0, 1.38, 0), V(0, 1.5, .012), .062, 'skin', n=12)
-    K.blob([(0, 1.625, -.005, .115, .92, 1.08, 1.02), (0, 1.55, .035, .075, .95, 1, .9), (.05, 1.575, .07, .035), (-.05, 1.575, .07, .035), (0, 1.655, .085, .045, 1.5, .6, .8), (0, 1.505, .07, .035)], 'skin', None, .026, 900)
-    K.blob([(0, 1.612, .125, .018, 1, 1.4, 1), (0, 1.59, .137, .02), (.014, 1.585, .125, .012), (-.014, 1.585, .125, .012)], 'skin', None, .011, 220, 1.0)
-    for s in (1, -1): K.ball(.017, 'cloth', T(s * .042, 1.628, .098), 8, 1.3); K.ball(.0095, 'black', T(s * .042, 1.627, .1125), 7); K.tube([V(s * .02, 1.654, .117), V(s * .045, 1.662, .113), V(s * .066, 1.652, .098)], .0075, 'hair', 5); K.ball(.024, 'skin', T(s * .112, 1.6, 0, s=(.5, 1.2, .8)), 8)
-    if beard: K.blob([(0, 1.555, .112, .024, 2.0, .6, .8), (0, 1.5, .09, .045, 1.1, 1.1, .8), (0, 1.455, .1, .034), (.055, 1.53, .06, .035), (-.055, 1.53, .06, .035), (0, 1.425, .1, .02)], 'hair', None, .02, 500)
-    else: K.tube([V(-.028, 1.535, .113), V(0, 1.531, .12), V(.028, 1.535, .113)], .006, 'feather', 5)
-    K.blob([(0, 1.63, -.055, .115, 1, 1.05, .9), (.085, 1.55, -.03, .055, .8, 1.4, 1), (-.085, 1.55, -.03, .055, .8, 1.4, 1), (0, 1.52, -.08, .085, 1.1, 1, .7), (.095, 1.47, -.015, .035), (-.095, 1.47, -.015, .035)], 'hair', None, .028, 700)
-    if hat == 'wide':
-        K.grid(lambda i, j: (lambda a, rr: V(math.cos(a) * rr, 1.715 + .075 * (rr - .13) * 4 * abs(math.cos(a)) ** 2 * j - .03 * j * max(0, math.sin(a)), math.sin(a) * rr * 1.03 - .008))(i * math.tau, lerp(.112, .29, j)), 36, 5, 'hat', V(0, 1, 0), 1.1); K.lathe([(.132, 0), (.128, .1), (.118, .18), (.09, .2), (0, .195)], 18, 'hat', T(0, 1.705, -.008, -.05)); K.lathe([(.136, 0), (.134, .035)], 18, 'feather', T(0, 1.72, -.008, -.05)); K.box(.045, .05, .012, 'gold', T(0, 1.737, .132, -.05), .006)
-        K.grid(lambda i, j: (lambda q, w: V(-.12 - .02 * math.sin(q * 3) + w * .3, 1.75 + math.sin(q * 2.3) * .13 + w * .4, .06 - q * .30 + w * .3))(i, (j - .5) * .11 * math.sin(i * 3 + .15)), 14, 2, 'feather', V(-1, .6, 0), 1.2)
-    elif hat == 'cap': K.blob([(0, 1.71, -.012, .125, 1.03, .62, 1.08), (.03, 1.775, -.03, .06), (.06, 1.79, -.07, .035)], 'feather', None, .03, 420); K.torus(.122, .022, 'feather', T(0, 1.69, -.006, -.12), 20, 6, .8)
-    else: K.lathe([(.125, 0), (.14, .03), (.13, .07), (.08, .1), (0, .105)], 18, 'cloth', T(0, 1.685, -.01, -.12)); K.lathe([(.127, .0), (.15, .018), (.13, .035)], 18, 'cloth', T(0, 1.68, -.01, -.12), .9)
-    if cape: K.grid(lambda i, j: (lambda a: V(math.cos(a) * lerp(.17, .33, j ** .7), lerp(1.4, .66, j), -.02 - math.sin(a) * lerp(.11, .25, j ** .7) - .02 * math.sin(a * 11) * j))(lerp(-.25, math.pi + .25, i)), 28, 10, 'hat', V(0, 0, -1), 1.8)
-    done(K, n, x, dist=.45, angle=60, floor=.28)
-
 def sheep():
     K = Kit(40); r = K.r; b = [(0, .55, 0, .27, 1, .95, 1.5)]
     for i in range(34): a, z = r.uniform(0, 6.28), r.uniform(-.38, .36); R = .23 * math.sqrt(max(.1, 1 - (z / .5) ** 2)); b.append((math.cos(a) * R, .56 + math.sin(a) * R * .9, z, r.uniform(.08, .12)))
@@ -111,8 +74,8 @@ def sheep():
     done(K, 'sheep', 20, dist=.6)
 if __name__ == '__main__':
     reset(); cannon(); capstan(); helm(); cargo()
-    person('sailor1', 12, 'cap', False, pose=0); person('sailor2', 13, 'wide', True, belly=1.12, pose=0); person('captain', 14, 'wide', True, cape=True, pose=2); person('guide', 15, 'wide', True, pose=1); person('scholar', 16, 'flat', True, cape=True, ruff=True, pose=1, belly=1.06); person('wright', 17, 'cap', True, apron=True, pose=1, belly=1.1); sheep()
+    sheep()
     export(OUT, sys.argv[1]); print('tris', {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in OUT})
     if len(sys.argv) > 2:
-        for o in OUT: o.location.x = {**{'cannon': 0, 'capstan': 2.2, 'wheel': 4, 'wheelstand': 4, 'lever': 5.4, 'barrel': 6.4, 'crate': 7.6, 'chest': 8.8, 'spade': 9.7}, **{n: 1 + i * 1.15 for i, n in enumerate(['sailor1', 'sailor2', 'captain', 'guide', 'scholar', 'wright', 'sheep'])}}[o.name]; o.location.y = 0 if o['x'] < 11 else -3.4
+        for o in OUT: o.location.x = {**{'cannon': 0, 'capstan': 2.2, 'wheel': 4, 'wheelstand': 4, 'lever': 5.4, 'barrel': 6.4, 'crate': 7.6, 'chest': 8.8, 'spade': 9.7}, 'sheep': 1}[o.name]; o.location.y = 0 if o['x'] < 11 else -3.4
         next(o for o in OUT if o.name == 'wheel').location.z = 1.02; p = os.path.abspath(sys.argv[2]); preview(p.replace('.png', '_wheel.png'), (5.3, 1.75, -1.9), (4, .85, .3), samples=20, fov=42, size=(800, 700), sun=(.5, .8, -.9)); preview(p, (4.4, 2.0, 8.6), (4.4, .95, 3.4), samples=24, fov=50, size=(1300, 620), sun=(-.4, .8, 1)); print('rendered')

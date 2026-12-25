@@ -22,7 +22,7 @@ const T = {
   // toasts
   tAnchorFirst: ['Raise the anchor first', 'Licht eerst het anker'], tNeedAnchor: ['Drop the anchor before you leave the ship', 'Laat het anker vallen voordat je van boord gaat'],
   tAnchorUp: ['Anchor is up', 'Anker is op'], tAnchorDown: ['Anchor holds', 'Het anker houdt'], tHit: ['We are hit! Repair the leak', 'We zijn geraakt! Dicht het lek'],
-  tGround: ['Aground! Steer clear of the shallows', 'Aan de grond! Blijf weg van het ondiepe water'], tFixed: ['Leak repaired', 'Lek gedicht'], tSunkFoe: ['Privateer sunk! Pick up the cargo', 'Kaper gezonken! Pik de lading op'],
+  tGround: ['Aground! Steer clear of the shallows', 'Aan de grond! Blijf weg van het ondiepe water'], tGreet: ['{0} greets you', '{0} groet je'], tFriend: ['Hold your fire, that is a Dutch ship!', 'Niet schieten, dat is een Nederlands schip!'], tFixed: ['Leak repaired', 'Lek gedicht'], tSunkFoe: ['Privateer sunk! Pick up the cargo', 'Kaper gezonken! Pik de lading op'],
   tCargo: ['Cargo hauled in: +{0} guilders', 'Lading binnengehaald: +{0} gulden'], tSail: ['A sail! Dunkirk privateer', 'Zeil in zicht! Duinkerker kaper'],
   tCloser: ['Too far from shore', 'Te ver van de wal'], tNoShot: ['Out of shot. Restock at Texel', 'Geen kogels meer. Vul aan op Texel'], tDisturbed: ['The sand looks disturbed here', 'Het zand lijkt hier omgewoeld'],
   tStocked: ['Restocked: shot is full', 'Aangevuld: kogels zijn vol'], tRank: ['Promoted to {0}', 'Bevorderd tot {0}'], tEdge: ['Here the chart ends. Turn back', 'Hier houdt de kaart op. Keer om'],

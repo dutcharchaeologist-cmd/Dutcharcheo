@@ -57,6 +57,10 @@ function flagMat(map) {
   const m = new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, emissive: '#fff', emissiveMap: map, emissiveIntensity: .32 }); m.onBeforeCompile = s => { s.uniforms.uT = flagU; s.vertexShader = 'uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position; float q=uv.x; transformed.x+=sin(q*7.-uT*6.)*.13*q*length(vec2(position.z,.3)); transformed.y+=sin(q*4.-uT*4.)*.05*q-q*q*.12;'); }; return m;
 }
 
+// shot holes in the sails: more and bigger as uTear goes from 0 to 1
+const TORN = `#include <map_fragment>
+vec2 tq=vMapUv*vec2(4.,5.), ti=floor(tq), tf=fract(tq)-.5; float th=fract(sin(dot(ti,vec2(12.98,78.23)))*43758.5), tr=(uTear*1.25-th)*.40; tf+=(vec2(fract(th*17.),fract(th*31.))-.5)*.4;
+if(tr>0.){ float ta=th*6.28, tw=atan(tf.y,tf.x); vec2 tg=mat2(cos(ta),-sin(ta),sin(ta),cos(ta))*tf; float td=length(tg*vec2(1.5,.75))+.035*sin(tw*2.+th*20.)+.022*sin(tw*5.+th*50.)+.010*sin(tw*13.+th*9.); if(td<tr) discard; diffuseColor.rgb*=mix(.42,1.,smoothstep(tr,tr+.06,td)); }`;
 /** Puts a ship together: the Blender model plus everything that moves (sails, yards, flags, guns, crew). */
 export function buildShip(type, look, foe = false) {
   const H = hullOf(type), { d, sheer, half } = H, Lh = d.L / 2, group = new THREE.Group(), body = new THREE.Group(); group.add(body);
@@ -76,7 +80,7 @@ export function buildShip(type, look, foe = false) {
 
   // ----- sails and yards -----
   SPAR ||= mat('spar'); const sails = [], braces = [], flags = [], spar = (list) => { const p = new Paint(); list.forEach(a => p.rod(...a)); const m = p.mesh(); m.material = SPAR; return m; };
-  const sid = foe ? 'foe' : look.sail, sm = e => new THREE.MeshLambertMaterial({ map: sailTex(sid, e), side: THREE.DoubleSide, emissive: '#fff', emissiveMap: sailTex(sid, e), emissiveIntensity: .27 }), mE = sm(true), mP = sm(false);
+  const sid = foe ? 'foe' : look.sail, sm = e => new THREE.MeshLambertMaterial({ map: sailTex(sid, e), side: THREE.DoubleSide, emissive: '#fff', emissiveMap: sailTex(sid, e), emissiveIntensity: .27 }), tear = { value: 0 }, torn = m => { m.onBeforeCompile = s => { s.uniforms.uTear = tear; s.fragmentShader = 'uniform float uTear;\n' + s.fragmentShader.replace('#include <map_fragment>', TORN); }; return m; }, mE = torn(sm(true)), mP = torn(sm(false));
   const mast = (z, hgt, rk = 0) => { const y = H.deckAt(z) - .5; return { z, y, top: V3(0, y + hgt, z - hgt * rk), at: q => V3(0, y + hgt * q, z - hgt * rk * q) }; };
   const square = (m, q, wt, wb, h, e) => { const p = m.at(q), b = new THREE.Group(); b.position.copy(p); b.position.z += .28 * k + .14; b.add(spar([1, -1].map(s => [V3(s * (wt / 2 + .5), 0, 0), V3(0, .05, 0), .05 * k + .03, '#fff', .115 * k + .035])));
     const g = grid(12, 14, (i, j) => { const x = (i * 2 - 1), w = lerp(wt, wb, j) / 2, arc = j * (1 - x * x) * .07; return V3(-x * w, -(j - arc) * h, (1 - Math.pow(Math.abs(x), 2.2)) * Math.sin(Math.min(1, j * 1.08) * Math.PI * .86 + .12) + .025 * Math.sin(i * 56) * (1 - j)); }); const s = new THREE.Mesh(g, e ? mE : mP); s.position.z = .12; s.castShadow = s.receiveShadow = true; b.add(s);
@@ -104,12 +108,7 @@ export function buildShip(type, look, foe = false) {
   const holes = [], hm = new THREE.MeshBasicMaterial({ map: holeTex(), transparent: true, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
   const gap = d.gunZ.length > 1 ? (d.gunZ[1] - d.gunZ[0]) / 2 : 1; for (let i = 0; i < d.holes; i++) { const s = i % 2 ? 1 : -1, z = d.gunZ[(i >> 1) % d.guns] + (i >> 1 >= d.guns ? -gap : gap) * .98, y = my + .42, x = s * (half(z, y) - .32); const m = new THREE.Mesh(new THREE.PlaneGeometry(.95, .8), hm); m.position.set(x, y, z); m.rotation.y = s * Math.PI / 2; m.visible = false; m.renderOrder = 3; body.add(m); holes.push({ x: x - s * .5, y: my, z, side: s, mesh: m, open: false }); }
 
-  // ----- crew -----
-  const crew = [], coats = foe ? ['#3b3330', '#5a2f28', '#2c3a3a', '#544430'] : ['#2d5a8a', '#8e2b20', '#3c6b50', '#b07a2c'];
-  for (let i = 0; i < d.crew; i++) { const m = model(i % 2 ? 'sailor2' : 'sailor1', { coat: mat('coat', coats[i % 4]) }), z = lerp(H.main.z0 + 1.4, Math.min(H.main.z1, Lh) - (type === 'jacht' ? 5.6 : 6), d.crew > 1 ? i / (d.crew - 1) : .78), x = (i % 2 ? -1 : 1) * half(z, my) * .45; m.position.set(x, my, z); body.add(m); crew.push({ m, a: i * 1.9, p: i }); }
-  if (foe) { const m = model('captain', { coat: mat('coat', '#5a1f1c') }); m.position.set(0, helmY, helmZ - .1); body.add(m); crew.push({ m, a: 0, p: 5 }); }
-
-  return { group, body, H, type, d, sails, braces, flags, cannons, holes, crew, tm, cap, lever, stern: { material: sternM }, top,
+  return { group, body, H, type, d, sails, braces, flags, cannons, holes, tear, tm, cap, lever, stern: { material: sternM }, top,
     helm: { x: 0, y: helmY, z: helmZ }, capst: { x: 0, y: capY, z: capZ + (type === 'jacht' ? -1.1 : -1.4) }, pump: { x: pumpX + .1, y: my, z: pumpZ + 1.05 },
     ladder: [1, -1].map(s => ({ x: s * (half(H.main.z0 + .9, my) - .75), y: my, z: H.main.z0 + (type === 'jacht' ? 3.6 : 1.1), side: s })) };
 }

@@ -4,6 +4,7 @@ import { ISLANDS } from './data.js';
 import { Paint, PAINT } from './ships.js';
 import { model, mat, instances, groundTex, setNight, swayU } from './models.js';
 import { makeGrass } from './grass.js';
+import { Human, makeHarbour } from './people.js';
 import { signTex } from './art.js';
 import { env, nature, oceanFn } from './sea.js';
 
@@ -80,7 +81,7 @@ export function makeWorld(scene, quality) {
     const B = []; for (const [a, b, h] of [[-3.2, 5.6, 0], [-4, 5.8, 0], [-3.7, 6.5, 0], [-3.6, 5.95, .68], [-11.2, 5.6, 0], [-11.3, 6.4, 0], [-11, -5.4, 0], [-7.4, -13.2, 0], [-8.1, -13.4, 0]]) { const [x, y, z] = side(a, b); B.push(at4(x, y + h - .02, z, a * 9)); if (!h) solids.push({ x, z, r: .32 }); } groups.texel.add(instances('barrel', B));
     const Cr = []; for (const [a, b, h, s] of [[-2.2, -5.9, 0, 1], [-3.4, -5.5, 0, .85], [-2.7, -7.1, 0, .9], [-2.2, -5.9, .98, .75], [-5.4, 7.2, 0, .9]]) { const [x, y, z] = side(a, b); Cr.push(at4(x, y + h - .03, z, a * 3, s)); if (!h) solids.push({ x, z, r: .62 }); } groups.texel.add(instances('crate', Cr));
     const who = [['voyage', 'guide', -7, 4.2, '#2d5a8a', 0], ['cabinet', 'scholar', -10.5, -4.2, '#4b2f4e', 0], ['shop', 'wright', -5.4, -10.6, '#9a6a3a', .5]];
-    for (const [id, n, a, b, coat, turn] of who) { const [x, y, z] = side(a, b), ry = Math.atan2(jettyPoint(a + 6)[0] - x, jettyPoint(a + 6)[1] - z) + turn, m = put('texel', n, x, y, z, ry, 1.05, { coat: mat('coat', coat) }, .45); NPCS.push({ id, x, y, z, m, ry });
+    for (const [id, n, a, b, coat, turn] of who) { const [x, y, z] = side(a, b), ry = Math.atan2(jettyPoint(a + 6)[0] - x, jettyPoint(a + 6)[1] - z) + turn, h = new Human(n, { coat, seed: .3 + a * .01, scale: 1.02 }); h.g.position.set(x, y, z); h.g.rotation.y = ry; groups.texel.add(h.g); solids.push({ x, z, r: .4 }); NPCS.push({ id, x, y, z, h, ry });
       const [sx, sy, sz] = side(a - 1.1, b + (b > 0 ? 1.0 : -1.0)); put('texel', 'sign', sx, sy - .1, sz, ry + (b > 0 ? .1 : -.1), 1, { signface: new THREE.MeshStandardMaterial({ map: signTex(id), roughness: .8, vertexColors: false }) }, .25); } }
   // ----- other islands -----
   { const i = isle('terschelling'), [x, y, z] = at(i, 0, 0); put('terschelling', 'brandaris', x, y - .1, z, .2, 1, null, 4.2); beam = new THREE.Mesh(new THREE.ConeGeometry(14, 190, 20, 1, true).translate(0, -95, 0).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffe9b8', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); beam.position.set(x, y + 21.7, z); beam.renderOrder = 4; beam.layers.set(1); scene.add(beam); }
@@ -104,12 +105,14 @@ export function makeWorld(scene, quality) {
   // gulls
   const gulls = [], gg = new Paint(); gg.ball(.16, '#f4f1ea', 0, 0, 0, 0, 0, 0, [.8, .7, 2]).ball(.09, '#f4f1ea', 0, .05, .3).cyl(.015, .03, .12, '#e0a030', 0, .04, .42, Math.PI / 2); const wing = s => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, .16, 0, 0, -.16, s * .75, .05, -.04, 0, 0, -.16, s * 1.25, 0, -.3, s * .75, .05, -.04], 3)); return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#e4e4e0', side: THREE.DoubleSide })); };
   for (let j = 0; j < 12; j++) { const g = new THREE.Group(); g.add(new THREE.Mesh(gg.geometry(), PAINT)); const a = wing(1), b = wing(-1); g.add(a, b); scene.add(g); gulls.push({ g, a, b, r: 14 + hash(j, 1) * 36, h: 9 + hash(j, 2) * 17, s: (.16 + hash(j, 3) * .15) * (j % 2 ? 1 : -1), p: j * 1.7 }); }
+  const harbour = makeHarbour(scene, (a, b) => jettyPoint(a, b), quality, groundH);
   const far = quality ? 1050 : 620, grass = quality ? makeGrass(scene, cover) : null;
   return {
-    update(dt, focus) {
+    harbour,
+    update(dt, focus, you) {
       const t = env.t; windU.value = swayU.value = t; grass?.update(focus); sunU.value = (1 - env.night) * (1 - env.storm * .9); const dark = Math.max(env.night, env.storm * .7); setNight(dark, Math.min(1, env.storm * 1.2)); for (const m of mills) m.rotation.z -= dt * .62 * env.windS; if (beam) { beam.rotation.y = t * .5; beam.material.opacity = dark * .10; }
       for (const id in groups) { const g = groups[id]; g.visible = Math.hypot(g.userData.x - focus.x, g.userData.z - focus.z) < far; }
-      for (const n of NPCS) { n.m.rotation.y = n.ry + Math.sin(t * .6 + n.x) * .14; n.m.scale.y = 1.05 + Math.sin(t * 1.7 + n.z) * .008; }
+      harbour.update(dt, focus, you); if (groups.texel.visible) for (const n of NPCS) { const d = Math.hypot(n.x - focus.x, n.z - focus.z); if (d > 90) continue; const near = you ? Math.hypot(n.x - you.x, n.z - you.z) : 99; n.h.face(near < 3.4 ? Math.atan2(you.x - n.x, you.z - n.z) : n.ry, dt, 2.2); n.h.update(dt, near < 3.4 ? 'talk' : n.id === 'shop' ? (Math.sin(t * .09) > -.2 ? 'hammer' : 'hips') : n.id === 'voyage' ? 'hips' : 'idle', near < 8 ? you : null); }
       for (const u of gulls) { const a = t * u.s + u.p, cx = focus.x, cz = focus.z; u.g.position.set(cx + Math.cos(a) * u.r + Math.sin(t * .05 + u.p) * 20, u.h + Math.sin(t * .4 + u.p) * 2, cz + Math.sin(a) * u.r); u.g.rotation.set(0, -a + (u.s > 0 ? 0 : Math.PI), u.s > 0 ? -.25 : .25); const f = Math.sin(t * 7 + u.p) * Math.max(0, Math.sin(t * .5 + u.p * 2)) * .6; u.a.rotation.z = f + .1; u.b.rotation.z = -f - .1; u.g.visible = env.night < .6 && env.storm < .5; }
     }
   };
