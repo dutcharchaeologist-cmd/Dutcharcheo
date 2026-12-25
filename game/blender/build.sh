@@ -3,6 +3,7 @@
 set -e; cd "$(dirname "$0")"; T=$(mktemp -d); mkdir -p ../assets
 for s in jacht snauw spiegel; do python ship_models.py $s "$T/$s.glb"; done
 python gear.py "$T/gear.glb"; python land.py "$T/land.glb"; python amsterdam.py city "$T/city.glb"; python amsterdam.py town "$T/town.glb"; python fort.py "$T/fort.glb"; python flora.py "$T/flora.glb"; python animals.py "$T/animals.glb"; python textures.py ../assets/tex; python textures.py ../assets/tex/hd 1024; python orm.py ../assets/tex/hd; node erosion.mjs "$T/e.rgb"; python -c "import sys; from PIL import Image; Image.frombytes('RGB', (960, 576), open(sys.argv[1], 'rb').read()).save('../assets/tex/erosion.webp', quality=95, method=6)" "$T/e.rgb"; python nature.py ../assets/tex
+python photo.py photo ../assets/tex  # photo-like materials, carved work and sailcloth go over the drawn ones
 for m in jacht snauw spiegel gear land city town fort flora animals; do npx -y @gltf-transform/cli@4 quantize "$T/$m.glb" "../assets/$m.glb" --quantize-position 14 --quantize-normal 8 --quantize-color 8; done
 # People: MPFB must point to the MakeHuman data (see body.py). About a minute and a half each.
 mkdir -p ../assets/folk ../assets/tex/folk ../assets/tex/hd/folk; python people.py strand "$T/p"

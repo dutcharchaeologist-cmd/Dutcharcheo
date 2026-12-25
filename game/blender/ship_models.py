@@ -31,6 +31,17 @@ class Hull:
         return n
     def surf(s, u, y, off=0, side=1): p = s.pt(u, y) + s.nrm(u, y) * off; return V(p.x * side, p.y, p.z)
 
+# ----- carved work of De Zeven Provincien: a picture and the height map that belongs to it (photo/) -----
+class Carve:
+    def __init__(s, n):
+        from PIL import Image
+        i = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photo', n + '_h.webp')).convert('L'); s.h = np.asarray(i, np.float32) / 255; s.H, s.W = s.h.shape
+    def __call__(s, u, v):  # v = 0 at the bottom
+        x, y = (u % 1) * (s.W - 1), clamp(1 - v, 0, 1) * (s.H - 1); a, b = int(x), int(y); c, d = min(a + 1, s.W - 1), min(b + 1, s.H - 1); p, q = x - a, y - b; h = s.h; return float((h[b, a] * (1 - p) + h[b, c] * p) * (1 - q) + (h[d, a] * (1 - p) + h[d, c] * p) * q)
+def relief(K, fn, nu, nv, mat, out, uv):
+    """A grid with exact picture coordinates. fn(i, j) and uv(i, j) run from 0 to 1."""
+    o, f0 = len(K.v), len(K.f); K.grid(fn, nu, nv, mat, out)
+    for q in range(f0, len(K.f)): K.uv[q] = [uv(((k - o) % (nu + 1)) / nu, ((k - o) // (nu + 1)) / nv) for k in K.f[q]]
 un = lambda i: i if i < .5 else .5 + (1 - (1 - (i - .5) * 2) ** 1.55) * .5
 def build(t):
     H = Hull(t); K = Kit({'jacht': 3, 'snauw': 5, 'spiegel': 7}[t]); k, L, B, bul, my = H.k, H.L, H.B, H.bul, H.my; Lh = L / 2; big = t == 'spiegel'; r = K.r; gz = H.d['gunZ']
@@ -93,9 +104,12 @@ def build(t):
         pf = pf or ((.5, -.02), (.5, th * .7), (.34, th), (-.34, th), (-.5, th * .7), (-.5, -.02))
         for s in (1, -1): o = r.random() * 9; K.grid(lambda i, j: (lambda u, q: H.surf(u, yf(u) + q[0] * h, q[1], s))(un(lerp(u0, u1, i)), pf[round(j * (len(pf) - 1))]), n, len(pf) - 1, mat, port(s), var, lambda i, j, p: (p.z / 2 + o, j * .2 + o))
     rnd = ((.5, -.02), (.42, .6), (.18, 1), (-.18, 1), (-.42, .6), (-.5, -.02)); rd = lambda th: tuple((a, b * th if b > 0 else b) for a, b in rnd)
-    band(lambda u: .75 * k + .25 + .3 * u * u, .24 * k + .07, .085, 'dark')
-    if t != 'jacht': band(lambda u: 1.55 * k + .45 + .35 * u * u, .2 * k + .07, .085, 'dark')
-    if big: band(lambda u: 2.72 + .35 * u * u, .17, .08, 'dark')
+    if big:
+        for yw, hw in ((.26, .26), (.60, .24), (1.60, .23), (1.90, .22), (2.80, .18)): band(lambda u, yw=yw: yw + .42 * (u - .45) ** 2 * 2.2, hw, .10, 'dark')
+        gunports(K, H)
+    else:
+        band(lambda u: .75 * k + .25 + .3 * u * u, .24 * k + .07, .085, 'dark')
+        if t != 'jacht': band(lambda u: 1.55 * k + .45 + .35 * u * u, .2 * k + .07, .085, 'dark')
     band(up, .13, .085, 'gold', pf=rd(.085)); band(lambda u: H.sheer(u) - .13, .06, .05, 'gold', pf=rd(.05))
     for s in (1, -1):
         cr = [(-.27, -.03), (-.27, .05), (-.24, .08), (.07, .08), (.10, .05), (.10, -.03), (-.27, -.03)]
@@ -110,11 +124,15 @@ def build(t):
         for i in range(1, 7): pts.append((x + d * h * .95 * i / 6, yv * (1 - i / 6) - h * .25 * math.sin(i / 6 * 3.1)))
         K.tube([H.surf(clamp(u + a / L, .002, .998), y(u) + b, .035, s) for a, b in pts], lambda q: h * (.055 + .04 * math.sin(q * 3.1)), 'gold', 5, var=1)
         K.ball(h * .11, 'gold', Matrix.Translation(H.surf(u, y(u), .04, s)), 6)
+    if big:  # carved and gilded panels along the poop and the quarterdeck
+        C = Carve('zp_band')
+        for a, b in ((-18.75, -13.75), (-12.7, -7.3)):
+            for s in (1, -1): n = round((b - a) * 13); relief(K, lambda i, j: (lambda u: H.surf(u, lerp(H.sheer(u) - .98, H.sheer(u) - .16, j), .03 + .10 * C(lerp(a, b, i) / 2.0 * s, j), s))(lerp(a, b, i) / L + .5), n, 13, 'zp_band', V(s, 0, 0), lambda i, j: (lerp(a, b, i) / 2.0 * s, j))
     hb = bul * .62; mid = lambda u: H.sheer(u) - bul * .56
     zz = -Lh + 1.1
     while zz < Lh - 1.4:
         u = zz / L + .5
-        if all(abs(zz - g) > 1.0 for g in gz) and (zz < min(gz) - .9 or zz > max(gz) + .9 or t == 'jacht'):
+        if (not big or zz > -6.9) and all(abs(zz - g) > 1.0 for g in gz) and (zz < min(gz) - .9 or zz > max(gz) + .9 or t == 'jacht'):
             for s in (1, -1): scroll(u, mid, s, hb * .8, -1 if zz < 0 else 1)
         elif zz < 0 or t == 'spiegel':
             pass
@@ -160,6 +178,20 @@ def build(t):
     stern(K, H, t); bow(K, H, t); rig(K, H, t); fittings(K, H, t)
     return K, H
 
+def gunports(K, H):
+    """Two gun decks: black openings, red lids thrown up, the muzzles run out."""
+    L, r = H.L, K.r; row = lambda y0: lambda u: y0 + .42 * (u - .45) ** 2 * 2.2
+    for yf, z0, z1, n, sz in ((row(1.12), -15.9, 13.9, 15, .30), (row(2.36), -14.8, 12.9, 14, .27)):
+        for q in range(n):
+            z = lerp(z0, z1, q / (n - 1)); u = z / L + .5; y = yf(u)
+            for s in (1, -1):
+                p = H.surf(u, y, 0, s); m = H.nrm(u, y); m = V(m.x * s, m.y, m.z).normalized(); f = H.surf(min(1, u + .01), y, 0, s) - H.surf(u - .01, y, 0, s); f.normalize(); up = m.cross(f) * (1 if s > 0 else -1); up = up if up.y > 0 else -up; R = Matrix((( *f, 0), (*up, 0), (*m, 0), (0, 0, 0, 1))).transposed(); M = Matrix.Translation(p) @ R  # x forward, y up, z out
+                K.box(sz * 2, sz * 2, .05, 'black', M @ T(0, 0, .012), 0)
+                for e in (1, -1): K.box(.07, sz * 2 + .16, .09, 'dark', M @ T(e * (sz + .035), 0, .03), .012, 1.3); K.box(sz * 2 + .16, .07, .09, 'dark', M @ T(0, e * (sz + .035), .03), .012, 1.3)
+                D = M @ T(0, sz + .06, .13, .34 + r.uniform(-.07, .07)); K.box(sz * 2 + .02, sz * 2, .07, 'oak', D @ T(0, sz * .98, -.02 + .035), .012, .9); K.box(sz * 2 - .04, sz * 2 - .06, .03, 'red', D @ T(0, sz * .98, .062), .008)
+                for e in (1, -1): K.box(.05, sz * 1.5, .02, 'iron', D @ T(e * sz * .55, sz * .8, -.03), .004); K.rod(D @ V(e * sz * .6, sz * 1.8, .05), M @ V(e * sz * .6, sz + .62, .03), .011, 'rope', n=3)
+                G = M @ T(0, -.03, 0, math.pi / 2 - .02); K.lathe([(.0, .04), (.135, .04), (.118, .34), (.108, .50), (.135, .53), (.14, .60), (.115, .62), (.062, .62), (.055, .45)], 9, 'iron', G); K.lathe([(.058, .52), (0, .52)], 9, 'black', G)
+
 def window(K, M, w, h, lights=(3, 3), frame='gold'):
     """Leaded window facing +z of M."""
     K.box(w, h, .03, 'glass', M, 0, 1)
@@ -176,12 +208,17 @@ def face(K, M, s):  # carved mask with curls
 
 def stern(K, H, t):
     k, L = H.k, H.L; S0 = H.sheer(0); ta = H.d['taff']; big = t == 'spiegel'; y0 = .35 if t == 'jacht' else .9 * k + .3; rake = lambda y: H.pt(0, clamp(y, 0, S0)).z - max(0, y - S0) * .14 - .04; w0 = H.pt(0, S0).x + .03
-    wAt = lambda y: H.pt(0, y).x + .03 if y <= S0 else w0 * max(0, 1 - ((y - S0) / ta) ** 2.4) ** .5
+    wAt = lambda y: H.pt(0, y).x + .03 if y <= S0 else w0 * max(0, 1 - ((y - S0) / ta) ** (7 if big else 2.4)) ** .5
     yT = {'jacht': 1.86, 'snauw': 3.2, 'spiegel': 5.2}[t]; top = S0 + ta; B = V(0, 0, -1)
     K.grid(lambda i, j: (lambda y: V((1 - i * 2) * wAt(y), y, rake(y)))(lerp(top - .002, yT, j ** .8)), 16, 16, 'stern', B, 1, None)
     # exact 0..1 uv for the painted panel
     o = sum(1 for m in K.m if K.mats[m] == 'stern'); n = len(K.f)
     for q in range(n - o, n): K.uv[q] = [((1 - K.v[i].x / (w0 * 1.02)) / 2, (K.v[i].y - yT) / (top - yT)) for i in K.f[q]]
+    if big:  # lions, crown and coats of arms stand out of the wood; the flat painting behind it serves the other designs
+        C = Carve('zp_spiegel'); tp = top - .03; fy = lambda j: lerp(yT + .04, tp, j); ux = lambda x: (1 - x / (w0 * 1.0)) / 2; vy = lambda y: (y - yT) / (top - yT)
+        relief(K, lambda i, j: (lambda y: (lambda x: V(x, y, rake(y) - .05 - .40 * C(ux(x), vy(y)) ** .9))((1 - i * 2) * wAt(y) * .985))(fy(j)), 130, 74, 'zp_spiegel', B, lambda i, j: (ux((1 - i * 2) * wAt(fy(j)) * .985), vy(fy(j))))
+        D = Carve('zp_band'); relief(K, lambda i, j: (lambda y: (lambda x: V(x, y, rake(y) - .10 - .17 * D((1 - x / 3.0) / 2, j)))((1 - i * 2) * wAt(y)))(lerp(1.66, 2.94, j)), 132, 26, 'zp_band', B, lambda i, j: ((1 - (1 - i * 2) * wAt(lerp(1.66, 2.94, j)) / 3.0) / 2, j))
+        for sx in (1, -1): K.box(.62, .5, .06, 'black', T(sx * 1.55, .86, rake(.86) - .05), 0); K.box(.60, .52, .07, 'red', T(sx * 1.55, 1.24, rake(1.2) - .30, -1.15), .01); K.box(.78, .08, .12, 'dark', T(sx * 1.55, .57, rake(.6) - .07), .012); [K.box(.08, .62, .12, 'dark', T(sx * 1.55 + e * .35, .86, rake(.86) - .07), .012) for e in (1, -1)]
     nl = max(3, round((yT - y0) / .3))
     for q in range(nl): a, b = lerp(y0, yT, q / nl), lerp(y0, yT, (q + 1) / nl); pf = ((0, .03), (.06, 0), (.94, 0), (1, .03)); K.grid(lambda i, j: (lambda e: (lambda y: V((1 - i * 2) * wAt(y), y, rake(y) + e[1]))(lerp(a, b, e[0])))(pf[round(j * 3)]), 10, 3, 'paint', B, K.r.uniform(.88, 1.06), lambda i, j, p: (p.x / 2, pf[round(j * 3)][0] * .16 + q * .3))
     nb = max(3, round((y0 + H.dr) / .4))
@@ -195,7 +232,7 @@ def stern(K, H, t):
     def cornice(y, h, d):
         w = wAt(y) + .05; z = rake(y); K.box(w * 2, h, d, 'gold', T(0, y, z - d * .3), .025, seg=2, cut=6); K.box(w * 2 + .08, h * .4, d * 1.25, 'dark', T(0, y + h * .62, z - d * .3), .012, 1.4, cut=6)
         for i in range(max(8, round(w * 2 / .22))): K.box(.09, h * .55, .07, 'gold', T(lerp(-w + .1, w - .1, i / (max(8, round(w * 2 / .22)) - 1)), y - h * .72, z - d * .42), .012)
-    rows = {'jacht': [(.98, .52, 4)], 'snauw': [(2.28, .80, 4)], 'spiegel': [(2.15, .86, 5), (3.95, 1.0, 5)]}[t]; cornice(yT, .13, .2); cornice(y0 + .08, .13, .18)
+    rows = {'jacht': [(.98, .52, 4)], 'snauw': [(2.28, .80, 4)], 'spiegel': [(4.08, 1.0, 7)]}[t]; cornice(yT, .13, .2); cornice(y0 + .08, .13, .18)
     if big: cornice(3.02, .15, .22)
     for yc, h, n in rows:
         w = wAt(yc); st = w * 2 / (n + .12); ww = st * .56
@@ -205,16 +242,22 @@ def stern(K, H, t):
         for i in range(19): x = lerp(-1, 1, i / 18) * (wAt(3.2) - .05); K.lathe([(.05, 0), (.03, .05), (.055, .16), (.03, .3), (.05, .36)], 6, 'gold', T(x, 3.12, rake(3.1) - .34))
         K.box(wAt(3.2) * 2 + .1, .07, .12, 'dark', T(0, 3.5, rake(3.1) - .34), .015, 1.4, cut=4); K.box(wAt(3.1) * 2 + .1, .08, .36, 'dark', T(0, 3.09, rake(3.1) - .2), .015, 1.4, cut=4)
         for s in (1, -1):  # quarter galleries
-            z = -H.L / 2 + 2.0; x = H.half(z, 4.4); M = T(s * (x - .12), 3.3, z, 0, s * math.pi / 2, 0); pr = [(0, -.5), (.25, -.42), (.5, -.12), (.62, 0), (.62, 1.5), (.74, 1.55), (.74, 1.66), (.6, 1.72), (.62, 2.0), (.4, 2.35), (.16, 2.55), (.06, 2.9), (0, 2.95)]; K.lathe(pr, 14, 'paint', M @ T(0, 0, 0, 0, 0, 0, (1.25, 1, .8)))
+            z = -H.L / 2 + 2.15; x = H.half(z, 4.4); M = T(s * (x - .10), 2.55, z, 0, s * math.pi / 2, 0, 1.42); pr = [(0, -.5), (.25, -.42), (.5, -.12), (.62, 0), (.62, 1.5), (.74, 1.55), (.74, 1.66), (.6, 1.72), (.62, 2.0), (.4, 2.35), (.16, 2.55), (.06, 2.9), (0, 2.95)]; K.lathe(pr, 14, 'paint', M @ T(0, 0, 0, 0, 0, 0, (1.25, 1, .8)))
             for y, rr in ((0, .63), (1.6, .76)): K.torus(rr, .06, 'gold', M @ T(0, y, 0, 0, 0, 0, (1.25, 1, .8)), 16, 6)
-            K.ball(.1, 'gold', M @ T(0, 2.98, 0), 8)
+            K.ball(.1, 'gold', M @ T(0, 2.98, 0), 8); [K.tube([M @ V(math.sin(a) * rr * 1.25, y, math.cos(a) * rr * .8) for rr, y in ((.60, 1.74), (.63, 2.0), (.41, 2.35), (.17, 2.56), (.07, 2.9))], .035, 'gold', 5) for a in (-1.2, -.6, 0, .6, 1.2)]; [column(K, M @ V(math.sin(a) * .80, .22, math.cos(a) * .51), .85, .045) for a in (-1.35, -.48, .48, 1.35)]
             for a in (-.95, 0, .95): window(K, M @ T(math.sin(a) * .78, .8, math.cos(a) * .5, 0, a, 0), .46, .95, (2, 4))
-    face(K, T(0, top + .06, rake(top) - .12, 0, math.pi, 0), 1.6 * k + .4)
+    face(K, T(0, top + .06, rake(top) - .12, 0, math.pi, 0), 1.0 if big else 1.6 * k + .4)
     for s in (1, -1):  # volutes on the arch
         for c, q in ((.62, 1), (.94, .8)): p = arch[round(12 + s * 12 * c)]; K.tube([p + V(s * math.cos(a) * .26 * q * k * (1 - i / 20), .1 + math.sin(a) * .26 * q * k * (1 - i / 20), -.05) for i in range(16) for a in [i * .5]], .05 * k + .015, 'gold', 5)
-    # lanterns
-    for i in range(3 if big else 1):
-        x = (i - (1 if big else 0)) * 2.1; y = S0 + ta * (.82 if x else 1) + .12; z = rake(y) - .42; s = .5 + k / 2; K.tube([V(x, y - .35, z + .42), V(x, y - .2, z + .12), V(x, y + .06, z)], .035, 'iron', 6); M = T(x, y + .1, z, s=s)
+    if big:
+        pass
+    # lanterns: five on the flagship, the middle one is the largest
+    for i in range(5 if big else 1):
+        x = (i - (2 if big else 0)) * (1.35 if i in (1, 3) else 1.95); y = S0 + ta * (.82 if x else 1) + .12; z = rake(y) - .42; s = .5 + k / 2
+        if big: x, y, z, s = ((3.95, S0 - .55, rake(S0) - .25, 1.15), (1.18, top + .28, rake(top) - .55, 1.05), (0, top + .52, rake(top) - .62, 1.65), (-1.18, top + .28, rake(top) - .55, 1.05), (-3.95, S0 - .55, rake(S0) - .25, 1.15))[i]
+        if abs(x) > 3: K.tube([V(x * .84, y - .30, z + .15), V(x * .95, y - .28, z + .05), V(x, y + .04, z)], .05, 'gold', 6); K.ball(.10, 'gold', T(x * .84, y - .3, z + .15), 7)
+        else: K.tube([V(x, y - .35, z + .42), V(x, y - .2, z + .12), V(x, y + .06, z)], .035, 'iron', 6)
+        M = T(x, y + .1, z, s=s)
         K.lathe([(.06, -.12), (.2, 0), (.24, .05), (.2, .08)], 6, 'gold', M); K.lathe([(.17, .08), (.25, .62)], 6, 'lamp', M); K.lathe([(.29, .6), (.31, .66), (.2, .78), (.08, .9), (.05, 1.0), (.07, 1.06), (0, 1.1)], 6, 'gold', M)
         for a in range(6): c = a / 6 * math.tau; K.rod(M @ V(math.cos(c) * .185, .08, -math.sin(c) * .185), M @ V(math.cos(c) * .265, .62, -math.sin(c) * .265), .018, 'gold', n=4)
     # rudder and flagstaff
@@ -222,9 +265,9 @@ def stern(K, H, t):
     for q in (.0, .5, 1.0): y = lerp(-H.dr * .7, y0, q); K.box(.14 * k + .1, .07, .6 * k + .3, 'iron', T(0, y, z - .22 * k - .12), .01)
     e = {'jacht': 2.4, 'snauw': 3.4, 'spiegel': 5}[t]; q = {'jacht': .6, 'snauw': .8, 'spiegel': 1.2}[t]; K.rod(V(0, S0 + ta - .5, rake(top) + .14), V(0, S0 + ta + e, rake(S0) - q), .06 + .03 * k, 'spar', .03); K.ball(.09, 'gold', T(0, S0 + ta + e, rake(S0) - q), 8)
 
-def lion(K, x, y, z, s):
+def lion(K, x, y, z, s, ry=0):
     """Red lion with a golden mane, the usual Dutch figurehead."""
-    M = T(x, y, z, .12, 0, 0, s)
+    M = T(x, y, z, .12, ry, 0, s)
     K.blob([(0, -.05, -.62, .36, 1, 1, 1.3), (0, .1, -.28, .38, 1, 1.1, 1.1), (.2, -.2, .08, .15), (-.2, -.2, .08, .15), (.23, -.3, .3, .12), (-.23, -.3, .3, .12), (.24, -.34, .46, .13), (-.24, -.34, .46, .13), (.27, -.1, -.85, .24), (-.27, -.1, -.85, .24)], 'red', M, .06, 1500)
     K.blob([(0, .52, .16, .25, 1, 1, .9), (0, .43, .36, .15, 1.1, .8, 1), (0, .47, .46, .10), (.1, .60, .33, .07), (-.1, .60, .33, .07), (0, .33, .36, .09, 1.2, .7, 1), (.2, .72, .1, .08), (-.2, .72, .1, .08)], 'red', M, .035, 1400, 1.1)
     mane = [(0, .42, -.05, .34, 1.05, 1.15, .8)]
@@ -292,8 +335,9 @@ def rig(K, H, t):
         bs = V(0, S1 + 2.2, Lh + 6); K.rod(V(0, S1 - .4, Lh - 2.2), bs, .16, 'spar', .07, 10); stay(a(.55), bs - V(0, .3, .9)); stay(a(.86), bs); stay(a(.99), bs); stay(b(.55), a(.10)); stay(b(.86), a(.55)); stay(b(.99), a(.9)); K.rod(V(0, S1 + .3, Lh + .2), V(0, S1 - 1.2, Lh + 1.0), .03, 'rope')
     else:
         a = mast(11, 24, .36); b = mast(-.6, 27.5, .42, .01); c = mast(-11.3, 17.5, .27, .03)
-        for m, z, n in ((a, 11, 5), (b, -.6, 6)): top(m, .50, 1.2); top(m, .79, .62); shrouds(m, z, .495, -.7, n, .66, 16); [stay(m(.51) + V(s * 1.1, .1, dz), m(.785), .018) for s in (1, -1) for dz in (-.4, 0, .4)]
-        top(c, .56, .75); shrouds(c, -11.3, .555, -.4, 4, .6, 12); bs = V(0, S1 + 4.6, Lh + 9.5); K.rod(V(0, S1 - .8, Lh - 2.5), bs, .27, 'spar', .1, 12)
+        for m, z, n in ((a, 11, 5), (b, -.6, 6)): top(m, .50, 1.5); top(m, .79, .82); shrouds(m, z, .495, -.7, n, .66, 16); [stay(m(.51) + V(s * 1.1, .1, dz), m(.785), .018) for s in (1, -1) for dz in (-.4, 0, .4)]
+        top(c, .56, 1.0); shrouds(c, -11.3, .555, -.4, 4, .6, 12); bs = V(0, S1 + 4.6, Lh + 9.5); K.rod(V(0, S1 - .8, Lh - 2.5), bs, .27, 'spar', .1, 12)
+        sp = V(0, S1 - .8, Lh - 2.5).lerp(bs, .90); top(lambda q: sp + V(0, .22, 0), 0, .72); K.rod(sp, sp + V(0, 4.3, -.25), .10, 'spar', .05, 9); K.ball(.09, 'gold', Matrix.Translation(sp + V(0, 4.35, -.25)), 8); [K.rod(sp + V(q * .70, .3, z2), sp + V(0, 3.0, -.2), .014, 'rope', n=3) for q in (1, -1) for z2 in (-.35, 0, .35)]; stay(a(.5), sp + V(0, 2.9, -.2), .016)
         for e in (.35, .4, .45, .7): K.torus(lerp(.27, .1, e) + .02, .03, 'rope', Matrix.Translation(V(0, S1 - .8, Lh - 2.5).lerp(bs, e)) @ T(rx=1.1), 12, 5)
         stay(a(.5), bs - V(0, 1.4, 3.6), .04); stay(a(.79), bs - V(0, .5, 1.3)); stay(a(.99), bs, .02); stay(b(.5), a(.10), .045); stay(b(.79), a(.5)); stay(b(.99), a(.9), .02); stay(c(.56), b(.12)); stay(c(.98), b(.5), .02)
 
@@ -340,4 +384,4 @@ def barrel_mesh(K, M):
 if __name__ == '__main__':
     import time; t0 = time.time(); reset(); K, H = build(sys.argv[1]); print('faces', len(K.f), 'materials', K.mats, round(time.time() - t0, 1)); o = K.build(sys.argv[1], samples=24, dist=2.0); print('baked', round(time.time() - t0, 1)); export([o], sys.argv[2])
     if len(sys.argv) > 3:
-        L = H.L; preview(os.path.abspath(sys.argv[3]).replace('.png', '_a.png'), (L * .8, L * .32, L * .78), (0, L * .16, 0), samples=20, size=(1100, 720)); preview(os.path.abspath(sys.argv[3]).replace('.png', '_b.png'), (-L * .42, L * .26, -L * .72), (0, L * .1, -L * .3), samples=20, size=(1100, 720), sun=(-.5, .6, -.8)); print('rendered', round(time.time() - t0, 1))
+        TX = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../assets/tex/'); hang({n: TX + 'hd/' + n + '.webp' for n in ('zp_spiegel', 'zp_band')}); L = H.L; preview(os.path.abspath(sys.argv[3]).replace('.png', '_a.png'), (L * .8, L * .32, L * .78), (0, L * .16, 0), samples=20, size=(1100, 720)); preview(os.path.abspath(sys.argv[3]).replace('.png', '_b.png'), (-L * .30, L * .20, -L * .80), (0, L * .11, -L * .3), samples=20, size=(1100, 720), sun=(-.5, .6, -.8)); print('rendered', round(time.time() - t0, 1))

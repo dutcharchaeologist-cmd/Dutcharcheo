@@ -52,7 +52,7 @@ export function makeGfx(R, scene, sea) {
       vec2 v=vU-.5; c*=1.-dot(v,v)*(.62+uStorm*.25); gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
-      vec3 k=gl_FragColor.rgb; float l=dot(k,vec3(.299,.587,.114)); k=mix(vec3(l),k,1.13-uStorm*.18);
+      vec3 k=gl_FragColor.rgb; float l=dot(k,vec3(.299,.587,.114)); k=mix(vec3(l),k,1.0-uStorm*.14);
       k=mix(k,k*k*(3.-2.*k),.46); k+=.055*k*(1.-k)*(1.-smoothstep(0.,.45,l)); k=k*.985+.008; // contrast: an S-curve, black never quite empty
       k+=mix(vec3(-.004,.002,.009),vec3(.018,.006,-.014),l)*(1.-uNight*.5); // teal shadows, warm light
       // film grain: soft clumps instead of loose dots, strongest in the half-dark

@@ -1,5 +1,5 @@
 """Small modelling kit on top of Blender (bpy). Everything is written in game axes: x = port, y = up, z = bow."""
-import bpy, bmesh, math, random
+import bpy, bmesh, math, random, os
 import numpy as np
 from mathutils import Vector, Matrix, Quaternion
 
@@ -157,6 +157,12 @@ def skin(ob, wt, bones):
 COL = dict(oak=(.40, .22, .10), bottom=(.62, .56, .42), dark=(.035, .025, .02), paint=(.05, .16, .09), gold=(.80, .48, .10), deck=(.62, .43, .24), iron=(.06, .07, .08), red=(.45, .06, .04), rope=(.36, .27, .16), glass=(.9, .62, .25), spar=(.55, .34, .15), inner=(.42, .15, .08), stern=(.05, .16, .09), lamp=(1, .8, .4), white=(.85, .8, .7), black=(.01, .008, .006))
 def newmat(n):
     m = bpy.data.materials.new(n); m.use_nodes = True; b = m.node_tree.nodes.get('Principled BSDF'); c = COL.get(n, (.6, .6, .6)); vc = m.node_tree.nodes.new('ShaderNodeVertexColor'); vc.layer_name = 'Col'; mx = m.node_tree.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; mx.inputs[6].default_value = (*c, 1); m.node_tree.links.new(vc.outputs[0], mx.inputs[7]); m.node_tree.links.new(mx.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .35 if n == 'gold' else .7; return m
+def hang(pics):
+    """Give materials their picture, for previews only: call it after export()."""
+    for n, f in pics.items():
+        m = bpy.data.materials.get(n)
+        if not m: continue
+        t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(os.path.abspath(f)); mx = next(q for q in m.node_tree.nodes if q.type == 'MIX'); m.node_tree.links.new(t.outputs[0], mx.inputs[6])
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 def export(objs, path):

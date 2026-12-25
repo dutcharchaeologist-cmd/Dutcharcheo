@@ -81,12 +81,13 @@ function breakable(base, U) {
 /** Puts a ship together: the Blender model plus everything that moves (sails, yards, flags, guns, crew). */
 export function buildShip(type, look, foe = false, cloth = false) {
   const H = hullOf(type), { d, sheer, half } = H, Lh = d.L / 2, group = new THREE.Group(), body = new THREE.Group(); group.add(body);
-  const pc = foe ? ['#2c2523', '#8a3a28'] : COSMETICS.paint.find(p => p.id === look.paint).c, [col, gold] = pc, delft = look.paint === 'delft' && !foe, k = d.B / 10, my = H.mainY;
+  const zeven = type === 'spiegel' && !foe && ['amsterdam', 'provinces'].includes(look.stern); // the big ship is built after De Zeven Provincien
+  const pc = foe ? ['#2c2523', '#8a3a28'] : type === 'spiegel' && look.paint === 'green' ? ['#24425f', '#d8a53a'] : COSMETICS.paint.find(p => p.id === look.paint).c, [col, gold] = pc, delft = look.paint === 'delft' && !foe, k = d.B / 10, my = H.mainY;
   const sternM = new THREE.MeshStandardMaterial({ map: sternTex(foe ? 'sun' : look.stern, pc), roughness: .55, vertexColors: true, emissive: '#fff', emissiveMap: sternTex(foe ? 'sun' : look.stern, pc), emissiveIntensity: .08 });
   const skin = { paint: mat('paint', col), gold: gold === '#e9dcb8' || gold === '#fff1e0' ? mat('white', gold) : delft ? mat('paint', '#2a5fc0') : mat('gold', gold), stern: sternM };
   if (delft) Object.assign(skin, { oak: mat('oak', '#e9eef2'), dark: mat('dark', '#1f4fa3'), inner: mat('inner', '#dfe6ec'), red: mat('red', '#1f4fa3') }); if (foe) Object.assign(skin, { oak: mat('oak', '#8a5d3a'), inner: mat('inner', '#6b3a28') });
   const hull = model(type, skin), hurt = { uHo: { value: Array.from({ length: 12 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uInv: { value: new THREE.Matrix4() }, uDeck: { value: my + .16 }, uSide: { value: d.B * .26 } }, own = new Map();
-  hull.traverse(m => { if (!m.isMesh) return; m.layers.enable(2); if (!HULL.has(m.userData.mat)) return; const b = m.material; if (!own.has(b)) own.set(b, breakable(b, hurt)); m.material = own.get(b); }); body.add(hull);
+  hull.traverse(m => { if (!m.isMesh) return; if (m.userData.mat === 'zp_spiegel') m.visible = type === 'spiegel' && zeven; if (m.userData.mat === 'stern' && zeven) m.visible = false; m.layers.enable(2); if (!HULL.has(m.userData.mat)) return; const b = m.material; if (!own.has(b)) own.set(b, breakable(b, hurt)); m.material = own.get(b); }); body.add(hull);
 
   // ----- cannon -----
   const cannons = []; for (const z of d.gunZ) for (const s of [1, -1]) { const hx = half(z, my + .55), c = model('cannon'), piv = new THREE.Group(); c.scale.setScalar(type === 'jacht' ? .82 : 1); piv.position.set(s * (hx - (type === 'jacht' ? .78 : .9)), my, z); piv.rotation.y = s * Math.PI / 2; piv.add(c); body.add(piv); cannons.push({ side: s, x: piv.position.x, y: my, z, mesh: c, piv, load: 0, kick: 0 }); }
@@ -119,7 +120,7 @@ export function buildShip(type, look, foe = false, cloth = false) {
     const a = mast(11, 24), b = mast(-.6, 27.5, .01), c = mast(-11.3, 17.5, .03); top = b.top;
     for (const [m, w] of [[a, .9], [b, 1]]) { square(m, .46, 13 * w, 13.6 * w, 8.2, m === b); square(m, .765, 9.4 * w, 12.4 * w, 7.4, m === a); square(m, .95, 5.6 * w, 8.4 * w, 4.0, false); }
     square(c, .88, 5.2, 6.6, 4.4, false); const o = V3(0, c.at(.1).y, c.z - .3); fore(o, [[4.0, 3.4], [10.5, -4.6], [1.3, -5.4], [2.6, 1.6]], 1, 0, 1.1, false).add(spar([[V3(0, 2.6, 4.9), V3(0, 11.2, -5.5), .1, '#fff', .05]])); square({ at: () => V3(0, sheer(1) + 2.3, Lh + 5.2) }, 0, 7, 7.4, 3.6, false);
-    flag(fid, 0, b.top.y - 1.05, b.top.z, 5.2, 2.0); flag(fid, 0, a.top.y - .75, a.top.z, 3.4, 1.4); flag(fid, 0, S0 + ta + 3.25, rake0 - 1, 5, 3.3);
+    flag(fid, 0, b.top.y - 1.05, b.top.z, 5.2, 2.0); flag(fid, 0, a.top.y - .75, a.top.z, 3.4, 1.4); flag(fid, 0, S0 + ta + 3.0, rake0 - 1, 6.6, 4.2); const sp = V3(0, sheer(1) - .8, Lh - 2.5).lerp(V3(0, sheer(1) + 4.6, Lh + 9.5), .90); flag(foe ? 'burgundy' : 'jack', 0, sp.y + 3.55, sp.z - .2, 2.3, 1.4); flag(foe ? 'burgundy' : 'jack', 0, c.top.y - .7, c.top.z, 2.8, 1.1);
   }
 
   // ----- cloth: sails and flags become nets of points that the wind can push -----

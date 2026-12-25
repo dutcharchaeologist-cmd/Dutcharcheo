@@ -29,6 +29,7 @@ Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, 
 | `js/storm.js` | Onweer |
 | `js/people.js` | Mensen: skelet, houdingen, bemanning, haven en je eigen lijf |
 | `js/boarding.js` | Enteren: haken, plank, zwaardvechten, buit |
+| `js/fort.js` | Forten: bezetting, geschut op de hoeken, de bestorming en de schatkist |
 | `js/cloth.js` | Zeilen en vlaggen als doek dat door de wind beweegt |
 | `js/voronoi.js`, `js/fracture.js` | Hout dat breekt: gaten in de romp en splinters |
 | `js/life.js` | Zeehonden, bruinvissen, koopvaarder, brand op verslagen schepen |
@@ -78,7 +79,19 @@ De thuishaven is Amsterdam, op het vasteland, rond 1650. Grachten, kades en brug
 
 ## Enteren
 
-Een schip met 70% of minder over kun je enteren als je er langszij ligt (`boardable()` in `js/main.js`). Bovenaan `js/boarding.js` staan drie regels met cijfers voor matrozen, kapitein en je eigen mannen: hoeveel ze kunnen hebben, hoe hard ze raken en hoe lang hun waarschuwing duurt. Niemand gaat dood; wie verliest knielt. De beloning staat in `loot()`.
+Een schip met 70% of minder over kun je enteren als je er langszij ligt (`boardable()` in `js/main.js`). Bovenaan `js/boarding.js` staan drie regels met cijfers voor matrozen, kapitein en je eigen mannen: hoeveel ze kunnen hebben, hoe hard ze raken en hoe lang hun waarschuwing duurt. Wie verliest valt en blijft liggen (`die()` in `js/boarding.js`); er is geen bloed. De beloning staat in `loot()`.
+
+## Forten
+
+Op Engelsmanplaat, Breezand en Rottumeroog staat een fort. De eilanden bestaan, de forten zijn verzonnen. Het geschut op de hoeken schiet op je schip tussen 62 en 215 meter. Pas als de hele bezetting verslagen is gaat de schatkist open. Aantal soldaten, moeilijkheid en buit staan in `LEVEL` in `js/fort.js`; na 25 minuten staat er een nieuwe bezetting. Een extra fort is één regel met `fort: 1`, `2` of `3` bij de eilanden in `js/data.js`.
+
+## Het grote schip
+
+Het grote schip is gebouwd naar *De Zeven Provinciën* (1665): leeuwen met het wapen van de Republiek, de wapens van de zeven provincies, vijf lantaarns, zeven ramen en twee rijen geschut met rode luiken. Romplengte en aantal kanonnen zijn verkleind om het speelbaar te houden, dus het is geen exacte replica. Het snijwerk is een plaat met hoogtekaart (`blender/photo/zp_*.webp`) die in `ship_models.py` echt reliëf wordt. Bij een andere spiegel uit de winkel verdwijnt het snijwerk en komt de geschilderde spiegel tevoorschijn.
+
+## Materialen
+
+Steen, hout, dakpannen, keien, riet, gras, zand, aarde, pleister en zeildoek komen van platen die met AI (Higgsfield) zijn gemaakt en in `blender/photo/` staan. `blender/photo.py` maakt ze naadloos, haalt het licht eruit en rekent reliëf en glans uit.
 
 ## Mensen
 
@@ -94,7 +107,7 @@ Alle stappen na het 3D-beeld staan in `js/gfx.js`: gloed (`uBloom`), contrast (d
 
 ## Geluid
 
-`js/audio.js` maakt bijna alle geluid zelf. Alleen kanonnen en zwaarden zijn opnames in `assets/snd/`. Een schot klinkt verder weg zachter, doffer en later. Wil je een ander geluid, vervang dan het bestand en houd de naam gelijk.
+`js/audio.js` maakt bijna alle geluid zelf. Kanonnen, zwaarden en meeuwen zijn opnames in `assets/snd/`. Meeuwen hoor je overdag, vooral bij de kust, en niet in de storm. Een schot klinkt verder weg zachter, doffer en later. Wil je een ander geluid, vervang dan het bestand en houd de naam gelijk.
 
 Herkomst (nagekeken op 25 december 2026):
 
@@ -103,6 +116,7 @@ Herkomst (nagekeken op 25 december 2026):
 | `cannon1.mp3` | [SoundBible 909, "Cannon"](https://soundbible.com/909-Cannon.html), nps.gov, publiek domein | Ja |
 | `sword-whoosh.mp3` | [Myinstants, "Whoosh Wind"](https://www.myinstants.com/en/instant/whoosh-wind-64105/), geen licentie vermeld | Eerst vervangen |
 | `cannon2.mp3`, `cannon3.mp3`, `sword-hit.mp3`, `sword-clash.mp3` | Myinstants, maker en licentie onbekend | Eerst vervangen |
+| `gull1.mp3` t/m `gull3.mp3`, `gulls.mp3` | Zelf aangeleverd, maker en licentie onbekend | Eerst vervangen |
 
 Myinstants laat bezoekers geluiden uploaden en zegt niet dat je ze commercieel mag gebruiken.
 

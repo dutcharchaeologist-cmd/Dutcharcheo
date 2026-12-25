@@ -62,9 +62,12 @@ function delftTile(g, x, y, s, k, blue) {
 }
 
 // ---------- sails ----------
-export const sailTex = (id, emblem) => tex(`sail-${id}-${emblem ? 1 : 0}`, 512, 512, (g, w, h) => {
+let flax = null; /** Weathered sailcloth that lies over every design. Load it before the first ship is built. */
+export async function loadArt(small) { const i = new Image(); i.src = new URL(`../assets/tex/${small ? '' : 'hd/'}sail.webp`, import.meta.url).href; try { await i.decode(); flax = i; } catch { /* the drawn seams are used */ } }
+export const sailTex = (id, emblem) => tex(`sail-${id}-${emblem ? 1 : 0}`, flax ? flax.width : 512, flax ? flax.width : 512, (g, W, H) => {
+  const w = 512, h = 512; g.scale(W / 512, H / 512);
   const r = rnd(77);
-  const base = { plain: '#eadfc4', tan: '#a4583a', tricolour: '#efe6cf', mill: '#ece2ca', delft: '#eef2f6', lion: '#8c1f18', tulip: '#fff3e6', foe: '#3a3533' }[id];
+  const base = { plain: '#f1e7d0', tan: '#a4583a', tricolour: '#efe6cf', mill: '#ece2ca', delft: '#eef2f6', lion: '#8c1f18', tulip: '#fff3e6', foe: '#3a3533' }[id];
   g.fillStyle = base; g.fillRect(0, 0, w, h);
   if (id === 'tricolour') { ['#e8762b', '#f3ecdb', '#2c5a9c'].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, i * h / 3, w, h / 3 + 1); }); }
   if (id === 'delft') { let k = 0; const s = w / 4; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) delftTile(g, x * s, y * s, s, k++ + y, '#1f4fa3'); }
@@ -74,6 +77,7 @@ export const sailTex = (id, emblem) => tex(`sail-${id}-${emblem ? 1 : 0}`, 512, 
     if (id === 'lion') lion(g, w / 2 + 6, h / 2 + 18, 2.9, '#f2bd45', '#8c1f18');
     if (id === 'foe') { g.fillStyle = '#b8b0a0'; cross(g, w / 2, h / 2, 130, '#8f2a22'); }
   } else if (id === 'lion') { g.fillStyle = '#f2bd45'; g.fillRect(0, h * .82, w, 14); g.fillRect(0, h * .1, w, 14); }
+  if (flax) { g.globalCompositeOperation = 'multiply'; g.drawImage(flax, 0, 0, w, h); g.globalCompositeOperation = 'source-over'; return; }
   // cloth: vertical seams, reef bands, light grime
   for (let x = 0; x <= w; x += w / 9) { g.fillStyle = 'rgba(60,40,20,.20)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x + 2, 0, 3, h); }
   for (const y of [.14, .3]) { g.fillStyle = 'rgba(60,40,20,.16)'; g.fillRect(0, h * y, w, 3); for (let x = 14; x < w; x += 28) { g.fillStyle = 'rgba(70,50,30,.55)'; g.fillRect(x, h * y, 2, 16); } }

@@ -10,7 +10,7 @@ import { Paint, tickFlags } from './ships.js';
 import { Forts, Raid } from './fort.js';
 import { FORTS } from './terrain.js';
 import { load, loadFolk, FOLK, has, model, mat } from './models.js';
-import { flagTex } from './art.js';
+import { flagTex, loadArt } from './art.js';
 import { Human, Self, steerer, landFloor, deckFloor, inHand, ELBOW } from './people.js';
 import { makeLife } from './life.js';
 import { Boarding } from './boarding.js';
@@ -38,7 +38,7 @@ async function boot() {
   if (!quality) phoneLook();
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = quality ? .92 : 1.05; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(60, 1, .12, 4200); scene.add(cam); cam.layers.enable(1); size(); addEventListener('resize', size); await bar(12);
   Vessel.many = quality; let part = 0; const folkP = loadFolk(FOLK, !quality).then(() => { part = 1; });
-  await Promise.all([folkP, loadNature(!quality), load(['gear', 'land', 'city', 'town', 'fort', 'flora', 'animals', save.ship], q => { $('loadbar').style.width = 12 + q * 50 + '%'; }, !quality)]);
+  await Promise.all([folkP, loadArt(!quality), loadNature(!quality), load(['gear', 'land', 'city', 'town', 'fort', 'flora', 'animals', save.ship], q => { $('loadbar').style.width = 12 + q * 50 + '%'; }, !quality)]);
   sea = makeSea(R, scene, quality); if (quality) { gfx = makeGfx(R, scene, sea); size(); } storm = makeStorm(scene, quality); env.day = .315; await bar(40); world = makeWorld(scene, quality); await bar(75); fx = new Fx(scene, quality ? 16000 : 2400); const splint = mat('oak').clone(); splint.vertexColors = false; splint.color.set('#a9794a'); debris = new Debris(scene, splint, quality ? 420 : 140);
   me = new Vessel(scene, save.ship, save.equip); moor(); me.sailNow = 1; captain = new Human('captain', { coat: '#7a2a1e', seed: .4 }); lamp = new THREE.PointLight('#ffc46b', 0, 22, 1.6); scene.add(lamp); seat(); self = new Self(scene); life = makeLife(scene, fx, quality); makeHand(); forts = new Forts(scene, ctx, save); await bar(90);
   initUI(G); if (G.voyage) markDigs(); input(); $('start').hidden = false; await bar(100); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 700); last = performance.now(); requestAnimationFrame(loop);
@@ -193,7 +193,7 @@ function step(dt) {
     steerShip(dt); me.update(dt, { ground: v => { toast('tGround', true); shake = .5; sfx.hit(); if (v > 5) { const f = me.m.holes.findIndex(h => !h.open); if (f >= 0) me.setHole(f, true); } }, sunk: () => { if (fight) cutLoose('lost'); sfx.splash(0); if (mode === 'cannon') leaveGun(); setTimeout(() => { mode = 'land'; const [x, z] = jettyPoint(JETTY.len - 6); land(x, z); show('sunk'); }, 3600); }, fixed: () => toast('tFixed') });
     walk(dt); battle(dt); forts.update(dt, cam.position, P, mode === 'land', me); if (fight) fight.update(dt); crossing(dt); floating(dt); doAct(dt); place(dt); }
   people(dt); if (!paused) life.update(dt, me, mode === 'land' ? P : me, foes, cam.position, { greet: n => { if (mode === 'land') return; toast('tGreet', false, n); sfx.bell(); } }); world.update(dt, cam.position, mode === 'land' ? { x: P.x, y: P.y + 1.62, z: P.z } : null); if (!paused) { debris.update(dt, (x, z, s) => fx.splash(x, z, s)); fx.spindrift(cam.position, dt); } Vessel.eye = cam.position; fx.update(dt, R.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360))); sea.ships([me, ...(life.trader ? [life.trader] : []), ...foes].filter(f => f.sinking < 5).sort((a, b) => Math.hypot(a.x - cam.position.x, a.z - cam.position.z) - Math.hypot(b.x - cam.position.x, b.z - cam.position.z))); camera(dt); body(dt); paint();
-  snd.ambience(env.t, Math.abs(me.speed), clamp(1 - nearestIsle(cam.position.x, cam.position.z).d / 60, 0, 1), env.storm); snd.tickMusic(); if (!noDraw) sea.reflect(R); if (Math.random() < dt * .05) sfx.gull(); if (!noDraw) { R.info.autoReset = false; R.info.reset(); R.toneMappingExposure = (quality ? .92 : 1.05) * (1 + env.night * .75 + env.storm * .22 * (1 - env.night)); sea.clouds(dt); // the eye adapts to the dark
+  snd.ambience(env.t, Math.abs(me.speed), clamp(1 - nearestIsle(cam.position.x, cam.position.z).d / 60, 0, 1), env.storm, env.night < .5 ? 1 : 0); snd.tickMusic(); if (!noDraw) sea.reflect(R); if (env.night < .5 && env.storm < .4 && Math.random() < dt * (nearestIsle(cam.position.x, cam.position.z).d < 90 ? .13 : .045)) sfx.gull(8 + Math.random() * 60); if (!noDraw) { R.info.autoReset = false; R.info.reset(); R.toneMappingExposure = (quality ? .92 : 1.05) * (1 + env.night * .75 + env.storm * .22 * (1 - env.night)); sea.clouds(dt); // the eye adapts to the dark
     gfx ? gfx.render(cam) : R.render(scene, cam); }
 }
 // your own body and footsteps

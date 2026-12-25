@@ -74,7 +74,7 @@ export function makeSea(R, scene, high) {
   const clouds = makeClouds(R, U, nature.cloud, noise, high);
   const skyFn = `
     uniform vec3 uSun,uZen,uHor,uSunC,uBolt; uniform float uNight,uStorm,uFlash,uAdapt; ${cloudFn} ${skyLookup}
-    vec3 sky(vec3 d){ float h=max(d.y,0.); vec3 c=mix(uHor,uZen,1.-exp(-h*3.1)); vec3 air=scatter(d,uSun)*uAdapt; air=max(mix(vec3(dot(air,vec3(.2126,.7152,.0722))),air,1.28),0.); c=mix(air,c,clamp(max(uNight*1.05,uStorm*.92),0.,1.)); float s=max(dot(d,uSun),0.), low=1.-smoothstep(0.,.5,uSun.y); c+=uSunC*(pow(s,5.)*(.02+.06*low)+pow(s,40.)*(.08+.10*low)+pow(s,400.)*.6)*(1.-uNight*.8)*(1.-uStorm*.9)*(1.-.35*exp(-h*9.)); c+=vec3(.55,.62,.8)*uFlash*(.42+1.1*pow(max(dot(d,uBolt),0.),5.)); return c; }
+    vec3 sky(vec3 d){ float h=max(d.y,0.); vec3 c=mix(uHor,uZen,1.-exp(-h*3.1)); vec3 air=scatter(d,uSun)*uAdapt; air=max(mix(vec3(dot(air,vec3(.2126,.7152,.0722))),air,1.14),0.); c=mix(air,c,clamp(max(uNight*1.05,uStorm*.92),0.,1.)); float s=max(dot(d,uSun),0.), low=1.-smoothstep(0.,.5,uSun.y); c+=uSunC*(pow(s,5.)*(.02+.06*low)+pow(s,40.)*(.08+.10*low)+pow(s,400.)*.6)*(1.-uNight*.8)*(1.-uStorm*.9)*(1.-.35*exp(-h*9.)); c+=vec3(.55,.62,.8)*uFlash*(.42+1.1*pow(max(dot(d,uBolt),0.),5.)); return c; }
     vec3 over(vec3 c,vec3 d,float lod){ vec4 k=cl(d,lod); return c*(1.-k.a)+k.rgb+vec3(.6,.67,.85)*uFlash*k.a*(.4+2.2*pow(max(dot(d,uBolt),0.),6.)); }`;
 
   // ----- sky -----
