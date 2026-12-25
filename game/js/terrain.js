@@ -26,15 +26,18 @@ export function setRelief(im) { const n = RELIEF.n; relief = ISLANDS.filter(i =>
 function pick(m, i, x, z) { const [u, v] = toLocal(i, x, z), n = RELIEF.n, a = (u / i.rx / RELIEF.span * .5 + .5) * (n - 1), b = (v / i.rz / RELIEF.span * .5 + .5) * (n - 1); if (a < 0 || b < 0 || a >= n - 1 || b >= n - 1) return 0; const c = Math.floor(a), d = Math.floor(b), s = a - c, t = b - d, k = d * n + c; return (m[k] * (1 - s) + m[k + 1] * s) * (1 - t) + (m[k + n] * (1 - s) + m[k + n + 1] * s) * t; }
 /** Above 0: a gully where rain runs. Below 0: sand that was washed together. */
 export const wash = (i, x, z) => relief && !i.main ? pick(relief[ISLANDS.indexOf(i)].f, i, x, z) : 0;
+export const DEEP = -30; // the open sea: deeper than the lowest trough of a storm wave (about 14 m), so that you never see the bottom there
+/** The bottom at m metres from the coast (m below 0): a shelf that runs down to 9 m, and past it the bottom drops away. */
+const shelf = m => m > -30 ? m * .30 : Math.max(DEEP, -9 + (m + 30) * .20);
+for (const i of ISLANDS) i.reach = Math.max(i.rx, i.rz) * (1 + 136 / Math.min(i.rx, i.rz)); // from here on it is as deep as the open sea
 export function isleRaw(i, x, z) {
-  const d = edge(i, x, z), t = 1 - d; if (t < -.75) return -9; const R = Math.min(i.rx, i.rz);
-  if (t < 0) return Math.max(-9, t * R * .30);
+  const d = edge(i, x, z), t = 1 - d, R = Math.min(i.rx, i.rz); if (t < 0) return shelf(t * R);
   const y = Math.min(t * R * .13, 1.5) + ss(.06, .4, t) * .7, ridge = 1 - Math.abs(noise(x * .045 + i.seed, z * .045) * 2 - 1), n = ridge * .7 + noise(x * .11, z * .11 + i.seed) * .3;
   return y + ss(.10, .42, t) * n * n * i.h;
 }
 const flatD = (f, x, z) => { if (!f.half) return Math.hypot(x - f.x, z - f.z) - f.r; const dx = x - f.x, dz = z - f.z, u = Math.abs(dx * f.c + dz * f.s) - f.half[0], v = Math.abs(-dx * f.s + dz * f.c) - f.half[1]; return Math.hypot(Math.max(0, u), Math.max(0, v)); };
 export function isleH(i, x, z) { let y = isleRaw(i, x, z); if (i.port) return city(x, z, y); if (y <= 0) return y; const dry = y; if (relief && !i.main) y += pick(relief[ISLANDS.indexOf(i)].h, i, x, z); for (const f of i.flats) { const d = flatD(f, x, z); if (d < 26) y = lerp(dry, y, ss(4, 26, d)); if (d < 14) y = lerp(f.y, y, ss(0, 14, d)); } return y; }
-export function terrainH(x, z) { let h = -9; for (const i of ISLANDS) { const R = Math.max(i.rx, i.rz) * 1.9; if (Math.abs(x - i.x) < R && Math.abs(z - i.z) < R) h = Math.max(h, isleH(i, x, z)); } return h; }
+export function terrainH(x, z) { let h = DEEP; for (const i of ISLANDS) if (Math.abs(x - i.x) < i.reach && Math.abs(z - i.z) < i.reach) h = Math.max(h, isleH(i, x, z)); return h; }
 export function nearestIsle(x, z) { let b = ISLANDS[0], m = 1e9; for (const i of ISLANDS) { const d = edge(i, x, z), q = (d - 1) * Math.min(i.rx, i.rz); if (q < m) { m = q; b = i; } } return { i: b, d: m }; }
 
 // ---------- the port of Amsterdam: jetty towards the east ----------

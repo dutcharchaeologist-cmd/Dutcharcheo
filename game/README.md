@@ -134,7 +134,7 @@ Myinstants laat bezoekers geluiden uploaden en zegt niet dat je ze commercieel m
 
 ## Storm
 
-In `js/storm.js` staat hoe vaak en hoe lang het stormt (`FIRST`, `CALM` en `LAST`, in seconden speeltijd). In een storm worden de golven huizenhoog en slingert het schip hard, maar een storm kost je niets: geen water in het ruim, geen schade en geen vaartverlies. De golfhoogte regel je in `js/sea.js` met `STORMY` (korte golven) en `STORM_SWELL` (hoeveel keer zo hoog de deining wordt).
+In `js/storm.js` staat hoe vaak en hoe lang het stormt (`FIRST`, `CALM` en `LAST`, in seconden speeltijd). In een storm worden de golven huizenhoog en slingert het schip hard, maar een storm kost je niets: geen water in het ruim, geen schade en geen vaartverlies. De open zee is 30 meter diep (`DEEP` in `js/terrain.js`), dieper dan het diepste golfdal; anders zie je de bodem. De golfhoogte regel je in `js/sea.js` met `STORMY` (korte golven) en `STORM_SWELL` (hoeveel keer zo hoog de deining wordt).
 
 ## Een vondst toevoegen
 
