@@ -29,6 +29,7 @@ Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, 
 | `js/storm.js` | Onweer |
 | `js/people.js` | Mensen: skelet, houdingen, bemanning, haven en je eigen lijf |
 | `js/boarding.js` | Enteren: haken, plank, zwaardvechten, buit |
+| `js/story.js` | Het verhaal met tien hoofdstukken en de vier zeegebieden |
 | `js/fort.js` | Forten: bezetting, geschut op de hoeken, de bestorming en de schatkist |
 | `js/cloth.js` | Zeilen en vlaggen als doek dat door de wind beweegt |
 | `js/voronoi.js`, `js/fracture.js` | Hout dat breekt: gaten in de romp en splinters |
@@ -47,7 +48,6 @@ Bovenaan `js/sea.js` staan de getallen:
 
 - `SWELL`: de lange, hoge deining op open zee, in meters. Nu `2.1`; dat geeft golven tot zo'n 8 meter van dal tot top. `OPEN` zegt hoe ver uit de kust die begint.
 - `ROUGH`: golfhoogte bij gewoon weer. Nu `.8`. Bijna vlak is `.5`, een stevige Noordzeewind is `1.75`.
-- `STORMY`: golfhoogte in een storm.
 - `LEE`: het beschutte water voor Amsterdam. Tot 60 meter van de steiger is het rustig, vanaf 330 meter is het open zee.
 
 Schepen, schuim en geluid bewegen vanzelf mee. Kom je bij gewoon weer boven `1.75`, kijk dan of het dek van het statenjacht droog blijft. `ripple` in `env` regelt de kleine rimpels.
@@ -80,6 +80,16 @@ De thuishaven is Amsterdam, op het vasteland, rond 1650. Grachten, kades en brug
 ## Enteren
 
 Een schip met 70% of minder over kun je enteren als je er langszij ligt (`boardable()` in `js/main.js`). Bovenaan `js/boarding.js` staan drie regels met cijfers voor matrozen, kapitein en je eigen mannen: hoeveel ze kunnen hebben, hoe hard ze raken en hoe lang hun waarschuwing duurt. Wie verliest valt en blijft liggen (`die()` in `js/boarding.js`); er is geen bloed. De beloning staat in `loot()`.
+
+## Het verhaal en de zee bevrijden
+
+`js/story.js` bevat het verhaal *De Gouden Reiger*. Elk hoofdstuk is één blok in de lijst `CH`, met een tekst vooraf (`p`), een tekst na afloop (`d`) en een echt feit (`fact`). Het soort hoofdstuk staat bij `type`: `dig` (graven), `foe` (zeeslag), `talk` (praten), `fort` (fort innemen), `search` (wrak zoeken met de duikklok) of `home`. Het schip, de forten en Zwarte Geert zijn verzonnen; de feiten zijn echt.
+
+De vier zeegebieden staan bij `ZONES` in `js/data.js`: hoeveel kapers je er moet verslaan en welke forten erbij horen. In een vrij gebied komen vier van de vijf kapers niet meer terug. Het logboek open je met L of met het boekje rechtsboven.
+
+## Aan wal en terug
+
+Binnen 115 meter van een eiland (`NEAR` in `js/main.js`) verschijnt de knop *Aan wal op …*, ook aan het roer. Het anker gaat dan vanzelf uit en de sloep brengt je naar het strand (`goAshore()` en `beach()`). Vanaf het strand roei je met één knop terug en sta je weer aan het roer (`rowBack()`). Bij Amsterdam leg je op dezelfde manier aan. Wie zeil zet, laat de bemanning vanzelf het anker lichten. Is er een tweede keuze, zoals het roer loslaten, dan staat die erboven, onder de toets R.
 
 ## Forten
 
@@ -124,7 +134,7 @@ Myinstants laat bezoekers geluiden uploaden en zegt niet dat je ze commercieel m
 
 ## Storm
 
-In `js/storm.js` staat hoe vaak en hoe lang het stormt (`FIRST`, `CALM` en `LAST`, in seconden speeltijd).
+In `js/storm.js` staat hoe vaak en hoe lang het stormt (`FIRST`, `CALM` en `LAST`, in seconden speeltijd). In een storm worden de golven huizenhoog en slingert het schip hard, maar een storm kost je niets: geen water in het ruim, geen schade en geen vaartverlies. De golfhoogte regel je in `js/sea.js` met `STORMY` (korte golven) en `STORM_SWELL` (hoeveel keer zo hoog de deining wordt).
 
 ## Een vondst toevoegen
 

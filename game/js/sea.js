@@ -15,9 +15,10 @@ const NB = 3, W = [[1, .3, 128, 1], [.86, -.5, 91, .66], [.45, .9, 67, .42], [1,
 });
 const STEEP = 1.5; // how far points move sideways; 0 = plain sine waves
 // How rough it is: .5 = nearly flat, .8 = a breeze, 1.75 = a fresh North Sea wind. Everything (look, ships, sound) follows this number.
-export const ROUGH = .8, STORMY = 2.0; // normal weather, and the height of a storm
-export const SWELL = 2.1, OPEN = [30, 250]; // height of the swell, and how far from any coast (m) it starts and is full
-export const env = { swell: 0, high: SWELL, rough: ROUGH, ripple: .65, soft: [1.5, .5, 5], t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
+export const ROUGH = .8, STORMY = 2.1; // height of the waves in normal weather and in a storm. A storm throws ships about, but never damages them or slows them down
+export const SWELL = 2.1, STORM_SWELL = 2.4, // height of the swell, and how many times higher it is in a storm
+ OPEN = [30, 250]; // how far from any coast (m) the swell starts and is full
+export const env = { hold: 0, swell: 0, high: SWELL, rough: ROUGH, ripple: .65, soft: [1.5, .5, 5], t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
 
 const isl = ISLANDS.map(i => ({ ...i, c: Math.cos(i.rot), s: Math.sin(i.rot) }));
 let SM = 0; // metres to the nearest coast, set by shoreDist
@@ -195,14 +196,14 @@ export function makeSea(R, scene, high) {
       const e = env.sun.y; let i = 0; while (i < K.length - 2 && e > K[i + 1][0]) i++; const A = K[i], B = K[i + 1], q = Math.min(1, Math.max(0, (e - A[0]) / (B[0] - A[0])));
       U.uZen.value.copy(A[1]).lerp(B[1], q); U.uHor.value.copy(A[2]).lerp(B[2], q); U.uSunC.value.copy(A[3]).lerp(B[3], q); U.uDeep.value.copy(A[4]).lerp(B[4], q);
       env.night = U.uNight.value = 1 - ss(-.14, .04, e); const amb = A[5] + (B[5] - A[5]) * q, S = env.storm;
-      env.windA += dt * .012 * Math.sin(env.t * .021); env.windS = 1 + .16 * Math.sin(env.t * .05) + S * .28; env.amp = (env.rough + (STORMY - env.rough) * S) * (1 + .14 * (1 - S) * Math.sin(env.t * .023) + .06 * Math.sin(env.t * .11));
+      env.windA += dt * .012 * Math.sin(env.t * .021); env.windS = 1 + .16 * Math.sin(env.t * .05) ; const wild = S * (1 - .82 * env.hold); /* two ships tied together lie in each other's lee */ env.amp = (env.rough + (STORMY - env.rough) * wild) * (1 + .14 * (1 - S) * Math.sin(env.t * .023) + .06 * Math.sin(env.t * .11));
       // colours from the scattering of sunlight; the hand-picked ones only take over at night
       const ad = U.uAdapt.value = adapt(e), day = 1 - env.night; if ((tick -= dt) <= 0 || !tick) { tick = .4; skyColour({ x: 0, y: 1, z: 0 }, env.sun, aZ); aH.setRGB(0, 0, 0); for (let q = 0; q < 4; q++) { const a = Math.atan2(env.sun.z, env.sun.x) + q * 1.5708 + .5; one.x = Math.cos(a) * .996; one.y = .09; one.z = Math.sin(a) * .996; aH.add(skyColour(one, env.sun, aT)); } aH.multiplyScalar(.25); sunColour(e, aS); }
       U.uZen.value.lerp(c1.copy(aZ).multiplyScalar(ad), day * .75); U.uHor.value.lerp(c1.copy(aH).multiplyScalar(ad), day * .75); U.uSunC.value.lerp(c1.copy(aS).multiplyScalar(1.10), day * .8);
       // over land the light that comes up from below is sand and grass, not sea
       land += ((shoreDist(cam.position.x, cam.position.z) < 1.02 ? 1 : 0) - land) * Math.min(1, dt * 1.5); { const k = .22 + .55 * Math.max(0, e); U.uBnc.value.set(U.uSunC.value.r * k * .62 + U.uHor.value.r * .14, U.uSunC.value.g * k * .55 + U.uHor.value.g * .14, U.uSunC.value.b * k * .38 + U.uHor.value.b * .12, land * .9); }
       const lit = 1 - env.night * .82; U.uStorm.value = S; U.uFlash.value = env.flash; U.uFog.value = .00078 + S * .00105; U.uZen.value.lerp(c1.copy(SZ).multiplyScalar(lit), S * .88); U.uHor.value.lerp(c1.copy(SH).multiplyScalar(lit), S * .86); U.uSunC.value.lerp(c1.copy(SS).multiplyScalar(lit), S * .85); U.uDeep.value.lerp(c1.copy(SD).multiplyScalar(lit), S * .7);
-      U.uT.value = env.t; env.swell = env.high * (1 + .10 * Math.sin(env.t * .031 + 1) + S * .42); U.uSwell.value = env.swell; U.uReflY.value += (seaHeight(focus.x, focus.z) - U.uReflY.value) * Math.min(1, dt * 3 + (dt ? 0 : 1)); U.uAmp.value = env.amp; U.uRip.value = env.ripple; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
+      U.uT.value = env.t; env.swell = env.high * (1 + .10 * Math.sin(env.t * .031 + 1) + wild * (STORM_SWELL - 1)); U.uSwell.value = env.swell; U.uReflY.value += (seaHeight(focus.x, focus.z) - U.uReflY.value) * Math.min(1, dt * 3 + (dt ? 0 : 1)); U.uAmp.value = env.amp; U.uRip.value = env.ripple; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
       sky.position.copy(cam.position);
       const dir = c1.copy(U.uSunC.value); sun.color.copy(dir); sun.intensity = 3.9 * (1 - env.night * .72) * (1 - S * .72);
       const L = env.night > .55 ? [-env.sun.x, Math.abs(env.sun.y) + .3, -env.sun.z] : [env.sun.x, Math.max(e, .14), env.sun.z], n = Math.hypot(...L);

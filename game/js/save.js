@@ -9,4 +9,4 @@ const fresh = () => ({
 export const save = fresh();
 try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* storage blocked */ }
 export function store() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* storage blocked */ } }
-export function wipe() { const l = save.lang; Object.assign(save, fresh(), { lang: l }); store(); }
+export function wipe() { const l = save.lang; for (const k in save) delete save[k]; Object.assign(save, fresh(), { lang: l }); store(); }

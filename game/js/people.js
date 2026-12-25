@@ -18,7 +18,7 @@ const POSE = {
   walk(p, t, h) {
     const f = h.ph, q = h.pace, a = .40 + q * .10, s = sin(f), c = cos(f), carry = !!h.load; p.hips = [.03, -s * .10, c * .025]; p.spine = [.04 + q * .04, s * .05, 0]; p.chest = [.02, s * .13, -c * .02]; p.head = [-.05, -s * .09 + soft(t * .5, h.s) * .12, 0];
     p.thighL = [-s * a - .07, 0, .01]; p.thighR = [s * a - .07, 0, -.01]; p.shinL = [.10 + .86 * Math.max(0, c) ** 1.4 + .10 * Math.max(0, -s), 0, 0]; p.shinR = [.10 + .86 * Math.max(0, -c) ** 1.4 + .10 * Math.max(0, s), 0, 0]; p.footL = [-.05 - .28 * Math.max(0, s) + .38 * Math.max(0, -s) * Math.max(0, c + .5), 0, 0]; p.footR = [-.05 - .28 * Math.max(0, -s) + .38 * Math.max(0, s) * Math.max(0, .5 - c), 0, 0];
-    p.armL = [s * .34, 0, .02]; p.armR = [-s * .34, 0, -.02]; p.foreL = [-.22 - .18 * Math.max(0, -s), 0, 0]; p.foreR = [-.22 - .18 * Math.max(0, s), 0, 0]; p.y = -.012 - .030 * s * s; p.x = c * .015; if (carry) { p.spine[2] = -.05; h.ik(p, 'R', -.20, h.H * .97, .10, -1, -.6, .4); }
+    p.armL = [s * .34, 0, .02]; p.armR = [-s * .34, 0, -.02]; p.foreL = [-.22 - .18 * Math.max(0, -s), 0, 0]; p.foreR = [-.22 - .18 * Math.max(0, s), 0, 0]; p.y = -.012 - .030 * s * s; p.x = c * .015; if (carry) { p.spine[2] = -.05; h.ik(p, 'R', ...(h.hug || [-.20, h.H * .97, .10]), -1, -.35, .7); }
   },
   helm(p, t, h) { POSE.idle(p, t, h); p.hips = [0, 0, 0]; p.thighL = [-.05, 0, .10]; p.thighR = [-.05, 0, -.10]; p.shinL = p.shinR = [.08, 0, 0]; p.x = 0; const w = h.wheel; if (!w) return; const r = w.r, spoke = Math.PI / 4, hand = (lo, hi) => { let a = w.rot; while (a < lo) a += spoke; while (a > hi) a -= spoke; return a; }, l = hand(.15, .15 + spoke), q = hand(Math.PI - .15 - spoke, Math.PI - .15); h.ik(p, 'L', cos(l) * r, w.y + sin(l) * r, w.z - .085, 1, -.8, -.2); h.ik(p, 'R', cos(q) * r, w.y + sin(q) * r, w.z - .085, -1, -.8, -.2); p.spine = [.05, 0, 0]; p.chest = [.05, 0, (h.slow = lerp(h.slow || 0, w.turn, .05)) * .10]; p.head = [.0, soft(t * .4, h.s) * .35, 0]; },
   haul(p, t, h) { const c = t * 3.1 + h.s * 6, s = sin(c), lean = .5 + .5 * s; p.hips = [0, 0, 0]; p.y = -.05 - lean * .06; p.spine = [-.05 - lean * .16, 0, 0]; p.chest = [-.03 - lean * .08, s * .10, 0]; p.head = [-.30, 0, 0]; p.thighL = [-.42, 0, .06]; p.thighR = [.16 - lean * .10, 0, -.10]; p.shinL = [.40 + lean * .12, 0, 0]; p.shinR = [.28, 0, 0]; const up = (q) => h.H * (.80 + .34 * q); h.ik(p, 'L', .05, up(.5 + .5 * s), .34, 1, -.6, -.3); h.ik(p, 'R', -.05, up(.5 - .5 * s), .32, -1, -.6, -.3); h.rope = 1; },
@@ -123,10 +123,10 @@ export class Crew {
   pick(h, v, hot) {
     const m = this.m, H = m.H, holes = m.holes.filter(q => q.open), i = h.i;
     if (!this.foe && holes[i]) { const q = holes[i]; return ['kneel', q.x - q.side * .15, q.z, q.side * Math.PI / 2, 'fix' + m.holes.indexOf(q)]; }
-    if (!this.foe && (v.water > .04 || v.swamp) && i === this.men.length - 1) return ['pump', m.pump.x, m.pump.z, Math.PI, 'pump'];
+    if (!this.foe && v.water > .04 && i === this.men.length - 1) return ['pump', m.pump.x, m.pump.z, Math.PI, 'pump'];
     const guns = m.cannons.filter(c => c.load > 0 || hot === c.side), g = guns.length ? guns[i % guns.length] : null; if (g && i < guns.length * 2) { const s = i >= guns.length ? 1 : -1; return [g.load > .5 || (this.foe && hot && sin(h.t * .5) > 0) ? 'ram' : 'brace', g.x - g.side * .95, g.z + s * .62, g.side * Math.PI / 2 + s * .25, 'gun' + m.cannons.indexOf(g) + s]; }
     if (Math.abs(v.sail - v.sailNow) > .06) { const [x, z] = this.spot(i, this.men.length); return ['haul', x * .55, z, x > 0 ? -.6 : .6, 'haul']; }
-    if (env.storm > .5 && !v.anchor) { const [x, z] = this.spot(i, this.men.length); return ['brace', x, z, 0, 'storm']; }
+    if (env.storm > .5 && !v.anchor) { const [x, z] = this.spot(i, this.men.length); return ['brace', x, z, 0, 'storm']; } // they hold on tight
     if (h.job && h.wait > 0) return null; h.wait = 9 + Math.random() * 16; const [x, z] = this.spot((i + (Math.random() * 3 | 0)) % (this.men.length + 1), this.men.length + 1), a = ['lean', 'scrub', 'look', 'hips', 'talk', 'idle', 'scrub', 'lean'][Math.random() * 8 | 0], s = x > 0 ? 1 : -1; if (a === 'lean' || a === 'look') { let zz = z; for (const c of m.cannons) if (Math.abs(c.z - zz) < .9) zz = c.z + 1.25; return [a, s * (H.half(zz, H.mainY + .4) - .52), zz, s * Math.PI / 2, 'idle' + Math.random()]; } return [a, x, z, a === 'scrub' ? Math.random() * 6 : Math.random() * 1.5 - .7, 'idle' + Math.random()];
   }
   /** you = {x, z} of the player on this deck: sailors step aside */
@@ -174,13 +174,18 @@ const turn = v => v.clone().transformDirection(M); h.floor = floor && !air ? flo
 export function steerer(h, m, v) { const s = m.tm.scale.x; h.wheel = { r: .40 * s, y: 1.02 * s, z: .6, rot: v.rudder * 3.4, turn: v.steer }; }
 
 // ---------- harbour ----------
+/** A small barrel lying on the right shoulder, pointing the way he walks, with his hand over it. */
+function keg(h) {
+  const b = model('barrel'), k = new THREE.Group(), box = new THREE.Box3(), at = V(0, 0, 0), sh = V(0, 0, 0); b.scale.setScalar(.50); b.updateMatrixWorld(true); box.setFromObject(b); b.position.sub(box.getCenter(at)); const r = (box.max.x - box.min.x) / 2; k.add(b);
+  h.g.updateWorldMatrix(true, true); h.b.armR.getWorldPosition(sh); h.g.worldToLocal(sh); const y = sh.y + r + .045, x = sh.x * 1.12; k.position.set(x, y, .03); k.rotation.set(Math.PI / 2 - .10, 0, 0); h.g.add(k); k.updateWorldMatrix(true, true); h.b.chest.attach(k); b.traverse(o => o.layers.set(1)); h.hug = [x - .03, y + r * .42, .16]; return k;
+}
 /** side(a, b) gives a point: a metres along the jetty line (negative = into town), b to the side. */
 export function makeHarbour(scene, side, many, ground) {
   const all = [], group = new THREE.Group(); scene.add(group); const put = (n, coat, a, b, turn, act, o = {}) => { const [x, z] = side(a, b), [x2, z2] = side(a + cos(turn), b + sin(turn)), h = new Human(n, { coat, ...o }); h.g.position.set(x, ground(x, z), z); h.g.rotation.y = Math.atan2(x2 - x, z2 - z); h.home = h.g.rotation.y; h.act = h.job = act; h.floor = landFloor(h, ground); if (act === 'sit') h.floor = null; group.add(h.g); all.push(h); return h; };
   const walk = (h, pts) => { h.way = pts.map(q => { const [x, z] = side(q[0], q[1]); return { x, z, act: q[2], wait: q[3] || 0, load: q[4], face: q[5] }; }); h.n = 0; h.left = 0; return h; };
   // two neighbours talking, and people with something to do
   put('woman1', null, -12.4, 1.2, 1.4, 'talk', { seed: .2 }); put('woman2', null, -12.2, 2.35, -1.75, 'talk', { seed: .75 }); put('sailor1', '#8a7a5e', -2.2, -14.2, -2.3, 'hammer', { seed: .4 }); put('sailor2', '#5a4a3a', 40.6, -4.0, -1.2, 'sit', { seed: .6 }).seat = 1;
-  { const c = walk(put('sailor1', '#2f5a86', 34, 1.0, 0, 'walk', { seed: .1 }), [[41, 1.3, 'idle', 3, 1], [2, 1.0, null, 0, 1], [-1.5, -4.2, 'idle', 3, 0], [2, 1.0, null, 0, 0]]), b = model('barrel'); b.scale.setScalar(.62); b.rotation.set(0, 0, Math.PI / 2); b.position.set(-.16, .44, -.02); b.traverse(o => o.layers.set(1)); c.b.chest.add(b); c.cargo = b; }
+  { const c = walk(put('sailor1', '#2f5a86', 34, 1.0, 0, 'walk', { seed: .1 }), [[41, 1.3, 'idle', 3, 1], [2, 1.0, null, 0, 1], [-1.5, -4.2, 'idle', 3, 0], [2, 1.0, null, 0, 0]]), b = keg(c); c.cargo = b; }
   walk(put('woman1', null, -26, 1.9, 0, 'walk', { seed: .9 }), [[-9, .4, 'idle', 4], [12, .9, 'look', 8], [-9, -.4, null, 0], [-33, .6, 'hips', 6]]);
   if (many) {
     walk(put('sailor2', '#7b3a26', 10, -1.0, 0, 'walk', { seed: .35 }), [[30, -1.1, 'lean', 12, 0, -1.57], [-6, -1.0, 'hips', 6], [-28, -1.0, 'look', 5], [-6, -1.2, null, 0]]);

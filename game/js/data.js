@@ -56,6 +56,14 @@ export const ISLANDS = [
   { id: 'amsterdam', name: 'Amsterdam', x: -1560, z: 560, rx: 680, rz: 900, rot: 0, h: 1.1, seed: 3.3, port: true, main: true }
 ];
 
+// Four parts of the sea to free: so many privateers beaten there, and these forts taken.
+export const ZONES = [
+  { id: 'zuid', name: { en: 'Zuiderzee', nl: 'Zuiderzee' }, isles: ['marken', 'urk', 'schokland'], foes: 3, forts: [] },
+  { id: 'west', name: { en: 'Western Wadden', nl: 'Westelijke Wadden' }, isles: ['texel', 'vlieland', 'wieringen', 'griend'], foes: 3, forts: [] },
+  { id: 'mid', name: { en: 'Middle Wadden', nl: 'Middelste Wadden' }, isles: ['terschelling', 'ameland', 'breezand'], foes: 3, forts: ['breezand'] },
+  { id: 'oost', name: { en: 'Eastern Wadden', nl: 'Oostelijke Wadden' }, isles: ['schier', 'engelsmanplaat', 'rottum'], foes: 3, forts: ['engelsmanplaat', 'rottum'] }
+];
+
 export const RARITY = {
   common: { en: 'Common', nl: 'Gewoon', w: 60, pay: 90, xp: 20, col: '#5E7F6A' },
   rare: { en: 'Rare', nl: 'Zeldzaam', w: 32, pay: 220, xp: 45, col: '#2D6CB5' },
@@ -129,6 +137,7 @@ export const COSMETICS = {
     { id: 'tan', g: 250, en: 'Tanned sails', nl: 'Getaande zeilen' },
     { id: 'tricolour', g: 450, en: 'Prince\'s stripes', nl: 'Prinsenbanen' },
     { id: 'mill', g: 700, en: 'Windmill', nl: 'Windmolen' },
+    { id: 'heron', story: true, en: 'Golden heron', nl: 'Gouden reiger' },
     { id: 'delft', set: 'delft', en: 'Delft tiles', nl: 'Delfts tegelwerk' },
     { id: 'lion', set: 'provinces', en: 'Golden lion', nl: 'Gouden leeuw' },
     { id: 'tulip', set: 'tulip', en: 'Semper Augustus', nl: 'Semper Augustus' }

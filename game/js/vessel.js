@@ -45,9 +45,7 @@ export class Vessel {
       for (let a = 0; a < JETTY.len; a += 3) for (const q of a > JETTY.len - 5 ? [-4.5, 0, 4.5] : [0]) { const [px, pz] = jettyPoint(a, q), [lx, lz] = this.toLocal(px, pz), r = 1.4; if (Math.abs(lx) < d.B / 2 + r && Math.abs(lz) < d.L / 2 + r) { const e = this.x - px, f = this.z - pz, n = Math.hypot(e, f) || 1; nx += e / n; nz += f / n; } }
       const n = Math.hypot(nx, nz); if (n > .001) { const hard = Math.abs(this.speed); if (!this.grounded && hard > 1.5) { cb.ground?.(hard); } this.grounded = 1; this.x += nx / n * 5 * dt; this.z += nz / n * 5 * dt; this.speed *= Math.exp(-dt * 4.5); } else this.grounded = Math.max(0, this.grounded - dt * .5); }
     if (!this.foe) { // leaks, crew helping out
-      // too much sail in a storm: the sea comes over the rail faster than the crew can pump
-      this.swamp = env.storm > .5 && !this.anchor && !this.sinking && this.sail > .5 ? (this.sail - .3) * .0135 : 0;
-      this.water = clamp(this.water + this.swamp * dt + this.leaks * .0056 * dt - (this.leaks || this.swamp ? .0016 : .012) * d.crew * dt * .6, 0, 1); if (this.leaks) { this.fixT += dt * d.crew; if (this.fixT > 26) { this.fixT = 0; const i = this.m.holes.findIndex(h => h.open); if (i >= 0) { this.setHole(i, false); cb.fixed?.(); } } } if (this.water >= 1 && !this.sinking) { this.sinking = .01; cb.sunk?.(); } }
+      this.water = clamp(this.water + this.leaks * .0056 * dt - (this.leaks ? .0016 : .012) * d.crew * dt * .6, 0, 1); if (this.leaks) { this.fixT += dt * d.crew; if (this.fixT > 26) { this.fixT = 0; const i = this.m.holes.findIndex(h => h.open); if (i >= 0) { this.setHole(i, false); cb.fixed?.(); } } } if (this.water >= 1 && !this.sinking) { this.sinking = .01; cb.sunk?.(); } }
     this.pose(dt); this.wake.update(dt, this.x, this.z, this.yaw, this.speed, d.L);
   }
 
@@ -57,11 +55,11 @@ export class Vessel {
     const d = this.d, H = this.H, c = Math.cos(this.yaw), s = Math.sin(this.yaw), REST = .34; if (!this.cols || this.cols.t !== this.type) { const P = this.cols = []; P.t = this.type; let zz = 0, xx = 0, W = 0; for (const q of [-.42, -.21, 0, .21, .42]) for (const e of [-.62, 0, .62]) { const hw = H.half(q * d.L, .1), w = hw * (e ? 1 : 1.25), p = { x: e * hw, z: q * d.L, w, h: 0 }; P.push(p); W += w; zz += w * p.z * p.z; xx += w * p.x * p.x; } for (const p of P) { p.lift = p.w / W; p.mz = p.w * p.z / zz; p.mx = p.w * p.x / xx; } this.free = H.sheer(.5) - REST; }
     const P = this.cols; let mean = 0; for (const p of P) { p.h = seaHeight(this.x + c * p.x + s * p.z, this.z - s * p.x + c * p.z, 2); mean += p.lift * p.h; }
     if (!dt || this.by == null) { this.by = mean - REST - this.water * .8; this.bp = this.br = this.vy = this.vp = this.vr = 0; for (const p of P) { this.bp -= p.mz * p.h; this.br += p.mx * p.h * .8; } this.was = mean; return P[13].h; }
-    const up = clamp((mean - this.was) / dt, -6, 6), k = 9.8 / (d.draft * .72), n = Math.max(1, Math.ceil(dt / .012)), h = dt / n, w0 = Math.sqrt(k); this.was = mean;
+    const up = clamp((mean - this.was) / dt, -11, 11), k = 9.8 / (d.draft * .72), n = Math.max(1, Math.ceil(dt / .012)), h = dt / n, w0 = Math.sqrt(k); this.was = mean;
     for (let i = 0; i < n; i++) { let f = -this.water * .8, tp = 0, tr = 0; const sp = Math.sin(this.bp), sr = Math.sin(this.br);
       for (const p of P) { const q = clamp(p.h - (this.by + REST + p.x * sr - p.z * sp), -d.draft, this.free); f += p.lift * q; tp -= p.mz * q; tr += p.mx * q; }
       this.vy += (k * f - 1.15 * w0 * (this.vy - up)) * h; this.vp += (k * .95 * tp - 1.05 * w0 * this.vp) * h; this.vr += (k * .55 * (tr * .72 + heel - this.br * .28) - .62 * w0 * this.vr) * h; this.by += this.vy * h; this.bp += this.vp * h; this.br += this.vr * h; }
-    this.bp = clamp(this.bp, -.6, .6); this.br = clamp(this.br, -.7, .7); if (!this.anchor && !this.sinking) this.speed += Math.sin(this.bp) * 1.1 * dt; // down the face of a wave she runs faster
+    this.bp = clamp(this.bp, -.75, .75); this.br = clamp(this.br, -.7, .7); if (!this.anchor && !this.sinking) this.speed += Math.sin(this.bp) * 1.1 * dt; // down the face of a wave she runs faster
     return P[13].h;
   }
 
@@ -95,7 +93,7 @@ const PLANK = new THREE.BoxGeometry(.05, .19, 1.25); PLANK.setAttribute('color',
 export class Trader extends Vessel {
   constructor(scene, type, look, route, name) { super(scene, type, look); this.skipper = '#33475a'; this.dress(look); const [x, z] = route[0]; Object.assign(this, { x, z, route, name, n: 1, anchor: false, sail: .75, hello: 0 }); this.yaw = Math.atan2(route[1][0] - x, route[1][1] - z); this.pose(0); }
   think(dt) {
-    const g = this.route[this.n]; if (Math.hypot(g[0] - this.x, g[1] - this.z) < 70) this.n = (this.n + 1) % this.route.length; let aim = Math.atan2(g[0] - this.x, g[1] - this.z); this.sail = env.storm > .4 ? .35 : .75; this.hello -= dt;
+    const g = this.route[this.n]; if (Math.hypot(g[0] - this.x, g[1] - this.z) < 70) this.n = (this.n + 1) % this.route.length; let aim = Math.atan2(g[0] - this.x, g[1] - this.z); this.sail = .75; this.hello -= dt;
     const clear = a => { for (const r of [24, 46, 72]) if (terrainH(this.x + Math.sin(a) * r, this.z + Math.cos(a) * r) > -this.d.draft - 1.2) return r; return 99; }; if (clear(this.yaw) < 99) { const l = clear(this.yaw + .8), r = clear(this.yaw - .8); aim = this.yaw + (l >= r ? 1 : -1) * 1.4; }
     this.steer = clamp(wrap(this.yaw - aim) * 1.8, -1, 1);
   }

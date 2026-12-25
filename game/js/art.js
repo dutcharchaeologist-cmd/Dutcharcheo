@@ -33,6 +33,16 @@ export function lion(g, x, y, s, col, line) {
   g.fillStyle = col; g.beginPath(); g.moveTo(-8, -58); g.lineTo(-10, -72); g.lineTo(-2, -64); g.lineTo(4, -75); g.lineTo(10, -64); g.lineTo(18, -72); g.lineTo(16, -58); g.closePath(); g.fill();
   g.restore();
 }
+/** A heron standing in the shallows, about 120 units high around the middle. */
+export function heron(g, x, y, s, col, line) {
+  g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.strokeStyle = col; g.lineCap = g.lineJoin = 'round'; const F = d => g.fill(new Path2D(d));
+  S(2.8, 'M-6 18 L-7 40 L-4 62 M-4 62 l-8 2 M-4 62 l9 2'); S(2.8, 'M4 18 L12 36 L2 46 M2 46 l-6 1 M2 46 l1 6');
+  F('M15 -8 Q22 8 8 19 Q-10 30 -44 33 Q-30 18 -25 5 Q-16 -14 4 -15 Z'); S(7, 'M9 -8 Q26 -20 14 -32 Q3 -43 11 -53'); F('M6 -57 Q13 -65 22 -59 L54 -51 L21 -51 Q11 -48 6 -53 Z'); S(2, 'M10 -60 Q-6 -66 -20 -56 M9 -57 Q-4 -60 -14 -51'); S(1.8, 'M14 -6 q5 9 1 17 M11 -4 q3 9 -1 17');
+  g.strokeStyle = line; S(1.9, 'M8 -7 Q-12 -4 -36 28 M7 1 Q-9 5 -27 27 M5 9 Q-5 13 -17 25'); g.fillStyle = line; g.beginPath(); g.arc(17, -56, 1.7, 0, 7); g.fill(); g.restore();
+  g.save(); g.translate(x, y); g.scale(s, s); g.strokeStyle = col; S(2, 'M-34 66 q7 -5 14 0 t14 0 t14 0 t14 0 t14 0'); g.restore();
+
+  function S(w, d) { g.lineWidth = w; g.stroke(new Path2D(d)); }
+}
 export function mill(g, x, y, s, body, sail) {
   g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = body; g.strokeStyle = sail; g.lineCap = 'butt';
   g.beginPath(); g.moveTo(-22, 54); g.lineTo(-12, -12); g.quadraticCurveTo(0, -30, 12, -12); g.lineTo(22, 54); g.closePath(); g.fill();
@@ -67,7 +77,7 @@ export async function loadArt(small) { const i = new Image(); i.src = new URL(`.
 export const sailTex = (id, emblem) => tex(`sail-${id}-${emblem ? 1 : 0}`, flax ? flax.width : 512, flax ? flax.width : 512, (g, W, H) => {
   const w = 512, h = 512; g.scale(W / 512, H / 512);
   const r = rnd(77);
-  const base = { plain: '#f1e7d0', tan: '#a4583a', tricolour: '#efe6cf', mill: '#ece2ca', delft: '#eef2f6', lion: '#8c1f18', tulip: '#fff3e6', foe: '#3a3533' }[id];
+  const base = { plain: '#f1e7d0', tan: '#a4583a', tricolour: '#efe6cf', mill: '#ece2ca', delft: '#eef2f6', lion: '#8c1f18', tulip: '#fff3e6', foe: '#3a3533', heron: '#24455f' }[id];
   g.fillStyle = base; g.fillRect(0, 0, w, h);
   if (id === 'tricolour') { ['#e8762b', '#f3ecdb', '#2c5a9c'].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, i * h / 3, w, h / 3 + 1); }); }
   if (id === 'delft') { let k = 0; const s = w / 4; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) delftTile(g, x * s, y * s, s, k++ + y, '#1f4fa3'); }
@@ -75,8 +85,9 @@ export const sailTex = (id, emblem) => tex(`sail-${id}-${emblem ? 1 : 0}`, flax 
   if (emblem) {
     if (id === 'mill') mill(g, w / 2, h / 2 + 10, 2.7, '#2d6cb5', '#2d6cb5');
     if (id === 'lion') lion(g, w / 2 + 6, h / 2 + 18, 2.9, '#f2bd45', '#8c1f18');
+    if (id === 'heron') heron(g, w / 2, h / 2 + 14, 2.7, '#eebb55', '#24455f');
     if (id === 'foe') { g.fillStyle = '#b8b0a0'; cross(g, w / 2, h / 2, 130, '#8f2a22'); }
-  } else if (id === 'lion') { g.fillStyle = '#f2bd45'; g.fillRect(0, h * .82, w, 14); g.fillRect(0, h * .1, w, 14); }
+  } else if (id === 'heron') { g.fillStyle = '#eebb55'; g.fillRect(0, h * .80, w, 12); g.fillRect(0, h * .85, w, 5); } else if (id === 'lion') { g.fillStyle = '#f2bd45'; g.fillRect(0, h * .82, w, 14); g.fillRect(0, h * .1, w, 14); }
   if (flax) { g.globalCompositeOperation = 'multiply'; g.drawImage(flax, 0, 0, w, h); g.globalCompositeOperation = 'source-over'; return; }
   // cloth: vertical seams, reef bands, light grime
   for (let x = 0; x <= w; x += w / 9) { g.fillStyle = 'rgba(60,40,20,.20)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(x + 2, 0, 3, h); }
@@ -175,6 +186,7 @@ export const ICON = {
 };
 const U = b => `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">${b}</svg>`;
 export const UI = {
+  book: U('<path d="M16 8Q10 4 4 6v20q6-2 12 2 6-4 12-2V6q-6-2-12 2zM16 8v20M8 12h4M8 17h4M20 12h4M20 17h4"/>'),
   map: U('<path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3zM12 5v19M20 8v19"/>'), menu: U('<path d="M5 9h22M5 16h22M5 23h22"/>'), x: U('<path d="M7 7l18 18M25 7 7 25"/>'),
   sail: U('<path d="M16 4v24M18 6q10 6 0 14M14 9 6 20h8M6 25h20"/>'), cab: U('<path d="M5 5h22v22H5zM5 16h22M16 5v22M10 10h1M21 10h1M10 21h1M21 21h1"/>'),
   coin: U('<circle cx="16" cy="16" r="11" fill="#F0B83A"/><path d="M16 10v12M12.500 13h5a2.500 2.500 0 0 1 0 5h-5" stroke-width="2.2"/>'), up: U('<path d="M16 26V7M8 14l8-8 8 8"/>'), down: U('<path d="M16 6v19M8 18l8 8 8-8"/>'),
