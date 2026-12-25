@@ -9,30 +9,35 @@ import { makeClouds, cloudU, cloudFn, cloudShade } from './clouds.js';
 
 // Gerstner waves: every point of the surface travels in a circle, so water bunches up into sharp crests and long troughs.
 // [direction x, z, length in m, height factor]
-const W = [[1, .3, 64, .92], [.8, -.5, 39, .60], [.45, .9, 24, .35], [-.3, 1, 14.5, .19], [1, -.9, 8.5, .10], [.9, .55, 17, .14], [.2, -1, 11, .09]].map(([x, z, l, a]) => {
-  const n = Math.hypot(x, z), k = 6.28318 / l; return { x: x / n, z: z / n, k, w: Math.sqrt(9.8 * k) * .82, a: a * .535 };
+// The first NB are the swell: long, high hills of water that only exist on the open sea (height in metres x SWELL).
+const NB = 3, W = [[1, .3, 128, 1], [.86, -.5, 91, .66], [.45, .9, 67, .42], [1, .3, 64, .92], [.8, -.5, 39, .60], [.45, .9, 24, .35], [-.3, 1, 14.5, .19], [1, -.9, 8.5, .10], [.9, .55, 17, .14], [.2, -1, 11, .09]].map(([x, z, l, a], i) => {
+  const n = Math.hypot(x, z), k = 6.28318 / l; return { x: x / n, z: z / n, k, w: Math.sqrt(9.8 * k) * .82, a: i < NB ? a : a * .535, b: i < NB };
 });
 const STEEP = 1.5; // how far points move sideways; 0 = plain sine waves
 // How rough it is: .5 = nearly flat, .8 = a breeze, 1.75 = a fresh North Sea wind. Everything (look, ships, sound) follows this number.
 export const ROUGH = .8, STORMY = 2.0; // normal weather, and the height of a storm
-export const env = { rough: ROUGH, ripple: .65, soft: [1.5, .5, 5], t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
+export const SWELL = 2.1, OPEN = [30, 250]; // height of the swell, and how far from any coast (m) it starts and is full
+export const env = { swell: 0, high: SWELL, rough: ROUGH, ripple: .65, soft: [1.5, .5, 5], t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
 
 const isl = ISLANDS.map(i => ({ ...i, c: Math.cos(i.rot), s: Math.sin(i.rot) }));
+let SM = 0; // metres to the nearest coast, set by shoreDist
 export function shoreDist(x, z) { // 1 = coast, larger = further out (in island radii)
-  let m = 9; for (const i of isl) { const dx = x - i.x, dz = z - i.z, u = (dx * i.c + dz * i.s) / i.rx, v = (-dx * i.s + dz * i.c) / i.rz; let d = u * u + v * v; if (i.main) { const q = 1 + (Math.sqrt(d) - 1) * i.rx / 50; d = q > 0 ? q * q : 0; } if (d < m) m = d; } return Math.sqrt(m);
+  let m = 81; SM = 1e9; for (const i of isl) { const dx = x - i.x, dz = z - i.z, u = (dx * i.c + dz * i.s) / i.rx, v = (-dx * i.s + dz * i.c) / i.rz; let d = u * u + v * v; if (i.main) { const q = 1 + (Math.sqrt(d) - 1) * i.rx / 50; d = q > 0 ? q * q : 0; } if (d < m) m = d; const w = (Math.sqrt(d) - 1) * (i.main ? 50 : Math.min(i.rx, i.rz)); if (w < SM) SM = w; } return Math.sqrt(m);
 }
 const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const LEE = [60, 330, .30]; // sheltered water in front of Amsterdam: quiet up to 60 m from the jetty, open sea from 330 m
-const calm = (x, z) => (.12 + .88 * ss(1, 1.9, shoreDist(x, z))) * (LEE[2] + (1 - LEE[2]) * ss(LEE[0], LEE[1], Math.hypot(x - JETTY.x, z - JETTY.z))), S3 = { x: 0, z: 0, h: 0, sx: 0, sz: 0, j: 1 };
+let CA = 0, CB = 0; // height here of the short waves and of the swell
+const lay = (x, z) => { const d = Math.hypot(x - JETTY.x, z - JETTY.z), s = shoreDist(x, z); CA = env.amp * (.12 + .88 * ss(1, 1.9, s)) * (LEE[2] + (1 - LEE[2]) * ss(LEE[0], LEE[1], d)); CB = env.swell * ss(OPEN[0], OPEN[1], SM) * ss(LEE[0] + 30, LEE[1] + 170, d); };
+const S3 = { x: 0, z: 0, h: 0, sx: 0, sz: 0, j: 1 };
 /** The surface above rest point (x0, z0): sideways shift, height, slope and the Jacobian (below 1 = squeezed together). */
-export function gerstner(x0, z0, A, full = false, t = env.t) {
-  let dx = 0, dz = 0, h = 0, gx = 0, gz = 0, xx = 1, zz = 1, xz = 0; for (const w of W) { const f = w.k * (w.x * x0 + w.z * z0) - w.w * t, s = Math.sin(f), c = Math.cos(f), a = w.a * A, q = a * STEEP * c; dx += w.x * q; dz += w.z * q; h += a * s; if (full) { const g = a * w.k, p = g * STEEP * s; gx += w.x * g * c; gz += w.z * g * c; xx -= p * w.x * w.x; zz -= p * w.z * w.z; xz -= p * w.x * w.z; } }
+export function gerstner(x0, z0, A, B, full = false, t = env.t) {
+  let dx = 0, dz = 0, h = 0, gx = 0, gz = 0, xx = 1, zz = 1, xz = 0; for (const w of W) { const f = w.k * (w.x * x0 + w.z * z0) - w.w * t, s = Math.sin(f), c = Math.cos(f), a = w.a * (w.b ? B : A), q = a * STEEP * c; dx += w.x * q; dz += w.z * q; h += a * s; if (full) { const g = a * w.k, p = g * STEEP * s; gx += w.x * g * c; gz += w.z * g * c; xx -= p * w.x * w.x; zz -= p * w.z * w.z; xz -= p * w.x * w.z; } }
   S3.x = dx; S3.z = dz; S3.h = h; if (full) { const j = S3.j = xx * zz - xz * xz, i = 1 / Math.max(.15, j); S3.sx = (zz * gx - xz * gz) * i; S3.sz = (xx * gz - xz * gx) * i; } return S3;
 }
 /** Water height at a place in the world. The points move sideways, so first look up which rest point has ended up here. */
-export function seaHeight(x, z, steps = 3) { const A = env.amp * calm(x, z); let a = x, b = z; for (let i = 0; i < steps; i++) { const g = gerstner(a, b, A); a = x - g.x; b = z - g.z; } return gerstner(a, b, A).h; }
+export function seaHeight(x, z, steps = 3) { lay(x, z); const A = CA, B = CB; let a = x, b = z; for (let i = 0; i < steps; i++) { const g = gerstner(a, b, A, B); a = x - g.x; b = z - g.z; } return gerstner(a, b, A, B).h; }
 /** Height, slope and Jacobian together. */
-export function seaAt(x, z) { const A = env.amp * calm(x, z); let a = x, b = z; for (let i = 0; i < 3; i++) { const g = gerstner(a, b, A); a = x - g.x; b = z - g.z; } return gerstner(a, b, A, true); }
+export function seaAt(x, z) { lay(x, z); const A = CA, B = CB; let a = x, b = z; for (let i = 0; i < 3; i++) { const g = gerstner(a, b, A, B); a = x - g.x; b = z - g.z; } return gerstner(a, b, A, B, true); }
 
 /** Small floating things (barrels, crates, splinters): pushed up by the water they displace, tilted by the slope. o = {x, z, y, vy, tx, tz} */
 export function bob(o, dt, size = .5) { const w = seaAt(o.x, o.z), dip = Math.min(1.6, Math.max(-1, (w.h - o.y) / size)); o.vy = (o.vy || 0) + (dip * 11 - (dip > -1 ? (o.vy || 0) * 3.4 : 0)) * dt; o.y += o.vy * dt; const k = Math.min(1, dt * 5); o.tx = (o.tx || 0) + (Math.atan(w.sz) - (o.tx || 0)) * k; o.tz = (o.tz || 0) + (-Math.atan(w.sx) - (o.tz || 0)) * k; o.x += w.sx * -.22 * dt; o.z += w.sz * -.22 * dt; return w; }
@@ -64,7 +69,7 @@ export function makeSea(R, scene, high) {
     uT: { value: 0 }, uAmp: { value: 1 }, uSun: { value: env.sun }, uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uSunC: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() },
     uNight: { value: 0 }, uStorm: { value: 0 }, uFlash: { value: 0 }, uBolt: { value: env.boltDir }, uFog: { value: .00078 }, uNoise: { value: noise }, uO: { value: nature.ocean }, uWind: { value: new THREE.Vector2() }, uC: { value: new THREE.Vector3() }, uSh: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 1, 0)) }, uSd: { value: Array.from({ length: 6 }, () => new THREE.Vector3(1, 1, 0)) },
     uIsl: { value: isl.map(i => new THREE.Vector4(i.x, i.z, i.rx, i.rz)) }, uRot: { value: isl.map(i => new THREE.Vector3(i.c, i.s, i.seed)) },
-    uAdapt: { value: 1 }, uRip: { value: 1 }, uBnc: { value: new THREE.Vector4(0, 0, 0, 0) }, ...skyU, uFoam: { value: new THREE.Vector2(.66, .42) }, uUnder: { value: black }, uUnderD: { value: black }, uView: { value: new THREE.Vector4(.1, 1000, 1, 1) }, uUnderOn: { value: 0 }, uRefl: { value: black }, uRM: { value: new THREE.Matrix4() }, uReflOn: { value: 0 }, ...cloudU
+    uAdapt: { value: 1 }, uRip: { value: 1 }, uSwell: { value: 0 }, uReflY: { value: 0 }, uBnc: { value: new THREE.Vector4(0, 0, 0, 0) }, ...skyU, uFoam: { value: new THREE.Vector2(.66, .42) }, uUnder: { value: black }, uUnderD: { value: black }, uView: { value: new THREE.Vector4(.1, 1000, 1, 1) }, uUnderOn: { value: 0 }, uRefl: { value: black }, uRM: { value: new THREE.Matrix4() }, uReflOn: { value: 0 }, ...cloudU
   };
   const clouds = makeClouds(R, U, nature.cloud, noise, high);
   const skyFn = `
@@ -92,31 +97,33 @@ export function makeSea(R, scene, high) {
   const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(sky.geometry, skyM)); let pm = null, rt = null, envT = -1, envS = 0; // reflections of the sky on wood and metal
 
   // ----- water: a polar grid that follows the camera, dense nearby -----
-  const NR = high ? 150 : 84, NA = high ? 220 : 120, pos = [], idx = [];
-  for (let r = 0; r < NR; r++) { const q = r / (NR - 1), Q = 1.2 + 150 * q * q * 1.02 + 2600 * Math.pow(q, 7); for (let a = 0; a < NA; a++) { const A = (a + (r % 2) * .5) / NA * 6.28318; pos.push(Math.cos(A) * Q, 0, Math.sin(A) * Q); } }
+  const NR = high ? 172 : 104, NA = high ? 220 : 120, pos = [], idx = [];
+  for (let r = 0; r < NR; r++) { const q = r / (NR - 1), Q = .6 + 14 * (Math.exp(5.28 * q) - 1); for (let a = 0; a < NA; a++) { const A = (a + (r % 2) * .5) / NA * 6.28318; pos.push(Math.cos(A) * Q, 0, Math.sin(A) * Q); } }
   pos.push(0, 0, 0); const mid = NR * NA;
   for (let a = 0; a < NA; a++) idx.push(mid, (a + 1) % NA, a);
   for (let r = 0; r < NR - 1; r++) for (let a = 0; a < NA; a++) { const b = (a + 1) % NA, i = r * NA; idx.push(i + a, i + b, i + NA + a, i + b, i + NA + b, i + NA + a); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
   const f6 = v => v.toFixed(6), waves = `const int NW=${W.length}; const vec4 W[NW]=vec4[NW](${W.map(w => `vec4(${f6(w.x)},${f6(w.z)},${f6(w.k)},${f6(w.w)})`).join(',')}); const float WA[NW]=float[NW](${W.map(w => f6(w.a)).join(',')});
     // xyz = moved point, J = Jacobian of the sideways movement, g = slope of the surface
-    vec3 gerstner(vec2 p,float A,float t,out float J,out vec2 g){ vec2 d=vec2(0.),dh=vec2(0.); float h=0.,xx=1.,zz=1.,xz=0.; for(int i=0;i<NW;i++){ float f=W[i].z*dot(W[i].xy,p)-W[i].w*t, s=sin(f), c=cos(f), a=WA[i]*A, k=a*W[i].z, q=k*${STEEP.toFixed(3)}*s; d+=W[i].xy*a*${STEEP.toFixed(3)}*c; h+=a*s; dh+=W[i].xy*k*c; xx-=q*W[i].x*W[i].x; zz-=q*W[i].y*W[i].y; xz-=q*W[i].x*W[i].y; }
+    vec3 gerstner(vec2 p,float A,float B,float t,out float J,out vec2 g){ vec2 d=vec2(0.),dh=vec2(0.); float h=0.,xx=1.,zz=1.,xz=0.; for(int i=0;i<NW;i++){ float f=W[i].z*dot(W[i].xy,p)-W[i].w*t, s=sin(f), c=cos(f), a=WA[i]*(i<${NB}?B:A), k=a*W[i].z, q=k*${STEEP.toFixed(3)}*s; d+=W[i].xy*a*${STEEP.toFixed(3)}*c; h+=a*s; dh+=W[i].xy*k*c; xx-=q*W[i].x*W[i].x; zz-=q*W[i].y*W[i].y; xz-=q*W[i].x*W[i].y; }
       J=xx*zz-xz*xz; g=vec2(zz*dh.x-xz*dh.y,xx*dh.y-xz*dh.x)/max(J,.15); return vec3(p.x+d.x,h,p.y+d.y); }`, N = isl.length;
   const shore = `uniform vec4 uIsl[${N}]; uniform vec3 uRot[${N}];
-    float shoreD(vec2 p){ float m=81.; for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float k=dot(q,q); if(uIsl[i].z>300.){ float e=max(0.,1.+(sqrt(k)-1.)*uIsl[i].z/50.); k=e*e; } m=min(m,k); } return sqrt(m); }
+    float gSM; // metres to the nearest coast
+    float shoreD(vec2 p){ float m=81.; gSM=1e6; for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float k=dot(q,q); if(uIsl[i].z>300.){ float e=max(0.,1.+(sqrt(k)-1.)*uIsl[i].z/50.); k=e*e; } gSM=min(gSM,(sqrt(k)-1.)*(uIsl[i].z>300.?50.:min(uIsl[i].z,uIsl[i].w))); m=min(m,k); } return sqrt(m); }
     const vec4 CB[${CITY.water.length}]=vec4[${CITY.water.length}](${CITY.water.map(w => `vec4(${w.slice(0, 4).map(v => v.toFixed(1)).join(',')})`).join(',')});
     // depth of the water in metres: the nearest shore counts, but harbour and canals are dug out
     float lee(vec2 p){ return mix(${LEE[2].toFixed(3)},1.,smoothstep(${LEE[0].toFixed(1)},${LEE[1].toFixed(1)},distance(p,vec2(${JETTY.x.toFixed(2)},${JETTY.z.toFixed(2)})))); }
+    float swellAt(vec2 p){ return smoothstep(${OPEN[0].toFixed(1)},${OPEN[1].toFixed(1)},gSM)*smoothstep(${(LEE[0] + 30).toFixed(1)},${(LEE[1] + 170).toFixed(1)},distance(p,vec2(${JETTY.x.toFixed(2)},${JETTY.z.toFixed(2)}))); } // after shoreD
     float depthAt(vec2 p){ float m=1e9; vec2 b=vec2(9.); vec3 e=vec3(0.); for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float R=min(uIsl[i].z,uIsl[i].w), k=(length(q)-1.)*R; if(k<m){ m=k; b=q; e=vec3(R,uRot[i].z,0.); } }
       float a=atan(b.y,b.x), d=length(b)*(1.+(e.x>300.?.12:1.)*(.055*sin(3.*a+e.y)+.035*sin(5.*a+e.y*2.)+.02*sin(9.*a+e.y*3.))), h=(d-1.)*e.x*(d>1.?.30:.13); if(e.x>300.&&h<9.){ vec2 o=p-vec2(${JETTY.x.toFixed(2)},${JETTY.z.toFixed(2)}), J=vec2(${JETTY.dx.toFixed(5)},${JETTY.dz.toFixed(5)}), c=vec2(dot(o,J),-o.x*J.y+o.y*J.x); for(int i=0;i<${CITY.water.length};i++) if(c.x>CB[i].x-.4&&c.x<CB[i].y&&c.y>CB[i].z&&c.y<CB[i].w) h=max(h,2.6); } return h; }`;
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, premultipliedAlpha: true, defines: high ? { HIGH: 1 } : {},
-    vertexShader: `uniform float uT,uAmp; uniform vec3 uC; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ; ${waves} ${shore}
-      void main(){ vec3 p=position; p.xz+=uC.xz; float s=shoreD(p.xz), far=1.-smoothstep(700.,1500.,length(position.xz)), at=uAmp*(.12+.88*smoothstep(1.,1.9,s))*lee(p.xz)*far; float J0,J1,J2; vec2 g,g1; vec3 q=gerstner(p.xz,at,uT,J0,g);
+    vertexShader: `uniform float uT,uAmp,uSwell; uniform vec3 uC; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ; ${waves} ${shore}
+      void main(){ vec3 p=position; p.xz+=uC.xz; float s=shoreD(p.xz), far=1.-smoothstep(700.,1500.,length(position.xz)), at=uAmp*(.12+.88*smoothstep(1.,1.9,s))*lee(p.xz)*far, bt=uSwell*swellAt(p.xz)*(1.-smoothstep(1100.,2100.,length(position.xz))); float J0,J1,J2; vec2 g,g1; vec3 q=gerstner(p.xz,at,bt,uT,J0,g);
         // foam stays behind for a moment: also look how squeezed this water was a little earlier
-        gerstner(p.xz,at,uT-.55,J1,g1); gerstner(p.xz,at,uT-1.25,J2,g1); vJ=vec3(J0,J1,J2);
+        gerstner(p.xz,at,bt,uT-.55,J1,g1); gerstner(p.xz,at,bt,uT-1.25,J2,g1); vJ=vec3(J0,J1,J2);
         vG=g; vP=q; vS=s; vH=q.y; gl_Position=projectionMatrix*viewMatrix*vec4(q,1.); }`,
-    fragmentShader: `uniform float uT,uFog,uAmp,uReflOn,uRip; uniform vec2 uFoam; uniform vec2 uWind; uniform vec4 uSh[6]; uniform vec3 uSd[6]; uniform vec3 uDeep; uniform sampler2D uNoise,uRefl; uniform mat4 uRM; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ;
+    fragmentShader: `uniform float uT,uFog,uAmp,uReflOn,uRip,uReflY; uniform vec2 uFoam; uniform vec2 uWind; uniform vec4 uSh[6]; uniform vec3 uSd[6]; uniform vec3 uDeep; uniform sampler2D uNoise,uRefl; uniform mat4 uRM; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ;
       #ifdef HIGH
         uniform sampler2D uUnder,uUnderD; uniform vec4 uView; uniform float uUnderOn;
         float ulin(float d){ return uView.x*uView.y/(uView.y-d*(uView.y-uView.x)); }
@@ -135,12 +142,12 @@ export function makeSea(R, scene, high) {
         vec3 refl=over(sky(Rf),Rf,${high ? '4.3' : '3.4'}+rough*7.); // blurred: sharp clouds in every ripple make the sea look restless
         float day=1.-uNight*.8;
         #ifdef HIGH
-          if(uReflOn>.5){ vec4 s=uRM*vec4(vP.x,vP.y*.35,vP.z,1.); vec2 uv=s.xy/s.w+sl*vec2(.055,.10)*(.35+near)+vG*vec2(.02,.035); vec4 m=texture2D(uRefl,clamp(uv,.002,.998)); refl=mix(refl,m.rgb,m.a*.88); }
+          if(uReflOn>.5){ vec4 s=uRM*vec4(vP.x,uReflY+(vP.y-uReflY)*.35,vP.z,1.); vec2 uv=s.xy/s.w+sl*vec2(.055,.10)*(.35+near)+vG*vec2(.02,.035); vec4 m=texture2D(uRefl,clamp(uv,.002,.998)); refl=mix(refl,min(m.rgb,vec3(1.5)),m.a*.88); }
         #endif
         float depth=depthAt(p)+vH*.6; float cs=cshade(p); vec3 sunL=uSunC*day*(1.-uStorm*.5)*cs;
         // colour of the water itself: light that goes in, scatters and comes out through the crests
-        float sss=1.5*max(vH+.35,0.)*pow(max(dot(uSun,-V),0.),4.)*pow(.5-.5*dot(uSun,n),3.)*(1.-uNight), up=.22*pow(nv,2.)+.10*max(dot(n,uSun),0.);
-        vec3 scat=vec3(.030,.205,.185); vec3 body=uDeep*(.50+.35*max(dot(n,uSun),0.))*(.35+.65*day)+scat*sunL*(sss*2.4+up*.62)+scat*uHor*.10*day; float sh=exp(-max(depth,0.)*.55); body=mix(body,vec3(.16,.42,.38)*(uHor*.35+sunL*.55),sh*.8);
+        float sss=1.5*min(max(vH+.35,0.),1.7)*pow(max(dot(uSun,-V),0.),4.)*pow(.5-.5*dot(uSun,n),3.)*(1.-uNight), up=.22*pow(nv,2.)+.10*max(dot(n,uSun),0.);
+        vec3 scat=vec3(.030,.205,.185); vec3 body=uDeep*(.50+.35*max(dot(n,uSun),0.))*(.35+.65*day)+scat*sunL*(sss*2.4+up*.62)+scat*uHor*.10*day; body*=1.+.28*clamp(vH*.3,-1.,1.); body+=scat*(uHor*.60+sunL*.50)*day*smoothstep(.6,4.2,vH)*(.55+.45*pow(1.-nv,2.)); /* crests let light through, troughs are dark */ float sh=exp(-max(depth,0.)*.55); body=mix(body,vec3(.16,.42,.38)*(uHor*.35+sunL*.55),sh*.8);
         body*=1.-dark*.38; vec3 H=normalize(uSun+V); float nh=max(dot(n,H),0.), a2=pow(rough,4.)*.55+.00006, D=a2/(3.1416*pow(nh*nh*(a2-1.)+1.,2.)); vec3 spec=uSunC*min(D*.035,${high ? '26.' : '3.'})*(1.-uNight)*(1.-uStorm*.93)*step(0.,uSun.y+.05)*cs*cs;
         vec3 M=normalize(vec3(-uSun.x,-uSun.y+.12,-uSun.z)); float mh=max(dot(n,normalize(M+V)),0.); spec+=vec3(.5,.6,.8)*pow(mh,240.)*.9*uNight*(1.-uStorm*.9); spec+=vec3(.5,.58,.75)*uFlash*pow(max(dot(Rf,uBolt),0.),14.)*.9;
         // foam: where the computed waves break, on tall crests, along hulls and on the beach
@@ -195,7 +202,7 @@ export function makeSea(R, scene, high) {
       // over land the light that comes up from below is sand and grass, not sea
       land += ((shoreDist(cam.position.x, cam.position.z) < 1.02 ? 1 : 0) - land) * Math.min(1, dt * 1.5); { const k = .22 + .55 * Math.max(0, e); U.uBnc.value.set(U.uSunC.value.r * k * .62 + U.uHor.value.r * .14, U.uSunC.value.g * k * .55 + U.uHor.value.g * .14, U.uSunC.value.b * k * .38 + U.uHor.value.b * .12, land * .9); }
       const lit = 1 - env.night * .82; U.uStorm.value = S; U.uFlash.value = env.flash; U.uFog.value = .00078 + S * .00105; U.uZen.value.lerp(c1.copy(SZ).multiplyScalar(lit), S * .88); U.uHor.value.lerp(c1.copy(SH).multiplyScalar(lit), S * .86); U.uSunC.value.lerp(c1.copy(SS).multiplyScalar(lit), S * .85); U.uDeep.value.lerp(c1.copy(SD).multiplyScalar(lit), S * .7);
-      U.uT.value = env.t; U.uAmp.value = env.amp; U.uRip.value = env.ripple; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
+      U.uT.value = env.t; env.swell = env.high * (1 + .10 * Math.sin(env.t * .031 + 1) + S * .42); U.uSwell.value = env.swell; U.uReflY.value += (seaHeight(focus.x, focus.z) - U.uReflY.value) * Math.min(1, dt * 3 + (dt ? 0 : 1)); U.uAmp.value = env.amp; U.uRip.value = env.ripple; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
       sky.position.copy(cam.position);
       const dir = c1.copy(U.uSunC.value); sun.color.copy(dir); sun.intensity = 3.9 * (1 - env.night * .72) * (1 - S * .72);
       const L = env.night > .55 ? [-env.sun.x, Math.abs(env.sun.y) + .3, -env.sun.z] : [env.sun.x, Math.max(e, .14), env.sun.z], n = Math.hypot(...L);

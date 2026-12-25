@@ -54,7 +54,7 @@ let item = 'sword', swingN = 1; const free = () => mode === 'land' || mode === '
 function equip(n) { if (n === item || !free()) return; item = n; hand.swap = 1; hand.sword.userData.t = 1; n === 'sword' ? sfx.draw() : sfx.creak(); }
 function swing() {
   if (item !== 'sword' || carry || P.swim || hand.sword.userData.t < .85 || blocking) return; hand.sword.userData.t = 0; swingN = -swingN; sfx.swish();
-  queue.push([.17, () => { if (stand && fight) { if (fight.cut(view.yaw)) shake = Math.max(shake, .12); return; } if (mode !== 'land') return; const w = life.smash(P.x, P.z, view.yaw); if (w) { const y = w.y + .4, g = Math.round(rand(1, 5)) * 5; debris.burst({ x: w.x, y, z: w.z }, { x: Math.sin(view.yaw) * .6, y: .5, z: Math.cos(view.yaw) * .6 }, 16, 4.2, .72, .9); fx.wood({ x: w.x, y, z: w.z }, 9); sfx.hit(); shake = .25; save.g += g; purse(); keep(); toast('tCargo', false, g); fx.glint(w.x, w.y, w.z); return; }
+  queue.push([.17, () => { if (stand && fight) { if (fight.cut(view.yaw)) shake = Math.max(shake, .12); return; } if (mode !== 'land') return; const w = life.smash(P.x, P.z, view.yaw); if (w) { const y = w.y + .4, g = Math.round(rand(1, 5)) * 5; debris.burst({ x: w.x, y, z: w.z }, { x: Math.sin(view.yaw) * .6, y: .5, z: Math.cos(view.yaw) * .6 }, 16, 4.2, .72, .9); fx.wood({ x: w.x, y, z: w.z }, 9); sfx.cut(); sfx.hit(); shake = .25; save.g += g; purse(); keep(); toast('tCargo', false, g); fx.glint(w.x, w.y, w.z); return; }
     for (const h of world.harbour.all) { const q = h.g.position; if (Math.hypot(q.x - P.x, q.z - P.z) < 2.6) { h.scare = 1.6; toast('tEasy', true); } } }]);
 }
 function jump() { if (!free() || P.swim || P.hop > 0 || (mode === 'land' && P.y > groundH(P.x, P.z) + .06)) return; P.vy = 5.1; P.hop = mode === 'deck' ? .001 : 0; sfx.step('sand'); }
@@ -106,7 +106,7 @@ const ctx = { me: () => me, P, get view() { return view; }, toast: (...a) => toa
   won: () => { toast('tWon'); sfx.find(); sfx.cheer(); },
   hurt(dmg, dir) { // dir = where the blow comes from, on this deck
     if (P.hop > .35) return 'parry'; const face = Math.cos(dir - view.yaw); if (blocking && item === 'sword' && face > .15) { const q = blockT < .32; hand.kick = 1; shake = Math.max(shake, .18); return q ? 'perfect' : 'parry'; }
-    P.hp -= dmg; P.calm = 0; shake = Math.max(shake, .45); sfx.thud(); const H = $('hurt'); H.className = 'on'; setTimeout(() => { H.className = ''; }, 90); if (P.hp <= 0) beaten(); return 'hit'; } };
+    P.hp -= dmg; P.calm = 0; shake = Math.max(shake, .45); sfx.cut(); const H = $('hurt'); H.className = 'on'; setTimeout(() => { H.className = ''; }, 90); if (P.hp <= 0) beaten(); return 'hit'; } };
 function grapple(f) { if (mode === 'helm') leaveHelm(); if (carry) { hold.push(carry); carry = null; } item = 'sword'; ctx.scene = scene; me.sail = 0; for (const s of shots) s.life = 0; fight = new Boarding(ctx, f); sfx.grapple(); toast('tGrapple'); view.yaw = fight.sd * Math.PI / 2; view.pitch = -.04; keep(); }
 function startCross(S1, a, S2, b) { cross = { t: 0, S1, a: { x: a.x, y: a.y, z: a.z }, S2, b, w0: S1.yaw + view.yaw }; mode = 'cross'; sfx.creak(); }
 function crossing(dt) { // over the plank
@@ -146,7 +146,7 @@ function doAct(dt) { const a = findAct(); if (!a || a.k !== act?.k) prog = 0; ac
 const pressAct = () => { if (isOpen() || mode === 'title') return; if (act && !act.hold) { act.f(); act = null; } else holding = true; };
 
 // ---------- gunnery ----------
-function shoot(p, yaw, el, foe, dmg = 1) { const c = Math.cos(el), d = V3(Math.sin(yaw) * c, Math.sin(el), Math.cos(yaw) * c); shots.push({ p: p.clone(), v: d.clone().multiplyScalar(V0), foe, dmg, life: 9 }); fx.smoke(p, d, quality ? 13 : 8); const q = cam.position.distanceTo(p); sfx.cannon(q); if (q < 30) shake = Math.max(shake, .35 * (1 - q / 40)); }
+function shoot(p, yaw, el, foe, dmg = 1) { const c = Math.cos(el), d = V3(Math.sin(yaw) * c, Math.sin(el), Math.cos(yaw) * c); shots.push({ p: p.clone(), v: d.clone().multiplyScalar(V0), foe, dmg, life: 9 }); fx.smoke(p, d, quality ? 13 : 8); const q = cam.position.distanceTo(p), e = cam.matrixWorld.elements; sfx.cannon(q, ((p.x - cam.position.x) * e[0] + (p.z - cam.position.z) * e[2]) / Math.max(q, 6), foe ? foe.type === 'spiegel' : me.type === 'spiegel'); if (q < 30) shake = Math.max(shake, .35 * (1 - q / 40)); }
 const balls = new THREE.InstancedMesh(new THREE.SphereGeometry(.16, 12, 8), new THREE.MeshStandardMaterial({ color: '#1c1a19', roughness: .42, metalness: .8 }), 64), BM = new THREE.Matrix4(); balls.frustumCulled = false; balls.count = 0;
 function aimAt(p, T, err) { const R0 = Math.hypot(T.x - p.x, T.z - p.z), tof = R0 / (V0 * .96), x = T.x + Math.sin(T.yaw) * T.speed * tof + rand(-1, 1) * T.d.L * .2, z = T.z + Math.cos(T.yaw) * T.speed * tof + rand(-1, 1) * T.d.L * .2, r = Math.hypot(x - p.x, z - p.z); return [Math.atan2(x - p.x, z - p.z) + rand(-err, err), elevation(r, T.y + 1.3 - p.y) + rand(-err, err) * .35]; }
 const muzzle = (s, c) => s.toWorld(c.x + c.side * 1.5, c.y + .75, c.z);
@@ -224,11 +224,11 @@ function shipView(p, yaw, pitch, k, S = me) { S.m.group.updateMatrixWorld(); S.t
 const chase = { p: V3(0, 0, 0), v: V3(0, 0, 0), yaw: 0, vy: 0, side: 0, roll: 0 };
 function chaseCam(dt, tall) {
   const d = me.d, C = chase, first = wasMode !== 'helm' || Math.hypot(C.p.x - me.x, C.p.z - me.z) > 60; if (first) { C.p.set(me.x, me.y, me.z); C.v.set(0, 0, 0); C.yaw = me.yaw; C.vy = C.side = 0; }
-  const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n, W = 6.5, wy = 2.2; for (let i = 0; i < n; i++) { C.v.x += ((me.x - C.p.x) * W * W - C.v.x * 2 * W) * h; C.v.z += ((me.z - C.p.z) * W * W - C.v.z * 2 * W) * h; C.v.y += ((me.y - C.p.y) * wy * wy - C.v.y * 2 * wy) * h; C.p.addScaledVector(C.v, h); C.vy += (wrap(me.yaw - C.yaw) * 9 - C.vy * 6) * h; C.yaw = wrap(C.yaw + C.vy * h); }
+  const n = Math.max(1, Math.ceil(dt / .012)), h = dt / n, W = 6.5, wy = 1.7; for (let i = 0; i < n; i++) { C.v.x += ((me.x - C.p.x) * W * W - C.v.x * 2 * W) * h; C.v.z += ((me.z - C.p.z) * W * W - C.v.z * 2 * W) * h; C.v.y += ((me.y - C.p.y) * wy * wy - C.v.y * 2 * wy) * h; C.p.addScaledVector(C.v, h); C.vy += (wrap(me.yaw - C.yaw) * 9 - C.vy * 6) * h; C.yaw = wrap(C.yaw + C.vy * h); }
   const sp = clamp(me.speed / d.speed, 0, 1.2), a = C.yaw + orbit.yaw, c = Math.cos(orbit.pitch); C.side = lerp(C.side, me.rudder, Math.min(1, dt * 1.6)); let r = d.cam * orbit.zoom * (tall ? 1.18 : 1) * (.95 + .08 * sp);
   const px = Math.cos(me.yaw) * -C.side * d.L * .16, pz = -Math.sin(me.yaw) * -C.side * d.L * .16; ct.set(C.p.x + Math.sin(a) * d.L * (.26 + .10 * sp) + px, C.p.y + d.L * .27, C.p.z + Math.cos(a) * d.L * (.26 + .10 * sp) + pz);
   for (let i = 0; i < 8; i++) { cp.set(C.p.x - Math.sin(a) * c * r, C.p.y + d.L * .30 + Math.sin(orbit.pitch) * r, C.p.z - Math.cos(a) * c * r); if (terrainH(cp.x, cp.z) + 1.6 < cp.y || r < d.L * .7) break; r *= .88; }
-  cp.y = Math.max(cp.y, seaHeight(cp.x, cp.z) + 1.3, terrainH(cp.x, cp.z) + 1.6); cam.position.copy(cp); cam.lookAt(ct); C.roll = lerp(C.roll, me.roll * .12 + C.side * .018, Math.min(1, dt * 2)); cam.rotateZ(C.roll); return 57 + sp * 11;
+  cp.y = Math.max(cp.y, seaHeight(cp.x, cp.z) + 2.2, terrainH(cp.x, cp.z) + 1.6); cam.position.copy(cp); cam.lookAt(ct); C.roll = lerp(C.roll, me.roll * .12 + C.side * .018, Math.min(1, dt * 2)); cam.rotateZ(C.roll); return 57 + sp * 11;
 }
 const key3 = (k, a) => { for (let i = 1; i < a.length; i++) if (k <= a[i][0]) { const [t0, ...p] = a[i - 1], [t1, ...q] = a[i], u = (k - t0) / (t1 - t0), e = u * u * (3 - 2 * u); return p.map((v, n) => v + (q[n] - v) * e); } return a[a.length - 1].slice(1); };
 // one swing: [moment, x, y, z, rotation x, y, z]. First a cut from the right, then one from the left.

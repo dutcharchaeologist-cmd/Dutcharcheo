@@ -54,10 +54,10 @@ export function makeGfx(R, scene, sea) {
   // ----- mirrored view of ships and islands, for the water -----
   const mc = new THREE.PerspectiveCamera(), P0 = new THREE.Vector3(), rot = new THREE.Matrix4(), look = new THREE.Vector3(), plane = new THREE.Plane(), cp = new THREE.Vector4(), q = new THREE.Vector4(), bias = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), black = new THREE.Color(0);
   function reflectScene(cam) {
-    P0.setFromMatrixPosition(cam.matrixWorld); sea.U.uReflOn.value = on.mirror && P0.y > .1 ? 1 : 0; if (!sea.U.uReflOn.value) return; rot.extractRotation(cam.matrixWorld);
-    look.set(0, 0, -1).applyMatrix4(rot); mc.position.set(P0.x, -P0.y, P0.z); mc.up.set(0, 1, 0).applyMatrix4(rot); mc.up.y *= -1; look.y *= -1; look.add(mc.position); mc.lookAt(look); mc.near = cam.near; mc.far = 1400; mc.updateMatrixWorld(); mc.projectionMatrix.copy(cam.projectionMatrix);
+    P0.setFromMatrixPosition(cam.matrixWorld); const y0 = sea.U.uReflY.value; sea.U.uReflOn.value = on.mirror && P0.y - y0 > .1 ? 1 : 0; if (!sea.U.uReflOn.value) return; rot.extractRotation(cam.matrixWorld);
+    look.set(0, 0, -1).applyMatrix4(rot); mc.position.set(P0.x, 2 * y0 - P0.y, P0.z); mc.up.set(0, 1, 0).applyMatrix4(rot); mc.up.y *= -1; look.y *= -1; look.add(mc.position); mc.lookAt(look); mc.near = cam.near; mc.far = 1400; mc.updateMatrixWorld(); mc.projectionMatrix.copy(cam.projectionMatrix);
     sea.U.uRM.value.copy(bias).multiply(mc.projectionMatrix).multiply(mc.matrixWorldInverse);
-    plane.set(new THREE.Vector3(0, 1, 0), .25).applyMatrix4(mc.matrixWorldInverse); cp.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant); const e = mc.projectionMatrix.elements; // cut off what is under water
+    plane.set(new THREE.Vector3(0, 1, 0), .25 - y0).applyMatrix4(mc.matrixWorldInverse); cp.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant); const e = mc.projectionMatrix.elements; // cut off what is under water
     q.set((Math.sign(cp.x) + e[8]) / e[0], (Math.sign(cp.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); cp.multiplyScalar(2 / cp.dot(q)); e[2] = cp.x; e[6] = cp.y; e[10] = cp.z + 1; e[14] = cp.w; mc.projectionMatrixInverse.copy(mc.projectionMatrix).invert();
     const a = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false; R.setRenderTarget(mirror); R.setClearColor(black, 0); R.clear(); R.render(scene, mc); R.shadowMap.autoUpdate = a; sea.U.uRefl.value = mirror.texture;
   }

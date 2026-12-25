@@ -77,7 +77,7 @@ export class Boarding {
     if (m.st === 'guard') {
       const busy = this.men.filter(e => e.tgt === 'you' && (e.st === 'wind' || e.st === 'cut')).length, turn = m.tgt !== 'you' || busy < this.max, ring = m.tgt === 'you' && !(m.cool < .6 && turn) ? 2.5 + m.slot * .7 : 1.45; if (!level || d > ring + .22) this.walk(m, T.x, T.z, d > 4 ? 2.6 : 1.7, dt); else if (d < ring - .28) this.walk(m, g.x - dx / d, g.z - dz / d, 1.2, dt); else if (m.tgt === 'you') this.walk(m, g.x + dz / d * m.turn, g.z - dx / d * m.turn, .55, dt); if (Math.random() < dt * .25) m.turn *= -1;
       if (level && m.cool < 0 && d < 1.95 && turn) { this.set(m, 'wind'); if (m.tgt === 'you') this.ctx.sfx.draw(); }
-    } else if (m.st === 'wind' && m.t > k.wind) { this.set(m, 'cut'); this.ctx.sfx.swish(); }
+    } else if (m.st === 'wind' && m.t > k.wind) { this.set(m, 'cut'); this.ctx.sfx.swish(Math.max(.8, this.ctx.far(this.foe.toWorld(g.x, g.y + 1.2, g.z)))); }
     else if (m.st === 'cut') { if (m.t < .10) this.walk(m, T.x, T.z, 2.4, dt); if (!m.hit && m.t > .10) { m.hit = true; if (d < 2.15 && level) this.strike(m, d); } if (m.t > .24 && m.st === 'cut') { this.set(m, 'rest'); m.cool = rand(...k.cool); } }
     else if (m.st === 'rest' && m.t > k.rest) { if (m.boss && Math.random() < .35) this.set(m, 'wind'); else this.set(m, 'guard'); }
     else if (m.st === 'parry' && m.t > .34) this.set(m, m.tgt === 'you' && Math.random() < .5 ? 'wind' : 'guard'); else if (m.st === 'stagger' && m.t > (m.long ? 1.25 : .6)) { m.long = false; this.set(m, 'guard'); }
@@ -88,7 +88,7 @@ export class Boarding {
     const e = m.tgt; if (!e) return; if (m.side < 0 && e.st !== 'yield' && Math.random() < .40) this.wound(e, g, false); else { this.clash(e.h.g.position, g); if (e.st === 'guard') this.set(e, 'parry'); }
   }
   clash(a, b) { const p = this.foe.toWorld((a.x + b.x) / 2, (a.y + b.y) / 2 + 1.30, (a.z + b.z) / 2); this.ctx.spark(p, 14); this.ctx.sfx.clang(this.ctx.far(p)); }
-  wound(e, from, mine) { if (mine) { e.run = (e.run || 0) + 1; e.cool = rand(.25, .7); } const g = e.h.g.position, dx = g.x - from.x, dz = g.z - from.z, d = Math.hypot(dx, dz) || 1; e.hp -= 1; e.kx = dx / d * 3.2; e.kz = dz / d * 3.2; e.h.jolt = .8; this.ctx.sfx.thud(); if (e.hp <= 0) this.yield_(e); else this.set(e, 'stagger'); if (mine && e.tgt !== 'you' && !e.boss) { const old = e.tgt; e.tgt = 'you'; if (old) old.tgt = null; } }
+  wound(e, from, mine) { if (mine) { e.run = (e.run || 0) + 1; e.cool = rand(.25, .7); } const g = e.h.g.position, dx = g.x - from.x, dz = g.z - from.z, d = Math.hypot(dx, dz) || 1; e.hp -= 1; e.kx = dx / d * 3.2; e.kz = dz / d * 3.2; e.h.jolt = .8; this.ctx.sfx.cut(mine ? 0 : this.ctx.far(this.foe.toWorld(g.x, g.y + 1.2, g.z))); if (e.hp <= 0) this.yield_(e); else this.set(e, 'stagger'); if (mine && e.tgt !== 'you' && !e.boss) { const old = e.tgt; e.tgt = 'you'; if (old) old.tgt = null; } }
   yield_(e) { this.set(e, 'yield'); const h = e.h, s = h.blade, g = h.g.position; if (s) { this.foe.m.body.add(s); s.position.set(g.x + rand(-.5, .5), this.foe.H.walk(g.x, g.z) + .03, g.z + rand(-.5, .5)); s.rotation.set(Math.PI / 2, 0, rand(0, 6)); } this.ctx.sfx.drop(); }
   /** Your cut lands. Returns how many you reached. */
   cut(yaw) {
