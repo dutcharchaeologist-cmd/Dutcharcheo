@@ -21,6 +21,8 @@ Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, 
 | `js/main.js` | Spelverloop, besturing en camera |
 | `js/vessel.js` | Varen, lekken, zinken en de kapers |
 | `js/sea.js`, `js/world.js`, `js/ships.js` | Zee en lucht, eilanden, schepen |
+| `js/gfx.js`, `js/clouds.js`, `js/grass.js` | Belichting en nabewerking, wolken met volume, gras |
+| `js/storm.js` | Onweer |
 | `js/art.js` | Getekende zeilen, vlaggen, spiegels en vondsten |
 | `assets/` | Modellen en materialen uit Blender |
 | `blender/` | De bron daarvan. `./build.sh` maakt alles opnieuw |
@@ -32,6 +34,10 @@ Deel je de game via een host die `.glb` niet aan iedereen geeft, zoals een openb
 ## Ruwere of rustigere zee
 
 Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven, schuim, schepen en geluid gaan mee. Bij 1.75 blijft het dek van het statenjacht net droog; controleer dat als je hoger gaat.
+
+## Beeldkwaliteit
+
+In het menu kies je Automatisch, Snel of Mooi. Automatisch is Mooi op een computer en Snel op een telefoon. Haalt een computer het niet, dan zet de game stap voor stap zware onderdelen uit (`ease` in `js/main.js`).
 
 ## Storm
 

@@ -46,7 +46,7 @@ const P = {
   menu(b) {
     const l = el('div', 'list'), line = (a, ...c) => { const d = el('div', 'line'); d.append(el('b', '', a)); const q = el('div', 'acts'); q.append(...c); d.append(q); l.append(d); };
     line(t('mSound'), btn(t(save.sound ? 'on' : 'off'), save.sound ? 'blue' : '', () => { save.sound = !save.sound; mute(!save.sound); store(); show('menu'); }));
-    line(t('mLang'), ...['en', 'nl'].map(k => btn(k === 'en' ? 'English' : 'Nederlands', lang() === k ? 'blue' : '', () => { save.lang = k; store(); texts(); }))); b.append(l);
+    line(t('mLang'), ...['en', 'nl'].map(k => btn(k === 'en' ? 'English' : 'Nederlands', lang() === k ? 'blue' : '', () => { save.lang = k; store(); texts(); }))); line(t('mGfx'), ...[['auto', 'gAuto'], ['low', 'gLow'], ['high', 'gHigh']].map(([k, x]) => btn(t(x), (save.gfx || 'auto') === k ? 'blue' : '', () => { if ((save.gfx || 'auto') === k) return; save.gfx = k; save.weak = false; store(); location.reload(); }))); b.append(l, el('p', 'note', t('mGfxNote')));
     const a = el('div', 'acts'); a.append(btn(t('help'), '', () => show('help')), btn(t('cabinet'), '', () => show('cabinet')), btn(t('shop'), '', () => show('shop'))); if (G.started) a.append(btn(t('mRescue'), '', () => { hide(); G.rescue(); }), btn(t('mShip'), '', () => { hide(); G.toTitle(); })); b.append(a, el('p', 'note', t('mSave')));
     const w = el('div', 'acts'); w.append(btn(t(ask === 'wipe' ? 'mSure' : 'mReset'), ask === 'wipe' ? 'red' : '', () => { if (ask !== 'wipe') { ask = 'wipe'; show('menu'); return; } wipe(); location.reload(); })); b.append(w);
   },
@@ -112,7 +112,7 @@ export function hud(s) {
   for (let i = 0; i < 48; i++) { const x = px(i / 48 * 6.2832); if (x == null || x < 14 || x > w - 14) continue; cc.fillStyle = '#fff'; if (i % 6 === 0) { cc.font = `400 ${i % 12 ? 21 : 30}px "Alfa Slab One",serif`; cc.fillText(names[i / 6], x, 50); } else cc.fillRect(x - 1, 34, 2, i % 3 ? 7 : 13); }
   for (const m of s.marks) { let x = px(m.b); if (x == null) { const d = Math.atan2(Math.sin(m.b - s.bearing), Math.cos(m.b - s.bearing)); x = d < 0 ? 16 : w - 16; } x = Math.max(16, Math.min(w - 16, x)); cc.fillStyle = m.c; cc.strokeStyle = '#1a1714'; cc.lineWidth = 4; cc.beginPath(); cc.moveTo(x, 62); cc.lineTo(x - 12, 82); cc.lineTo(x + 12, 82); cc.closePath(); cc.stroke(); cc.fill(); }
   cc.fillStyle = '#f0b83a'; cc.fillRect(w / 2 - 2, 6, 4, 14);
-  $('goal').textContent = s.goal + (s.dist ? ` · ${s.dist}\u00a0m` : ''); $('windarrow').setAttribute('transform', `rotate(${s.wind})`); $('rose').style.setProperty('--wc', s.wf > .8 ? '#8fe08a' : s.wf > .5 ? '#ffd45e' : '#ff8f73');
+  $('goal').textContent = s.goal + (s.dist ? ` (${s.dist}\u00a0m)` : ''); $('windarrow').setAttribute('transform', `rotate(${s.wind})`); $('rose').style.setProperty('--wc', s.wf > .8 ? '#8fe08a' : s.wf > .5 ? '#ffd45e' : '#ff8f73');
   $('sailbar').style.width = s.sail * 100 + '%'; $('waterbar').style.width = s.water * 100 + '%'; $('rowwater').className = s.water > .35 || s.leaks || s.swamp ? 'bad' : ''; $('shot').textContent = s.shot; $('hold').textContent = s.hold; $('cross').className = s.aim ? 'aim' : ''; $('cross').hidden = s.helm;
   const a = $('act'); a.hidden = !s.act; if (s.act) { $('acttxt').textContent = s.act; $('actbar').style.width = (s.prog || 0) * 100 + '%'; } $('pup').hidden = $('pdown').hidden = !s.helm; $('pfire').hidden = !(s.helm || s.aim); guns(s.guns, s.helm);
 }

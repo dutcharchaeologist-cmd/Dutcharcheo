@@ -1,7 +1,7 @@
 """Seamless materials (colour + normal map). Usage: python textures.py <out folder>"""
 import sys, os, numpy as np
 from PIL import Image
-N = 512; OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True); rng = np.random.default_rng(4); Y, X = np.mgrid[0:N, 0:N] / N
+N = int(sys.argv[2]) if len(sys.argv) > 2 else 512; HD = N / 512; OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True); rng = np.random.default_rng(4); Y, X = np.mgrid[0:N, 0:N] / N
 def noise(fx, fy, seed=0, oct=4):
     out = np.zeros((N, N)); amp = 1; tot = 0
     for o in range(oct):
@@ -10,12 +10,12 @@ def noise(fx, fy, seed=0, oct=4):
     return out / tot
 def save(n, c, h=None, k=2.0, q=84):
     c = np.clip(c, 0, 1); c = np.repeat(c[..., None], 3, 2) if c.ndim == 2 else c; Image.fromarray((c * 255).astype(np.uint8)).save(f'{OUT}/{n}.webp', quality=q)
-    if h is not None: dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k * 8; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * k * 8; l = np.sqrt(dx ** 2 + dy ** 2 + 1); Image.fromarray(((np.stack([-dx / l, dy / l, 1 / l], 2) * .5 + .5) * 255).astype(np.uint8)).save(f'{OUT}/{n}_n.webp', quality=88)
+    if h is not None: dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * k * 8 * HD ** .6; dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * k * 8 * HD ** .6; l = np.sqrt(dx ** 2 + dy ** 2 + 1); Image.fromarray(((np.stack([-dx / l, dy / l, 1 / l], 2) * .5 + .5) * 255).astype(np.uint8)).save(f'{OUT}/{n}_n.webp', quality=88)
 hx = lambda s: np.array([int(s[i:i + 2], 16) / 255 for i in (0, 2, 4)]); mix = lambda a, b, t: a + (b - a) * t[..., None]
 # wood: grain along u
 warp = noise(3, 5, 1) * .35; g = noise(5, 90, 2, 3); rings = np.sin((Y * 16 + warp * 9) * 2 * np.pi) * .5 + .5; pores = noise(12, 256, 3, 2); crack = np.clip((noise(3, 70, 4, 3) - .66) * 9, 0, 1); knots = np.zeros((N, N))
 for _ in range(4): a, b, r = rng.random(), rng.random(), rng.uniform(.012, .022); dx = np.abs((X - a + .5) % 1 - .5) / 2.0; dy = np.abs((Y - b + .5) % 1 - .5); knots = np.maximum(knots, np.exp(-(dx ** 2 + dy ** 2) / r ** 2))
-v = .80 + (g - .5) * .42 + (rings - .5) * .10 + (pores - .5) * .20 - crack * .34 - knots * .42; save('wood', np.stack([v, v * .985, v * .96], 2), g * .5 + pores * .28 - crack * .8 - knots * .3, .55)
+v = .80 + (g - .5) * .42 + (rings - .5) * .10 + (pores - .5) * .20 - crack * .34 - knots * .42; fib = noise(24, 512, 77, 1) if HD > 1 else .5; v = v + (fib - .5) * .16; save('wood', np.stack([v, v * .985, v * .96], 2), g * .5 + pores * .28 - crack * .8 - knots * .3, .55)
 # deck planks, 8 per tile, with caulking and trenails
 P = 8; row = np.floor(Y * P); fy = Y * P - row; c = np.zeros((N, N)); h = np.zeros((N, N)); G2 = noise(4, 120, 7, 3); por = noise(10, 256, 8, 2)
 for r in range(P): m = row == r; s = rng.random(); j = np.abs((X - s + .5) % 1 - .5); vv = rng.uniform(.80, 1.0); c[m] = (vv + (np.roll(G2, r * 57, 1) - .5) * .40 + (por - .5) * .16)[m]; h[m] = 1; gap = (j < .0032) & m; c[gap] = .16; h[gap] = 0; [c.__setitem__(((((X - s - o) % 1 - 0) ** 2 * 1 + ((fy - q) / P) ** 2) < .0045 ** 2) & m, .42) for o in (.018, .982) for q in (.27, .73)]
@@ -34,10 +34,10 @@ wv = (np.sin(X * 2 * np.pi * 96) * np.sin(Y * 2 * np.pi * 96)) * .5 + .5; save('
 # ground: sand ripples and grass
 wr = noise(3, 3, 51, 3); rp = np.sin((Y * 18 + wr * 3.0 + .35 * np.sin(X * 6.283 * 2)) * 2 * np.pi) * .5 + .5; gr = noise(200, 200, 52, 1); save('sand', .90 + (rp - .5) * .10 + (gr - .5) * .16 + (wr - .5) * .1, rp * .8 + gr * .14, .28)
 rngg = np.random.default_rng(9); gs = np.zeros((N, N)); gh = np.zeros((N, N))  # thousands of short blades
-for i in range(9000):
-    x, y, l, a, v = rngg.random() * N, rngg.random() * N, rngg.uniform(9, 24), rngg.uniform(-.9, .9) - np.pi / 2, i / 9000
+for i in range(int(9000 * HD)):
+    x, y, l, a, v = rngg.random() * N, rngg.random() * N, rngg.uniform(9, 24) * HD, rngg.uniform(-.9, .9) - np.pi / 2, i / (9000 * HD)
     t = np.linspace(0, 1, int(l)); px = (x + np.cos(a + t * .5) * t * l).astype(int) % N; py = (y + np.sin(a + t * .5) * t * l).astype(int) % N; val = (.30 + .70 * v) * (.55 + .45 * t) + rngg.uniform(-.1, .1)
-    for w in (0, 1): gs[py, (px + w) % N] = val; gh[py, (px + w) % N] = v * .6 + t * .4
+    for w in range(int(1 + HD)): gs[py, (px + w) % N] = val; gh[py, (px + w) % N] = v * .6 + t * .4
 pt = noise(5, 5, 63, 4); sv = .52 + gs * .55 + (pt - .5) * .3; save('grass', np.stack([sv * .98 + (pt - .5) * .16, sv, sv * .80], 2), gh, .5)
 # cobbles for the street
 P = rngg.random((14, 14, 2)); best = np.full((N, N), 9.0); sec = np.full((N, N), 9.0); idv = np.zeros((N, N)); vals = rngg.random((14, 14)); U, W = X * 14, Y * 14; I, J = U.astype(int), W.astype(int)

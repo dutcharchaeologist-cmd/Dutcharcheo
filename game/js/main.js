@@ -3,7 +3,8 @@ import * as THREE from '../vendor/three.module.min.js';
 import { SHIPS, FINDS, RARITY, FOES } from './data.js';
 import { t, L } from './i18n.js';
 import { save, store } from './save.js';
-import { makeSea, env, seaHeight } from './sea.js';
+import { makeSea, loadNature, env, seaHeight } from './sea.js';
+import { makeGfx } from './gfx.js';
 import { makeWorld, groundH, terrainH, isle, edge, nearestIsle, digSpot, onJetty, jettyPoint, JETTY, NPCS, solids } from './world.js';
 import { Paint, tickFlags } from './ships.js';
 import { load, has, model, mat } from './models.js';
@@ -14,10 +15,10 @@ import { makeStorm } from './storm.js';
 import * as snd from './audio.js';
 
 const { sfx } = snd, V3 = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
-const touch = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch'), quality = !touch; document.documentElement.classList.toggle('touch', touch);
+const touch = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch'), quality = save.gfx === 'high' || (save.gfx !== 'low' && !touch && !save.weak); document.documentElement.classList.toggle('touch', touch);
 const bar = p => { $('loadbar').style.width = p + '%'; return new Promise(r => setTimeout(r, 16)); };
 
-let R, scene, cam, storm, reefT = 0, sea, world, fx, me, captain, hand, lamp, foes = [], shots = [], crates = [], marks = [], queue = [];
+let R, scene, cam, gfx, storm, reefT = 0, sea, world, fx, me, captain, hand, lamp, foes = [], shots = [], crates = [], marks = [], queue = [];
 let mode = 'title', view = { yaw: .4, pitch: -.05 }, orbit = { yaw: .5, pitch: .2, zoom: 1 }, P = { x: 0, y: 0, z: 0, vy: 0, swim: false, step: 0 }, gun = null, aim = { yaw: 0, pitch: .06 }, carry = null, shot = 40, hold = save.hold || [], prog = 0, act = null, holding = false, shake = 0, grace = 80, spawnT = 0, titleT = 0, shopLook = false, stockT = 0, edgeT = 0, near = '';
 const keys = new Set(), stick = { x: 0, y: 0 }; let noDraw = false; const isT = /[?&]test/.test(location.search);
 
@@ -26,21 +27,21 @@ const G = { started: false, touch, voyage: save.voyage || null, get me() { retur
 // ---------- setup ----------
 async function boot() {
   $('loadtxt').textContent = t('loading'); await bar(10);
-  try { R = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' }); } catch { $('loadtxt').textContent = t('noGL'); return; }
-  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.08; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(60, 1, .12, 4200); scene.add(cam); size(); addEventListener('resize', size); await bar(12);
-  await load(['gear', 'land', save.ship], q => { $('loadbar').style.width = 12 + q * 50 + '%'; }, !quality);
-  sea = makeSea(scene, quality); storm = makeStorm(scene, quality); env.day = .315; await bar(40); world = makeWorld(scene, quality); await bar(75); fx = new Fx(scene, quality ? 800 : 420);
+  try { R = new THREE.WebGLRenderer({ canvas: $('view'), antialias: !quality, powerPreference: 'high-performance' }); } catch { $('loadtxt').textContent = t('noGL'); return; }
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = quality ? .92 : 1.05; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(60, 1, .12, 4200); scene.add(cam); cam.layers.enable(1); size(); addEventListener('resize', size); await bar(12);
+  await Promise.all([loadNature(), load(['gear', 'land', 'flora', save.ship], q => { $('loadbar').style.width = 12 + q * 50 + '%'; }, !quality)]);
+  sea = makeSea(R, scene, quality); if (quality) { gfx = makeGfx(R, scene, sea); size(); } storm = makeStorm(scene, quality); env.day = .315; await bar(40); world = makeWorld(scene, quality); await bar(75); fx = new Fx(scene, quality ? 800 : 420);
   me = new Vessel(scene, save.ship, save.equip); moor(); me.sailNow = 1; captain = model('captain', { coat: mat('coat', '#7a2a1e') }); lamp = new THREE.PointLight('#ffc46b', 0, 22, 1.6); scene.add(lamp); seat(); makeHand(); await bar(90);
   initUI(G); if (G.voyage) markDigs(); input(); $('start').hidden = false; await bar(100); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 700); last = performance.now(); requestAnimationFrame(loop);
   load(Object.keys(SHIPS).filter(k => k !== save.ship), null, !quality).catch(() => {}); // the other two ships arrive in the background
 }
-let ratio = Math.min(devicePixelRatio || 1, quality ? 1.75 : 1.4), slow = 0;
-function size() { const w = innerWidth, h = innerHeight; R.setPixelRatio(ratio); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+let ratio = Math.min(devicePixelRatio || 1, quality ? 1.5 : 1.4), slow = 0, drops = 0;
+function size() { const w = innerWidth, h = innerHeight; R.setPixelRatio(ratio); R.setSize(w, h, false); gfx?.size(w * ratio, h * ratio); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 const berth = () => jettyPoint(JETTY.len + me.d.B / 2 + 1.5);
 function moor() { const [x, z] = berth(); Object.assign(me, { x, z, yaw: wrap(Math.atan2(-JETTY.dz, JETTY.dx)), speed: 0, sail: 0, sailNow: 0, anchor: true, sinking: 0, water: 0, steer: 0, rudder: 0 }); me.pose(0); shot = maxShot(); }
 const maxShot = () => 20 + SHIPS[save.ship].guns * 14;
 function seat() { captain.position.set(0, me.m.helm.y, me.m.helm.z - .1); me.m.body.add(captain); }
-function makeHand() { hand = new THREE.Group(); cam.add(hand); const spade = model('spade'); spade.position.set(.40, -.46, -.72); spade.rotation.set(-.5, .35, -.16); const chest = model('chest'); chest.position.set(0, -.66, -.86); chest.rotation.y = .08; hand.add(spade, chest); hand.traverse(o => { o.castShadow = o.receiveShadow = false; }); hand.spade = spade; hand.chest = chest; }
+function makeHand() { hand = new THREE.Group(); cam.add(hand); const spade = model('spade'); spade.position.set(.40, -.46, -.72); spade.rotation.set(-.5, .35, -.16); const chest = model('chest'); chest.position.set(0, -.66, -.86); chest.rotation.y = .08; hand.add(spade, chest); hand.traverse(o => { o.castShadow = o.receiveShadow = false; o.layers.set(1); }); hand.spade = spade; hand.chest = chest; }
 
 // ---------- title, shop, ship changes ----------
 G.start = () => { snd.wake(); snd.music(false); if (!G.started) { G.started = true; me.sail = 0; me.sailNow = Math.min(me.sailNow, .4); const [x, z] = jettyPoint(JETTY.len - 3); land(x, z, wrap(Math.atan2(-JETTY.dx, -JETTY.dz))); sfx.bell(); } mode = G.back || 'land'; G.back = null; $('start').hidden = true; $('hud').hidden = false; document.body.className = ''; seatVisible(); if (!save.seenHelp) { save.seenHelp = true; store(); show('help'); } else lock(); };
@@ -111,17 +112,20 @@ function hitMe(p) { const free = me.m.holes.map((h, i) => h.open ? -1 : i).filte
 function hitFoe(f, p, d) { f.hp -= d; f.seen = true; fx.wood(p, 22); sfx.hit(); if (f.hp <= 0 && !f.sinking) { f.sinking = .01; toast('tSunkFoe'); gainXP(f.type === 'spiegel' ? 90 : f.type === 'snauw' ? 55 : 35); const n = { jacht: 2, snauw: 3, spiegel: 5 }[f.type]; for (let i = 0; i < n; i++) queue.push([2 + i * .5, () => crate(f.x + rand(-9, 9), f.z + rand(-9, 9), Math.round(rand(45, 85) / 5) * 5)]); if (f.hunt && G.voyage?.foe) { const pay = G.voyage.pay; queue.push([3.5, () => { save.g += pay; purse(); sfx.coin(); toast('tBounty', false, pay); keep(); }]); G.voyage = null; } keep(); } }
 function crate(x, z, g) { const box = Math.random() < .5, m = new THREE.Group(), q = model(box ? 'crate' : 'barrel'); q.position.y = box ? -.5 : -.34; m.add(q); m.scale.setScalar(box ? 1.1 : 1.4); scene.add(m); crates.push({ m, x, z, g, t: 0, r: Math.random() * 6 }); }
 
+// too slow for this device? Give up the most expensive things first, one step at a time
+function ease() { const f = [() => { ratio = Math.min(ratio, 1); size(); }, () => { if (gfx) gfx.on.mirror = false; }, () => { if (gfx) gfx.on.ao = false; }, () => { ratio = .85; size(); }, () => { if (gfx) gfx.on.rays = false; ratio = .7; size(); }, () => { if (gfx && save.gfx !== 'high') { save.weak = true; store(); } }][drops++]; f?.(); } // still slow: start in the fast mode next time
 // ---------- per frame ----------
-let last = 0; function loop(now) { requestAnimationFrame(loop); let dt = (now - last) / 1000; last = now; if (dt > .25) dt = .05; slow = lerp(slow, dt, .04); if (slow > .034 && ratio > .7 && !isT) { ratio = Math.max(.7, ratio - .15); slow = .02; size(); } step(Math.min(dt, .05)); }
+let last = 0; function loop(now) { requestAnimationFrame(loop); let dt = (now - last) / 1000; last = now; if (dt > .25) dt = .05; slow = lerp(slow, dt, .04); if (slow > .031 && !isT) { slow = .018; ease(); } step(Math.min(dt, .05)); }
 function step(dt) {
   const paused = !!isOpen() || mode === 'title', news = storm.update(dt, !paused, cam); if (news) { toast(news === 'come' ? 'tStorm' : 'tCalm', news === 'come'); if (news === 'come') sfx.bell(); }
-  sea.update(dt, cam, me.m.group.position, mode === 'land' ? 34 : me.d.L * .9 + 6); tickFlags(env.t);
+  sea.update(dt, cam, me.m.group.position, mode === 'land' ? (quality ? 62 : 34) : me.d.L * .9 + 6); tickFlags(env.t);
   for (let i = queue.length - 1; i >= 0; i--) { queue[i][0] -= dt; if (queue[i][0] <= 0) queue.splice(i, 1)[0][1](); }
   if (mode === 'title' || shopLook) { const s = me.sail; me.sail = 1; me.update(dt); me.sail = mode === 'title' && !G.started ? 1 : s; } else if (paused) me.update(dt * .0001); else {
     steerShip(dt); me.update(dt, { ground: v => { toast('tGround', true); shake = .5; sfx.hit(); if (v > 5) { const f = me.m.holes.findIndex(h => !h.open); if (f >= 0) me.setHole(f, true); } }, sunk: () => { sfx.splash(0); if (mode === 'cannon') leaveGun(); setTimeout(() => { mode = 'land'; const [x, z] = jettyPoint(JETTY.len - 6); land(x, z); show('sunk'); }, 3600); }, fixed: () => toast('tFixed') });
     walk(dt); battle(dt); loot(dt); doAct(dt); place(dt); }
   world.update(dt, cam.position); fx.update(dt, R.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360))); sea.ships([me, ...foes].filter(f => f.sinking < 5)); camera(dt); paint();
-  snd.ambience(env.t, Math.abs(me.speed), clamp(1 - nearestIsle(cam.position.x, cam.position.z).d / 60, 0, 1), env.storm); snd.tickMusic(); sea.reflect(R); if (Math.random() < dt * .05) sfx.gull(); if (!noDraw) R.render(scene, cam);
+  snd.ambience(env.t, Math.abs(me.speed), clamp(1 - nearestIsle(cam.position.x, cam.position.z).d / 60, 0, 1), env.storm); snd.tickMusic(); if (!noDraw) sea.reflect(R); if (Math.random() < dt * .05) sfx.gull(); if (!noDraw) { R.info.autoReset = false; R.info.reset(); R.toneMappingExposure = (quality ? .92 : 1.05) * (1 + env.night * .75 + env.storm * .22 * (1 - env.night)); sea.clouds(dt); // the eye adapts to the dark
+    gfx ? gfx.render(cam) : R.render(scene, cam); }
 }
 function steerShip(dt) { const k = keys; if (me.swamp && (reefT -= dt) < 0) { reefT = 11; toast('tReef', true); } if (mode === 'helm') { me.steer = clamp((k.has('d') || k.has('arrowright') ? 1 : 0) - (k.has('a') || k.has('arrowleft') ? 1 : 0) + stick.x * 1.25, -1, 1); if (k.has('w') || k.has('arrowup') || k.has('up')) setSail(dt); if (k.has('s') || k.has('arrowdown') || k.has('down')) setSail(-dt); if (stick.y < -.6) setSail(dt * .8); if (stick.y > .6) setSail(-dt * .8); } else me.steer = 0;
   const r = Math.hypot(me.x - 170, me.z - 140); if (r > 1560) { const q = (r - 1560) * .09 * dt; me.x -= (me.x - 170) / r * q * 10; me.z -= (me.z - 140) / r * q * 10; if ((edgeT -= dt) < 0) { edgeT = 9; toast('tEdge', true); } } }
@@ -201,5 +205,5 @@ function input() {
   for (const [id, k] of [['pup', 'up'], ['pdown', 'down']]) { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); keys.add(k); }); for (const q of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(q, () => keys.delete(k)); } $('pfire').addEventListener('pointerdown', e => { e.preventDefault(); fire(); });
   addEventListener('pagehide', keep);
 }
-if (isT) window.T = { G, env, step, get s() { return { mode, P, me, foes, shots, hold, carry, shot, view, orbit, act, crates, marks, aim, gun }; }, set: o => { if ('noDraw' in o) noDraw = o.noDraw; if (o.shot != null) shot = o.shot; if (o.mode) mode = o.mode; if (o.view) Object.assign(view, o.view); if (o.orbit) Object.assign(orbit, o.orbit); if (o.P) Object.assign(P, o.P); if (o.grace != null) grace = o.grace; if (o.hold) hold = o.hold; }, land, board, walkTo: a => { const [x, z] = jettyPoint(a); land(x, z, wrap(Math.atan2(-JETTY.dx, -JETTY.dz))); }, takeHelm, takeGun, pressAct, fire, addFoe: (ty, x, z) => { const f = new Foe(scene, ty, x, z, 'Test'); foes.push(f); return f; }, dug, npc: id => { const n = NPCS.find(q => q.id === id); land(n.x + 1, n.z + 1, 0); }, save, get storm() { return storm; }, info: () => R.info.render, scene, get cam() { return cam; } };
-boot();
+if (isT) window.T = { G, env, step, get s() { return { mode, P, me, foes, shots, hold, carry, shot, view, orbit, act, crates, marks, aim, gun }; }, set: o => { if ('noDraw' in o) noDraw = o.noDraw; if (o.shot != null) shot = o.shot; if (o.mode) mode = o.mode; if (o.view) Object.assign(view, o.view); if (o.orbit) Object.assign(orbit, o.orbit); if (o.P) Object.assign(P, o.P); if (o.grace != null) grace = o.grace; if (o.hold) hold = o.hold; }, land, board, walkTo: a => { const [x, z] = jettyPoint(a); land(x, z, wrap(Math.atan2(-JETTY.dx, -JETTY.dz))); }, takeHelm, takeGun, pressAct, fire, addFoe: (ty, x, z) => { const f = new Foe(scene, ty, x, z, 'Test'); foes.push(f); return f; }, dug, npc: id => { const n = NPCS.find(q => q.id === id); land(n.x + 1, n.z + 1, 0); }, save, get storm() { return storm; }, gfx: () => gfx, ease, ready: () => ['jacht', 'snauw', 'spiegel'].every(has), clouds: () => sea.clouds(0, true), info: () => R.info.render, scene, get cam() { return cam; } };
+boot().catch(e => { console.error(e); const l = $('loadtxt'); if (l) l.textContent = t('loadFail'); });

@@ -20,11 +20,11 @@ export function makeStorm(scene, quality) {
       void main(){ vec3 B=vec3(34.,24.,34.), v=vec3(uW.x,-1.,uW.y); float sp=21.+fract(position.x*37.)*6.;
         vec3 p=position*B+v*sp*uT; p=mod(p-uC+B*.5,B)-B*.5; float d=length(p); p+=uC-v*end*(.45+fract(position.z*53.)*.5); vA=(1.-end*.7)*smoothstep(17.,7.,d)*smoothstep(.6,2.2,d); gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
     fragmentShader: 'uniform float uA; uniform vec3 uCol; varying float vA; void main(){ gl_FragColor=vec4(uCol,vA*uA);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
-  rain.frustumCulled = false; rain.renderOrder = 6; rain.visible = false; scene.add(rain);
+  rain.frustumCulled = false; rain.renderOrder = 6; rain.visible = false; rain.layers.set(1); scene.add(rain);
 
   // ----- lightning bolt: a jagged ribbon with side branches, new shape for every strike -----
   const boltM = new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 5.6, 7), transparent: true, side: THREE.DoubleSide, fog: false, depthWrite: false, blending: THREE.AdditiveBlending });
-  const bolt = new THREE.Mesh(new THREE.BufferGeometry(), boltM); bolt.frustumCulled = false; bolt.visible = false; scene.add(bolt);
+  const bolt = new THREE.Mesh(new THREE.BufferGeometry(), boltM); bolt.frustumCulled = false; bolt.visible = false; bolt.layers.set(1); scene.add(bolt);
   const look = new THREE.Vector3();
   function draw(cam, R) { // mostly where you are looking
     cam.getWorldDirection(look); const ahead = Math.random() < .7, a = ahead ? Math.atan2(look.x, look.z) + (Math.random() - .5) * 1.3 : Math.random() * 6.283, X = cam.position.x + Math.sin(a) * R, Z = cam.position.z + Math.cos(a) * R, rx = Math.cos(a), rz = -Math.sin(a), v = [];
