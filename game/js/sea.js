@@ -15,7 +15,7 @@ const W = [[1, .3, 64, .92], [.8, -.5, 39, .60], [.45, .9, 24, .35], [-.3, 1, 14
 const STEEP = 1.5; // how far points move sideways; 0 = plain sine waves
 // How rough it is: 1 = a breeze, 1.75 = a fresh North Sea wind. Everything (look, ships, sound) follows this number.
 export const ROUGH = 1.75;
-export const env = { t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
+export const env = { soft: [1.5, .5, 5], t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
 
 const isl = ISLANDS.map(i => ({ ...i, c: Math.cos(i.rot), s: Math.sin(i.rot) }));
 export function shoreDist(x, z) { // 1 = coast, larger = further out (in island radii)
@@ -173,10 +173,10 @@ export function makeSea(R, scene, high) {
   const sc = sun.shadow.camera; sc.near = 10; sc.far = 260; scene.add(sun, sun.target, hemi); sun.layers.enable(2); hemi.layers.enable(2); scene.fog = new THREE.FogExp2(0xffffff, .00085);
   const c1 = new THREE.Color(), c2 = new THREE.Color(), grey = new THREE.Color('#8f8b7c');
   const SZ = new THREE.Color('#29333d'), SH = new THREE.Color('#6c7a80'), SS = new THREE.Color('#8c979b'), SD = new THREE.Color('#0b262c'); // storm: zenith, horizon, light, deep water
-  let span = 0, first = true, land = 0, envL = 0, tick = 0; const air = makeAtmosphere(R, env.sun), aZ = new THREE.Color(), aH = new THREE.Color(), aS = new THREE.Color(), aT = new THREE.Color(), one = { x: 0, y: 0, z: 0 };
+  let span = 0, first = true, land = 0, envL = 0, envY = 9, tick = 0; const air = makeAtmosphere(R, env.sun), aZ = new THREE.Color(), aH = new THREE.Color(), aS = new THREE.Color(), aT = new THREE.Color(), one = { x: 0, y: 0, z: 0 };
   return {
     sky, water, sun, U,
-    reflect(R) { const gap = env.t - envT, turn = Math.abs(env.storm - envS) > .12 || Math.abs(land - envL) > .3; if (envT >= 0 && gap < (turn ? (high ? .6 : 3) : high ? 8 : 45)) return; if (env.flash > .02) return; envT = env.t; envS = env.storm; envL = land; pm ||= new THREE.PMREMGenerator(R); const n = pm.fromScene(envScene, 0, .1, 50, { size: high ? 128 : 64 }); scene.environment = n.texture; rt?.dispose(); rt = n; },
+    reflect(R) { const gap = env.t - envT, turn = Math.abs(env.storm - envS) > .12 || Math.abs(land - envL) > .3 || Math.abs(env.sun.y - envY) > .07; if (envT >= 0 && gap < (turn ? (high ? .6 : 3) : high ? 8 : 45)) return; if (env.flash > .02) return; envT = env.t; envS = env.storm; envL = land; envY = env.sun.y; air(); pm ||= new THREE.PMREMGenerator(R); const n = pm.fromScene(envScene, 0, .1, 50, { size: high ? 128 : 64 }); scene.environment = n.texture; rt?.dispose(); rt = n; },
     clouds(dt, all) { air(); clouds.update(dt, env, U.uWind.value, all || first); first = false; },
     ships(list) { for (let i = 0; i < 6; i++) { const b = list[i], d = U.uSd.value[i]; if (!b) { d.z = -1; continue; } U.uSh.value[i].set(b.x, b.z, Math.cos(b.yaw), Math.sin(b.yaw)); d.set(b.d.B * .47, b.d.L * .485, Math.min(1, Math.abs(b.speed) / 11) + (b.sinking ? 2 : 0)); } },
     update(dt, cam, focus, size) {
@@ -199,7 +199,7 @@ export function makeSea(R, scene, high) {
       sun.target.position.copy(focus); sun.position.set(focus.x + L[0] / n * 130, focus.y + L[1] / n * 130, focus.z + L[2] / n * 130);
       if (span !== size) { span = size; sc.left = sc.bottom = -size; sc.right = sc.top = size; sc.updateProjectionMatrix(); }
       // nearly all soft light by day comes from the picture of the surroundings; at night the moon needs some help
-      hemi.color.copy(U.uZen.value).lerp(U.uHor.value, .80); hemi.groundColor.copy(U.uHor.value).multiply(grey); hemi.color.lerp(MOON, env.night * .6); hemi.groundColor.lerp(MOON, env.night * .4); hemi.intensity = (.42 + env.night * 2.6) * amb * (1 + S * .3) + env.flash * 3.2; scene.environmentIntensity = (high ? 1.42 : 1.5) * (1 + env.night * .5) + S * .45; scene.fog.density = .00085 + S * .00125;
+      hemi.color.copy(U.uZen.value).lerp(U.uHor.value, .80); hemi.groundColor.copy(U.uHor.value).multiply(grey); hemi.color.lerp(MOON, env.night * .6); hemi.groundColor.lerp(MOON, env.night * .4); hemi.intensity = (env.soft[1] + env.night * env.soft[2] * (high ? 1 : .12)) * amb * (1 + S * .3) + env.flash * 3.2; scene.environmentIntensity = env.soft[0] * (1 + env.night * (high ? .5 : -.35)) + S * .45; scene.fog.density = .00085 + S * .00125;
       scene.fog.color.copy(c2.copy(U.uHor.value).lerp(U.uZen.value, .06));
     }
   };

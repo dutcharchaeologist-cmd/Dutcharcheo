@@ -67,6 +67,7 @@ export class Boarding {
   }
   tick(m, dt) {
     const { h, k } = m, g = h.g.position, you = this.ctx.P; m.t += dt; m.cool -= dt; h.mv = 0; const done = this.phase === 'won';
+    g.y = lerp(g.y, this.foe.H.walk(g.x, g.z), Math.min(1, dt * 8)); // also when he gives up halfway down the stairs
     if (m.st === 'yield') { this.upright(h, this.foe); h.update(dt, 'yield', Math.hypot(you.x - g.x, you.z - g.z) < 5 ? { x: you.x, y: you.y + 1.6, z: you.z } : null); return; } if (m.st === 'cheer') { this.upright(h, this.foe); h.update(dt, m.t < 5 ? 'wave' : 'idle'); return; }
     if (m.st === 'watch') { if (this.left <= Math.ceil(this.total / 2) || Math.hypot(you.x - g.x, you.z - g.z) < 3.2) { this.set(m, 'guard'); this.ctx.toast('tCaptain', true); } else { h.face(Math.atan2(you.x - g.x, you.z - g.z), dt, 3); this.upright(h, this.foe); h.update(dt, 'watch'); return; } }
     if (m.tgt !== 'you' && (!m.tgt || m.tgt.st === 'yield')) { if (m.side > 0) m.tgt = 'you'; else m.tgt = this.men.filter(e => e.st !== 'yield' && e.st !== 'watch').sort((a, b) => (a.tgt !== 'you') - (b.tgt !== 'you') || Math.random() - .5)[0] || null; }

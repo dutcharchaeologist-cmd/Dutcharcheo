@@ -19,7 +19,10 @@ export function edge(i, x, z) { // 0 = middle, 1 = coast
 // ---------- erosion: a map per island, made in advance by blender/erosion.mjs ----------
 export const RELIEF = { n: 192, span: 1.1, lo: -2.6, hi: 1.5 }; let relief = null;
 /** pixels = RGBA of erosion.webp: islands next to each other, 5 per row. Red = height change, green = where water ran, blue = where sand settled. */
-export function setRelief(im) { const n = RELIEF.n; relief = ISLANDS.filter(i => !i.main).map((_, q) => { const h = new Float32Array(n * n), f = new Float32Array(n * n), ox = q % 5 * n, oy = (q / 5 | 0) * n; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const p = ((oy + y) * im.width + ox + x) * 4, k = y * n + x; h[k] = im.data[p] / 255 * (RELIEF.hi - RELIEF.lo) + RELIEF.lo; f[k] = im.data[p + 1] / 255 - im.data[p + 2] / 255; } return { h, f }; }); }
+export function setRelief(im) { const n = RELIEF.n; relief = ISLANDS.filter(i => !i.main).map((isl, q) => { const h = new Float32Array(n * n), f = new Float32Array(n * n), ox = q % 5 * n, oy = (q / 5 | 0) * n; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const p = ((oy + y) * im.width + ox + x) * 4, k = y * n + x; h[k] = im.data[p] / 255 * (RELIEF.hi - RELIEF.lo) + RELIEF.lo; f[k] = im.data[p + 1] / 255 - im.data[p + 2] / 255; }
+    // a texel is smaller on a small island: round the gullies off and keep them shallower there, so that you can still walk
+    const size = Math.min(1, Math.min(isl.rx, isl.rz) / 150), g = new Float32Array(n * n); for (let r = size < .8 ? 3 : 2; r--;) { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0, w = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const X = x + a, Y = y + b; if (X < 0 || Y < 0 || X >= n || Y >= n) continue; const c = (a ? 1 : 2) * (b ? 1 : 2); s += h[Y * n + X] * c; w += c; } g[y * n + x] = s / w; } h.set(g); } for (let k = 0; k < n * n; k++) h[k] *= .45 + .55 * size;
+    return { h, f }; }); }
 function pick(m, i, x, z) { const [u, v] = toLocal(i, x, z), n = RELIEF.n, a = (u / i.rx / RELIEF.span * .5 + .5) * (n - 1), b = (v / i.rz / RELIEF.span * .5 + .5) * (n - 1); if (a < 0 || b < 0 || a >= n - 1 || b >= n - 1) return 0; const c = Math.floor(a), d = Math.floor(b), s = a - c, t = b - d, k = d * n + c; return (m[k] * (1 - s) + m[k + 1] * s) * (1 - t) + (m[k + n] * (1 - s) + m[k + n + 1] * s) * t; }
 /** Above 0: a gully where rain runs. Below 0: sand that was washed together. */
 export const wash = (i, x, z) => relief && !i.main ? pick(relief[ISLANDS.indexOf(i)].f, i, x, z) : 0;
@@ -30,7 +33,7 @@ export function isleRaw(i, x, z) {
   return y + ss(.10, .42, t) * n * n * i.h;
 }
 const flatD = (f, x, z) => { if (!f.half) return Math.hypot(x - f.x, z - f.z) - f.r; const dx = x - f.x, dz = z - f.z, u = Math.abs(dx * f.c + dz * f.s) - f.half[0], v = Math.abs(-dx * f.s + dz * f.c) - f.half[1]; return Math.hypot(Math.max(0, u), Math.max(0, v)); };
-export function isleH(i, x, z) { let y = isleRaw(i, x, z); if (i.port) return city(x, z, y); if (y <= 0) return y; if (relief && !i.main) y += pick(relief[ISLANDS.indexOf(i)].h, i, x, z); for (const f of i.flats) { const d = flatD(f, x, z); if (d < 9) y = lerp(f.y, y, ss(0, 9, d)); } return y; }
+export function isleH(i, x, z) { let y = isleRaw(i, x, z); if (i.port) return city(x, z, y); if (y <= 0) return y; const dry = y; if (relief && !i.main) y += pick(relief[ISLANDS.indexOf(i)].h, i, x, z); for (const f of i.flats) { const d = flatD(f, x, z); if (d < 26) y = lerp(dry, y, ss(4, 26, d)); if (d < 14) y = lerp(f.y, y, ss(0, 14, d)); } return y; }
 export function terrainH(x, z) { let h = -9; for (const i of ISLANDS) { const R = Math.max(i.rx, i.rz) * 1.9; if (Math.abs(x - i.x) < R && Math.abs(z - i.z) < R) h = Math.max(h, isleH(i, x, z)); } return h; }
 export function nearestIsle(x, z) { let b = ISLANDS[0], m = 1e9; for (const i of ISLANDS) { const d = edge(i, x, z), q = (d - 1) * Math.min(i.rx, i.rz); if (q < m) { m = q; b = i; } } return { i: b, d: m }; }
 

@@ -22,6 +22,10 @@ Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, 
 | `js/vessel.js` | Varen, lekken, zinken en de kapers |
 | `js/sea.js`, `js/world.js`, `js/ships.js` | Zee en lucht, eilanden, schepen |
 | `js/gfx.js`, `js/clouds.js`, `js/grass.js` | Belichting en nabewerking, wolken met volume, gras |
+| `js/terrain.js`, `js/clipmap.js`, `js/ground.js` | Vorm van het land, het raster eronder en de grondsoorten erop |
+| `js/city.js`, `js/wfc.js` | Amsterdam en de dorpen: wat waar staat |
+| `js/interior.js` | Kamers achter de ramen |
+| `js/atmosphere.js` | Kleur van lucht en zonlicht |
 | `js/storm.js` | Onweer |
 | `js/people.js` | Mensen: skelet, houdingen, bemanning, haven en je eigen lijf |
 | `js/boarding.js` | Enteren: haken, plank, zwaardvechten, buit |
@@ -51,6 +55,19 @@ Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven,
 - **Deeltjes** (`js/fx.js`): rook, spat en vuur worden op de videokaart berekend.
 - **Bliksem** (`js/storm.js`): een lijn die zichzelf steeds opnieuw breekt en vertakt.
 - **Volgcamera**: `chaseCam()` in `js/main.js`.
+
+## Amsterdam en het land
+
+De thuishaven is Amsterdam, op het vasteland, rond 1650. Grachten, kades en bruggen staan als maten in `CITY` en `BRIDGES` in `js/terrain.js`. Welke huizen, torens en kramen er staan, regelt `js/city.js`; de modellen komen uit `blender/amsterdam.py`. De plattegrond is vrij: de Montelbaanstoren en de Westertoren stonden in het echt niet zo dicht bij elkaar.
+
+- **Erosie** (`blender/erosion.mjs`): regendruppels slijten vooraf geulen in de duinen. Draai het script opnieuw als je een eiland verplaatst of van vorm verandert.
+- **Clipmap** (`js/clipmap.js`): fijne grond bij je voeten, steeds grover naar de horizon.
+- **Grondsoorten** (`js/ground.js`): zand, gras, keien, aarde, mos en schelpen lopen in elkaar over.
+- **Dorpen** (`js/wfc.js`): Wave Function Collapse legt paden, huizen, tuinen en hooibergen zo neer dat elke deur op een pad uitkomt. Een ander getal in `HAMLETS` geeft een ander dorp.
+- **Ramen** (`js/interior.js`): de kamer erachter is geen model maar een berekening per beeldpunt.
+- **Lucht** (`js/atmosphere.js`): blauw en avondrood volgen uit hoe lucht zonlicht verstrooit (Rayleigh en Mie).
+- **Omgevingslicht**: zacht licht komt uit een beeld van lucht, zee en land rondom (`reflect()` in `js/sea.js`). Sterkte: `env.soft`.
+- **Stralen door de wolken**: `volM` in `js/gfx.js`, alleen in de mooie stand.
 
 ## Enteren
 
