@@ -97,6 +97,8 @@ Steen, hout, dakpannen, keien, riet, gras, zand, aarde, pleister en zeildoek kom
 
 `blender/people.py` maakt acht personages. De lichamen komen uit het vrije basismodel van MakeHuman (CC0, dus vrij te gebruiken, ook commercieel). De kleding valt met een stofsimulatie en wordt samen met de plooien in één afbeelding per persoon gebakken. Beweging is niet opgenomen: `js/people.js` buigt de gewrichten en stuurt de handen naar het wiel, de pomp of het gereedschap. Een personage toevoegen doe je onderaan in `who()`.
 
+Gezichten en kleding komen van platen die met AI (Higgsfield) zijn gemaakt en in `blender/photo/folk/` staan. Het zijn verzonnen mensen. `folk_views.py` legt elk figuur van alle kanten vast, `folk_photo.py` zet de plaat terug op het model en vult plekken in die geen camera zag. Jassen van matrozen blijven kleurloos, want het spel verft ze zelf.
+
 ## Beeldkwaliteit
 
 In het menu kies je Automatisch, Snel of Mooi. Automatisch is Mooi op een computer en Snel op een telefoon. Haalt een computer het niet, dan zet de game stap voor stap zware onderdelen uit (`ease` in `js/main.js`).

@@ -43,7 +43,7 @@ float nl=dot(normal,directionalLights[0].direction); reflectedLight.directDiffus
 function folkMat(n, part, coat) {
   const k = 'folk' + n + part + (coat || ''); if (shared[k]) return shared[k]; const m = new S({ roughness: { skin: .56, eye: .07, strand: .62 }[part] || .9, vertexColors: part === 'strand' }); if (part !== 'skin' && part !== 'eye') m.side = THREE.DoubleSide;
   if (part === 'strand') { m.map = tex('folk/strand'); m.alphaTest = small ? .4 : .3; m.alphaToCoverage = !small; m.color.set('#ffffff').multiplyScalar(1.5); return shared[k] = m; }
-  m.map = tex('folk/' + n); if (!small && part !== 'eye') { m.normalMap = tex('folk/' + n + '_n'); m.normalScale.set(1.25, -1.25); } m.color.set(coat || '#ffffff'); if (coat) m.color.lerp(new THREE.Color('#6b6458'), .18).multiplyScalar(1.12);
+  m.map = tex('folk/' + n); if (!small && part !== 'eye') { m.normalMap = tex('folk/' + n + '_n'); m.normalScale.set(1.25, -1.25); } m.color.set(coat || '#ffffff'); if (coat) m.color.lerp(new THREE.Color('#6b6458'), .26).multiplyScalar(.98);
   if (part === 'skin') m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', SKIN); }; else if (part !== 'eye' && !small) { m.onBeforeCompile = s => { s.uniforms.tD = { value: tex('cloth') }; s.fragmentShader = 'uniform sampler2D tD;\n' + s.fragmentShader.replace('#include <map_fragment>', DETAIL); }; }
   return shared[k] = m;
 }

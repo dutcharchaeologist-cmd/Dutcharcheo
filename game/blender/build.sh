@@ -14,3 +14,6 @@ for f in glob.glob(sys.argv[1] + '/*.webp'):
     n = os.path.basename(f); i = Image.open(f); i.save('../assets/tex/hd/folk/' + n, quality=88, exact=True)
     if not n.endswith('_n.webp'): i.resize((i.width // 2, i.height // 2), Image.LANCZOS).save('../assets/tex/folk/' + n, quality=86, exact=True)
 PY
+
+# Photo-like skin and clothes: look at every person from all sides and put the pictures in photo/folk back on. Needs: pip install opencv-python-headless scipy
+for n in sailor1 sailor2 captain guide scholar wright woman1 woman2; do python folk_views.py $n "$T/v"; python folk_photo.py $n "$T/v" photo/folk ../assets/tex; done
