@@ -27,6 +27,8 @@ Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, 
 
 De rompvorm staat op twee plekken: `hullOf` in `js/ships.js` en `Hull` in `blender/ship_models.py`. Verander je de ene, verander dan ook de andere en werk `blender/ships.json` bij.
 
+Deel je de game via een host die `.glb` niet aan iedereen geeft, zoals een openbare Claude-link? Draai dan `node blender/to_json.mjs <map>` en zet die `.json`-bestanden in `assets/` in plaats van de `.glb`-bestanden.
+
 ## Een vondst toevoegen
 
 Voeg in `js/data.js` een regel toe aan `FINDS` en in `js/art.js` een tekening aan `ICON` met dezelfde `id`. De rest gaat vanzelf.

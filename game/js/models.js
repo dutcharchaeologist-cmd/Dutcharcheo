@@ -21,9 +21,14 @@ export function mat(n, colour) {
   const [c, t, r, me = 0, ns = 1] = M[n] || ['#cccccc', null, .8], m = new S({ color: new THREE.Color(colour || c).multiplyScalar(t ? 1.42 : 1.18), roughness: r, metalness: me, vertexColors: true, side: ['cloth', 'hat', 'feather', 'leather', 'sail'].includes(n) ? THREE.DoubleSide : THREE.FrontSide });
   if (t) { m.map = tex(t); if (!small || ['deck', 'brick', 'oak', 'tiles'].includes(n)) { m.normalMap = tex(t + '_n'); m.normalScale.set(ns, -ns); } } return shared[k] = m;
 }
+// Some hosts do not hand out .glb files to every visitor. Then the same model is read from a .json copy (see blender/to_json.mjs).
+async function fetchModel(f) {
+  const r = await fetch(new URL(f + '.glb', base)).catch(() => null); if (r?.ok) return r.arrayBuffer();
+  const j = await (await fetch(new URL(f + '.json', base))).json(), s = atob(j.glb), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer;
+}
 export async function load(files, progress, low) {
   small = low; const L = new GLTFLoader(); let got = 0;
-  await Promise.all(files.map(async f => { const g = await L.loadAsync(new URL(f + '.glb', base).href); for (const o of [...g.scene.children]) { o.traverse(m => { if (m.isMesh) { m.userData.mat = m.material.name; m.material = mat(m.userData.mat); m.castShadow = !small || f !== 'land'; m.receiveShadow = true; } }); lib[o.name] = o; } progress?.(++got / files.length); }));
+  await Promise.all(files.map(async f => { const g = await L.parseAsync(await fetchModel(f), ''); for (const o of [...g.scene.children]) { o.traverse(m => { if (m.isMesh) { m.userData.mat = m.material.name; m.material = mat(m.userData.mat); m.castShadow = !small || f !== 'land'; m.receiveShadow = true; } }); lib[o.name] = o; } progress?.(++got / files.length); }));
 }
 export const has = n => !!lib[n];
 /** A copy of a model. swap = { materialName: material } replaces materials on this copy only. */
