@@ -6,6 +6,8 @@ import { noiseTex, waterNormals } from './art.js';
 const W = [[1, .3, 64, .95], [.8, -.5, 39, .62], [.45, .9, 24, .36], [-.3, 1, 14.5, .2], [1, -.9, 8.5, .1]].map(([x, z, l, a]) => {
   const n = Math.hypot(x, z), k = 6.28318 / l; return { x: x / n * k, z: z / n * k, w: Math.sqrt(9.8 * k) * .82, a };
 });
+// How rough it is: 1 = a breeze, 1.75 = a fresh North Sea wind. Everything (look, ships, sound) follows this number.
+export const ROUGH = 1.75;
 export const env = { t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3() };
 
 const isl = ISLANDS.map(i => ({ ...i, c: Math.cos(i.rot), s: Math.sin(i.rot) }));
@@ -80,11 +82,11 @@ export function makeSea(scene, quality) {
       void main(){ vec3 p=position; p.xz+=uC.xz; float s=shoreD(p.xz), at=uAmp*(.12+.88*smoothstep(1.,1.9,s)); float far=1.-smoothstep(700.,1500.,length(position.xz)); float h=0.; vec2 dg=vec2(0.);
         for(int i=0;i<5;i++){ float f=W[i].x*p.x+W[i].y*p.z-W[i].z*uT; float e=exp(sin(f)-1.); h+=W[i].w*(e-.466)*1.25; dg+=W[i].w*1.25*e*cos(f)*W[i].xy; }
         p.y=h*at*far; vG=dg*at; vP=p; vS=s; vH=h*at; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
-    fragmentShader: `uniform float uT; uniform vec4 uSh[6]; uniform vec3 uSd[6]; uniform vec3 uDeep; uniform sampler2D uNoise,uNrm; varying vec3 vP; varying vec2 vG; varying float vS,vH; ${skyFn}
+    fragmentShader: `uniform float uT; uniform vec2 uWind; uniform vec4 uSh[6]; uniform vec3 uSd[6]; uniform vec3 uDeep; uniform sampler2D uNoise,uNrm; varying vec3 vP; varying vec2 vG; varying float vS,vH; ${skyFn}
       void main(){ vec3 V=cameraPosition-vP; float dist=length(V); V/=dist; vec2 p=vP.xz;
         float fade=1./(1.+dist*.012);
         vec2 n1=texture2D(uNrm,p*.043+vec2(uT*.018,uT*.007)).xy-.502, n2=texture2D(uNrm,p.yx*.0147-vec2(uT*.009,-uT*.012)).xy-.502, n3=texture2D(uNrm,p*.16+vec2(-uT*.04,uT*.05)).xy-.502;
-        vec2 gr=vG+(n1*1.0+n2*.8+n3*1.1*fade)*(.25+.75*fade); vec3 n=normalize(vec3(-gr.x,1.,-gr.y));
+        vec2 gr=vG+(n1*1.15+n2*1.05+n3*1.35*fade)*(.25+.75*fade); vec3 n=normalize(vec3(-gr.x,1.,-gr.y));
         float nv=max(dot(n,V),0.), F=.03+.80*pow(1.-max(nv,.10+.16*(1.-fade)),4.6); vec3 R=reflect(-V,n); R.y=abs(R.y)+.10+.22*(1.-fade); vec3 refl=sky(normalize(R));
         float day=1.-uNight*.8; float sh=1.-smoothstep(1.,1.75,vS);
         vec3 body=mix(uDeep*.8,uDeep*1.35+vec3(.02,.075,.06)*day,clamp(vH*.45+.35,0.,1.)); body=mix(body,vec3(.30,.52,.44)*(.25+.75*day)*mix(vec3(1.),uSunC,.35),sh*sh*.85);
@@ -94,10 +96,12 @@ export function makeSea(scene, quality) {
         float sp=max(dot(normalize(R),uSun),0.); c+=uSunC*(pow(sp,420.)*2.6+pow(sp,60.)*.16)*(1.-uNight);
         vec3 M=normalize(vec3(-uSun.x,-uSun.y+.12,-uSun.z)); c+=vec3(.5,.6,.8)*pow(max(dot(normalize(R),M),0.),120.)*.7*uNight;
         float fn=texture2D(uNoise,p*.055+vec2(uT*.006,0.)).b, fl=texture2D(uNoise,p*.017-vec2(0.,uT*.004)).r;
-        float crest=smoothstep(.72,1.35,vH+length(vG)*.9)*smoothstep(.50,.70,fn*.75+fl*.32);
+        float st=dot(p,normalize(uWind)), cr=dot(p,normalize(vec2(-uWind.y,uWind.x))); float sk=texture2D(uNoise,vec2(cr*.11,st*.012-uT*.01)).b;
+        float crest=smoothstep(.95,1.9,vH+length(vG)*.85)*smoothstep(.46,.66,fn*.72+fl*.34); crest=max(crest,smoothstep(.60,.80,sk*.8+fl*.25)*smoothstep(-.1,1.1,vH)*.38*(1.-sh));
         float band=sin((vS*20.)+uT*.9+fl*7.)*.5+.5; float surf=(1.-smoothstep(1.03,1.24,vS))*smoothstep(.45,.95,band*.7+fn*.5);
-        float dark=0., rim=0.; for(int i=0;i<6;i++){ if(uSd[i].z<-.5) continue; vec2 q=p-uSh[i].xy; q=vec2(q.x*uSh[i].z-q.y*uSh[i].w,q.x*uSh[i].w+q.y*uSh[i].z)/uSd[i].xy; vec2 a=abs(q); float e=pow(a.x*a.x*a.x+a.y*a.y*a.y,.3333);
-          dark=max(dark,1.-smoothstep(.95,2.0,e)); float wd=.10+.16*uSd[i].z; rim=max(rim,(1.-smoothstep(1.02,1.05+wd*(.5+fn),e))*smoothstep(.25,.62,fn+uSd[i].z*.25)); }
+        float dark=0., rim=0.; for(int i=0;i<6;i++){ if(uSd[i].z<-.5) continue; vec2 q=p-uSh[i].xy; q=vec2(q.x*uSh[i].z-q.y*uSh[i].w,q.x*uSh[i].w+q.y*uSh[i].z)/uSd[i].xy;
+          if(uSd[i].z<1.5){ float u=q.y*.485+.5, w=(u<.42?mix(.72,1.,smoothstep(0.,.42,u)):1.)*(u>.52?pow(max(0.,1.-pow((u-.52)/.48,2.7)),.6):1.); if(u>.03&&u<.9&&abs(q.x)<w*.86) discard; } vec2 a=abs(q); float e=pow(a.x*a.x*a.x+a.y*a.y*a.y,.3333);
+          dark=max(dark,1.-smoothstep(.95,2.0,e)); float sp=uSd[i].z>1.5?.2:uSd[i].z; float wd=.12+.18*sp; rim=max(rim,(1.-smoothstep(1.02,1.05+wd*(.5+fn),e))*smoothstep(.25,.62,fn+sp*.25)); }
         c*=1.-dark*.42; float foam=clamp(rim*.95+crest*.75*(.25+.75*fade)+surf*.85,0.,1.); vec3 fc=(uHor*.45+uSunC*.5)*(.25+.75*day)+.06; c=mix(c,fc,foam*.85);
         float fog=1.-exp(-pow(dist*.00078,1.7)); c=mix(c,sky(normalize(vec3(-V.x,.012,-V.z))),fog);
         gl_FragColor=vec4(c,1.);
@@ -116,14 +120,14 @@ export function makeSea(scene, quality) {
   return {
     sky, water, sun, U,
     reflect(R) { if (envT >= 0 && env.t - envT < (quality ? 12 : 45)) return; envT = env.t; pm ||= new THREE.PMREMGenerator(R); const n = pm.fromScene(envScene, 0, .1, 50, { size: 64 }); scene.environment = n.texture; rt?.dispose(); rt = n; },
-    ships(list) { for (let i = 0; i < 6; i++) { const b = list[i], d = U.uSd.value[i]; if (!b) { d.z = -1; continue; } U.uSh.value[i].set(b.x, b.z, Math.cos(b.yaw), Math.sin(b.yaw)); d.set(b.d.B * .47, b.d.L * .485, Math.min(1, Math.abs(b.speed) / 11)); } },
+    ships(list) { for (let i = 0; i < 6; i++) { const b = list[i], d = U.uSd.value[i]; if (!b) { d.z = -1; continue; } U.uSh.value[i].set(b.x, b.z, Math.cos(b.yaw), Math.sin(b.yaw)); d.set(b.d.B * .47, b.d.L * .485, Math.min(1, Math.abs(b.speed) / 11) + (b.sinking ? 2 : 0)); } },
     update(dt, cam, focus, size) {
       env.t += dt; env.day = (env.day + dt / 840) % 1;
       const a = (env.day - .25) * 6.28318; env.sun.set(Math.cos(a) * .82, Math.sin(a) * .9 + .06, .46).normalize();
       const e = env.sun.y; let i = 0; while (i < K.length - 2 && e > K[i + 1][0]) i++; const A = K[i], B = K[i + 1], q = Math.min(1, Math.max(0, (e - A[0]) / (B[0] - A[0])));
       U.uZen.value.copy(A[1]).lerp(B[1], q); U.uHor.value.copy(A[2]).lerp(B[2], q); U.uSunC.value.copy(A[3]).lerp(B[3], q); U.uDeep.value.copy(A[4]).lerp(B[4], q);
       env.night = U.uNight.value = 1 - ss(-.14, .04, e); const amb = A[5] + (B[5] - A[5]) * q;
-      env.windA += dt * .012 * Math.sin(env.t * .021); env.windS = 1 + .16 * Math.sin(env.t * .05); env.amp = .92 + .22 * Math.sin(env.t * .017);
+      env.windA += dt * .012 * Math.sin(env.t * .021); env.windS = 1 + .16 * Math.sin(env.t * .05); env.amp = ROUGH * (1 + .20 * Math.sin(env.t * .023) + .08 * Math.sin(env.t * .11));
       U.uT.value = env.t; U.uAmp.value = env.amp; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
       sky.position.copy(cam.position);
       const dir = c1.copy(U.uSunC.value); sun.color.copy(dir); sun.intensity = 3.3 * (1 - env.night * .72);

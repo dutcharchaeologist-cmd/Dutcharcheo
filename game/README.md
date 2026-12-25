@@ -29,6 +29,10 @@ De rompvorm staat op twee plekken: `hullOf` in `js/ships.js` en `Hull` in `blend
 
 Deel je de game via een host die `.glb` niet aan iedereen geeft, zoals een openbare Claude-link? Draai dan `node blender/to_json.mjs <map>` en zet die `.json`-bestanden in `assets/` in plaats van de `.glb`-bestanden.
 
+## Ruwere of rustigere zee
+
+Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven, schuim, schepen en geluid gaan mee. Boven ongeveer 2 komt er bij het statenjacht water op het dek.
+
 ## Een vondst toevoegen
 
 Voeg in `js/data.js` een regel toe aan `FINDS` en in `js/art.js` een tekening aan `ICON` met dezelfde `id`. De rest gaat vanzelf.

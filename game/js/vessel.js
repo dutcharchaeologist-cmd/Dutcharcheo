@@ -42,9 +42,12 @@ export class Vessel {
   pose(dt) {
     const d = this.d, m = this.m, s = Math.sin(this.yaw), c = Math.cos(this.yaw), L = d.L * .36, B = d.B * .45, t = env.t;
     const hb = seaHeight(this.x + s * L, this.z + c * L), ha = seaHeight(this.x - s * L, this.z - c * L), hp = seaHeight(this.x + c * B, this.z - s * B), hs = seaHeight(this.x - c * B, this.z + s * B);
-    const rel = wrap(env.windA - this.yaw), sk = this.sinking, k = dt ? Math.min(1, dt * 2.6) : 1; let y = (hb + ha + hp + hs) / 4 * .8 - .4 - this.water * .8, p = Math.atan2(ha - hb, L * 2) * .75, r = Math.atan2(hp - hs, B * 2) * .38 - Math.sin(rel) * .075 * this.sailNow + this.rudder * -.045 * clamp(this.speed / 9, 0, 1);
+    const rel = wrap(env.windA - this.yaw), sk = this.sinking, k = dt ? Math.min(1, dt * 3.6) : 1; let y = (hb + ha + hp + hs) / 4 * .94 - .34 - this.water * .8, p = Math.atan2(ha - hb, L * 2) * .92, r = Math.atan2(hp - hs, B * 2) * .5 - Math.sin(rel) * .075 * this.sailNow + this.rudder * -.045 * clamp(this.speed / 9, 0, 1);
     if (sk) { y -= Math.pow(sk, 1.7) * .22 * (d.L / 20); p -= Math.min(.55, sk * .06); r += Math.min(.5, sk * .05); }
-    this.y = lerp(this.y, y, k); this.pitch = lerp(this.pitch, p, k); this.roll = lerp(this.roll, r, k); m.group.position.set(this.x, this.y, this.z); m.group.rotation.set(this.pitch, this.yaw, this.roll, 'YXZ');
+    this.y = lerp(this.y, y, k); this.pitch = lerp(this.pitch, p, k); this.roll = lerp(this.roll, r, k); m.group.position.set(this.x, this.y, this.z);
+    // slam: the bow digs into a wave this frame
+    const dip = hb - (this.y - Math.sin(this.pitch) * L); this.slam = dt && dip > .72 && this.dip <= .72 && !sk ? 1 : 0; this.dip = dip;
+    m.group.rotation.set(this.pitch, this.yaw, this.roll, 'YXZ');
     const wf = this.wind(), sn = this.sailNow, lee = Math.sin(rel) >= 0 ? 1 : -1;
     for (const a of m.sails) { const b = a.b * (.22 + .85 * wf * sn) * (1 + Math.sin(t * 2.1 + a.b * 9) * .05); if (a.sq) a.m.scale.set(1, .05 + .95 * sn, b); else { const q = .06 + .94 * sn; a.m.scale.set(b * lee, q, 1); a.m.position.y = a.top * (1 - q); } }
     for (const b of m.braces) { const w = b.fa ? -lee * lerp(1.15, .14, Math.abs(rel) / Math.PI) * b.k : clamp(rel * .5, -.68, .68); b.g.rotation.y = lerp(b.g.rotation.y, w, dt ? Math.min(1, dt * 1.2) : 1); }
