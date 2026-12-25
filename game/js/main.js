@@ -33,6 +33,7 @@ const G = { started: false, touch, voyage: save.voyage || null, get me() { retur
 async function boot() {
   $('loadtxt').textContent = t('loading'); await bar(10);
   try { R = new THREE.WebGLRenderer({ canvas: $('view'), antialias: !quality, powerPreference: 'high-performance' }); } catch { $('loadtxt').textContent = t('noGL'); return; }
+  if (!quality) phoneLook();
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = quality ? .92 : 1.05; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(60, 1, .12, 4200); scene.add(cam); cam.layers.enable(1); size(); addEventListener('resize', size); await bar(12);
   Vessel.many = quality; let part = 0; const folkP = loadFolk(FOLK, !quality).then(() => { part = 1; });
   await Promise.all([folkP, loadNature(!quality), load(['gear', 'land', 'city', 'town', 'flora', 'animals', save.ship], q => { $('loadbar').style.width = 12 + q * 50 + '%'; }, !quality)]);
@@ -164,6 +165,11 @@ function through(s, ships) { if (s.torn) return; for (const b of ships) { if (Ma
 function crate(x, z, g) { const box = Math.random() < .5, m = new THREE.Group(), q = model(box ? 'crate' : 'barrel'); q.position.y = box ? -.5 : -.34; m.add(q); m.scale.setScalar(box ? 1.1 : 1.4); scene.add(m); crates.push({ m, x, z, g, t: 0, r: Math.random() * 6 }); }
 
 // too slow for this device? Give up the most expensive things first, one step at a time
+/** Phones skip the steps after the 3D picture. They get the same contrast inside every material, and grain and dark corners as a light layer on top. */
+function phoneLook() {
+  THREE.ShaderChunk.colorspace_fragment += `\n#ifdef TONE_MAPPING\n{ vec3 k=clamp(gl_FragColor.rgb,0.,1.); float l=dot(k,vec3(.299,.587,.114)); k=mix(vec3(l),k,1.10); k=mix(k,k*k*(3.-2.*k),.34); gl_FragColor.rgb=k+mix(vec3(-.004,.002,.008),vec3(.014,.005,-.011),l); }\n#endif`;
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), d = g.createImageData(128, 128); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); const o = document.createElement('div'); o.id = 'film'; o.style.setProperty('--grain', `url(${c.toDataURL()})`); $('view').after(o);
+}
 function ease() { const f = [() => { ratio = Math.min(ratio, 1); size(); }, () => { if (gfx) gfx.on.mirror = false; }, () => { if (gfx) gfx.on.under = gfx.on.shafts = false; }, () => { if (gfx) gfx.on.ao = false; }, () => { ratio = .85; size(); }, () => { if (gfx) gfx.on.rays = false; ratio = .7; size(); }, () => { if (gfx && save.gfx !== 'high') { save.weak = true; store(); } }][drops++]; f?.(); } // still slow: start in the fast mode next time
 // ---------- per frame ----------
 let last = 0; function loop(now) { requestAnimationFrame(loop); let dt = (now - last) / 1000; last = now; if (dt > .25) dt = .05; slow = lerp(slow, dt, .04); if (slow > .031 && !isT) { slow = .018; ease(); } step(Math.min(dt, .05)); }

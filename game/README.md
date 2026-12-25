@@ -42,8 +42,9 @@ Deel je de game via een host die `.glb` niet aan iedereen geeft, zoals een openb
 
 ## Ruwere of rustigere zee
 
-Bovenaan `js/sea.js` staan drie getallen:
+Bovenaan `js/sea.js` staan de getallen:
 
+- `SWELL`: de lange, hoge deining op open zee, in meters. Nu `2.1`; dat geeft golven tot zo'n 8 meter van dal tot top. `OPEN` zegt hoe ver uit de kust die begint.
 - `ROUGH`: golfhoogte bij gewoon weer. Nu `.8`. Bijna vlak is `.5`, een stevige Noordzeewind is `1.75`.
 - `STORMY`: golfhoogte in een storm.
 - `LEE`: het beschutte water voor Amsterdam. Tot 60 meter van de steiger is het rustig, vanaf 330 meter is het open zee.
@@ -86,6 +87,16 @@ Een schip met 70% of minder over kun je enteren als je er langszij ligt (`boarda
 ## Beeldkwaliteit
 
 In het menu kies je Automatisch, Snel of Mooi. Automatisch is Mooi op een computer en Snel op een telefoon. Haalt een computer het niet, dan zet de game stap voor stap zware onderdelen uit (`ease` in `js/main.js`).
+
+## Filmbeeld
+
+Alle stappen na het 3D-beeld staan in `js/gfx.js`: gloed (`uBloom`), contrast (de S-curve bij `// contrast`), filmkorrel (`// film grain`), schaduw onder kleine dingen en het oog dat aan licht en donker went. Slijtage op muren en hout staat in `WEAR` in `js/models.js`. Telefoons slaan die stappen over en krijgen contrast, korrel en donkere hoeken via `phoneLook()` in `js/main.js`; gloed zit daar niet bij.
+
+## Geluid
+
+`js/audio.js` maakt bijna alle geluid zelf. Alleen kanonnen en zwaarden zijn opnames in `assets/snd/`. Een schot klinkt verder weg zachter, doffer en later. Wil je een ander geluid, vervang dan het bestand en houd de naam gelijk.
+
+**Let op bij verkoop:** controleer van elke opname of de licentie commercieel gebruik toestaat en of je de maker moet noemen. Een van de kanonnen komt van SoundBible.com.
 
 ## Storm
 
