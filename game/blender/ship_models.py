@@ -313,7 +313,6 @@ def fittings(K, H, t):
         bz = 8.9 if t == 'snauw' else 13.2; by = H.deck(bz)  # bell
         for s in (1, -1): K.rod(V(s * .42, by, bz), V(s * .36, by + 1.5, bz), .05, 'paint')
         K.tube([V(math.cos(a) * .4, by + 1.45 + math.sin(a) * .28, bz) for a in [i / 10 * math.pi for i in range(11)]], .05, 'gold', 6); K.lathe([(0, .3), (.06, .29), (.1, .2), (.12, .06), (.17, 0), (.15, 0), (.1, .06), (0, .24)], 14, 'gold', T(0, by + 1.32, bz))
-        K.box(1.7, .07, .6, 'dark', T(0, H.deck(helm) + .02, helm + .55), .015, 1.5)
     # shot racks and belaying pins
     for s in (1, -1):
         for z in H.d['gunZ']:

@@ -23,8 +23,22 @@ def capstan():
     for i in range(4): K.torus(.25 + (i % 2) * .01, .03, 'rope', T(0, .24 + i * .06, 0), 16, 6)
     done(K, 'capstan', 2)
 def helm():
-    K = Kit(13); K.tube([V(0, .72, -2.6), V(0, .82, -1.2), V(0, .95, .3), V(0, 1.02, .75)], .075, 'spar', 10, .045); K.ball(.075, 'gold', T(0, 1.03, .82), 10); K.torus(.06, .014, 'rope', T(0, .97, .45, math.pi / 2 - .1), 12, 5); done(K, 'tiller', 4)
-    K = Kit(14); K.lathe([(.05, 0), (.055, .4), (.042, .9), (.04, 1.05), (.055, 1.1), (.04, 1.15), (.045, 1.42), (.06, 1.45), (.075, 1.52), (.06, 1.6), (0, 1.63)], 10, 'spar', T(0, 0, .55)); K.lathe([(.16, 0), (.16, .05), (.09, .07)], 12, 'iron', T(0, .04, .55)); done(K, 'whipstaff', 5)
+    # steering wheel: turns around z, the helmsman stands behind it (at -z)
+    K = Kit(13); A = T(0, 0, 0, math.pi / 2)
+    K.lathe([(.405, -.034), (.495, -.034), (.505, -.02), (.505, .02), (.495, .034), (.405, .034), (.395, .02), (.395, -.02), (.405, -.034)], 40, 'spar', A, .95)
+    for z in (-.037, .037): K.lathe([(.432, z - .004), (.468, z - .004), (.468, z + .004), (.432, z + .004), (.432, z - .004)], 40, 'gold', A)
+    for i in range(8):
+        R = Matrix.Rotation(i / 8 * math.tau, 4, 'Z'); K.lathe([(.03, .10), (.036, .15), (.022, .19), (.03, .27), (.022, .36), (.028, .40)], 9, 'spar', R); K.lathe([(.022, .50), (.03, .515), (.018, .535), (.026, .585), (.029, .64), (.022, .685), (0, .70)], 9, 'spar', R, 1.1)
+        K.ball(.012, 'gold', R @ T(0, .45, -.045), 6)
+    K.lathe([(0, -.075), (.05, -.07), (.075, -.05), (.12, -.042), (.125, .042), (.06, .06), (0, .06)], 18, 'spar', A, .85); K.lathe([(0, -.095), (.035, -.09), (.055, -.074), (.055, -.06), (.02, -.06)], 14, 'gold', A)
+    K.torus(.03, .013, 'rope', T(0, .60, 0), 10, 5); done(K, 'wheel', 4, dist=.5)
+    K = Kit(14); h = 1.02
+    for z in (.16, .74):
+        K.poly([(-.30, 0), (.30, 0), (.25, .10), (.12, .22), (.085, .62), (.10, h - .06), (.07, h + .10), (0, h + .15), (-.07, h + .10), (-.10, h - .06), (-.085, .62), (-.12, .22), (-.25, .10)], .085, 'oak', T(0, 0, z), .014, .9, grain=1); K.lathe([(.05, -.052), (.06, -.05), (.06, .05), (.05, .052)], 12, 'gold', T(0, h, z, math.pi / 2)); K.ball(.035, 'gold', T(0, h + .17, z), 8)
+    K.lathe([(.05, .10), (.05, .2), (.145, .22), (.145, .235), (.12, .25), (.12, .65), (.145, .665), (.145, .68), (.05, .70)], 16, 'spar', T(0, h, 0, math.pi / 2), .9)
+    for i in range(6): K.torus(.142, .023, 'rope', T(0, h, .29 + i * .063, math.pi / 2, 0, .05), 18, 6)
+    for s2 in (1, -1): K.rod(V(s2 * .14, h, .29 if s2 > 0 else .605), V(s2 * .16, .02, .29 if s2 > 0 else .605), .02, 'rope', n=6)
+    K.box(.09, .09, .62, 'oak', T(0, .14, .45), .012, .8); K.box(.78, .05, .86, 'dark', T(0, .025, .45), .014, 1.4); done(K, 'wheelstand', 5, dist=.8)
     K = Kit(15); K.tube([V(0, 0, -.25), V(0, .03, 0), V(0, .12, .55), V(0, .14, .95)], .034, 'spar', 8, .028); K.box(.05, .16, .16, 'iron', T(0, 0, 0), .01); K.rod(V(0, 0, -.22), V(0, -.35, -.24), .015, 'iron', n=6); done(K, 'lever', 6)
 def cargo():
     K = Kit(16); barrel_mesh(K, T()); done(K, 'barrel', 7, dist=.7)
@@ -100,5 +114,5 @@ if __name__ == '__main__':
     person('sailor1', 12, 'cap', False, pose=0); person('sailor2', 13, 'wide', True, belly=1.12, pose=0); person('captain', 14, 'wide', True, cape=True, pose=2); person('guide', 15, 'wide', True, pose=1); person('scholar', 16, 'flat', True, cape=True, ruff=True, pose=1, belly=1.06); person('wright', 17, 'cap', True, apron=True, pose=1, belly=1.1); sheep()
     export(OUT, sys.argv[1]); print('tris', {o.name: sum(len(p.vertices) - 2 for p in o.data.polygons) for o in OUT})
     if len(sys.argv) > 2:
-        for o in OUT: o.location.x = {**{'cannon': 0, 'capstan': 2.2, 'tiller': 4, 'whipstaff': 4.8, 'lever': 5.4, 'barrel': 6.4, 'crate': 7.6, 'chest': 8.8, 'spade': 9.7}, **{n: 1 + i * 1.15 for i, n in enumerate(['sailor1', 'sailor2', 'captain', 'guide', 'scholar', 'wright', 'sheep'])}}[o.name]; o.location.y = 0 if o['x'] < 11 else -3.4
-        p = os.path.abspath(sys.argv[2]); preview(p, (4.4, 2.0, 8.6), (4.4, .95, 3.4), samples=24, fov=50, size=(1300, 620), sun=(-.4, .8, 1)); print('rendered')
+        for o in OUT: o.location.x = {**{'cannon': 0, 'capstan': 2.2, 'wheel': 4, 'wheelstand': 4, 'lever': 5.4, 'barrel': 6.4, 'crate': 7.6, 'chest': 8.8, 'spade': 9.7}, **{n: 1 + i * 1.15 for i, n in enumerate(['sailor1', 'sailor2', 'captain', 'guide', 'scholar', 'wright', 'sheep'])}}[o.name]; o.location.y = 0 if o['x'] < 11 else -3.4
+        next(o for o in OUT if o.name == 'wheel').location.z = 1.02; p = os.path.abspath(sys.argv[2]); preview(p.replace('.png', '_wheel.png'), (5.3, 1.75, -1.9), (4, .85, .3), samples=20, fov=42, size=(800, 700), sun=(.5, .8, -.9)); preview(p, (4.4, 2.0, 8.6), (4.4, .95, 3.4), samples=24, fov=50, size=(1300, 620), sun=(-.4, .8, 1)); print('rendered')

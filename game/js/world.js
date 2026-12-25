@@ -98,10 +98,10 @@ export function makeWorld(scene, quality) {
   const far = quality ? 1050 : 620;
   return {
     update(dt, focus) {
-      const t = env.t; windU.value = t; setNight(env.night); for (const m of mills) m.rotation.z -= dt * .62 * env.windS; if (beam) { beam.rotation.y = t * .5; beam.material.opacity = env.night * .10; }
+      const t = env.t; windU.value = t; const dark = Math.max(env.night, env.storm * .7); setNight(dark); for (const m of mills) m.rotation.z -= dt * .62 * env.windS; if (beam) { beam.rotation.y = t * .5; beam.material.opacity = dark * .10; }
       for (const id in groups) { const g = groups[id]; g.visible = Math.hypot(g.userData.x - focus.x, g.userData.z - focus.z) < far; }
       for (const n of NPCS) { n.m.rotation.y = n.ry + Math.sin(t * .6 + n.x) * .14; n.m.scale.y = 1.05 + Math.sin(t * 1.7 + n.z) * .008; }
-      for (const u of gulls) { const a = t * u.s + u.p, cx = focus.x, cz = focus.z; u.g.position.set(cx + Math.cos(a) * u.r + Math.sin(t * .05 + u.p) * 20, u.h + Math.sin(t * .4 + u.p) * 2, cz + Math.sin(a) * u.r); u.g.rotation.set(0, -a + (u.s > 0 ? 0 : Math.PI), u.s > 0 ? -.25 : .25); const f = Math.sin(t * 7 + u.p) * Math.max(0, Math.sin(t * .5 + u.p * 2)) * .6; u.a.rotation.z = f + .1; u.b.rotation.z = -f - .1; u.g.visible = env.night < .6; }
+      for (const u of gulls) { const a = t * u.s + u.p, cx = focus.x, cz = focus.z; u.g.position.set(cx + Math.cos(a) * u.r + Math.sin(t * .05 + u.p) * 20, u.h + Math.sin(t * .4 + u.p) * 2, cz + Math.sin(a) * u.r); u.g.rotation.set(0, -a + (u.s > 0 ? 0 : Math.PI), u.s > 0 ? -.25 : .25); const f = Math.sin(t * 7 + u.p) * Math.max(0, Math.sin(t * .5 + u.p * 2)) * .6; u.a.rotation.z = f + .1; u.b.rotation.z = -f - .1; u.g.visible = env.night < .6 && env.storm < .5; }
     }
   };
 }

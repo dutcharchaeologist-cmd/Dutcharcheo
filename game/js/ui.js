@@ -1,6 +1,6 @@
 // Panels, HUD and the chart. The game state comes in through `G` (see main.js).
 import { SHIPS, ISLANDS, FINDS, RARITY, RANKS, COSMETICS, SETS } from './data.js';
-import { t, L, lang, num, eur } from './i18n.js';
+import { t, L, lang, num, eur, sec } from './i18n.js';
 import { save, store, wipe } from './save.js';
 import { ICON, UI, sailTex, flagTex, sternTex } from './art.js';
 import { edge, isle, JETTY } from './world.js';
@@ -17,7 +17,7 @@ export const rankOf = xp => { let r = RANKS[0]; for (const q of RANKS) if (xp >=
 export const isOpen = () => open;
 
 export function initUI(game) {
-  G = game; $('bmap').append(pic(UI.map)); $('bmenu').append(pic(UI.menu)); $('pclose').append(pic(UI.x)); $('pup').append(pic(UI.up)); $('pdown').append(pic(UI.down)); $('pfire').append(pic(UI.fire));
+  G = game; $('bmap').append(pic(UI.map)); $('bmenu').append(pic(UI.menu)); $('pclose').append(pic(UI.x)); $('pup').append(pic(UI.up)); $('pdown').append(pic(UI.down)); $('pfire').prepend(pic(UI.fire));
   document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { sfx.click(); show(b.dataset.open); }); $('pclose').onclick = () => { sfx.click(); hide(); };
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { save.lang = b.dataset.lang; store(); texts(); }); $('play').onclick = () => G.start();
   $('panel').addEventListener('pointerdown', e => { if (e.target === $('panel') && open !== 'sunk' && open !== 'found') hide(); }); texts();
@@ -39,7 +39,7 @@ export function show(k, arg) {
 let lastFind = null;
 const P = {
   help(b) {
-    const o = el('ol', 'how'); for (let i = 1; i < 6; i++) o.append(el('li', '', t('h' + i))); b.append(o, el('p', 'fact', t('hWheel')));
+    const o = el('ol', 'how'); for (let i = 1; i < 6; i++) o.append(el('li', '', t('h' + i))); b.append(o, el('p', 'fact', t('hStorm')));
     if (!G.touch) { const k = el('div', 'keys'); for (const [keys, x] of [[['W', 'A', 'S', 'D'], 'kMove'], [[t('mouse')], 'kLook'], [['E'], 'kAct'], [[t('click')], 'kFire'], [['W', 'S'], 'kSail'], [['M'], 'kMap']]) { const d = el('div'); keys.forEach(q => d.append(el('kbd', '', q))); d.append(el('span', '', t(x))); k.append(d); } b.append(k); }
     const a = el('div', 'acts'); a.append(btn(t(G.started ? 'resume' : 'play'), 'red', () => { hide(); if (!G.started) G.start(); })); b.append(a);
   },
@@ -98,6 +98,14 @@ function digMap(d, w = 220) { const i = isle(d.isle), h = w * .8, c = el('canvas
 function digMaps(v) { const r = el('div', 'digs'); v.digs.forEach(d => r.append(digMap(d))); return r; }
 
 // ---------- HUD ----------
+const side = (id, k, g, on) => { // one row of cannons: each bar fills up while that gun is being loaded
+  const e = $(id); e.className = 'side' + (on ? ' on' : '') + (g.t > 0 ? '' : ' ok'); e.children[0].textContent = t(k); e.children[2].textContent = g.t > 0 ? sec(g.t) : t('ready'); const b = e.children[1]; while (b.children.length < g.bars.length) b.append(el('i')); while (b.children.length > g.bars.length) b.lastChild.remove(); g.bars.forEach((p, i) => b.children[i].style.setProperty('--p', p * 100 + '%'));
+};
+function guns(g, helm) {
+  $('guns').hidden = !g.show; if (g.show) { side('gport', 'port', g[1], helm && g.look > 0); side('gstar', 'star', g[-1], helm && g.look < 0); }
+  const r = g.gun || (helm ? { t: g[g.look].t, p: Math.min(...g[g.look].bars) } : null), wait = r && r.t > 0; $('pfire').style.setProperty('--p', (r ? r.p : 1) * 360 + 'deg'); $('pfire').classList.toggle('wait', !!wait); $('ptime').textContent = wait ? Math.ceil(r.t) : '';
+  $('ring').hidden = !g.gun || g.gun.t <= 0; if (g.gun?.t > 0) { $('ringarc').style.strokeDashoffset = 100 - g.gun.p * 100; $('ringtxt').textContent = `${t('reload')} ${sec(g.gun.t)}`; }
+}
 const cc = $('compass').getContext('2d');
 export function hud(s) {
   const w = 720, h = 84, W = 2.1; cc.clearRect(0, 0, w, h); cc.fillStyle = 'rgba(13,48,56,.72)'; cc.beginPath(); cc.roundRect(0, 12, w, 54, 14); cc.fill(); const px = b => { let d = b - s.bearing; d = Math.atan2(Math.sin(d), Math.cos(d)); return Math.abs(d) < W / 2 ? w / 2 + d / W * w : null; }; cc.textAlign = 'center'; const names = lang() === 'nl' ? ['N', 'NO', 'O', 'ZO', 'Z', 'ZW', 'W', 'NW'] : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
@@ -105,6 +113,6 @@ export function hud(s) {
   for (const m of s.marks) { let x = px(m.b); if (x == null) { const d = Math.atan2(Math.sin(m.b - s.bearing), Math.cos(m.b - s.bearing)); x = d < 0 ? 16 : w - 16; } x = Math.max(16, Math.min(w - 16, x)); cc.fillStyle = m.c; cc.strokeStyle = '#1a1714'; cc.lineWidth = 4; cc.beginPath(); cc.moveTo(x, 62); cc.lineTo(x - 12, 82); cc.lineTo(x + 12, 82); cc.closePath(); cc.stroke(); cc.fill(); }
   cc.fillStyle = '#f0b83a'; cc.fillRect(w / 2 - 2, 6, 4, 14);
   $('goal').textContent = s.goal + (s.dist ? ` · ${s.dist}\u00a0m` : ''); $('windarrow').setAttribute('transform', `rotate(${s.wind})`); $('rose').style.setProperty('--wc', s.wf > .8 ? '#8fe08a' : s.wf > .5 ? '#ffd45e' : '#ff8f73');
-  $('sailbar').style.width = s.sail * 100 + '%'; $('waterbar').style.width = s.water * 100 + '%'; $('rowwater').className = s.water > .35 || s.leaks ? 'bad' : ''; $('shot').textContent = s.shot; $('hold').textContent = s.hold; $('cross').className = s.aim ? 'aim' : ''; $('cross').hidden = s.helm;
-  const a = $('act'); a.hidden = !s.act; if (s.act) { $('acttxt').textContent = s.act; $('actbar').style.width = (s.prog || 0) * 100 + '%'; } $('pup').hidden = $('pdown').hidden = !s.helm; $('pfire').hidden = !(s.helm || s.aim);
+  $('sailbar').style.width = s.sail * 100 + '%'; $('waterbar').style.width = s.water * 100 + '%'; $('rowwater').className = s.water > .35 || s.leaks || s.swamp ? 'bad' : ''; $('shot').textContent = s.shot; $('hold').textContent = s.hold; $('cross').className = s.aim ? 'aim' : ''; $('cross').hidden = s.helm;
+  const a = $('act'); a.hidden = !s.act; if (s.act) { $('acttxt').textContent = s.act; $('actbar').style.width = (s.prog || 0) * 100 + '%'; } $('pup').hidden = $('pdown').hidden = !s.helm; $('pfire').hidden = !(s.helm || s.aim); guns(s.guns, s.helm);
 }

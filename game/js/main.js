@@ -10,13 +10,14 @@ import { load, has, model, mat } from './models.js';
 import { Vessel, Foe, wrap, elevation, V0, G as GRAV } from './vessel.js';
 import { Fx } from './fx.js';
 import { $, initUI, show, hide, isOpen, toast, hud, purse, rankOf, texts } from './ui.js';
+import { makeStorm } from './storm.js';
 import * as snd from './audio.js';
 
 const { sfx } = snd, V3 = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
 const touch = matchMedia('(pointer: coarse)').matches || new URLSearchParams(location.search).has('touch'), quality = !touch; document.documentElement.classList.toggle('touch', touch);
 const bar = p => { $('loadbar').style.width = p + '%'; return new Promise(r => setTimeout(r, 16)); };
 
-let R, scene, cam, sea, world, fx, me, captain, hand, lamp, foes = [], shots = [], crates = [], marks = [], queue = [];
+let R, scene, cam, storm, reefT = 0, sea, world, fx, me, captain, hand, lamp, foes = [], shots = [], crates = [], marks = [], queue = [];
 let mode = 'title', view = { yaw: .4, pitch: -.05 }, orbit = { yaw: .5, pitch: .2, zoom: 1 }, P = { x: 0, y: 0, z: 0, vy: 0, swim: false, step: 0 }, gun = null, aim = { yaw: 0, pitch: .06 }, carry = null, shot = 40, hold = save.hold || [], prog = 0, act = null, holding = false, shake = 0, grace = 80, spawnT = 0, titleT = 0, shopLook = false, stockT = 0, edgeT = 0, near = '';
 const keys = new Set(), stick = { x: 0, y: 0 }; let noDraw = false; const isT = /[?&]test/.test(location.search);
 
@@ -28,7 +29,7 @@ async function boot() {
   try { R = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' }); } catch { $('loadtxt').textContent = t('noGL'); return; }
   R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.08; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(60, 1, .12, 4200); scene.add(cam); size(); addEventListener('resize', size); await bar(12);
   await load(['gear', 'land', save.ship], q => { $('loadbar').style.width = 12 + q * 50 + '%'; }, !quality);
-  sea = makeSea(scene, quality); env.day = .315; await bar(40); world = makeWorld(scene, quality); await bar(75); fx = new Fx(scene, quality ? 800 : 420);
+  sea = makeSea(scene, quality); storm = makeStorm(scene, quality); env.day = .315; await bar(40); world = makeWorld(scene, quality); await bar(75); fx = new Fx(scene, quality ? 800 : 420);
   me = new Vessel(scene, save.ship, save.equip); moor(); me.sailNow = 1; captain = model('captain', { coat: mat('coat', '#7a2a1e') }); lamp = new THREE.PointLight('#ffc46b', 0, 22, 1.6); scene.add(lamp); seat(); makeHand(); await bar(90);
   initUI(G); if (G.voyage) markDigs(); input(); $('start').hidden = false; await bar(100); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 700); last = performance.now(); requestAnimationFrame(loop);
   load(Object.keys(SHIPS).filter(k => k !== save.ship), null, !quality).catch(() => {}); // the other two ships arrive in the background
@@ -38,7 +39,7 @@ function size() { const w = innerWidth, h = innerHeight; R.setPixelRatio(ratio);
 const berth = () => jettyPoint(JETTY.len + me.d.B / 2 + 1.5);
 function moor() { const [x, z] = berth(); Object.assign(me, { x, z, yaw: wrap(Math.atan2(-JETTY.dz, JETTY.dx)), speed: 0, sail: 0, sailNow: 0, anchor: true, sinking: 0, water: 0, steer: 0, rudder: 0 }); me.pose(0); shot = maxShot(); }
 const maxShot = () => 20 + SHIPS[save.ship].guns * 14;
-function seat() { captain.position.set(me.type === 'jacht' ? -.62 : 0, me.m.helm.y, me.m.helm.z + (me.type === 'jacht' ? -.35 : -.1)); me.m.body.add(captain); }
+function seat() { captain.position.set(0, me.m.helm.y, me.m.helm.z - .1); me.m.body.add(captain); }
 function makeHand() { hand = new THREE.Group(); cam.add(hand); const spade = model('spade'); spade.position.set(.40, -.46, -.72); spade.rotation.set(-.5, .35, -.16); const chest = model('chest'); chest.position.set(0, -.66, -.86); chest.rotation.y = .08; hand.add(spade, chest); hand.traverse(o => { o.castShadow = o.receiveShadow = false; }); hand.spade = spade; hand.chest = chest; }
 
 // ---------- title, shop, ship changes ----------
@@ -71,10 +72,10 @@ function land(x, z, yaw) { mode = 'land'; P.x = x; P.z = z; P.vy = 0; P.y = Math
 function board() { const [lx] = me.toLocal(P.x, P.z), l = me.m.ladder[lx > 0 ? 0 : 1]; mode = 'deck'; P.x = l.x * .7; P.z = l.z; P.y = l.y; view.yaw = wrap(view.yaw - me.yaw); if (carry) { hold.push(carry); carry = null; keep(); toast('tStowed'); } sfx.creak(); }
 const atJetty = () => { const [x, z] = jettyPoint(JETTY.len - 2.5); return me.hullDist(x, z) < 11; };
 function ashore(l) { if (!me.anchor) { toast('tNeedAnchor', true); return; } if (atJetty()) { const q = [-4, -2, 0, 2, 4].map(s => jettyPoint(JETTY.len - 1, s)).sort((a, b) => me.hullDist(...a) - me.hullDist(...b))[0]; land(...q, wrap(Math.atan2(-JETTY.dx, -JETTY.dz))); return; } const w = me.toWorld(l.side * (me.d.B / 2 + 1.6), 0, l.z), i = nearestIsle(me.x, me.z); if (i.d > 95) { toast('tCloser', true); return; } land(w.x, w.z, Math.atan2(i.i.x - w.x, i.i.z - w.z)); fx.splash(w.x, w.z, .7); sfx.splash(0); }
-G.rescue = () => { if (mode === 'cannon') leaveGun(); mode = 'deck'; P.x = 0; P.z = me.m.helm.z + (me.type === 'jacht' ? 1.2 : 1.9); P.y = me.H.walk(0, P.z); if (carry) { hold.push(carry); carry = null; } if (me.grounded || nearestIsle(me.x, me.z).d < 6) moor(); seatVisible(); };
+G.rescue = () => { if (mode === 'cannon') leaveGun(); mode = 'deck'; P.x = 0; P.z = me.m.helm.z - .3; P.y = me.H.walk(0, P.z); if (carry) { hold.push(carry); carry = null; } if (me.grounded || nearestIsle(me.x, me.z).d < 6) moor(); seatVisible(); };
 G.respawn = () => { hold.length = 0; carry = null; keep(); const type = me.type; me.drop(); me = new Vessel(scene, type, save.equip); moor(); seat(); foes.forEach(f => { f.seen = false; }); const [x, z] = jettyPoint(JETTY.len - 6); land(x, z, wrap(Math.atan2(-JETTY.dx, -JETTY.dz))); grace = 40; };
 const takeHelm = () => { mode = 'helm'; orbit.yaw = 0; orbit.pitch = .23; seatVisible(); sfx.creak(); };
-const leaveHelm = () => { mode = 'deck'; me.steer = 0; P.x = me.type === 'jacht' ? .75 : .5; P.z = me.m.helm.z + (me.type === 'jacht' ? .4 : 1.1); P.y = me.H.walk(P.x, P.z); view.yaw = wrap(orbit.yaw); view.pitch = -.05; seatVisible(); };
+const leaveHelm = () => { mode = 'deck'; me.steer = 0; P.x = 0; P.z = me.m.helm.z - .3; P.y = me.H.walk(P.x, P.z); view.yaw = wrap(orbit.yaw); view.pitch = -.05; seatVisible(); };
 const takeGun = c => { mode = 'cannon'; gun = c; aim.yaw = 0; aim.pitch = .06; };
 const leaveGun = () => { mode = 'deck'; P.x = gun.x - gun.side * 1.35; P.z = gun.z; P.y = gun.y; view.yaw = gun.side * Math.PI / 2; view.pitch = -.05; gun.mesh.rotation.set(0, 0, 0); gun = null; };
 
@@ -84,7 +85,7 @@ function findAct() {
   if (mode === 'deck') { const D = (o, r) => { const d = Math.hypot(P.x - o.x, P.z - o.z); return d < r && Math.abs(P.y - (o.y ?? P.y)) < 1 ? d : 9; }, l = [];
     for (const h of me.m.holes) if (h.open) l.push([D(h, 1.7) - .8, { k: 'aRepair', hold: 1.7, tick: .34, snd: sfx.hammer, f: () => { me.setHole(me.m.holes.indexOf(h), false); toast('tFixed'); } }]);
     if (me.water > .03) l.push([D(me.m.pump, 1.7) - .3, { k: 'aPump', hold: 99, tick: .85, snd: () => { sfx.pump(); me.water = Math.max(0, me.water - .055); me.pumpT = .9; } }]);
-    l.push([D(me.m.helm, 1.9), { k: me.type === 'jacht' ? 'aTiller' : 'aWhip', f: takeHelm }], [D(me.m.capst, 1.9), { k: me.anchor ? 'aAnchorUp' : 'aAnchorDown', f: () => { me.anchor = !me.anchor; me.capSpin = me.anchor ? -6 : 4; sfx.chain(); toast(me.anchor ? 'tAnchorDown' : 'tAnchorUp'); } }]);
+    l.push([D(me.m.helm, 1.9), { k: 'aWheel', f: takeHelm }], [D(me.m.capst, 1.9), { k: me.anchor ? 'aAnchorUp' : 'aAnchorDown', f: () => { me.anchor = !me.anchor; me.capSpin = me.anchor ? -6 : 4; sfx.chain(); toast(me.anchor ? 'tAnchorDown' : 'tAnchorUp'); } }]);
     for (const c of me.m.cannons) l.push([D({ x: c.x - c.side * .7, z: c.z, y: c.y }, 1.35) + .1, { k: 'aCannon', f: () => takeGun(c) }]); for (const q of me.m.ladder) l.push([D(q, 1.5) + .05, { k: atJetty() ? 'aAshore' : 'aSwim', f: () => ashore(q) }]);
     l.sort((a, b) => a[0] - b[0]); return l[0][0] < 3 ? l[0][1] : null; }
   if (mode === 'land') { for (const m of marks) if (!m.dig.done && Math.hypot(m.dig.x - P.x, m.dig.z - P.z) < 2.3 && !carry) return { k: 'aDig', hold: 3, tick: .6, snd: () => { sfx.dig(); fx.sand(m.dig.x, m.position.y, m.dig.z); hand.dig = 1; }, f: () => dug(m) };
@@ -103,8 +104,8 @@ function aimAt(p, T, err) { const R0 = Math.hypot(T.x - p.x, T.z - p.z), tof = R
 const muzzle = (s, c) => s.toWorld(c.x + c.side * 1.5, c.y + .75, c.z);
 function foeFire(f, side, T) { f.m.cannons.filter(c => c.side === side).forEach((c, i) => queue.push([.15 + i * .16 + Math.random() * .08, () => { if (f.sinking) return; const p = muzzle(f, c); c.kick = 1; shoot(p, ...aimAt(p, T, (T.type === 'jacht' ? .062 : .05)), true); }])); }
 function broadside() { const side = Math.sin(orbit.yaw) >= 0 ? 1 : -1, g = me.m.cannons.filter(c => c.side === side && c.load <= 0); if (!g.length) return; if (shot <= 0) { toast('tNoShot', true); return; } const vy = me.yaw + orbit.yaw, beam = me.yaw + side * Math.PI / 2; let T = null, best = 1e9; for (const f of foes) { if (f.sinking) continue; const r = Math.hypot(f.x - me.x, f.z - me.z), a = Math.abs(wrap(Math.atan2(f.x - me.x, f.z - me.z) - beam)); if (r < 230 && a < .75 && r < best) { best = r; T = f; } }
-  g.forEach((c, i) => { if (shot <= 0) return; shot--; c.load = 6.5 + i * .16; queue.push([i * .16, () => { const p = muzzle(me, c); c.kick = 1; const a = T && !T.sinking ? aimAt(p, T, .03) : [beam + clamp(wrap(vy - beam), -.6, .6) + rand(-.02, .02), .11]; shoot(p, ...a, false); }]); }); }
-function gunFire() { if (gun.load > 0) return; if (shot <= 0) { toast('tNoShot', true); return; } shot--; gun.load = 2.4; gun.kick = 1; shoot(muzzle(me, gun), me.yaw + gun.side * Math.PI / 2 + aim.yaw, aim.pitch + .045 + me.roll * -gun.side * .5, false, 1.5); }
+  g.forEach((c, i) => { if (shot <= 0) return; shot--; c.load = c.full = 6.5 + i * .16; queue.push([i * .16, () => { const p = muzzle(me, c); c.kick = 1; const a = T && !T.sinking ? aimAt(p, T, .03) : [beam + clamp(wrap(vy - beam), -.6, .6) + rand(-.02, .02), .11]; shoot(p, ...a, false); }]); }); }
+function gunFire() { if (gun.load > 0) return; if (shot <= 0) { toast('tNoShot', true); return; } shot--; gun.load = gun.full = 2.4; gun.kick = 1; shoot(muzzle(me, gun), me.yaw + gun.side * Math.PI / 2 + aim.yaw, aim.pitch + .045 + me.roll * -gun.side * .5, false, 1.5); }
 const fire = () => { if (isOpen()) return; if (mode === 'helm') broadside(); else if (mode === 'cannon') gunFire(); };
 function hitMe(p) { const free = me.m.holes.map((h, i) => h.open ? -1 : i).filter(i => i >= 0); if (free.length) me.setHole(pick(free), true); me.water = Math.min(1, me.water + .035); shake = .8; sfx.hit(); fx.wood(p); toast('tHit', true); }
 function hitFoe(f, p, d) { f.hp -= d; f.seen = true; fx.wood(p, 22); sfx.hit(); if (f.hp <= 0 && !f.sinking) { f.sinking = .01; toast('tSunkFoe'); gainXP(f.type === 'spiegel' ? 90 : f.type === 'snauw' ? 55 : 35); const n = { jacht: 2, snauw: 3, spiegel: 5 }[f.type]; for (let i = 0; i < n; i++) queue.push([2 + i * .5, () => crate(f.x + rand(-9, 9), f.z + rand(-9, 9), Math.round(rand(45, 85) / 5) * 5)]); if (f.hunt && G.voyage?.foe) { const pay = G.voyage.pay; queue.push([3.5, () => { save.g += pay; purse(); sfx.coin(); toast('tBounty', false, pay); keep(); }]); G.voyage = null; } keep(); } }
@@ -113,15 +114,16 @@ function crate(x, z, g) { const box = Math.random() < .5, m = new THREE.Group(),
 // ---------- per frame ----------
 let last = 0; function loop(now) { requestAnimationFrame(loop); let dt = (now - last) / 1000; last = now; if (dt > .25) dt = .05; slow = lerp(slow, dt, .04); if (slow > .034 && ratio > .7 && !isT) { ratio = Math.max(.7, ratio - .15); slow = .02; size(); } step(Math.min(dt, .05)); }
 function step(dt) {
-  const paused = !!isOpen() || mode === 'title'; sea.update(dt, cam, me.m.group.position, mode === 'land' ? 34 : me.d.L * .9 + 6); tickFlags(env.t);
+  const paused = !!isOpen() || mode === 'title', news = storm.update(dt, !paused, cam); if (news) { toast(news === 'come' ? 'tStorm' : 'tCalm', news === 'come'); if (news === 'come') sfx.bell(); }
+  sea.update(dt, cam, me.m.group.position, mode === 'land' ? 34 : me.d.L * .9 + 6); tickFlags(env.t);
   for (let i = queue.length - 1; i >= 0; i--) { queue[i][0] -= dt; if (queue[i][0] <= 0) queue.splice(i, 1)[0][1](); }
   if (mode === 'title' || shopLook) { const s = me.sail; me.sail = 1; me.update(dt); me.sail = mode === 'title' && !G.started ? 1 : s; } else if (paused) me.update(dt * .0001); else {
     steerShip(dt); me.update(dt, { ground: v => { toast('tGround', true); shake = .5; sfx.hit(); if (v > 5) { const f = me.m.holes.findIndex(h => !h.open); if (f >= 0) me.setHole(f, true); } }, sunk: () => { sfx.splash(0); if (mode === 'cannon') leaveGun(); setTimeout(() => { mode = 'land'; const [x, z] = jettyPoint(JETTY.len - 6); land(x, z); show('sunk'); }, 3600); }, fixed: () => toast('tFixed') });
     walk(dt); battle(dt); loot(dt); doAct(dt); place(dt); }
   world.update(dt, cam.position); fx.update(dt, R.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360))); sea.ships([me, ...foes].filter(f => f.sinking < 5)); camera(dt); paint();
-  snd.ambience(env.t, Math.abs(me.speed), clamp(1 - nearestIsle(cam.position.x, cam.position.z).d / 60, 0, 1)); snd.tickMusic(); sea.reflect(R); if (Math.random() < dt * .05) sfx.gull(); if (!noDraw) R.render(scene, cam);
+  snd.ambience(env.t, Math.abs(me.speed), clamp(1 - nearestIsle(cam.position.x, cam.position.z).d / 60, 0, 1), env.storm); snd.tickMusic(); sea.reflect(R); if (Math.random() < dt * .05) sfx.gull(); if (!noDraw) R.render(scene, cam);
 }
-function steerShip(dt) { const k = keys; if (mode === 'helm') { me.steer = clamp((k.has('d') || k.has('arrowright') ? 1 : 0) - (k.has('a') || k.has('arrowleft') ? 1 : 0) + stick.x * 1.25, -1, 1); if (k.has('w') || k.has('arrowup') || k.has('up')) setSail(dt); if (k.has('s') || k.has('arrowdown') || k.has('down')) setSail(-dt); if (stick.y < -.6) setSail(dt * .8); if (stick.y > .6) setSail(-dt * .8); } else me.steer = 0;
+function steerShip(dt) { const k = keys; if (me.swamp && (reefT -= dt) < 0) { reefT = 11; toast('tReef', true); } if (mode === 'helm') { me.steer = clamp((k.has('d') || k.has('arrowright') ? 1 : 0) - (k.has('a') || k.has('arrowleft') ? 1 : 0) + stick.x * 1.25, -1, 1); if (k.has('w') || k.has('arrowup') || k.has('up')) setSail(dt); if (k.has('s') || k.has('arrowdown') || k.has('down')) setSail(-dt); if (stick.y < -.6) setSail(dt * .8); if (stick.y > .6) setSail(-dt * .8); } else me.steer = 0;
   const r = Math.hypot(me.x - 170, me.z - 140); if (r > 1560) { const q = (r - 1560) * .09 * dt; me.x -= (me.x - 170) / r * q * 10; me.z -= (me.z - 140) / r * q * 10; if ((edgeT -= dt) < 0) { edgeT = 9; toast('tEdge', true); } } }
 function setSail(d) { const a = me.sail; if (d > 0 && me.anchor) { if (!me.warned) { me.warned = true; toast('tAnchorFirst', true); setTimeout(() => { me.warned = false; }, 2500); } return; } me.sail = clamp(me.sail + d * .75, 0, 1); if ((a === 0 && me.sail > 0) || (a > 0 && me.sail === 0)) sfx.sail(); }
 function walk(dt) {
@@ -131,7 +133,7 @@ function walk(dt) {
   if (mode === 'land') { const w = seaHeight(P.x, P.z), v = (P.swim ? 4.6 : 5.0 * run) * dt, dx = (sy * f - cy * s) * v, dz = (cy * f + sy * s) * v; let x = P.x + dx, z = P.z + dz; for (const o of solids) { const a = x - o.x, b = z - o.z, d = Math.hypot(a, b), r = o.r + .35; if (d < r && d > .001) { x = o.x + a / d * r; z = o.z + b / d * r; } } const h0 = groundH(P.x, P.z), h1 = groundH(x, z); if (!(h1 - h0 > 1.0 && !P.swim && h1 - P.y > .9)) { if (P.swim && onJetty(x, z) && !onJetty(P.x, P.z) && me.hullDist(x, z) > 0) { /* climb the jetty ladder */ } if (me.hullDist(x, z) > .3 || onJetty(x, z) || me.hullDist(P.x, P.z) <= .3) { P.x = x; P.z = z; } } const g = groundH(P.x, P.z); P.swim = g < w - 1.15; if (P.swim) { P.y = lerp(P.y, w - 1.28, Math.min(1, dt * 6)); P.vy = 0; } else { P.vy -= 18 * dt; P.y += P.vy * dt; if (P.y <= g) { P.y = P.y < g - .02 ? lerp(P.y, g, Math.min(1, dt * 16)) : g; P.vy = 0; if (k.has(' ')) P.vy = 5.6; } } P.step += n * v * 1.5; }
 }
 const POSTS = { jacht: [[0, .9, .5]], snauw: [[0, 6.3, .6], [0, -2.6, .6]], spiegel: [[0, 11, .75], [0, -.6, .8], [0, -11.3, .6]] }; let postCache = null;
-function posts() { if (postCache?.m !== me.m) { postCache = { m: me.m, l: [...POSTS[me.type], [0, me.m.capst.z + 1.3, .75], ...me.m.cannons.map(c => [c.x, c.z, .62])] }; } return postCache.l; }
+function posts() { if (postCache?.m !== me.m) { postCache = { m: me.m, l: [...POSTS[me.type], [0, me.m.capst.z + 1.3, .75], [0, me.m.helm.z + .75, .62], ...me.m.cannons.map(c => [c.x, c.z, .62])] }; } return postCache.l; }
 function battle(dt) {
   const T = isle('texel'), home = Math.hypot(me.x - T.x, me.z - T.z) < 270; grace -= dt; const safe = home || grace > 0 || (mode === 'land' && me.anchor);
   if ((spawnT -= dt) < 0) { spawnT = 14; if (foes.length < (quality ? 4 : 3) && has('snauw') && has('jacht') && has('spiegel')) for (let n = 0; n < 20; n++) { const a = rand(0, 6.28), r = rand(300, 1350), x = 170 + Math.cos(a) * r, z = 140 + Math.sin(a) * r; if (Math.hypot(x - me.x, z - me.z) < 420 || Math.hypot(x - T.x, z - T.z) < 480 || nearestIsle(x, z).d < 60) continue; const q = save.xp > 700 ? .2 : save.xp > 200 ? .08 : 0, k = Math.random(); foes.push(new Foe(scene, k < q ? 'spiegel' : k < .5 ? 'snauw' : 'jacht', x, z, pick(FOES))); break; } }
@@ -155,7 +157,7 @@ function camera(dt) {
     if (mode === 'cannon') { const b = gun.side * Math.PI / 2; gun.mesh.rotation.set(-aim.pitch, aim.yaw, 0, 'YXZ'); shipView({ x: gun.x - gun.side * (1.75 - gun.kick * .1), y: gun.y + 1.42, z: gun.z - Math.sin(aim.yaw) * 1.2 }, b + aim.yaw, aim.pitch - .06, .5); F = 52; }
     if (mode === 'land') { cam.position.set(P.x, P.y + 1.66 + (P.swim ? 0 : Math.sin(P.step * 2) * .04), P.z); if (P.swim) cam.position.y = Math.max(cam.position.y, seaHeight(P.x, P.z) + .3); cam.quaternion.setFromEuler(E.set(view.pitch, view.yaw + Math.PI, 0, 'YXZ')); hand.visible = !P.swim; hand.chest.visible = !!carry; hand.spade.visible = !carry; hand.dig = Math.max(0, (hand.dig || 0) - dt * 2.2); hand.position.set((tall ? -.2 : 0) + Math.sin(P.step) * .012, Math.abs(Math.cos(P.step)) * .012 - Math.sin(hand.dig * 3.1) * .18, -Math.sin(hand.dig * 3.1) * .22); hand.spade.rotation.x = -.5 - Math.sin(hand.dig * 3.1) * .8; } }
   wasMode = mode; if (shake > 0) { cam.position.x += rand(-1, 1) * shake * .12; cam.position.y += rand(-1, 1) * shake * .12; } if (tall) F += 8; if (Math.abs(fov - F) > .05) { fov = lerp(fov, F, Math.min(1, dt * 5)); cam.fov = fov; cam.updateProjectionMatrix(); }
-  if (mode === 'land') lamp.position.copy(cam.position); else me.toWorld(0, me.m.helm.y + 2.6, me.m.helm.z, lamp.position); lamp.intensity = env.night * (mode === 'land' ? 26 : 60);
+  if (mode === 'land') lamp.position.copy(cam.position); else me.toWorld(0, me.m.helm.y + 2.6, me.m.helm.z, lamp.position); lamp.intensity = Math.max(env.night, env.storm * .45) * (mode === 'land' ? 26 : 60);
 }
 
 // ---------- HUD ----------
@@ -169,10 +171,15 @@ function goal() {
   if (v?.foe) { const f = foes.find(q => q.hunt), o = f ? { x: f.x, z: f.z } : { x: v.foe.at[0], z: v.foe.at[1] }; return aboard ? sail(o, 'oHunt', v.foe.name) : at('oBoard', shipO); }
   if (!aboard && edge(T, P.x, P.z) < 1.9) return at('oTalk', npc('voyage')); return aboard && !(atJetty() && me.anchor) ? at('oFree', npc('voyage')) : at('oTalk', npc('voyage'));
 }
+const wasLoading = { 1: false, '-1': false };
+function gunState() { // reload progress per side, for the HUD
+  const o = { look: Math.sin(orbit.yaw) >= 0 ? 1 : -1 }; for (const s of [1, -1]) { const l = me.m.cannons.filter(c => c.side === s), t = Math.max(...l.map(c => c.load)); o[s] = { t, bars: l.map(c => c.load > 0 ? 1 - c.load / (c.full || 1) : 1) }; if (wasLoading[s] && t <= 0 && mode !== 'land') sfx.ready(); wasLoading[s] = t > 0; }
+  if (gun) o.gun = { t: gun.load, p: gun.load > 0 ? 1 - gun.load / (gun.full || 1) : 1 }; o.show = mode === 'helm' || mode === 'cannon' || (mode === 'deck' && (o[1].t > 0 || o[-1].t > 0)); return o;
+}
 function paint() {
   if ((hudT -= 1) > 0 || $('hud').hidden) return; hudT = 3; const g = goal(), a = mode === 'land' ? P : me, vy = mode === 'land' ? view.yaw : mode === 'helm' ? me.yaw + orbit.yaw : mode === 'cannon' ? me.yaw + gun.side * Math.PI / 2 + aim.yaw : me.yaw + view.yaw, m = [];
   if (mode === 'land') m.push({ b: bearing(me.x, me.z), c: '#ffffff' }); for (const f of foes) if (!f.sinking && Math.hypot(f.x - a.x, f.z - a.z) < 380) m.push({ b: bearing(f.x, f.z), c: '#e8412a' }); if (g.o) m.push({ b: bearing(g.o.x, g.o.z), c: '#f0b83a' });
-  hud({ bearing: Math.PI - vy, marks: m, goal: g.s, dist: g.o ? Math.round(Math.hypot(g.o.x - a.x, g.o.z - a.z) / 5) * 5 : 0, wind: (me.yaw - env.windA) * 57.2958, wf: me.wind(), sail: me.sail, water: me.water, leaks: me.leaks, shot, hold: hold.length + (carry ? 1 : 0), aim: mode === 'cannon', helm: mode === 'helm', act: isOpen() ? null : act && t(act.k), prog: act?.hold && act.hold < 50 ? prog / act.hold : 0 });
+  hud({ bearing: Math.PI - vy, marks: m, goal: g.s, dist: g.o ? Math.round(Math.hypot(g.o.x - a.x, g.o.z - a.z) / 5) * 5 : 0, wind: (me.yaw - env.windA) * 57.2958, wf: me.wind(), sail: me.sail, water: me.water, leaks: me.leaks, shot, hold: hold.length + (carry ? 1 : 0), aim: mode === 'cannon', helm: mode === 'helm', guns: gunState(), swamp: me.swamp, act: isOpen() ? null : act && t(act.k), prog: act?.hold && act.hold < 50 ? prog / act.hold : 0 });
 }
 
 // ---------- input ----------
@@ -194,5 +201,5 @@ function input() {
   for (const [id, k] of [['pup', 'up'], ['pdown', 'down']]) { const b = $(id); b.addEventListener('pointerdown', e => { e.preventDefault(); keys.add(k); }); for (const q of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(q, () => keys.delete(k)); } $('pfire').addEventListener('pointerdown', e => { e.preventDefault(); fire(); });
   addEventListener('pagehide', keep);
 }
-if (isT) window.T = { G, env, step, get s() { return { mode, P, me, foes, shots, hold, carry, shot, view, orbit, act, crates, marks, aim, gun }; }, set: o => { if ('noDraw' in o) noDraw = o.noDraw; if (o.shot != null) shot = o.shot; if (o.mode) mode = o.mode; if (o.view) Object.assign(view, o.view); if (o.orbit) Object.assign(orbit, o.orbit); if (o.P) Object.assign(P, o.P); if (o.grace != null) grace = o.grace; if (o.hold) hold = o.hold; }, land, board, walkTo: a => { const [x, z] = jettyPoint(a); land(x, z, wrap(Math.atan2(-JETTY.dx, -JETTY.dz))); }, takeHelm, takeGun, pressAct, fire, addFoe: (ty, x, z) => { const f = new Foe(scene, ty, x, z, 'Test'); foes.push(f); return f; }, dug, npc: id => { const n = NPCS.find(q => q.id === id); land(n.x + 1, n.z + 1, 0); }, save, info: () => R.info.render, scene, get cam() { return cam; } };
+if (isT) window.T = { G, env, step, get s() { return { mode, P, me, foes, shots, hold, carry, shot, view, orbit, act, crates, marks, aim, gun }; }, set: o => { if ('noDraw' in o) noDraw = o.noDraw; if (o.shot != null) shot = o.shot; if (o.mode) mode = o.mode; if (o.view) Object.assign(view, o.view); if (o.orbit) Object.assign(orbit, o.orbit); if (o.P) Object.assign(P, o.P); if (o.grace != null) grace = o.grace; if (o.hold) hold = o.hold; }, land, board, walkTo: a => { const [x, z] = jettyPoint(a); land(x, z, wrap(Math.atan2(-JETTY.dx, -JETTY.dz))); }, takeHelm, takeGun, pressAct, fire, addFoe: (ty, x, z) => { const f = new Foe(scene, ty, x, z, 'Test'); foes.push(f); return f; }, dug, npc: id => { const n = NPCS.find(q => q.id === id); land(n.x + 1, n.z + 1, 0); }, save, get storm() { return storm; }, info: () => R.info.render, scene, get cam() { return cam; } };
 boot();

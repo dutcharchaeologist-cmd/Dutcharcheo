@@ -70,7 +70,7 @@ export function buildShip(type, look, foe = false) {
   const cannons = []; for (const z of d.gunZ) for (const s of [1, -1]) { const hx = half(z, my + .55), c = model('cannon'), piv = new THREE.Group(); c.scale.setScalar(type === 'jacht' ? .82 : 1); piv.position.set(s * (hx - (type === 'jacht' ? .78 : .9)), my, z); piv.rotation.y = s * Math.PI / 2; piv.add(c); body.add(piv); cannons.push({ side: s, x: piv.position.x, y: my, z, mesh: c, piv, load: 0, kick: 0 }); }
 
   // ----- things you can work with -----
-  const helmZ = type === 'jacht' ? -5.4 : type === 'snauw' ? -8.4 : -9.2, helmY = H.deckAt(helmZ), tm = model(type === 'jacht' ? 'tiller' : 'whipstaff'); tm.position.set(0, helmY, helmZ); body.add(tm);
+  const helmZ = type === 'jacht' ? -5.4 : type === 'snauw' ? -8.4 : -9.2, helmY = H.deckAt(helmZ), ws = type === 'jacht' ? .86 : 1, stand = model('wheelstand'), tm = model('wheel'); stand.scale.setScalar(ws); tm.scale.setScalar(ws); stand.position.set(0, helmY, helmZ + .5); tm.position.set(0, helmY + 1.02 * ws, helmZ + .5); body.add(stand, tm);
   const capZ = type === 'jacht' ? 4.6 : type === 'snauw' ? 7.6 : 10.8, capY = H.deckAt(capZ), cap = model('capstan'); cap.position.set(0, capY, capZ); if (type === 'jacht') cap.scale.setScalar(.8); body.add(cap);
   const pumpZ = type === 'jacht' ? -.9 : type === 'snauw' ? -2.2 : -3, pumpX = type === 'jacht' ? -.95 : -1.3, lever = model('lever'); lever.position.set(pumpX, my + 1.22, pumpZ); body.add(lever);
 
@@ -107,7 +107,7 @@ export function buildShip(type, look, foe = false) {
   // ----- crew -----
   const crew = [], coats = foe ? ['#3b3330', '#5a2f28', '#2c3a3a', '#544430'] : ['#2d5a8a', '#8e2b20', '#3c6b50', '#b07a2c'];
   for (let i = 0; i < d.crew; i++) { const m = model(i % 2 ? 'sailor2' : 'sailor1', { coat: mat('coat', coats[i % 4]) }), z = lerp(H.main.z0 + 1.4, Math.min(H.main.z1, Lh) - (type === 'jacht' ? 5.6 : 6), d.crew > 1 ? i / (d.crew - 1) : .78), x = (i % 2 ? -1 : 1) * half(z, my) * .45; m.position.set(x, my, z); body.add(m); crew.push({ m, a: i * 1.9, p: i }); }
-  if (foe) { const m = model('captain', { coat: mat('coat', '#5a1f1c') }); m.position.set(type === 'jacht' ? -.6 : 0, helmY, helmZ - .15); body.add(m); crew.push({ m, a: 0, p: 5 }); }
+  if (foe) { const m = model('captain', { coat: mat('coat', '#5a1f1c') }); m.position.set(0, helmY, helmZ - .1); body.add(m); crew.push({ m, a: 0, p: 5 }); }
 
   return { group, body, H, type, d, sails, braces, flags, cannons, holes, crew, tm, cap, lever, stern: { material: sternM }, top,
     helm: { x: 0, y: helmY, z: helmZ }, capst: { x: 0, y: capY, z: capZ + (type === 'jacht' ? -1.1 : -1.4) }, pump: { x: pumpX + .1, y: my, z: pumpZ + 1.05 },

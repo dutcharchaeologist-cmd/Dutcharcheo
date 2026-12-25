@@ -33,6 +33,10 @@ Deel je de game via een host die `.glb` niet aan iedereen geeft, zoals een openb
 
 Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven, schuim, schepen en geluid gaan mee. Bij 1.75 blijft het dek van het statenjacht net droog; controleer dat als je hoger gaat.
 
+## Storm
+
+In `js/storm.js` staat hoe vaak en hoe lang het stormt (`FIRST`, `CALM` en `LAST`, in seconden speeltijd).
+
 ## Een vondst toevoegen
 
 Voeg in `js/data.js` een regel toe aan `FINDS` en in `js/art.js` een tekening aan `ICON` met dezelfde `id`. De rest gaat vanzelf.

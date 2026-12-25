@@ -35,7 +35,9 @@ export class Vessel {
       for (let a = 0; a < JETTY.len; a += 3) for (const q of a > JETTY.len - 5 ? [-4.5, 0, 4.5] : [0]) { const [px, pz] = jettyPoint(a, q), [lx, lz] = this.toLocal(px, pz), r = 1.4; if (Math.abs(lx) < d.B / 2 + r && Math.abs(lz) < d.L / 2 + r) { const e = this.x - px, f = this.z - pz, n = Math.hypot(e, f) || 1; nx += e / n; nz += f / n; } }
       const n = Math.hypot(nx, nz); if (n > .001) { const hard = Math.abs(this.speed); if (!this.grounded && hard > 1.5) { cb.ground?.(hard); } this.grounded = 1; this.x += nx / n * 5 * dt; this.z += nz / n * 5 * dt; this.speed *= Math.exp(-dt * 4.5); } else this.grounded = Math.max(0, this.grounded - dt * .5); }
     if (!this.foe) { // leaks, crew helping out
-      this.water = clamp(this.water + this.leaks * .0056 * dt - (this.leaks ? .0016 : .012) * d.crew * dt * .6, 0, 1); if (this.leaks) { this.fixT += dt * d.crew; if (this.fixT > 26) { this.fixT = 0; const i = this.m.holes.findIndex(h => h.open); if (i >= 0) { this.setHole(i, false); cb.fixed?.(); } } } if (this.water >= 1 && !this.sinking) { this.sinking = .01; cb.sunk?.(); } }
+      // too much sail in a storm: the sea comes over the rail faster than the crew can pump
+      this.swamp = env.storm > .5 && !this.anchor && !this.sinking && this.sail > .5 ? (this.sail - .3) * .0135 : 0;
+      this.water = clamp(this.water + this.swamp * dt + this.leaks * .0056 * dt - (this.leaks || this.swamp ? .0016 : .012) * d.crew * dt * .6, 0, 1); if (this.leaks) { this.fixT += dt * d.crew; if (this.fixT > 26) { this.fixT = 0; const i = this.m.holes.findIndex(h => h.open); if (i >= 0) { this.setHole(i, false); cb.fixed?.(); } } } if (this.water >= 1 && !this.sinking) { this.sinking = .01; cb.sunk?.(); } }
     this.pose(dt); this.wake.update(dt, this.x, this.z, this.yaw, this.speed, d.L);
   }
 
@@ -51,7 +53,7 @@ export class Vessel {
     const wf = this.wind(), sn = this.sailNow, lee = Math.sin(rel) >= 0 ? 1 : -1;
     for (const a of m.sails) { const b = a.b * (.22 + .85 * wf * sn) * (1 + Math.sin(t * 2.1 + a.b * 9) * .05); if (a.sq) a.m.scale.set(1, .05 + .95 * sn, b); else { const q = .06 + .94 * sn; a.m.scale.set(b * lee, q, 1); a.m.position.y = a.top * (1 - q); } }
     for (const b of m.braces) { const w = b.fa ? -lee * lerp(1.15, .14, Math.abs(rel) / Math.PI) * b.k : clamp(rel * .5, -.68, .68); b.g.rotation.y = lerp(b.g.rotation.y, w, dt ? Math.min(1, dt * 1.2) : 1); }
-    for (const f of m.flags) f.rotation.y = rel + Math.PI + Math.sin(t * .9 + f.position.y) * .10; if (this.type === 'jacht') m.tm.rotation.y = this.rudder * .5; else m.tm.rotation.z = -this.rudder * .42;
+    for (const f of m.flags) f.rotation.y = rel + Math.PI + Math.sin(t * .9 + f.position.y) * .10; m.tm.rotation.z = this.rudder * 3.4;
     this.capSpin *= Math.exp(-dt * 1.2); m.cap.rotation.y += this.capSpin * dt; this.pumpT = Math.max(0, this.pumpT - dt); m.lever.rotation.x = this.pumpT > 0 ? Math.sin(t * 7) * .38 : -.12;
     for (const g of m.cannons) { g.load = Math.max(0, g.load - dt); g.kick *= Math.exp(-dt * 3.2); g.mesh.position.z = -g.kick * .75; }
     for (const q of m.crew) { q.m.rotation.y = q.a + Math.sin(t * .5 + q.p * 2) * .5; q.m.rotation.z = -this.roll * .7 + Math.sin(t * 1.1 + q.p) * .02; q.m.rotation.x = 0; }
@@ -64,7 +66,8 @@ export class Vessel {
 export class Foe extends Vessel {
   constructor(scene, type, x, z, name) { super(scene, type, { sail: 'foe', flag: 'burgundy', paint: 'black', stern: 'sun' }, true); Object.assign(this, { x, z, home: [x, z], name, anchor: false, sail: .6, yaw: Math.random() * 6.28, goal: null, seen: false, reload: [3, 3], turnSide: Math.random() < .5 ? 1 : -1 }); }
   think(dt, me, safe, fire) {
-    if (this.sinking) return; const dx = me.x - this.x, dz = me.z - this.z, R = Math.hypot(dx, dz), hot = !safe && !me.sinking && R < (this.seen ? 330 : 210); let aim;
+    if (this.sinking) return; const dx = me.x - this.x, dz = me.z - this.z, R = Math.hypot(dx, dz), hot = !safe && !me.sinking && R < (env.storm > .5 ? 120 : this.seen ? 330 : 210); let aim; // you can shake them off in a storm
+   
     if (hot) { this.first = !this.seen; this.seen = true; const to = Math.atan2(dx, dz); if (R > 95) { aim = Math.atan2(dx + Math.sin(me.yaw) * me.speed * R * .03, dz + Math.cos(me.yaw) * me.speed * R * .03); this.sail = 1; } else { const side = Math.sin(to - this.yaw) >= 0 ? 1 : -1; aim = to - side * (R < 40 ? 2.1 : 1.5); this.sail = R < 45 ? .75 : .85; } }
     else { this.first = this.seen = false; if (!this.goal || Math.hypot(this.goal[0] - this.x, this.goal[1] - this.z) < 45) { const a = Math.random() * 6.28, r = 80 + Math.random() * 190; this.goal = [this.home[0] + Math.cos(a) * r, this.home[1] + Math.sin(a) * r]; } aim = Math.atan2(this.goal[0] - this.x, this.goal[1] - this.z); this.sail = .6; }
     // look ahead for shallows
