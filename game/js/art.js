@@ -8,7 +8,7 @@ function tex(key, w, h, draw, o = {}) {
   draw(c.getContext('2d'), w, h);
   const x = new THREE.CanvasTexture(c);
   x.colorSpace = o.data ? THREE.NoColorSpace : THREE.SRGBColorSpace; x.anisotropy = 4;
-  if (o.repeat) x.wrapS = x.wrapT = THREE.RepeatWrapping;
+  if (o.flip === false) x.flipY = false; if (o.repeat) x.wrapS = x.wrapT = THREE.RepeatWrapping;
   cache.set(key, x); return x;
 }
 const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -89,24 +89,17 @@ export const flagTex = id => tex(`flag-${id}`, 384, 256, (g, w, h) => {
   if (id === 'amsterdam') { bars(['#d3202b', '#1b1816', '#d3202b']); for (let i = 0; i < 3; i++) cross(g, w / 2 + (i - 1) * 74, h / 2, 26, '#fff'); }
   if (id === 'friesland') { g.fillStyle = '#23519e'; g.fillRect(0, 0, w, h); g.save(); g.translate(w / 2, h / 2); g.rotate(-Math.PI / 4.6); g.fillStyle = '#fff'; for (let i = -1; i < 2; i++) g.fillRect(-400, i * 88 - 21, 800, 42); g.fillStyle = '#cf2030'; for (const [x, y] of [[-105, 0], [0, 0], [105, 0], [-52, -88], [52, -88], [-52, 88], [52, 88]]) { g.save(); g.translate(x, y); g.rotate(Math.PI / 4.6); g.beginPath(); g.moveTo(0, 17); g.bezierCurveTo(-26, 0, -16, -20, 0, -8); g.bezierCurveTo(16, -20, 26, 0, 0, 17); g.fill(); g.restore(); } g.restore(); }
   if (id === 'jack') { const c = ['#ef7d1a', '#f7f3ea', '#234a92']; g.save(); g.translate(w / 2, h / 2); for (let i = 0; i < 24; i++) { g.fillStyle = c[i % 3]; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(i / 24 * 6.2832) * 400, Math.sin(i / 24 * 6.2832) * 400); g.lineTo(Math.cos((i + 1.05) / 24 * 6.2832) * 400, Math.sin((i + 1.05) / 24 * 6.2832) * 400); g.fill(); } g.restore(); }
-  if (id === 'burgundy') { g.fillStyle = '#efe8d8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a3231f'; g.lineWidth = 26; for (const [a, b] of [[0, 1], [1, 0]]) { g.beginPath(); g.moveTo(w * .06, h * (a ? .94 : .06)); g.lineTo(w * .94, h * (b ? .06 : .94)); g.stroke(); for (let i = 1; i < 9; i++) { const q = .06 + i * .098, x = w * q, y = h * (a ? 1 - q : q); g.save(); g.translate(x, y); g.fillStyle = '#a3231f'; g.fillRect(-9, -25, 18, 50); g.restore(); } } }
+  if (id === 'burgundy') { g.fillStyle = '#efe8d8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#a3231f'; g.lineWidth = 26; for (const a of [0, 1]) { g.beginPath(); g.moveTo(w * .06, h * (a ? .94 : .06)); g.lineTo(w * .94, h * (a ? .06 : .94)); g.stroke(); for (let i = 1; i < 9; i++) { const q = .06 + i * .098, x = w * q, y = h * (a ? 1 - q : q); g.save(); g.translate(x, y); g.fillStyle = '#a3231f'; g.fillRect(-9, -25, 18, 50); g.restore(); } } }
   g.fillStyle = 'rgba(40,25,10,.18)'; g.fillRect(0, 0, 10, h);
 });
 
 // ---------- painted stern ----------
-export const sternTex = (id, paint) => tex(`stern-${id}-${paint.join()}`, 512, 512, (g, w, h) => {
-  const [c, gold] = paint, rows = [.60, .82];
+export const sternTex = (id, paint) => tex(`stern-${id}-${paint.join()}`, 768, 432, (g, w, h) => {
+  const [c, gold] = paint;
   g.fillStyle = c; g.fillRect(0, 0, w, h);
-  g.fillStyle = 'rgba(0,0,0,.22)'; for (let y = 0; y < h; y += 22) g.fillRect(0, y, w, 2);
-  const frame = (y, t) => { g.fillStyle = gold; g.fillRect(0, y, w, t); g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(0, y + t, w, 4); };
-  // windows
-  for (const y of rows.slice(0, 1)) for (let i = 0; i < 4; i++) {
-    const x = w * (.2 + i * .2), ww = 62, hh = 78; g.fillStyle = gold; g.fillRect(x - ww / 2 - 7, h * y - 7, ww + 14, hh + 14); g.fillStyle = '#26333d'; g.fillRect(x - ww / 2, h * y, ww, hh);
-    g.fillStyle = 'rgba(255,214,130,.5)'; g.fillRect(x - ww / 2, h * y, ww, hh); g.strokeStyle = '#40352a'; g.lineWidth = 3; for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(x - ww / 2 + k * ww / 4, h * y); g.lineTo(x - ww / 2 + k * ww / 4, h * y + hh); g.stroke(); g.beginPath(); g.moveTo(x - ww / 2, h * y + k * hh / 4); g.lineTo(x + ww / 2, h * y + k * hh / 4); g.stroke(); }
-  }
-  frame(h * .52, 13); frame(h * .80, 13); frame(h * .92, 9);
+  g.fillStyle = 'rgba(0,0,0,.22)'; for (let y = 0; y < h; y += 36) g.fillRect(0, y, w, 2.5);
   // tableau in the upper half
-  g.save(); const cx = w / 2, cy = h * .27;
+  g.save(); const cx = 0, cy = 0; g.translate(w / 2, h * .57); g.scale(1.62, 1.62);
   if (id === 'amsterdam') {
     lion(g, cx - 128, cy + 14, 1.15, gold, c); g.save(); g.translate(cx + 128, cy + 14); g.scale(-1, 1); lion(g, 0, 0, 1.15, gold, c); g.restore();
     g.fillStyle = gold; g.beginPath(); g.moveTo(cx - 62, cy - 74); g.lineTo(cx + 62, cy - 74); g.lineTo(cx + 62, cy + 30); g.quadraticCurveTo(cx + 50, cy + 78, cx, cy + 96); g.quadraticCurveTo(cx - 50, cy + 78, cx - 62, cy + 30); g.fill();
@@ -123,15 +116,13 @@ export const sternTex = (id, paint) => tex(`stern-${id}-${paint.join()}`, 512, 5
   }
   if (id === 'tulip') { for (const [x, y, s] of [[-84, 14, 1.0], [84, 14, 1.0], [-44, -26, 1.15], [44, -26, 1.15], [0, -50, 1.35]]) tulip(g, cx + x, cy + y, s, '#fff1e0', '#c9315a', (92 - y) / s); g.fillStyle = gold; g.beginPath(); g.moveTo(cx - 34, cy + 62); g.lineTo(cx + 34, cy + 62); g.quadraticCurveTo(cx + 44, cy + 92, cx + 20, cy + 122); g.lineTo(cx - 20, cy + 122); g.quadraticCurveTo(cx - 44, cy + 92, cx - 34, cy + 62); g.fill(); }
   g.restore();
-  g.strokeStyle = gold; g.lineWidth = 16; g.strokeRect(0, 0, w, h);
-});
+}, { flip: false });
 
 // ---------- wood, noise, glow ----------
-export const plankTex = () => tex('plank', 256, 256, (g, w, h) => {
-  const r = rnd(5); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
-  for (let y = 0; y < 8; y++) { const v = 205 + r() * 50 | 0; g.fillStyle = `rgb(${v},${v - 4},${v - 10})`; g.fillRect(0, y * 32, w, 32); for (let i = 0; i < 18; i++) { g.fillStyle = `rgba(70,45,20,${r() * .13})`; g.fillRect(r() * w, y * 32 + r() * 30, 30 + r() * 120, 1 + r() * 2); } g.fillStyle = 'rgba(25,14,6,.75)'; g.fillRect(0, y * 32, w, 2.5); const j = r() * w; g.fillRect(j, y * 32, 2.5, 32); g.fillStyle = 'rgba(25,14,6,.5)'; g.fillRect(j - 7, y * 32 + 9, 3, 3); g.fillRect(j - 7, y * 32 + 21, 3, 3); g.fillRect(j + 7, y * 32 + 9, 3, 3); g.fillRect(j + 7, y * 32 + 21, 3, 3); }
-}, { repeat: true });
-
+export const signTex = id => tex('sign-' + id, 256, 192, (g, w, h) => { const c = { voyage: '#27527f', cabinet: '#8e2b20', shop: '#2f5d46' }[id]; g.fillStyle = c; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 0; y < h; y += 38) g.fillRect(0, y, w, 2); g.strokeStyle = '#e9b13c'; g.lineWidth = 9; g.strokeRect(9, 9, w - 18, h - 18); g.fillStyle = g.strokeStyle = '#f7efdc'; g.lineWidth = 9; g.lineCap = g.lineJoin = 'round'; g.translate(w / 2, h / 2);
+  if (id === 'voyage') { g.beginPath(); g.moveTo(-56, 26); g.quadraticCurveTo(0, 62, 58, 22); g.lineTo(-56, 26); g.fill(); g.fillRect(-3, -62, 6, 84); g.beginPath(); g.moveTo(8, -58); g.quadraticCurveTo(58, -26, 8, 14); g.fill(); g.beginPath(); g.moveTo(-8, -48); g.lineTo(-46, 14); g.lineTo(-8, 14); g.fill(); }
+  if (id === 'cabinet') { g.beginPath(); g.moveTo(-20, -52); g.lineTo(20, -52); g.lineTo(15, -30); g.bezierCurveTo(56, -14, 50, 40, 24, 56); g.lineTo(-24, 56); g.bezierCurveTo(-50, 40, -56, -14, -15, -30); g.fill(); g.beginPath(); g.arc(34, -8, 26, -1.3, 1.5); g.stroke(); g.strokeStyle = c; g.lineWidth = 6; g.beginPath(); g.moveTo(-34, 8); g.lineTo(34, 8); g.moveTo(-34, 24); g.lineTo(34, 24); g.stroke(); }
+  if (id === 'shop') { g.rotate(.7); g.fillRect(-6, -50, 12, 108); g.fillRect(-34, -58, 68, 26); g.rotate(-1.4); g.fillRect(-6, -56, 12, 114); g.fillStyle = '#e9b13c'; g.fillRect(-9, 22, 18, 38); } }, { flip: false });
 export const puffTex = () => tex('puff', 128, 128, (g, w) => { const r = rnd(9); for (let i = 0; i < 26; i++) { const a = r() * 6.28, d = r() * 30, x = 64 + Math.cos(a) * d, y = 64 + Math.sin(a) * d, s = 14 + r() * 18, q = g.createRadialGradient(x, y, 0, x, y, s); q.addColorStop(0, 'rgba(255,255,255,.32)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, w); } });
 export const foamTex = () => tex('foam', 128, 256, (g, w, h) => { const r = rnd(21); g.clearRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h, edge = Math.abs(x / w - .5) * 2; g.fillStyle = `rgba(255,255,255,${(.1 + r() * .35) * (edge < .92 ? .35 + edge * .7 : .15)})`; g.beginPath(); g.ellipse(x, y, 1 + r() * 7, 1 + r() * 4, r() * 3, 0, 7); g.fill(); } }, { repeat: true });
 export const holeTex = () => tex('hole', 128, 128, (g) => { const r = rnd(33); g.translate(64, 64); g.fillStyle = '#c9a271'; g.beginPath(); for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283, d = i % 2 ? 62 : 34 + r() * 14; g.lineTo(Math.cos(a) * d, Math.sin(a) * d); } g.fill(); g.fillStyle = '#0d1a20'; g.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, d = i % 2 ? 40 : 26 + r() * 10; g.lineTo(Math.cos(a) * d, Math.sin(a) * d); } g.fill(); });

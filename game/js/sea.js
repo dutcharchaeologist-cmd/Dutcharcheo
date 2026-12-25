@@ -20,7 +20,7 @@ export function seaHeight(x, z) {
 
 // time of day keyframes: elevation of the sun, zenith, horizon, sunlight, deep water, ambient
 const K = [
-  [-1, '#070d1c', '#131f33', '#5f7fb0', '#06131c', .34], [-.16, '#0f1c36', '#2b3a55', '#6f8cbc', '#081a26', .36], [-.02, '#34507c', '#e08a5c', '#ff9a5c', '#0f2f3c', .55],
+  [-1, '#070d1c', '#131f33', '#5f7fb0', '#06131c', .62], [-.16, '#0f1c36', '#2b3a55', '#6f8cbc', '#081a26', .60], [-.02, '#34507c', '#e08a5c', '#ff9a5c', '#0f2f3c', .55],
   [.12, '#4f7fae', '#f4c68a', '#ffc987', '#123c42', .85], [.35, '#3f78ae', '#dcd9c6', '#ffecc8', '#10454a', 1.0], [1, '#3270ae', '#cadde4', '#fff6e4', '#0f4c54', 1.1]
 ].map(k => [k[0], ...k.slice(1, 5).map(c => new THREE.Color(c)), k[5]]);
 
@@ -39,7 +39,7 @@ export function makeSea(scene, quality) {
   const skyM = new THREE.ShaderMaterial({
     uniforms: U, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }',
-    fragmentShader: `varying vec3 vD; uniform float uT; uniform sampler2D uNoise; uniform vec2 uWind; ${skyFn}
+    fragmentShader: `varying vec3 vD; uniform float uT; uniform sampler2D uNoise; uniform vec2 uWind; uniform vec3 uDeep; ${skyFn}
       float cl(vec2 p){ return texture2D(uNoise,p).r*.68+texture2D(uNoise,p*2.7+.31).g*.32; }
       void main(){ vec3 d=normalize(vD); vec3 c=sky(d);
         float s=dot(d,uSun); c+=uSunC*smoothstep(.9993,.9997,s)*3.*(1.-uNight);
@@ -53,12 +53,15 @@ export function makeSea(scene, quality) {
           vec2 q=floor(d.xz/(d.y+.4)*240.); float st=fract(sin(dot(q,vec2(12.98,78.2)))*43758.5); c+=vec3(.9,.95,1.)*step(.9972,st)*uNight*(1.-a)*hz;
           float mo=dot(d,normalize(vec3(-uSun.x,-uSun.y+.12,-uSun.z))); c+=vec3(.85,.9,1.)*(smoothstep(.9994,.9997,mo)+pow(max(mo,0.),200.)*.25)*uNight*(1.-a*.8);
         }
+        if(d.y<0.) c=mix(c,uDeep*1.6+uHor*.12,smoothstep(0.,-.12,d.y));
         gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 20), skyM); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
+
+  const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(sky.geometry, skyM)); let pm = null, rt = null, envT = -1; // reflections of the sky on wood and metal
 
   // ----- water: a polar grid that follows the camera, dense nearby -----
   const NR = quality ? 120 : 84, NA = quality ? 176 : 120, pos = [], idx = [];
@@ -112,6 +115,7 @@ export function makeSea(scene, quality) {
   let span = 0;
   return {
     sky, water, sun, U,
+    reflect(R) { if (envT >= 0 && env.t - envT < (quality ? 12 : 45)) return; envT = env.t; pm ||= new THREE.PMREMGenerator(R); const n = pm.fromScene(envScene, 0, .1, 50, { size: 64 }); scene.environment = n.texture; rt?.dispose(); rt = n; },
     ships(list) { for (let i = 0; i < 6; i++) { const b = list[i], d = U.uSd.value[i]; if (!b) { d.z = -1; continue; } U.uSh.value[i].set(b.x, b.z, Math.cos(b.yaw), Math.sin(b.yaw)); d.set(b.d.B * .47, b.d.L * .485, Math.min(1, Math.abs(b.speed) / 11)); } },
     update(dt, cam, focus, size) {
       env.t += dt; env.day = (env.day + dt / 840) % 1;
@@ -122,11 +126,11 @@ export function makeSea(scene, quality) {
       env.windA += dt * .012 * Math.sin(env.t * .021); env.windS = 1 + .16 * Math.sin(env.t * .05); env.amp = .92 + .22 * Math.sin(env.t * .017);
       U.uT.value = env.t; U.uAmp.value = env.amp; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
       sky.position.copy(cam.position);
-      const dir = c1.copy(U.uSunC.value); sun.color.copy(dir); sun.intensity = 2.7 * (1 - env.night * .72);
+      const dir = c1.copy(U.uSunC.value); sun.color.copy(dir); sun.intensity = 3.3 * (1 - env.night * .72);
       const L = env.night > .55 ? [-env.sun.x, Math.abs(env.sun.y) + .3, -env.sun.z] : [env.sun.x, Math.max(e, .14), env.sun.z], n = Math.hypot(...L);
       sun.target.position.copy(focus); sun.position.set(focus.x + L[0] / n * 130, focus.y + L[1] / n * 130, focus.z + L[2] / n * 130);
       if (span !== size) { span = size; sc.left = sc.bottom = -size; sc.right = sc.top = size; sc.updateProjectionMatrix(); }
-      hemi.color.copy(U.uZen.value).lerp(U.uHor.value, .55); hemi.groundColor.copy(U.uHor.value).multiply(grey); hemi.intensity = 2.55 * amb;
+      hemi.color.copy(U.uZen.value).lerp(U.uHor.value, .55); hemi.groundColor.copy(U.uHor.value).multiply(grey); hemi.intensity = 1.9 * amb; scene.environmentIntensity = .95;
       scene.fog.color.copy(c2.copy(U.uHor.value).lerp(U.uZen.value, .06));
     }
   };

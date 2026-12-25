@@ -35,7 +35,7 @@ export class Vessel {
       for (let a = 0; a < JETTY.len; a += 3) for (const q of a > JETTY.len - 5 ? [-4.5, 0, 4.5] : [0]) { const [px, pz] = jettyPoint(a, q), [lx, lz] = this.toLocal(px, pz), r = 1.4; if (Math.abs(lx) < d.B / 2 + r && Math.abs(lz) < d.L / 2 + r) { const e = this.x - px, f = this.z - pz, n = Math.hypot(e, f) || 1; nx += e / n; nz += f / n; } }
       const n = Math.hypot(nx, nz); if (n > .001) { const hard = Math.abs(this.speed); if (!this.grounded && hard > 1.5) { cb.ground?.(hard); } this.grounded = 1; this.x += nx / n * 5 * dt; this.z += nz / n * 5 * dt; this.speed *= Math.exp(-dt * 4.5); } else this.grounded = Math.max(0, this.grounded - dt * .5); }
     if (!this.foe) { // leaks, crew helping out
-      this.water = clamp(this.water + this.leaks * .0078 * dt - (this.leaks ? .0016 : .012) * d.crew * dt * .6, 0, 1); if (this.leaks) { this.fixT += dt * d.crew; if (this.fixT > 26) { this.fixT = 0; const i = this.m.holes.findIndex(h => h.open); if (i >= 0) { this.setHole(i, false); cb.fixed?.(); } } } if (this.water >= 1 && !this.sinking) { this.sinking = .01; cb.sunk?.(); } }
+      this.water = clamp(this.water + this.leaks * .0056 * dt - (this.leaks ? .0016 : .012) * d.crew * dt * .6, 0, 1); if (this.leaks) { this.fixT += dt * d.crew; if (this.fixT > 26) { this.fixT = 0; const i = this.m.holes.findIndex(h => h.open); if (i >= 0) { this.setHole(i, false); cb.fixed?.(); } } } if (this.water >= 1 && !this.sinking) { this.sinking = .01; cb.sunk?.(); } }
     this.pose(dt); this.wake.update(dt, this.x, this.z, this.yaw, this.speed, d.L);
   }
 
@@ -52,7 +52,7 @@ export class Vessel {
     this.capSpin *= Math.exp(-dt * 1.2); m.cap.rotation.y += this.capSpin * dt; this.pumpT = Math.max(0, this.pumpT - dt); m.lever.rotation.x = this.pumpT > 0 ? Math.sin(t * 7) * .38 : -.12;
     for (const g of m.cannons) { g.load = Math.max(0, g.load - dt); g.kick *= Math.exp(-dt * 3.2); g.mesh.position.z = -g.kick * .75; }
     for (const q of m.crew) { q.m.rotation.y = q.a + Math.sin(t * .5 + q.p * 2) * .5; q.m.rotation.z = -this.roll * .7 + Math.sin(t * 1.1 + q.p) * .02; q.m.rotation.x = 0; }
-    const glow = env.night > .25; m.stern.material.emissiveIntensity = env.night * .35; m.lamps.forEach(l => { l.material.color.setScalar(glow ? 1.6 : .7); l.material.color.b *= .55; });
+    m.stern.material.emissiveIntensity = .08 + env.night * .25;
   }
   hitTest(p) { const [x, z] = this.toLocal(p.x, p.z), d = this.d; if (Math.abs(z) > d.L / 2) return false; const y = p.y - this.y, u = clamp(z / d.L + .5, .001, .999); return y > -1.2 && y < this.H.sheer(u) + .35 && Math.abs(x) < this.H.half(z, Math.max(0, y)) + .3; }
 }
@@ -67,6 +67,6 @@ export class Foe extends Vessel {
     // look ahead for shallows
     const clear = a => { for (const r of [22, 44, 70]) if (terrainH(this.x + Math.sin(a) * r, this.z + Math.cos(a) * r) > -this.d.draft - 1.2) return r; return 99; }; const here = clear(this.yaw); if (here < 99) { const l = clear(this.yaw + .8), r = clear(this.yaw - .8); aim = this.yaw + (l === r ? this.turnSide : l > r ? 1 : -1) * 1.4; if (here < 30) this.sail = .4; if (Math.random() < dt * .3) this.goal = null; }
     this.steer = clamp(wrap(this.yaw - aim) * 1.8, -1, 1);
-    this.reload = this.reload.map(r => r - dt); if (hot && R < 165) { const [lx, lz] = this.toLocal(me.x, me.z), i = lx > 0 ? 0 : 1; if (this.reload[i] <= 0 && Math.abs(Math.atan2(lz, Math.abs(lx))) < .42) { this.reload[i] = 6.5 + Math.random() * 3; fire(this, i ? -1 : 1, me); } }
+    this.reload = this.reload.map(r => r - dt); if (hot && R < 165) { const [lx, lz] = this.toLocal(me.x, me.z), i = lx > 0 ? 0 : 1; if (this.reload[i] <= 0 && Math.abs(Math.atan2(lz, Math.abs(lx))) < .42) { this.reload[i] = 7.5 + Math.random() * 3.5; fire(this, i ? -1 : 1, me); } }
   }
 }

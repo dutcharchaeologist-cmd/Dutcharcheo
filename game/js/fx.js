@@ -1,7 +1,7 @@
 // Smoke, spray, splinters and wakes. All particles share one draw call.
 import * as THREE from '../vendor/three.module.min.js';
 import { puffTex, foamTex } from './art.js';
-import { seaHeight } from './sea.js';
+import { seaHeight, env } from './sea.js';
 
 export class Fx {
   constructor(scene, n = 700) {
@@ -26,13 +26,13 @@ export class Fx {
 }
 
 export class Wake { // foam ribbon behind a ship
-  constructor(scene, w) { const N = this.N = 44, g = this.g = new THREE.BufferGeometry(); this.w = w; this.pts = []; this.acc = 0; this.v = 0; this.pos = new Float32Array(N * 3 * 3); this.col = new Float32Array(N * 3 * 4).fill(1); this.uv = new Float32Array(N * 3 * 2); const ix = []; for (let i = 0; i < N - 1; i++) for (let k = 0; k < 2; k++) { const a = i * 3 + k; ix.push(a, a + 1, a + 3, a + 1, a + 4, a + 3); } g.setIndex(ix); g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(this.col, 4)); g.setAttribute('uv', new THREE.BufferAttribute(this.uv, 2)); this.m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: foamTex(), vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 })); const n = new Float32Array(N * 9); for (let i = 1; i < n.length; i += 3) n[i] = 1; g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); this.m.frustumCulled = false; this.m.renderOrder = 2; scene.add(this.m); }
+  constructor(scene, w) { const N = this.N = 44, g = this.g = new THREE.BufferGeometry(); this.w = w; this.pts = []; this.acc = 0; this.v = 0; this.pos = new Float32Array(N * 3 * 3); this.col = new Float32Array(N * 3 * 4).fill(1); this.uv = new Float32Array(N * 3 * 2); const ix = []; for (let i = 0; i < N - 1; i++) for (let k = 0; k < 2; k++) { const a = i * 3 + k; ix.push(a, a + 1, a + 3, a + 1, a + 4, a + 3); } g.setIndex(ix); g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(this.col, 4)); g.setAttribute('uv', new THREE.BufferAttribute(this.uv, 2)); this.m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: foamTex(), vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 })); const n = new Float32Array(N * 9); for (let i = 1; i < n.length; i += 3) n[i] = 1; g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); this.m.frustumCulled = false; this.m.renderOrder = 2; scene.add(this.m); }
   update(dt, x, z, yaw, speed, L) {
     const sx = x - Math.sin(yaw) * L * .44, sz = z - Math.cos(yaw) * L * .44; this.acc += Math.abs(speed) * dt; for (const p of this.pts) p.t += dt;
     if (this.acc > 2.2 || !this.pts.length) { this.acc = 0; this.v += .16; this.pts.unshift({ x: sx, z: sz, dx: Math.cos(yaw), dz: -Math.sin(yaw), t: 0, k: Math.min(1, Math.abs(speed) / 9), v: this.v }); if (this.pts.length > this.N - 1) this.pts.pop(); }
     const all = [{ x: sx, z: sz, dx: Math.cos(yaw), dz: -Math.sin(yaw), t: 0, k: Math.min(1, Math.abs(speed) / 9), v: this.v + this.acc * .07 }, ...this.pts];
     for (let i = 0; i < this.N; i++) { const p = all[Math.min(i, all.length - 1)], w = this.w * (.42 + p.t * .16), a = i >= all.length ? 0 : p.k * Math.max(0, 1 - p.t / 9) * .85; for (let k = 0; k < 3; k++) { const q = i * 3 + k, s = (k - 1) * w, X = p.x + p.dx * s, Z = p.z + p.dz * s; this.pos[q * 3] = X; this.pos[q * 3 + 1] = seaHeight(X, Z) + .1; this.pos[q * 3 + 2] = Z; this.col[q * 4 + 3] = a; this.uv[q * 2] = k / 2; this.uv[q * 2 + 1] = p.v; } }
-    for (const k of ['position', 'color', 'uv']) this.g.attributes[k].needsUpdate = true;
+    this.m.material.color.setScalar(.92 - env.night * .72); for (const k of ['position', 'color', 'uv']) this.g.attributes[k].needsUpdate = true;
   }
   drop() { this.m.parent?.remove(this.m); this.g.dispose(); }
 }

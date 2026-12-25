@@ -1,0 +1,47 @@
+# Kaper
+
+Een 3D-zeegame in de browser: kies een statenjacht, snauw of spiegelschip, vaar op de wind, vecht tegen kapers en graaf echte historische vondsten op. Engels en Nederlands, voor computer en telefoon.
+
+## Spelen
+
+```sh
+cd game
+npm start        # of: python3 -m http.server
+```
+
+Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, omdat browsers losse modules dan blokkeren. De map kan zonder bouwstap op elke gewone webhosting.
+
+## Wat staat waar
+
+| Bestand | Inhoud |
+| --- | --- |
+| `js/data.js` | Schepen, eilanden, **vondsten met hun feiten**, rangen, prijzen en sets. Hier pas je de inhoud aan. |
+| `js/i18n.js` | Alle teksten in het Engels en Nederlands |
+| `js/pay.js` | De enige plek die over betalingen gaat. Staat in **testmodus** |
+| `js/main.js` | Spelverloop, besturing en camera |
+| `js/vessel.js` | Varen, lekken, zinken en de kapers |
+| `js/sea.js`, `js/world.js`, `js/ships.js` | Zee en lucht, eilanden, schepen |
+| `js/art.js` | Getekende zeilen, vlaggen, spiegels en vondsten |
+| `assets/` | Modellen en materialen uit Blender |
+| `blender/` | De bron daarvan. `./build.sh` maakt alles opnieuw |
+
+De rompvorm staat op twee plekken: `hullOf` in `js/ships.js` en `Hull` in `blender/ship_models.py`. Verander je de ene, verander dan ook de andere en werk `blender/ships.json` bij.
+
+## Een vondst toevoegen
+
+Voeg in `js/data.js` een regel toe aan `FINDS` en in `js/art.js` een tekening aan `ICON` met dezelfde `id`. De rest gaat vanzelf.
+
+## Echte betalingen
+
+Nu ontgrendelt "Koop" een set gratis, met een melding dat het een test is. Voor echte verkoop is nodig:
+
+1. een eigen website voor de game, met een kleine server;
+2. een betaalprovider zoals Mollie of Stripe;
+3. accounts, zodat aankopen niet verdwijnen als iemand de browser wist;
+4. voorwaarden, btw en regels voor verkoop aan minderjarigen.
+
+De server moet de betaling bevestigen voordat een set opengaat. Alles in de winkel is alleen uiterlijk: geen lootboxen en geen voordeel in gevechten.
+
+## Bronnen en licentie
+
+three.js staat in `vendor/` (MIT, zie `vendor/THREE-LICENSE.txt`).

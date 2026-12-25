@@ -1,1 +1,6 @@
-{"type":"module"}
+{
+  "name": "kaper",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "npx -y serve ." }
+}
