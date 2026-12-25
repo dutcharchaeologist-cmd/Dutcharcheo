@@ -2,11 +2,14 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { ISLANDS } from './data.js';
 import { noiseTex } from './art.js';
-import { makeClouds, cloudU, cloudFn } from './clouds.js';
+import { makeClouds, cloudU, cloudFn, cloudShade } from './clouds.js';
 
-const W = [[1, .3, 64, .95], [.8, -.5, 39, .62], [.45, .9, 24, .36], [-.3, 1, 14.5, .2], [1, -.9, 8.5, .1]].map(([x, z, l, a]) => {
-  const n = Math.hypot(x, z), k = 6.28318 / l; return { x: x / n * k, z: z / n * k, w: Math.sqrt(9.8 * k) * .82, a };
+// Gerstner waves: every point of the surface travels in a circle, so water bunches up into sharp crests and long troughs.
+// [direction x, z, length in m, height factor]
+const W = [[1, .3, 64, .92], [.8, -.5, 39, .60], [.45, .9, 24, .35], [-.3, 1, 14.5, .19], [1, -.9, 8.5, .10], [.9, .55, 17, .14], [.2, -1, 11, .09]].map(([x, z, l, a]) => {
+  const n = Math.hypot(x, z), k = 6.28318 / l; return { x: x / n, z: z / n, k, w: Math.sqrt(9.8 * k) * .82, a: a * .535 };
 });
+const STEEP = 1.5; // how far points move sideways; 0 = plain sine waves
 // How rough it is: 1 = a breeze, 1.75 = a fresh North Sea wind. Everything (look, ships, sound) follows this number.
 export const ROUGH = 1.75;
 export const env = { t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
@@ -16,10 +19,19 @@ export function shoreDist(x, z) { // 1 = coast, larger = further out (in island 
   let m = 9; for (const i of isl) { const dx = x - i.x, dz = z - i.z, u = (dx * i.c + dz * i.s) / i.rx, v = (-dx * i.s + dz * i.c) / i.rz, d = u * u + v * v; if (d < m) m = d; } return Math.sqrt(m);
 }
 const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-export function seaHeight(x, z) {
-  let h = 0; for (const w of W) h += w.a * (Math.exp(Math.sin(w.x * x + w.z * z - w.w * env.t) - 1) - .466) * 1.25;
-  return h * env.amp * (.12 + .88 * ss(1, 1.9, shoreDist(x, z)));
+const calm = (x, z) => .12 + .88 * ss(1, 1.9, shoreDist(x, z)), S3 = { x: 0, z: 0, h: 0, sx: 0, sz: 0, j: 1 };
+/** The surface above rest point (x0, z0): sideways shift, height, slope and the Jacobian (below 1 = squeezed together). */
+export function gerstner(x0, z0, A, full = false, t = env.t) {
+  let dx = 0, dz = 0, h = 0, gx = 0, gz = 0, xx = 1, zz = 1, xz = 0; for (const w of W) { const f = w.k * (w.x * x0 + w.z * z0) - w.w * t, s = Math.sin(f), c = Math.cos(f), a = w.a * A, q = a * STEEP * c; dx += w.x * q; dz += w.z * q; h += a * s; if (full) { const g = a * w.k, p = g * STEEP * s; gx += w.x * g * c; gz += w.z * g * c; xx -= p * w.x * w.x; zz -= p * w.z * w.z; xz -= p * w.x * w.z; } }
+  S3.x = dx; S3.z = dz; S3.h = h; if (full) { const j = S3.j = xx * zz - xz * xz, i = 1 / Math.max(.15, j); S3.sx = (zz * gx - xz * gz) * i; S3.sz = (xx * gz - xz * gx) * i; } return S3;
 }
+/** Water height at a place in the world. The points move sideways, so first look up which rest point has ended up here. */
+export function seaHeight(x, z, steps = 3) { const A = env.amp * calm(x, z); let a = x, b = z; for (let i = 0; i < steps; i++) { const g = gerstner(a, b, A); a = x - g.x; b = z - g.z; } return gerstner(a, b, A).h; }
+/** Height, slope and Jacobian together. */
+export function seaAt(x, z) { const A = env.amp * calm(x, z); let a = x, b = z; for (let i = 0; i < 3; i++) { const g = gerstner(a, b, A); a = x - g.x; b = z - g.z; } return gerstner(a, b, A, true); }
+
+/** Small floating things (barrels, crates, splinters): pushed up by the water they displace, tilted by the slope. o = {x, z, y, vy, tx, tz} */
+export function bob(o, dt, size = .5) { const w = seaAt(o.x, o.z), dip = Math.min(1.6, Math.max(-1, (w.h - o.y) / size)); o.vy = (o.vy || 0) + (dip * 11 - (dip > -1 ? (o.vy || 0) * 3.4 : 0)) * dt; o.y += o.vy * dt; const k = Math.min(1, dt * 5); o.tx = (o.tx || 0) + (Math.atan(w.sz) - (o.tx || 0)) * k; o.tz = (o.tz || 0) + (-Math.atan(w.sx) - (o.tz || 0)) * k; o.x += w.sx * -.22 * dt; o.z += w.sz * -.22 * dt; return w; }
 
 // ---------- precomputed nature: ocean surface loop and cloud noise (see blender/nature.py) ----------
 const pixels = async url => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height); };
@@ -46,7 +58,7 @@ export function makeSea(R, scene, high) {
     uT: { value: 0 }, uAmp: { value: 1 }, uSun: { value: env.sun }, uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uSunC: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() },
     uNight: { value: 0 }, uStorm: { value: 0 }, uFlash: { value: 0 }, uBolt: { value: env.boltDir }, uFog: { value: .00078 }, uNoise: { value: noise }, uO: { value: nature.ocean }, uWind: { value: new THREE.Vector2() }, uC: { value: new THREE.Vector3() }, uSh: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 1, 0)) }, uSd: { value: Array.from({ length: 6 }, () => new THREE.Vector3(1, 1, 0)) },
     uIsl: { value: isl.map(i => new THREE.Vector4(i.x, i.z, i.rx, i.rz)) }, uRot: { value: isl.map(i => new THREE.Vector3(i.c, i.s, i.seed)) },
-    uRefl: { value: black }, uRM: { value: new THREE.Matrix4() }, uReflOn: { value: 0 }, ...cloudU
+    uFoam: { value: new THREE.Vector2(.66, .42) }, uUnder: { value: black }, uUnderD: { value: black }, uView: { value: new THREE.Vector4(.1, 1000, 1, 1) }, uUnderOn: { value: 0 }, uRefl: { value: black }, uRM: { value: new THREE.Matrix4() }, uReflOn: { value: 0 }, ...cloudU
   };
   const clouds = makeClouds(R, U, nature.cloud, noise, high);
   const skyFn = `
@@ -80,18 +92,27 @@ export function makeSea(R, scene, high) {
   for (let a = 0; a < NA; a++) idx.push(mid, (a + 1) % NA, a);
   for (let r = 0; r < NR - 1; r++) for (let a = 0; a < NA; a++) { const b = (a + 1) % NA, i = r * NA; idx.push(i + a, i + b, i + NA + a, i + b, i + NA + b, i + NA + a); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
-  const waves = `const vec4 W[5]=vec4[5](${W.map(w => `vec4(${w.x.toFixed(6)},${w.z.toFixed(6)},${w.w.toFixed(6)},${w.a.toFixed(4)})`).join(',')});`, N = isl.length;
+  const f6 = v => v.toFixed(6), waves = `const int NW=${W.length}; const vec4 W[NW]=vec4[NW](${W.map(w => `vec4(${f6(w.x)},${f6(w.z)},${f6(w.k)},${f6(w.w)})`).join(',')}); const float WA[NW]=float[NW](${W.map(w => f6(w.a)).join(',')});
+    // xyz = moved point, J = Jacobian of the sideways movement, g = slope of the surface
+    vec3 gerstner(vec2 p,float A,float t,out float J,out vec2 g){ vec2 d=vec2(0.),dh=vec2(0.); float h=0.,xx=1.,zz=1.,xz=0.; for(int i=0;i<NW;i++){ float f=W[i].z*dot(W[i].xy,p)-W[i].w*t, s=sin(f), c=cos(f), a=WA[i]*A, k=a*W[i].z, q=k*${STEEP.toFixed(3)}*s; d+=W[i].xy*a*${STEEP.toFixed(3)}*c; h+=a*s; dh+=W[i].xy*k*c; xx-=q*W[i].x*W[i].x; zz-=q*W[i].y*W[i].y; xz-=q*W[i].x*W[i].y; }
+      J=xx*zz-xz*xz; g=vec2(zz*dh.x-xz*dh.y,xx*dh.y-xz*dh.x)/max(J,.15); return vec3(p.x+d.x,h,p.y+d.y); }`, N = isl.length;
   const shore = `uniform vec4 uIsl[${N}]; uniform vec3 uRot[${N}];
     float shoreD(vec2 p){ float m=81.; for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; m=min(m,dot(q,q)); } return sqrt(m); }
     float depthAt(vec2 p){ float m=1e9; vec2 b=vec2(9.); vec3 e=vec3(0.); for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float k=dot(q,q); if(k<m){ m=k; b=q; e=vec3(min(uIsl[i].z,uIsl[i].w),uRot[i].z,0.); } }
       float a=atan(b.y,b.x), d=sqrt(m)*(1.+.055*sin(3.*a+e.y)+.035*sin(5.*a+e.y*2.)+.02*sin(9.*a+e.y*3.)); return (d-1.)*e.x*(d>1.?.30:.13); }`;
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, premultipliedAlpha: true, defines: high ? { HIGH: 1 } : {},
-    vertexShader: `uniform float uT,uAmp; uniform vec3 uC; varying vec3 vP; varying vec2 vG; varying float vS,vH; ${waves} ${shore}
-      void main(){ vec3 p=position; p.xz+=uC.xz; float s=shoreD(p.xz), at=uAmp*(.12+.88*smoothstep(1.,1.9,s)); float far=1.-smoothstep(700.,1500.,length(position.xz)); float h=0.; vec2 dg=vec2(0.);
-        for(int i=0;i<5;i++){ float f=W[i].x*p.x+W[i].y*p.z-W[i].z*uT; float e=exp(sin(f)-1.); h+=W[i].w*(e-.466)*1.25; dg+=W[i].w*1.25*e*cos(f)*W[i].xy; }
-        p.y=h*at*far; vG=dg*at; vP=p; vS=s; vH=h*at; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
-    fragmentShader: `uniform float uT,uFog,uAmp,uReflOn; uniform vec2 uWind; uniform vec4 uSh[6]; uniform vec3 uSd[6]; uniform vec3 uDeep; uniform sampler2D uNoise,uRefl; uniform mat4 uRM; varying vec3 vP; varying vec2 vG; varying float vS,vH; ${oceanFn} ${shore} ${skyFn}
+    vertexShader: `uniform float uT,uAmp; uniform vec3 uC; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ; ${waves} ${shore}
+      void main(){ vec3 p=position; p.xz+=uC.xz; float s=shoreD(p.xz), far=1.-smoothstep(700.,1500.,length(position.xz)), at=uAmp*(.12+.88*smoothstep(1.,1.9,s))*far; float J0,J1,J2; vec2 g,g1; vec3 q=gerstner(p.xz,at,uT,J0,g);
+        // foam stays behind for a moment: also look how squeezed this water was a little earlier
+        gerstner(p.xz,at,uT-.55,J1,g1); gerstner(p.xz,at,uT-1.25,J2,g1); vJ=vec3(J0,J1,J2);
+        vG=g; vP=q; vS=s; vH=q.y; gl_Position=projectionMatrix*viewMatrix*vec4(q,1.); }`,
+    fragmentShader: `uniform float uT,uFog,uAmp,uReflOn; uniform vec2 uFoam; uniform vec2 uWind; uniform vec4 uSh[6]; uniform vec3 uSd[6]; uniform vec3 uDeep; uniform sampler2D uNoise,uRefl; uniform mat4 uRM; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ;
+      #ifdef HIGH
+        uniform sampler2D uUnder,uUnderD; uniform vec4 uView; uniform float uUnderOn;
+        float ulin(float d){ return uView.x*uView.y/(uView.y-d*(uView.y-uView.x)); }
+      #endif
+      ${oceanFn} ${shore} ${skyFn} ${cloudShade}
       void main(){ vec3 V=cameraPosition-vP; float dist=length(V); V/=dist; vec2 p=vP.xz;
         float dark=0., rim=0.; for(int i=0;i<6;i++){ if(uSd[i].z<-.5) continue; vec2 q=p-uSh[i].xy; q=vec2(q.x*uSh[i].z-q.y*uSh[i].w,q.x*uSh[i].w+q.y*uSh[i].z)/uSd[i].xy;
           if(uSd[i].z<1.5){ float u=q.y*.485+.5, w=(u<.42?mix(.72,1.,smoothstep(0.,.42,u)):1.)*(u>.52?pow(max(0.,1.-pow((u-.52)/.48,2.7)),.6):1.); if(u>.03&&u<.9&&abs(q.x)<w*.86) discard; }
@@ -106,21 +127,33 @@ export function makeSea(R, scene, high) {
         #ifdef HIGH
           if(uReflOn>.5){ vec4 s=uRM*vec4(vP.x,vP.y*.35,vP.z,1.); vec2 uv=s.xy/s.w+sl*vec2(.055,.10)*(.35+near)+vG*vec2(.02,.035); vec4 m=texture2D(uRefl,clamp(uv,.002,.998)); refl=mix(refl,m.rgb,m.a*.88); }
         #endif
-        float depth=depthAt(p)+vH*.6; vec3 sunL=uSunC*day*(1.-uStorm*.5);
+        float depth=depthAt(p)+vH*.6; float cs=cshade(p); vec3 sunL=uSunC*day*(1.-uStorm*.5)*cs;
         // colour of the water itself: light that goes in, scatters and comes out through the crests
         float sss=1.5*max(vH+.35,0.)*pow(max(dot(uSun,-V),0.),4.)*pow(.5-.5*dot(uSun,n),3.)*(1.-uNight), up=.22*pow(nv,2.)+.10*max(dot(n,uSun),0.);
         vec3 scat=vec3(.030,.205,.185); vec3 body=uDeep*(.50+.35*max(dot(n,uSun),0.))*(.35+.65*day)+scat*sunL*(sss*2.4+up*.62)+scat*uHor*.10*day; float sh=exp(-max(depth,0.)*.55); body=mix(body,vec3(.16,.42,.38)*(uHor*.35+sunL*.55),sh*.8);
-        body*=1.-dark*.38; vec3 H=normalize(uSun+V); float nh=max(dot(n,H),0.), a2=pow(rough,4.)*.55+.00006, D=a2/(3.1416*pow(nh*nh*(a2-1.)+1.,2.)); vec3 spec=uSunC*min(D*.035,${high ? '26.' : '3.'})*(1.-uNight)*(1.-uStorm*.93)*step(0.,uSun.y+.05);
+        body*=1.-dark*.38; vec3 H=normalize(uSun+V); float nh=max(dot(n,H),0.), a2=pow(rough,4.)*.55+.00006, D=a2/(3.1416*pow(nh*nh*(a2-1.)+1.,2.)); vec3 spec=uSunC*min(D*.035,${high ? '26.' : '3.'})*(1.-uNight)*(1.-uStorm*.93)*step(0.,uSun.y+.05)*cs*cs;
         vec3 M=normalize(vec3(-uSun.x,-uSun.y+.12,-uSun.z)); float mh=max(dot(n,normalize(M+V)),0.); spec+=vec3(.5,.6,.8)*pow(mh,240.)*.9*uNight*(1.-uStorm*.9); spec+=vec3(.5,.58,.75)*uFlash*pow(max(dot(Rf,uBolt),0.),14.)*.9;
         // foam: where the computed waves break, on tall crests, along hulls and on the beach
         float fl=texture2D(uNoise,p*.013-wd*uT*.004).r, fine=texture2D(uNoise,p*.21+wd*uT*.012).b, lace=smoothstep(.30,.78,fine*.55+b.z*.9+a.z*.35);
-        float brk=smoothstep(.10,.75,a.z*1.05+c0.z*.95+smoothstep(.9,2.1,vH+length(vG)*.7)*.55-.42+(fl-.5)*.9+uStorm*.16)*calm;
+        // Jacobian foam: J < 1 means the surface is folding over itself. The big waves (vJ, now and just before) times the small computed ones (a.z, c0.z)
+        float J=vJ.x-(a.z*.34+c0.z*.30)*calm, fold=smoothstep(uFoam.x,uFoam.y,J), old=max(.80*smoothstep(uFoam.x,uFoam.y,vJ.y-a.z*.22),.52*smoothstep(uFoam.x,uFoam.y,vJ.z-c0.z*.20));
+        float brk=clamp(max(fold,old*smoothstep(.25,.7,fine*.6+b.z*.5+fl*.35))+(fl-.55)*.35*max(fold,old),0.,1.)*calm*smoothstep(1.02,1.5,vS);
         float streak=smoothstep(.60,.82,texture2D(uNoise,vec2(q.y*.11,q.x*.011-uT*.01)).b*.8+fl*.26)*(.10+.42*uStorm)*smoothstep(1.2,1.8,vS);
         float roll=sin(depth*2.1+uT*.95+fl*6.)*.5+.5, beach=(1.-smoothstep(.35,2.3,depth))*smoothstep(.52,.95,roll*.75+fine*.42)+(1.-smoothstep(.0,.30,depth))*.65;
         float foam=clamp(max(max(brk*mix(.45,1.,lace),streak*lace),max(rim*smoothstep(.22,.60,fine+rim*.35),beach*mix(.4,1.,lace))),0.,1.)*(.35+.65*near); vec3 fc=(uHor*.34+uZen*.12+uSunC*.62*max(dot(n,uSun)*.6+.4,0.)*(1.-uStorm*.35))*(.25+.75*day)+.02+uFlash*.35;
-        float A=1.-exp(-max(depth,0.)*1.05/max(V.y+.25,.35)); A=max(A,smoothstep(1.55,1.75,vS)); vec3 c=body*A*(1.-F)+refl*F+spec; float al=max(A,F); c=mix(c,fc,foam*.92); al=max(al,foam*.92);
-        float fog=1.-exp(-pow(dist*uFog,1.7)); vec3 fd=normalize(vec3(-V.x,.015,-V.z)); c=mix(c,sky(fd),fog); al=max(al,fog); al*=smoothstep(-.12,.03,depth);
-        gl_FragColor=vec4(c*smoothstep(-.12,.03,depth),al);
+        // depth absorption: red light is gone after a few metres, green and blue get further
+        const vec3 ABS=vec3(.62,.155,.20); float path=max(depth,0.)/max(V.y*.75+.25,.28), deep=smoothstep(1.55,1.75,vS); vec3 Tr=exp(-ABS*path)*(1.-deep); float A=1.-dot(Tr,vec3(.3333)); vec3 c;
+        #ifdef HIGH
+          if(uUnderOn>.5){ vec2 su=gl_FragCoord.xy*uView.zw; float me=1./gl_FragCoord.w, d0=texture2D(uUnderD,su).r, bend=clamp((ulin(d0)-me)*.35,0.,1.); vec2 ru=su+(sl*.030+vG*.018)*bend/(1.+me*.03); float d1=texture2D(uUnderD,ru).r; if(ulin(d1)<me){ ru=su; d1=d0; } // never show what sticks out of the water
+            vec4 un=texture2D(uUnder,clamp(ru,.001,.999)); float way=max(0.,ulin(d1)-me)*dist/me; way=d1>.99999?400.:way; Tr=exp(-ABS*way)*un.a*mix(1.,1.-smoothstep(1.18,1.38,vS),smoothstep(2.,5.,way)); A=1.; body=mix(body,scat*(uHor*.55+sunL*.62)*1.9,.55*(1.-exp(-3./max(way,.1)))*(1.-deep)); c=(body*(1.-Tr)+un.rgb*Tr)*(1.-F)+refl*F+spec; }
+          else
+        #endif
+        c=body*(1.-Tr)*(1.-F)+refl*F+spec; float al=max(A,F); c=mix(c,fc,foam*.92); al=max(al,foam*.92);
+        float fog=1.-exp(-pow(dist*uFog,1.7)); vec3 fd=normalize(vec3(-V.x,.015,-V.z)); c=mix(c,sky(fd),fog); al=max(al,fog); float edge=smoothstep(-.12,.03,depth);
+        #ifdef HIGH
+          edge=uUnderOn>.5?1.:edge;
+        #endif
+        al*=edge; gl_FragColor=vec4(c*edge,al);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
@@ -130,7 +163,7 @@ export function makeSea(R, scene, high) {
   // ----- light -----
   const sun = new THREE.DirectionalLight(0xffffff, 2), hemi = new THREE.HemisphereLight(0xffffff, 0x4a5a50, 1);
   sun.castShadow = true; sun.shadow.mapSize.setScalar(high ? 4096 : 1024); sun.shadow.bias = -.0005; sun.shadow.normalBias = high ? .035 : .06; sun.shadow.radius = high ? 2.2 : 1;
-  const sc = sun.shadow.camera; sc.near = 10; sc.far = 260; scene.add(sun, sun.target, hemi); scene.fog = new THREE.FogExp2(0xffffff, .00085);
+  const sc = sun.shadow.camera; sc.near = 10; sc.far = 260; scene.add(sun, sun.target, hemi); sun.layers.enable(2); hemi.layers.enable(2); scene.fog = new THREE.FogExp2(0xffffff, .00085);
   const c1 = new THREE.Color(), c2 = new THREE.Color(), grey = new THREE.Color('#8f8b7c');
   const SZ = new THREE.Color('#29333d'), SH = new THREE.Color('#6c7a80'), SS = new THREE.Color('#8c979b'), SD = new THREE.Color('#0b262c'); // storm: zenith, horizon, light, deep water
   let span = 0, first = true;

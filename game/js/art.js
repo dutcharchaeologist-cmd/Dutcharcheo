@@ -171,5 +171,6 @@ export const UI = {
   sail: U('<path d="M16 4v24M18 6q10 6 0 14M14 9 6 20h8M6 25h20"/>'), cab: U('<path d="M5 5h22v22H5zM5 16h22M16 5v22M10 10h1M21 10h1M10 21h1M21 21h1"/>'),
   coin: U('<circle cx="16" cy="16" r="11" fill="#F0B83A"/><path d="M16 10v12M12.500 13h5a2.500 2.500 0 0 1 0 5h-5" stroke-width="2.2"/>'), up: U('<path d="M16 26V7M8 14l8-8 8 8"/>'), down: U('<path d="M16 6v19M8 18l8 8 8-8"/>'),
   fire: U('<circle cx="12" cy="20" r="7.5" fill="currentColor"/><path d="M18 14q3-7 9-6M24 3l1 3M29 9l-3-1"/>'), hand: U('<path d="M9 17V9a2 2 0 0 1 4 0v6V6a2 2 0 0 1 4 0v9-7a2 2 0 0 1 4 0v8-4a2 2 0 0 1 4 0v8q0 8-9 8-6 0-9-6l-3-6q2-2 5 1z"/>'),
+  sword: U('<path d="M28 4 13 19M28 4l-2 7L15 21M9 15l8 8M12 20l-6 6M4 24l4 4"/>'), spade: U('<path d="M20 4l8 8-7 6q-5 1-7-1t0-7zM15 17 5 27M3 25l4 4"/>'), jump: U('<path d="M16 22V6M9 12l7-7 7 7M6 27h20"/>'),
   voyage: U('<path d="M7 5h18v22H7zM11 11h10M11 16h6M18 20l5 5M23 20l-5 5"/>')
 };

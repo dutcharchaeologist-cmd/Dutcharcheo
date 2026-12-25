@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Kaper is a 3D sailing adventure game set on a 17th-century Dutch sea. Pick a sloop, brigantine or galleon, sail by the wind, fight privateers, dig up real historical objects on the Wadden islands and bring them home. Includes a shipyard with cosmetic sets. English and Dutch. A pirate game in the spirit of Sea of Thieves, for one player.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@500;700;800&family=Marcellus&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="title">
@@ -25,15 +25,19 @@
   <div id="top"><canvas id="compass" width="720" height="84" aria-hidden="true"></canvas><p id="goal"></p></div>
   <div id="purse"><span id="coins"></span><span id="rank"></span></div>
   <div id="tools"><button data-open="map" aria-label="Map" id="bmap"></button><button data-open="menu" aria-label="Menu" id="bmenu"></button></div>
-  <div id="ship"><svg id="rose" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46"/><path class="hull" d="M0-27C11-16 12 4 9 24H-9C-12 4-11-16 0-27z"/><g id="windarrow"><path d="M0 46V30M-8 38 0 28 8 38"/></g></svg>
-    <dl><div id="rowsail"><dt data-t="sail"></dt><dd><i><u id="sailbar"></u></i></dd></div><div id="rowwater"><dt data-t="water"></dt><dd><i class="w"><u id="waterbar"></u></i></dd></div><div class="n"><dt data-t="shot"></dt><dd id="shot"></dd></div><div class="n"><dt data-t="aboard"></dt><dd id="hold"></dd></div></dl></div>
+  <div id="ship"><svg id="rose" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="rim" r="47.5"/><circle class="face" r="46"/><g id="ticks"></g><path id="nogo"/><path class="top" d="M-2.6-44 2.6-44 1.2-38 0-32-1.2-38z"/><g id="trail"><path d="M-9 9-13 24M-6 13-9 25M9 9 13 24M6 13 9 25"/></g><path class="hull" d="M0-19C6.5-11 7.5 1 5.5 14H-5.5C-7.5 1-6.5-11 0-19z"/><path class="mast" d="M0-7V10M-4.5-1H4.5"/><g id="windarrow"><path d="M0-22-6.5-37 0-33.2 6.5-37z"/></g></svg>
+    <div id="log"><div id="nav"><p id="speed"><b id="knots">0,0</b> <i>kn</i></p>
+      <p><svg viewBox="0 0 26 20" class="wi" aria-hidden="true"><path d="M1 7H16a3.2 3.2 0 1 0-3-4.4M1 11.5H21.5a3 3 0 1 1-2.8 4M1 16H12a2 2 0 1 1-1.9 2.6"/></svg><span data-t="windL"></span><em id="windkn"></em></p>
+      <p><svg viewBox="0 0 26 22" class="sa" aria-hidden="true"><path class="g" d="M12 1V16H3C6 11 9 6 12 1z"/><path d="M14 3C18 7 21 11 22 16H14z"/><path class="g" d="M2 18H24L21 21H5z"/></svg><span data-t="sail"></span><em id="sailpc"></em><button id="auto" aria-pressed="false">AUTO</button></p></div>
+      <div id="rowwater" hidden><span data-t="water"></span><i class="w"><u id="waterbar"></u></i></div><p class="n" id="rowshot"><span data-t="shot"></span><em id="shot"></em></p><p class="n"><span data-t="aboard"></span><em id="hold"></em></p></div></div>
+  <div id="bar" hidden><button data-item="sword"><kbd>1</kbd></button><button data-item="spade"><kbd>2</kbd></button></div>
   <div id="cross"></div>
   <div id="ring" hidden><svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="20"/><circle r="20" id="ringarc" pathLength="100" transform="rotate(-90)"/></svg><span id="ringtxt"></span></div>
   <div id="guns" hidden><div id="gport"><b></b><p></p><span></span></div><div id="gstar"><b></b><p></p><span></span></div></div>
   <button id="act" hidden><kbd>E</kbd><span id="acttxt"></span><i id="actbar"></i></button>
   <p id="toast" role="status"></p>
   <div id="stick" aria-hidden="true"><i></i></div>
-  <div id="pads"><button id="pup" aria-label="More sail"></button><button id="pdown" aria-label="Less sail"></button><button id="pfire" aria-label="Fire"><span id="ptime"></span></button></div>
+  <div id="pads"><button id="pjump" aria-label="Jump"></button><button id="pcut" aria-label="Swing"></button><button id="pup" aria-label="More sail"></button><button id="pdown" aria-label="Less sail"></button><button id="pfire" aria-label="Fire"><span id="ptime"></span></button></div>
 </div>
 
 <div id="panel" hidden><div id="sheet" role="dialog" aria-modal="true" tabindex="-1"><header><h2 id="ptitle"></h2><button id="pclose" aria-label="Close"></button></header><div id="pbody"></div></div></div>

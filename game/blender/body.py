@@ -65,7 +65,7 @@ class Body:
         T = np.stack([get(n) for n in s.bn]); A = np.einsum('vb,bij->vij', s.W, T); s.V = np.einsum('vij,vj->vi', A[:, :3, :3], s.V) + A[:, :3, 3]
         for S in 'LR': n = s.bn.index('head'); s.eyec[S] = T[n][:3, :3] @ s.eyec[S] + T[n][:3, 3]
         s.J = {n: T[i][:3, :3] @ s.J[n] + T[i][:3, 3] for i, n in enumerate(s.bn)}
-    def relax(s):
+    def relax(s, grip=False):
         """Arms down, elbows and fingers slightly bent, feet a little apart."""
         def aim(a, b, t): return lambda P: np.linalg.inv(P) @ arc(P @ (s.J[b] - s.J[a]), np.array(t, float)) @ P
         R = {}
@@ -74,9 +74,9 @@ class Body:
         s.pose(R); R = {}
         for q, k in (('l', 1), ('r', -1)):
             h = s.J['hand_' + q]; a, b = s.J['index_01_' + q] - h, s.J['pinky_01_' + q] - h; n = np.cross(a, b); n /= np.linalg.norm(n); n = n * np.sign(n @ np.array([-k, -.1, -.15]))
-            for f, g in (('index', .26), ('middle', .32), ('ring', .38), ('pinky', .42)):
+            for f, g in ((('index', 1.02), ('middle', 1.10), ('ring', 1.14), ('pinky', 1.16)) if grip else (('index', .26), ('middle', .32), ('ring', .38), ('pinky', .42))):
                 for i in (1, 2, 3): d = s.J[f'{f}_02_{q}'] - s.J[f'{f}_01_{q}']; R[f'{f}_0{i}_{q}'] = rot(np.cross(d, n), g * (.75 if i == 1 else 1.15))
-            d = s.J['thumb_02_' + q] - s.J['thumb_01_' + q]; R['thumb_02_' + q] = rot(np.cross(d, n + .4 * a / np.linalg.norm(a)), .22)
+            d = s.J['thumb_02_' + q] - s.J['thumb_01_' + q]; R['thumb_02_' + q] = rot(np.cross(d, n + .4 * a / np.linalg.norm(a)), .75 if grip else .22)
         s.pose(R); dy = np.array([0, s.V[s.vg['body'], 1].min(), 0]); s.V -= dy; s.J = {n: p - dy for n, p in s.J.items()}; s.eyec = {S: p - dy for S, p in s.eyec.items()}; return s
     def finish(s):
         lo = 0; s.JJ = {n: s.J[m[0] if m[0] != 'Root' else 'pelvis'].copy() for n, m in MAP.items()}; s.JJ['chest'] = s.J['spine_02'].copy()

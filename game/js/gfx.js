@@ -13,7 +13,8 @@ export function makeGfx(R, scene, sea) {
   const rt = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { type: HF, depthBuffer: false, ...o });
   const main = rt({ depthBuffer: true, samples: 4 }); main.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
   const mirror = rt({ depthBuffer: true, samples: 2 }), aoA = rt({ type: THREE.UnsignedByteType }), aoB = rt({ type: THREE.UnsignedByteType }), rayA = rt(), rayB = rt(), down = [], up = []; for (let i = 0; i < 6; i++) { down.push(rt()); up.push(rt()); }
-  const on = { mirror: true, ao: true, rays: true };
+  const under = rt({ depthBuffer: true }); under.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType); // what lies under water: seabed, hulls, piles (layer 2)
+  const on = { mirror: true, ao: true, rays: true, under: true }, uc = new THREE.PerspectiveCamera(); uc.layers.set(2);
 
   // contact shadows: how much of the space just above each point is blocked
   const ao = pass({ tD: main.depthTexture, uNF: V2(), uP: V2(), uPx: V2() }, `${depthFn} uniform vec2 uP,uPx;
@@ -54,12 +55,14 @@ export function makeGfx(R, scene, sea) {
     const a = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false; R.setRenderTarget(mirror); R.setClearColor(black, 0); R.clear(); R.render(scene, mc); R.shadowMap.autoUpdate = a; sea.U.uRefl.value = mirror.texture;
   }
 
+  function underScene(cam) { sea.U.uUnderOn.value = on.under ? 1 : 0; if (!on.under) return; cam.matrixWorld.decompose(uc.position, uc.quaternion, uc.scale); uc.updateMatrixWorld(); uc.projectionMatrix.copy(cam.projectionMatrix); uc.projectionMatrixInverse.copy(cam.projectionMatrixInverse); const a = R.shadowMap.autoUpdate, bg = scene.background; R.shadowMap.autoUpdate = false; R.setRenderTarget(under); R.setClearColor(black, 0); R.clear(); R.render(scene, uc); R.shadowMap.autoUpdate = a; sea.U.uUnder.value = under.texture; sea.U.uUnderD.value = under.depthTexture; sea.U.uView.value.set(cam.near, cam.far, 1 / w, 1 / h); }
+
   let w = 0, h = 0; const sv = new THREE.Vector3();
   return {
     on,
-    size(W, H) { w = Math.max(2, W | 0); h = Math.max(2, H | 0); const f = (t, k) => t.setSize(Math.max(1, w / k | 0), Math.max(1, h / k | 0)); f(main, 1); f(mirror, 2); f(aoA, 2); f(aoB, 2); f(rayA, 4); f(rayB, 4); for (let i = 0; i < 6; i++) { f(down[i], 2 << i); f(up[i], 2 << i); } },
+    size(W, H) { w = Math.max(2, W | 0); h = Math.max(2, H | 0); const f = (t, k) => t.setSize(Math.max(1, w / k | 0), Math.max(1, h / k | 0)); f(main, 1); f(mirror, 2); f(under, 2); f(aoA, 2); f(aoB, 2); f(rayA, 4); f(rayB, 4); for (let i = 0; i < 6; i++) { f(down[i], 2 << i); f(up[i], 2 << i); } },
     render(cam) {
-      const ac = R.autoClear; R.autoClear = true; reflectScene(cam); R.setClearColor(black, 1); R.setRenderTarget(main); R.render(scene, cam); R.autoClear = false;
+      const ac = R.autoClear; R.autoClear = true; reflectScene(cam); underScene(cam); R.setClearColor(black, 1); R.setRenderTarget(main); R.render(scene, cam); R.autoClear = false;
       const tan = Math.tan(cam.fov * Math.PI / 360), nf = [cam.near, cam.far], P = [tan * cam.aspect, tan], px = (m, a, b) => m.uniforms.uPx.value.set(1 / a, 1 / b);
       fin.uniforms.uAO.value = on.ao ? 1 : 0; if (on.ao) { ao.uniforms.uNF.value.set(...nf); ao.uniforms.uP.value.set(...P); px(ao, w, h); draw(ao, aoA); aoBlur.uniforms.uNF.value.set(...nf); aoBlur.uniforms.t.value = aoA.texture; aoBlur.uniforms.uDir.value.set(1.4 / aoA.width, 0); draw(aoBlur, aoB); aoBlur.uniforms.t.value = aoB.texture; aoBlur.uniforms.uDir.value.set(0, 1.4 / aoA.height); draw(aoBlur, aoA); fin.uniforms.tAO.value = aoA.texture; }
       let src = main; down.forEach((d, i) => { dn.uniforms.t.value = src.texture; dn.uniforms.uFirst.value = i ? 0 : 1; px(dn, src.width, src.height); draw(dn, d); src = d; }); let low = down[5]; for (let i = 4; i >= 0; i--) { upM.uniforms.t.value = low.texture; upM.uniforms.tB.value = down[i].texture; px(upM, low.width, low.height); draw(upM, up[i]); low = up[i]; }

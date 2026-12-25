@@ -81,7 +81,7 @@ def kitobj(K, name, cols, weight, sm=50):
 class Person:
     def __init__(s, name, body, skin='#d9a07c', seed=1, **o):
         s.n, s.o, s.seed = name, o, seed; s.K = Kit(seed); s.parts = []  # (object, triangles, material, texture weight)
-        b = s.b = Body(**body).relax().finish(); J = s.J = b.J; s.tone = hexc(skin); s.NT = normals(b, 'helper-tights'); s.NB = normals(b, 'body')
+        b = s.b = Body(**body).relax(o.get('grip', False)).finish(); J = s.J = b.J; s.tone = hexc(skin); s.NT = normals(b, 'helper-tights'); s.NB = normals(b, 'body')
         s.tights = [i for i, g in enumerate(b.grp) if g == 'helper-tights']; s.man = from_body(b, s.tights, 'man', .003, s.NT); s.man.hide_render = True; s.kd = None
         B = [i for i, g in enumerate(b.grp) if g == 'body']; uvc = np.array([b.uv[b.ft[i]].mean(0) for i in B]); s.B = np.array(B); s.uvc = uvc
         from PIL import Image
@@ -385,7 +385,7 @@ def who(n):
         s = Person(n, dict(sex='male', age=.52, muscle=.35, weight=.42, height=1.72, face=F(head__head_square=.5, nose__nose_scale_horiz_incr=.6, nose__nose_volume_incr=.4, head__head_fat_incr=.3)), '#c98d68', 12, iris='#6b6a4c')
         s.breeches('#54493a', loose=.07, length=-.05); s.legs('#8f8672', shoe='#38261a'); s.jacket('#e9e4da', tail=.16, flare=.08, belly=.035, buttons='#8a6a3a', nb=10, loose=.018); s.collar('#cfc6b2', r=.085, points=.02); s.head(beard=1, hair='#6e5136', old=.55); s.hands(); s.hat('#3a2d22', brim=.075, high=.095, band=None, slouch=.75, seed=7); s.grow(1, length=.12, n=170, beard=330, moustache=70, beardlen=.055, below=s.ear[1] + .06)
     elif n == 'captain':  # wide hat with feather, doublet with braid, falling band, cloak, boots
-        s = Person(n, dict(sex='male', age=.38, muscle=.25, weight=.12, height=1.79, face=F(head__head_rectangular=.5, nose__nose_hump_incr=.5, nose__nose_scale_vert_incr=.4, cheek__l_cheek_bones_incr=.5, cheek__r_cheek_bones_incr=.5)), '#d39c78', 13, iris='#6d7f63')
+        s = Person(n, dict(sex='male', age=.38, muscle=.25, weight=.12, height=1.79, face=F(head__head_rectangular=.5, nose__nose_hump_incr=.5, nose__nose_scale_vert_incr=.4, cheek__l_cheek_bones_incr=.5, cheek__r_cheek_bones_incr=.5)), '#d39c78', 13, iris='#6d7f63', grip=True)  # hands closed: he holds the wheel, and they are your hands too
         s.breeches('#3b3128', loose=.06, length=-.04); s.legs('#c9bfa8', shoe='#33211a', boots=True); s.jacket('#e9e4da', sleeve=1.93, tail=.15, flare=.10, buttons='#c39a45', nb=14, trim='#b98f3e', loose=.014, grow=.05); s.cuffs(long=.075); s.collar('#ece6d8', r=.125, points=.045); s.cloak('#241f1c', .56); s.head(hair='#4a2d1a', old=.35); s.hands(.01); s.hat('#211b17', brim=.115, high=.115, band='#7a2a1e', feather='#a8342a', slouch=.8, seed=5); s.grow(1, length=.21, n=230, beard=90, goat=.020, moustache=90, beardlen=.05, width=.019, below=s.ear[1] + .06)
     elif n == 'guide':  # innkeeper type: grey hair, sleeveless look
         s = Person(n, dict(sex='male', age=.68, muscle=.0, weight=.25, height=1.70, face=F(head__head_round=.5, nose__nose_scale_horiz_incr=.4, nose__nose_point_down=.3)), '#d59f7e', 14, iris='#60798c')

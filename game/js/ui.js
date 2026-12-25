@@ -17,7 +17,7 @@ export const rankOf = xp => { let r = RANKS[0]; for (const q of RANKS) if (xp >=
 export const isOpen = () => open;
 
 export function initUI(game) {
-  G = game; $('bmap').append(pic(UI.map)); $('bmenu').append(pic(UI.menu)); $('pclose').append(pic(UI.x)); $('pup').append(pic(UI.up)); $('pdown').append(pic(UI.down)); $('pfire').prepend(pic(UI.fire));
+  G = game; $('bmap').append(pic(UI.map)); $('bmenu').append(pic(UI.menu)); $('pclose').append(pic(UI.x)); $('pup').append(pic(UI.up)); $('pdown').append(pic(UI.down)); $('pfire').prepend(pic(UI.fire)); $('pjump').append(pic(UI.jump)); $('pcut').append(pic(UI.sword)); for (const b of $('bar').children) { b.prepend(pic(UI[b.dataset.item])); b.setAttribute('aria-label', t(b.dataset.item)); }
   document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { sfx.click(); show(b.dataset.open); }); $('pclose').onclick = () => { sfx.click(); hide(); };
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { save.lang = b.dataset.lang; store(); texts(); }); $('play').onclick = () => G.start();
   $('panel').addEventListener('pointerdown', e => { if (e.target === $('panel') && open !== 'sunk' && open !== 'found') hide(); }); texts();
@@ -40,7 +40,7 @@ let lastFind = null;
 const P = {
   help(b) {
     const o = el('ol', 'how'); for (let i = 1; i < 6; i++) o.append(el('li', '', t('h' + i))); b.append(o, el('p', 'fact', t('hStorm')));
-    if (!G.touch) { const k = el('div', 'keys'); for (const [keys, x] of [[['W', 'A', 'S', 'D'], 'kMove'], [[t('mouse')], 'kLook'], [['E'], 'kAct'], [[t('click')], 'kFire'], [['W', 'S'], 'kSail'], [['M'], 'kMap']]) { const d = el('div'); keys.forEach(q => d.append(el('kbd', '', q))); d.append(el('span', '', t(x))); k.append(d); } b.append(k); }
+    if (!G.touch) { const k = el('div', 'keys'); for (const [keys, x] of [[['W', 'A', 'S', 'D'], 'kMove'], [[t('mouse')], 'kLook'], [['E'], 'kAct'], [[t('click')], 'kHit'], [[lang() === 'nl' ? 'Spatie' : 'Space'], 'kJump'], [['1', '2'], 'kItem'], [['W', 'S'], 'kSail'], [['T'], 'kAuto'], [['M'], 'kMap']]) { const d = el('div'); keys.forEach(q => d.append(el('kbd', '', q))); d.append(el('span', '', t(x))); k.append(d); } b.append(k); }
     const a = el('div', 'acts'); a.append(btn(t(G.started ? 'resume' : 'play'), 'red', () => { hide(); if (!G.started) G.start(); })); b.append(a);
   },
   menu(b) {
@@ -106,13 +106,22 @@ function guns(g, helm) {
   const r = g.gun || (helm ? { t: g[g.look].t, p: Math.min(...g[g.look].bars) } : null), wait = r && r.t > 0; $('pfire').style.setProperty('--p', (r ? r.p : 1) * 360 + 'deg'); $('pfire').classList.toggle('wait', !!wait); $('ptime').textContent = wait ? Math.ceil(r.t) : '';
   $('ring').hidden = !g.gun || g.gun.t <= 0; if (g.gun?.t > 0) { $('ringarc').style.strokeDashoffset = 100 - g.gun.p * 100; $('ringtxt').textContent = `${t('reload')} ${sec(g.gun.t)}`; }
 }
+// ----- the round instrument: your ship, where the wind comes from, and in red where you can hardly sail -----
+const NS = 'http://www.w3.org/2000/svg', polar = (r, d) => { const a = d * Math.PI / 180; return [Math.sin(a) * r, -Math.cos(a) * r]; };
+{ const g = $('ticks'); for (let d = 0; d < 360; d += 7.5) { const big = d % 30 === 0, l = document.createElementNS(NS, 'line'), [x1, y1] = polar(43.5, d), [x2, y2] = polar(big ? 37.5 : 40.5, d); for (const [k, v] of Object.entries({ x1, y1, x2, y2 })) l.setAttribute(k, v.toFixed(2)); if (big) l.setAttribute('class', 'b'); g.append(l); } for (let d = 90; d < 360; d += 90) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M-2.4-39 2.4-39 0-31z'); p.setAttribute('transform', `rotate(${d})`); g.append(p); } const [a, b] = polar(43.5, -38), [c, d] = polar(43.5, 38); $('nogo').setAttribute('d', `M${a.toFixed(2)} ${b.toFixed(2)}A43.5 43.5 0 0 1 ${c.toFixed(2)} ${d.toFixed(2)}`); }
+let shownKn = 0;
+function dial(s) {
+  $('windarrow').setAttribute('transform', `rotate(${s.wind + 180})`); $('nogo').setAttribute('transform', `rotate(${s.wind + 180})`); $('trail').style.opacity = Math.min(1, s.kn / 5); shownKn += (s.kn - shownKn) * .35; const f = n => sec(n).slice(0, -2);
+  $('knots').textContent = f(Math.max(0, shownKn)); $('windkn').textContent = f(s.windKn) + ' kn'; $('sailpc').textContent = Math.round(s.sail * 100) + '%'; const a = $('auto'); a.setAttribute('aria-pressed', s.auto); $('ship').hidden = !s.sea; $('rowwater').hidden = !(s.water > .005 || s.leaks || s.swamp);
+  $('bar').hidden = !s.item; if (s.item) for (const b of $('bar').children) b.setAttribute('aria-pressed', b.dataset.item === s.item); $('pjump').hidden = $('pcut').hidden = !s.item;
+}
 const cc = $('compass').getContext('2d');
 export function hud(s) {
   const w = 720, h = 84, W = 2.1; cc.clearRect(0, 0, w, h); cc.fillStyle = 'rgba(13,48,56,.72)'; cc.beginPath(); cc.roundRect(0, 12, w, 54, 14); cc.fill(); const px = b => { let d = b - s.bearing; d = Math.atan2(Math.sin(d), Math.cos(d)); return Math.abs(d) < W / 2 ? w / 2 + d / W * w : null; }; cc.textAlign = 'center'; const names = lang() === 'nl' ? ['N', 'NO', 'O', 'ZO', 'Z', 'ZW', 'W', 'NW'] : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   for (let i = 0; i < 48; i++) { const x = px(i / 48 * 6.2832); if (x == null || x < 14 || x > w - 14) continue; cc.fillStyle = '#fff'; if (i % 6 === 0) { cc.font = `400 ${i % 12 ? 21 : 30}px "Alfa Slab One",serif`; cc.fillText(names[i / 6], x, 50); } else cc.fillRect(x - 1, 34, 2, i % 3 ? 7 : 13); }
   for (const m of s.marks) { let x = px(m.b); if (x == null) { const d = Math.atan2(Math.sin(m.b - s.bearing), Math.cos(m.b - s.bearing)); x = d < 0 ? 16 : w - 16; } x = Math.max(16, Math.min(w - 16, x)); cc.fillStyle = m.c; cc.strokeStyle = '#1a1714'; cc.lineWidth = 4; cc.beginPath(); cc.moveTo(x, 62); cc.lineTo(x - 12, 82); cc.lineTo(x + 12, 82); cc.closePath(); cc.stroke(); cc.fill(); }
   cc.fillStyle = '#f0b83a'; cc.fillRect(w / 2 - 2, 6, 4, 14);
-  $('goal').textContent = s.goal + (s.dist ? ` (${s.dist}\u00a0m)` : ''); $('windarrow').setAttribute('transform', `rotate(${s.wind})`); $('rose').style.setProperty('--wc', s.wf > .8 ? '#8fe08a' : s.wf > .5 ? '#ffd45e' : '#ff8f73');
-  $('sailbar').style.width = s.sail * 100 + '%'; $('waterbar').style.width = s.water * 100 + '%'; $('rowwater').className = s.water > .35 || s.leaks || s.swamp ? 'bad' : ''; $('shot').textContent = s.shot; $('hold').textContent = s.hold; $('cross').className = s.aim ? 'aim' : ''; $('cross').hidden = s.helm;
+  $('goal').textContent = s.goal + (s.dist ? ` (${s.dist}\u00a0m)` : ''); dial(s);
+  $('waterbar').style.width = s.water * 100 + '%'; $('rowwater').className = s.water > .35 || s.leaks || s.swamp ? 'bad' : ''; $('shot').textContent = s.shot; $('hold').textContent = s.hold; $('cross').className = s.aim ? 'aim' : ''; $('cross').hidden = s.helm;
   const a = $('act'); a.hidden = !s.act; if (s.act) { $('acttxt').textContent = s.act; $('actbar').style.width = (s.prog || 0) * 100 + '%'; } $('pup').hidden = $('pdown').hidden = !s.helm; $('pfire').hidden = !(s.helm || s.aim); guns(s.guns, s.helm);
 }

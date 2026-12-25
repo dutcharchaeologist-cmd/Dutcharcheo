@@ -17,6 +17,7 @@ const T = {
   aAnchorUp: ['Raise the anchor', 'Licht het anker'], aAnchorDown: ['Drop the anchor', 'Laat het anker vallen'],
   aCannon: ['Man the cannon', 'Bemen het kanon'], aRepair: ['Hold to repair', 'Houd vast: repareren'], aPump: ['Hold to pump', 'Houd vast: pompen'],
   aAshore: ['Go ashore', 'Aan wal gaan'], aSwim: ['Swim ashore', 'Naar de wal zwemmen'], aBoard: ['Go aboard', 'Aan boord gaan'],
+  aSpade: ['Take your spade', 'Pak je schep'], sword: ['Sword', 'Zwaard'], spade: ['Spade', 'Schep'], windL: ['Wind', 'Wind'], tAutoOn: ['The crew handles the sails', 'De bemanning regelt de zeilen'], tAutoOff: ['You set the sails yourself', 'Je regelt zelf de zeilen'], tEasy: ['Easy, captain!', 'Rustig aan, schipper!'], kJump: ['Jump', 'Springen'], kItem: ['Sword / spade', 'Zwaard / schep'], kAuto: ['Crew handles the sails', 'Bemanning regelt de zeilen'], kHit: ['Fire / swing your sword', 'Vuren / uithalen met je zwaard'],
   aDig: ['Hold to dig', 'Houd vast: graven'], aTalkV: ['Ask for a voyage', 'Vraag om een reis'], aTalkS: ['Visit the shipyard', 'Bezoek de scheepswerf'],
   aTalkC: ['Hand in your finds', 'Lever je vondsten in'], aFire: ['Fire', 'Vuur'], aCab: ['Visit the cabinet', 'Bekijk het kabinet'],
   // toasts

@@ -2,8 +2,10 @@
 // Local axes: +z = bow, +x = port, +y = up.
 import * as THREE from '../vendor/three.module.min.js';
 import { SHIPS, COSMETICS } from './data.js';
+import { holeFn } from './voronoi.js';
+import { Cloth } from './cloth.js';
 import { sailTex, flagTex, sternTex, holeTex } from './art.js';
-import { model, mat } from './models.js';
+import { model, mat, clothNormal } from './models.js';
 
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), C = c => new THREE.Color(c);
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), ss = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
@@ -57,18 +59,34 @@ function flagMat(map) {
   const m = new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, emissive: '#fff', emissiveMap: map, emissiveIntensity: .32 }); m.onBeforeCompile = s => { s.uniforms.uT = flagU; s.vertexShader = 'uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position; float q=uv.x; transformed.x+=sin(q*7.-uT*6.)*.13*q*length(vec2(position.z,.3)); transformed.y+=sin(q*4.-uT*4.)*.05*q-q*q*.12;'); }; return m;
 }
 
+// linen lets light through: seen against the sun a sail glows
+const THROUGH = `#include <lights_fragment_end>
+#if NUM_DIR_LIGHTS > 0
+reflectedLight.directDiffuse+=directionalLights[0].color*diffuseColor.rgb*RECIPROCAL_PI*vec3(.58,.50,.38)*max(dot(-normal,directionalLights[0].direction),0.);
+#endif`;
+let WEAVE; const weave = () => WEAVE ||= (() => { const t = clothNormal().clone(); t.repeat.set(5, 5); t.needsUpdate = true; return t; })();
 // shot holes in the sails: more and bigger as uTear goes from 0 to 1
 const TORN = `#include <map_fragment>
 vec2 tq=vMapUv*vec2(4.,5.), ti=floor(tq), tf=fract(tq)-.5; float th=fract(sin(dot(ti,vec2(12.98,78.23)))*43758.5), tr=(uTear*1.25-th)*.40; tf+=(vec2(fract(th*17.),fract(th*31.))-.5)*.4;
 if(tr>0.){ float ta=th*6.28, tw=atan(tf.y,tf.x); vec2 tg=mat2(cos(ta),-sin(ta),sin(ta),cos(ta))*tf; float td=length(tg*vec2(1.5,.75))+.035*sin(tw*2.+th*20.)+.022*sin(tw*5.+th*50.)+.010*sin(tw*13.+th*9.); if(td<tr) discard; diffuseColor.rgb*=mix(.42,1.,smoothstep(tr,tr+.06,td)); }`;
+const HULL = new Set(['oak', 'bottom', 'dark', 'paint', 'gold', 'inner', 'red', 'white']);
+// Holes in the hull: the same Voronoi cells as the splinters that fly off. Above deck you look through them, below it is dark inside.
+function breakable(base, U) {
+  const m = base.clone(), first = base.onBeforeCompile; m.onBeforeCompile = s => { first?.(s); Object.assign(s.uniforms, U); s.vertexShader = 'uniform mat4 uInv; varying vec3 vShip;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvShip=(uInv*modelMatrix*vec4(transformed,1.)).xyz;');
+    s.fragmentShader = `uniform vec4 uHo[12]; uniform float uDeck,uSide; varying vec3 vShip; ${holeFn}\n` + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      if(abs(vShip.x)>uSide) for(int i=0;i<12;i++){ vec4 h=uHo[i]; if(h.z==0.||h.z*vShip.x<0.) continue; h.z=abs(h.z); vec2 c=hole(vShip.zy,h); float far=distance(vShip.zy,h.xy)/h.z;
+        if(c.x>0.){ if(vShip.y>uDeck) discard; diffuseColor.rgb*=.035+.10*smoothstep(.06,.0,c.y)*step(.6,far); } else if(far<2.1){ float q=1.-smoothstep(.0,.030,c.y); diffuseColor.rgb*=1.-.75*q*smoothstep(2.1,1.2,far); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.27,.15),smoothstep(1.55,1.0,far)*.55*(1.-q)); } }`); };
+  const key = base.customProgramCacheKey(); m.customProgramCacheKey = () => 'broken' + key; return m;
+}
 /** Puts a ship together: the Blender model plus everything that moves (sails, yards, flags, guns, crew). */
-export function buildShip(type, look, foe = false) {
+export function buildShip(type, look, foe = false, cloth = false) {
   const H = hullOf(type), { d, sheer, half } = H, Lh = d.L / 2, group = new THREE.Group(), body = new THREE.Group(); group.add(body);
   const pc = foe ? ['#2c2523', '#8a3a28'] : COSMETICS.paint.find(p => p.id === look.paint).c, [col, gold] = pc, delft = look.paint === 'delft' && !foe, k = d.B / 10, my = H.mainY;
   const sternM = new THREE.MeshStandardMaterial({ map: sternTex(foe ? 'sun' : look.stern, pc), roughness: .55, vertexColors: true, emissive: '#fff', emissiveMap: sternTex(foe ? 'sun' : look.stern, pc), emissiveIntensity: .08 });
   const skin = { paint: mat('paint', col), gold: gold === '#e9dcb8' || gold === '#fff1e0' ? mat('white', gold) : delft ? mat('paint', '#2a5fc0') : mat('gold', gold), stern: sternM };
   if (delft) Object.assign(skin, { oak: mat('oak', '#e9eef2'), dark: mat('dark', '#1f4fa3'), inner: mat('inner', '#dfe6ec'), red: mat('red', '#1f4fa3') }); if (foe) Object.assign(skin, { oak: mat('oak', '#8a5d3a'), inner: mat('inner', '#6b3a28') });
-  body.add(model(type, skin));
+  const hull = model(type, skin), hurt = { uHo: { value: Array.from({ length: 12 }, () => new THREE.Vector4(0, 0, 0, 0)) }, uInv: { value: new THREE.Matrix4() }, uDeck: { value: my + .16 }, uSide: { value: d.B * .26 } }, own = new Map();
+  hull.traverse(m => { if (!m.isMesh) return; m.layers.enable(2); if (!HULL.has(m.userData.mat)) return; const b = m.material; if (!own.has(b)) own.set(b, breakable(b, hurt)); m.material = own.get(b); }); body.add(hull);
 
   // ----- cannon -----
   const cannons = []; for (const z of d.gunZ) for (const s of [1, -1]) { const hx = half(z, my + .55), c = model('cannon'), piv = new THREE.Group(); c.scale.setScalar(type === 'jacht' ? .82 : 1); piv.position.set(s * (hx - (type === 'jacht' ? .78 : .9)), my, z); piv.rotation.y = s * Math.PI / 2; piv.add(c); body.add(piv); cannons.push({ side: s, x: piv.position.x, y: my, z, mesh: c, piv, load: 0, kick: 0 }); }
@@ -80,7 +98,7 @@ export function buildShip(type, look, foe = false) {
 
   // ----- sails and yards -----
   SPAR ||= mat('spar'); const sails = [], braces = [], flags = [], spar = (list) => { const p = new Paint(); list.forEach(a => p.rod(...a)); const m = p.mesh(); m.material = SPAR; return m; };
-  const sid = foe ? 'foe' : look.sail, sm = e => new THREE.MeshLambertMaterial({ map: sailTex(sid, e), side: THREE.DoubleSide, emissive: '#fff', emissiveMap: sailTex(sid, e), emissiveIntensity: .27 }), tear = { value: 0 }, torn = m => { m.onBeforeCompile = s => { s.uniforms.uTear = tear; s.fragmentShader = 'uniform float uTear;\n' + s.fragmentShader.replace('#include <map_fragment>', TORN); }; return m; }, mE = torn(sm(true)), mP = torn(sm(false));
+  const sid = foe ? 'foe' : look.sail, sm = e => new THREE.MeshStandardMaterial({ map: sailTex(sid, e), side: THREE.DoubleSide, roughness: .93, metalness: 0, normalMap: weave(), normalScale: new THREE.Vector2(.55, .55), emissive: '#fff', emissiveMap: sailTex(sid, e), emissiveIntensity: .06 }), tear = { value: 0 }, torn = m => { m.onBeforeCompile = s => { s.uniforms.uTear = tear; s.fragmentShader = 'uniform float uTear;\n' + s.fragmentShader.replace('#include <map_fragment>', TORN).replace('#include <lights_fragment_end>', THROUGH); }; return m; }, mE = torn(sm(true)), mP = torn(sm(false));
   const mast = (z, hgt, rk = 0) => { const y = H.deckAt(z) - .5; return { z, y, top: V3(0, y + hgt, z - hgt * rk), at: q => V3(0, y + hgt * q, z - hgt * rk * q) }; };
   const square = (m, q, wt, wb, h, e) => { const p = m.at(q), b = new THREE.Group(); b.position.copy(p); b.position.z += .28 * k + .14; b.add(spar([1, -1].map(s => [V3(s * (wt / 2 + .5), 0, 0), V3(0, .05, 0), .05 * k + .03, '#fff', .115 * k + .035])));
     const g = grid(12, 14, (i, j) => { const x = (i * 2 - 1), w = lerp(wt, wb, j) / 2, arc = j * (1 - x * x) * .07; return V3(-x * w, -(j - arc) * h, (1 - Math.pow(Math.abs(x), 2.2)) * Math.sin(Math.min(1, j * 1.08) * Math.PI * .86 + .12) + .025 * Math.sin(i * 56) * (1 - j)); }); const s = new THREE.Mesh(g, e ? mE : mP); s.position.z = .12; s.castShadow = s.receiveShadow = true; b.add(s);
@@ -104,11 +122,17 @@ export function buildShip(type, look, foe = false) {
     flag(fid, 0, b.top.y - 1.05, b.top.z, 5.2, 2.0); flag(fid, 0, a.top.y - .75, a.top.z, 3.4, 1.4); flag(fid, 0, S0 + ta + 3.25, rake0 - 1, 5, 3.3);
   }
 
+  // ----- cloth: sails and flags become nets of points that the wind can push -----
+  if (cloth) {
+    for (const a of sails) { const g = a.m.geometry, p = g.attributes.position; for (let i = 0; i < p.count; i++) a.sq ? p.setZ(i, p.getZ(i) * .10) : p.setX(i, p.getX(i) * .02); a.m.scale.set(1, 1, 1); a.cl = new Cloth(g, 14, 12, a.sq ? (i, j) => j === 0 || (j === 12 && (i === 0 || i === 14)) : (i, j) => i === 0 || j === 0 || (i === 12 && j === 12), { slack: a.sq ? .035 : .022, push: 1.5, drag: .965, heavy: .7, rounds: 5 }); if (!a.sq) { a.cl = new Cloth(g, 12, 12, (i, j) => i === 0 || j === 0 || (i === 12 && j === 12), { slack: .022, push: 1.5, drag: .965, heavy: .7, rounds: 5 }); } a.m.frustumCulled = false; }
+    for (const f of flags) { const m = f.children[0]; m.material = new THREE.MeshStandardMaterial({ map: m.material.map, side: THREE.DoubleSide, roughness: .9, normalMap: weave(), normalScale: new THREE.Vector2(.4, .4), emissive: '#fff', emissiveMap: m.material.map, emissiveIntensity: .05 }); m.material.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', THROUGH); }; m.frustumCulled = false; f.cl = new Cloth(m.geometry, 18, 5, i => i === 0, { slack: .004, push: 1.15, drag: .992, heavy: .42, rounds: 4 }); }
+  }
+
   // ----- leaks: spots on the inside of the bulwark -----
   const holes = [], hm = new THREE.MeshBasicMaterial({ map: holeTex(), transparent: true, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
   const gap = d.gunZ.length > 1 ? (d.gunZ[1] - d.gunZ[0]) / 2 : 1; for (let i = 0; i < d.holes; i++) { const s = i % 2 ? 1 : -1, z = d.gunZ[(i >> 1) % d.guns] + (i >> 1 >= d.guns ? -gap : gap) * .98, y = my + .42, x = s * (half(z, y) - .32); const m = new THREE.Mesh(new THREE.PlaneGeometry(.95, .8), hm); m.position.set(x, y, z); m.rotation.y = s * Math.PI / 2; m.visible = false; m.renderOrder = 3; body.add(m); holes.push({ x: x - s * .5, y: my, z, side: s, mesh: m, open: false }); }
 
-  return { group, body, H, type, d, sails, braces, flags, cannons, holes, tear, tm, cap, lever, stern: { material: sternM }, top,
+  return { group, body, H, type, d, sails, braces, flags, cannons, holes, tear, hurt, tm, cap, lever, stern: { material: sternM }, top,
     helm: { x: 0, y: helmY, z: helmZ }, capst: { x: 0, y: capY, z: capZ + (type === 'jacht' ? -1.1 : -1.4) }, pump: { x: pumpX + .1, y: my, z: pumpZ + 1.05 },
     ladder: [1, -1].map(s => ({ x: s * (half(H.main.z0 + .9, my) - .75), y: my, z: H.main.z0 + (type === 'jacht' ? 3.6 : 1.1), side: s })) };
 }

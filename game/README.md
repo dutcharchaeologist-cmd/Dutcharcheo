@@ -24,6 +24,8 @@ Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, 
 | `js/gfx.js`, `js/clouds.js`, `js/grass.js` | Belichting en nabewerking, wolken met volume, gras |
 | `js/storm.js` | Onweer |
 | `js/people.js` | Mensen: skelet, houdingen, bemanning, haven en je eigen lijf |
+| `js/cloth.js` | Zeilen en vlaggen als doek dat door de wind beweegt |
+| `js/voronoi.js`, `js/fracture.js` | Hout dat breekt: gaten in de romp en splinters |
 | `js/life.js` | Zeehonden, bruinvissen, koopvaarder, brand op verslagen schepen |
 | `js/art.js` | Getekende zeilen, vlaggen, spiegels en vondsten |
 | `assets/` | Modellen en materialen uit Blender |
@@ -36,6 +38,18 @@ Deel je de game via een host die `.glb` niet aan iedereen geeft, zoals een openb
 ## Ruwere of rustigere zee
 
 Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven, schuim, schepen en geluid gaan mee. Bij 1.75 blijft het dek van het statenjacht net droog; controleer dat als je hoger gaat.
+
+## Water, wind en breuk
+
+- **Golven** (`js/sea.js`): Gerstner-golven, zeven bij elkaar. `seaHeight()` rekent precies hetzelfde uit als de videokaart, dus schepen drijven op wat je ziet. `ROUGH` is de ruwheid, `STEEP` hoe scherp de toppen zijn.
+- **Schuim**: waar de Jacobiaan laat zien dat het water over zichzelf vouwt. Het blijft even staan.
+- **Diepte**: licht dooft uit volgens de wet van Beer-Lambert, rood het eerst. In de mooie stand kijk je door het water naar de bodem (laag 2 in `js/gfx.js`).
+- **Drijven** (`float()` in `js/vessel.js`): de romp is verdeeld in 15 kolommen die elk omhoog worden gedrukt.
+- **Doek** (`js/cloth.js`): alleen in de mooie stand. Telefoons krijgen de eenvoudige zeilen.
+- **Breuk**: `breach()` maakt een gat in de romp, `Debris.burst()` laat splinters vliegen.
+- **Deeltjes** (`js/fx.js`): rook, spat en vuur worden op de videokaart berekend.
+- **Bliksem** (`js/storm.js`): een lijn die zichzelf steeds opnieuw breekt en vertakt.
+- **Volgcamera**: `chaseCam()` in `js/main.js`.
 
 ## Mensen
 

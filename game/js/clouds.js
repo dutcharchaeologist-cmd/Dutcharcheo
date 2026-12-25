@@ -2,7 +2,10 @@
 // That is far too heavy for every frame, so 1/16 of the dome is refreshed each frame and finished domes fade into each other.
 import * as THREE from '../vendor/three.module.min.js';
 
-export const cloudU = { uC0: { value: null }, uC1: { value: null }, uCM: { value: 0 } };
+export const cloudU = { uC0: { value: null }, uC1: { value: null }, uCM: { value: 0 }, uCW: { value: null }, uCO: { value: new THREE.Vector4(0, 0, 0, 0) }, uCS: { value: 0 } };
+/** GLSL: cshade(place in metres) = how much sun gets past the clouds there. Same weather map as the clouds themselves. */
+export const cloudShade = `uniform sampler2D uCW; uniform vec4 uCO; uniform float uCS;
+  float cshade(vec2 p){ vec2 q=p*.001+uCO.xy+uCO.zw; float c=texture2D(uCW,q*.0135).r*.66+texture2D(uCW,q*.052+.37).g*.34; return 1.-uCS*smoothstep(.485,.60,c+(texture2D(uCW,q*.31).b-.5)*.05); }`;
 /** GLSL: cl(direction, lod) gives cloud colour (premultiplied) and cover. */
 export const cloudFn = `uniform sampler2D uC0,uC1; uniform float uCM;
   vec4 cl(vec3 d,float lod){ vec2 u=d.xz/(1.+max(d.y,0.))*.49+.5; return mix(textureLod(uC0,u,lod),textureLod(uC1,u,lod),uCM); }`;
@@ -41,8 +44,10 @@ export function makeClouds(R, U, volume, weather, high) {
     /** Refresh one strip. wind in km/s; sun or moon as the light. */
     update(dt, env, wind, all) {
       off.x -= wind.x * dt * .012; off.y -= wind.y * dt * .012; const moon = env.night > .5; light.value.set(moon ? -env.sun.x : env.sun.x, Math.max(moon ? -env.sun.y + .12 : env.sun.y, .05), moon ? -env.sun.z : env.sun.z).normalize(); lit.value = moon ? .16 : 1 - env.night * .9;
+      const L = light.value, far = .95 / Math.max(L.y, .16); cloudU.uCW.value = weather; cloudU.uCO.value.set(off.x, off.y, L.x * far, L.z * far); cloudU.uCS.value = .50 * (1 - env.storm) * (1 - env.night);
       if (all) { for (let i = 0; i < 3; i++) { m.uniforms.uKeep.value = i / (i + 1); part(0, TILES); turn(); } tile = 0; cloudU.uCM.value = 1; return; }
-      m.uniforms.uKeep.value = .55; part(tile, 1); tile++; // old and new are averaged, which takes the grain out if (tile >= TILES) { turn(); tile = 0; } cloudU.uCM.value = tile / TILES;
+      m.uniforms.uKeep.value = .55; part(tile, 1); tile++; /* old and new are averaged, which takes the grain out */
+      if (tile >= TILES) { turn(); tile = 0; } cloudU.uCM.value = tile / TILES;
     }
   };
 }
