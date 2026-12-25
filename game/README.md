@@ -42,7 +42,13 @@ Deel je de game via een host die `.glb` niet aan iedereen geeft, zoals een openb
 
 ## Ruwere of rustigere zee
 
-Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven, schuim, schepen en geluid gaan mee. Bij 1.75 blijft het dek van het statenjacht net droog; controleer dat als je hoger gaat.
+Bovenaan `js/sea.js` staan drie getallen:
+
+- `ROUGH`: golfhoogte bij gewoon weer. Nu `.8`. Bijna vlak is `.5`, een stevige Noordzeewind is `1.75`.
+- `STORMY`: golfhoogte in een storm.
+- `LEE`: het beschutte water voor Amsterdam. Tot 60 meter van de steiger is het rustig, vanaf 330 meter is het open zee.
+
+Schepen, schuim en geluid bewegen vanzelf mee. Kom je bij gewoon weer boven `1.75`, kijk dan of het dek van het statenjacht droog blijft. `ripple` in `env` regelt de kleine rimpels.
 
 ## Water, wind en breuk
 

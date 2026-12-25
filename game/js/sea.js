@@ -13,16 +13,17 @@ const W = [[1, .3, 64, .92], [.8, -.5, 39, .60], [.45, .9, 24, .35], [-.3, 1, 14
   const n = Math.hypot(x, z), k = 6.28318 / l; return { x: x / n, z: z / n, k, w: Math.sqrt(9.8 * k) * .82, a: a * .535 };
 });
 const STEEP = 1.5; // how far points move sideways; 0 = plain sine waves
-// How rough it is: 1 = a breeze, 1.75 = a fresh North Sea wind. Everything (look, ships, sound) follows this number.
-export const ROUGH = 1.75;
-export const env = { soft: [1.5, .5, 5], t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
+// How rough it is: .5 = nearly flat, .8 = a breeze, 1.75 = a fresh North Sea wind. Everything (look, ships, sound) follows this number.
+export const ROUGH = .8, STORMY = 2.0; // normal weather, and the height of a storm
+export const env = { rough: ROUGH, ripple: .65, soft: [1.5, .5, 5], t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
 
 const isl = ISLANDS.map(i => ({ ...i, c: Math.cos(i.rot), s: Math.sin(i.rot) }));
 export function shoreDist(x, z) { // 1 = coast, larger = further out (in island radii)
   let m = 9; for (const i of isl) { const dx = x - i.x, dz = z - i.z, u = (dx * i.c + dz * i.s) / i.rx, v = (-dx * i.s + dz * i.c) / i.rz; let d = u * u + v * v; if (i.main) { const q = 1 + (Math.sqrt(d) - 1) * i.rx / 50; d = q > 0 ? q * q : 0; } if (d < m) m = d; } return Math.sqrt(m);
 }
 const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-const calm = (x, z) => .12 + .88 * ss(1, 1.9, shoreDist(x, z)), S3 = { x: 0, z: 0, h: 0, sx: 0, sz: 0, j: 1 };
+const LEE = [60, 330, .30]; // sheltered water in front of Amsterdam: quiet up to 60 m from the jetty, open sea from 330 m
+const calm = (x, z) => (.12 + .88 * ss(1, 1.9, shoreDist(x, z))) * (LEE[2] + (1 - LEE[2]) * ss(LEE[0], LEE[1], Math.hypot(x - JETTY.x, z - JETTY.z))), S3 = { x: 0, z: 0, h: 0, sx: 0, sz: 0, j: 1 };
 /** The surface above rest point (x0, z0): sideways shift, height, slope and the Jacobian (below 1 = squeezed together). */
 export function gerstner(x0, z0, A, full = false, t = env.t) {
   let dx = 0, dz = 0, h = 0, gx = 0, gz = 0, xx = 1, zz = 1, xz = 0; for (const w of W) { const f = w.k * (w.x * x0 + w.z * z0) - w.w * t, s = Math.sin(f), c = Math.cos(f), a = w.a * A, q = a * STEEP * c; dx += w.x * q; dz += w.z * q; h += a * s; if (full) { const g = a * w.k, p = g * STEEP * s; gx += w.x * g * c; gz += w.z * g * c; xx -= p * w.x * w.x; zz -= p * w.z * w.z; xz -= p * w.x * w.z; } }
@@ -63,7 +64,7 @@ export function makeSea(R, scene, high) {
     uT: { value: 0 }, uAmp: { value: 1 }, uSun: { value: env.sun }, uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uSunC: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() },
     uNight: { value: 0 }, uStorm: { value: 0 }, uFlash: { value: 0 }, uBolt: { value: env.boltDir }, uFog: { value: .00078 }, uNoise: { value: noise }, uO: { value: nature.ocean }, uWind: { value: new THREE.Vector2() }, uC: { value: new THREE.Vector3() }, uSh: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 1, 0)) }, uSd: { value: Array.from({ length: 6 }, () => new THREE.Vector3(1, 1, 0)) },
     uIsl: { value: isl.map(i => new THREE.Vector4(i.x, i.z, i.rx, i.rz)) }, uRot: { value: isl.map(i => new THREE.Vector3(i.c, i.s, i.seed)) },
-    uAdapt: { value: 1 }, uBnc: { value: new THREE.Vector4(0, 0, 0, 0) }, ...skyU, uFoam: { value: new THREE.Vector2(.66, .42) }, uUnder: { value: black }, uUnderD: { value: black }, uView: { value: new THREE.Vector4(.1, 1000, 1, 1) }, uUnderOn: { value: 0 }, uRefl: { value: black }, uRM: { value: new THREE.Matrix4() }, uReflOn: { value: 0 }, ...cloudU
+    uAdapt: { value: 1 }, uRip: { value: 1 }, uBnc: { value: new THREE.Vector4(0, 0, 0, 0) }, ...skyU, uFoam: { value: new THREE.Vector2(.66, .42) }, uUnder: { value: black }, uUnderD: { value: black }, uView: { value: new THREE.Vector4(.1, 1000, 1, 1) }, uUnderOn: { value: 0 }, uRefl: { value: black }, uRM: { value: new THREE.Matrix4() }, uReflOn: { value: 0 }, ...cloudU
   };
   const clouds = makeClouds(R, U, nature.cloud, noise, high);
   const skyFn = `
@@ -105,16 +106,17 @@ export function makeSea(R, scene, high) {
     float shoreD(vec2 p){ float m=81.; for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float k=dot(q,q); if(uIsl[i].z>300.){ float e=max(0.,1.+(sqrt(k)-1.)*uIsl[i].z/50.); k=e*e; } m=min(m,k); } return sqrt(m); }
     const vec4 CB[${CITY.water.length}]=vec4[${CITY.water.length}](${CITY.water.map(w => `vec4(${w.slice(0, 4).map(v => v.toFixed(1)).join(',')})`).join(',')});
     // depth of the water in metres: the nearest shore counts, but harbour and canals are dug out
+    float lee(vec2 p){ return mix(${LEE[2].toFixed(3)},1.,smoothstep(${LEE[0].toFixed(1)},${LEE[1].toFixed(1)},distance(p,vec2(${JETTY.x.toFixed(2)},${JETTY.z.toFixed(2)})))); }
     float depthAt(vec2 p){ float m=1e9; vec2 b=vec2(9.); vec3 e=vec3(0.); for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float R=min(uIsl[i].z,uIsl[i].w), k=(length(q)-1.)*R; if(k<m){ m=k; b=q; e=vec3(R,uRot[i].z,0.); } }
       float a=atan(b.y,b.x), d=length(b)*(1.+(e.x>300.?.12:1.)*(.055*sin(3.*a+e.y)+.035*sin(5.*a+e.y*2.)+.02*sin(9.*a+e.y*3.))), h=(d-1.)*e.x*(d>1.?.30:.13); if(e.x>300.&&h<9.){ vec2 o=p-vec2(${JETTY.x.toFixed(2)},${JETTY.z.toFixed(2)}), J=vec2(${JETTY.dx.toFixed(5)},${JETTY.dz.toFixed(5)}), c=vec2(dot(o,J),-o.x*J.y+o.y*J.x); for(int i=0;i<${CITY.water.length};i++) if(c.x>CB[i].x-.4&&c.x<CB[i].y&&c.y>CB[i].z&&c.y<CB[i].w) h=max(h,2.6); } return h; }`;
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, premultipliedAlpha: true, defines: high ? { HIGH: 1 } : {},
     vertexShader: `uniform float uT,uAmp; uniform vec3 uC; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ; ${waves} ${shore}
-      void main(){ vec3 p=position; p.xz+=uC.xz; float s=shoreD(p.xz), far=1.-smoothstep(700.,1500.,length(position.xz)), at=uAmp*(.12+.88*smoothstep(1.,1.9,s))*far; float J0,J1,J2; vec2 g,g1; vec3 q=gerstner(p.xz,at,uT,J0,g);
+      void main(){ vec3 p=position; p.xz+=uC.xz; float s=shoreD(p.xz), far=1.-smoothstep(700.,1500.,length(position.xz)), at=uAmp*(.12+.88*smoothstep(1.,1.9,s))*lee(p.xz)*far; float J0,J1,J2; vec2 g,g1; vec3 q=gerstner(p.xz,at,uT,J0,g);
         // foam stays behind for a moment: also look how squeezed this water was a little earlier
         gerstner(p.xz,at,uT-.55,J1,g1); gerstner(p.xz,at,uT-1.25,J2,g1); vJ=vec3(J0,J1,J2);
         vG=g; vP=q; vS=s; vH=q.y; gl_Position=projectionMatrix*viewMatrix*vec4(q,1.); }`,
-    fragmentShader: `uniform float uT,uFog,uAmp,uReflOn; uniform vec2 uFoam; uniform vec2 uWind; uniform vec4 uSh[6]; uniform vec3 uSd[6]; uniform vec3 uDeep; uniform sampler2D uNoise,uRefl; uniform mat4 uRM; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ;
+    fragmentShader: `uniform float uT,uFog,uAmp,uReflOn,uRip; uniform vec2 uFoam; uniform vec2 uWind; uniform vec4 uSh[6]; uniform vec3 uSd[6]; uniform vec3 uDeep; uniform sampler2D uNoise,uRefl; uniform mat4 uRM; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ;
       #ifdef HIGH
         uniform sampler2D uUnder,uUnderD; uniform vec4 uView; uniform float uUnderOn;
         float ulin(float d){ return uView.x*uView.y/(uView.y-d*(uView.y-uView.x)); }
@@ -125,12 +127,13 @@ export function makeSea(R, scene, high) {
           if(uSd[i].z<1.5){ float u=q.y*.485+.5, w=(u<.42?mix(.72,1.,smoothstep(0.,.42,u)):1.)*(u>.52?pow(max(0.,1.-pow((u-.52)/.48,2.7)),.6):1.); if(u>.03&&u<.9&&abs(q.x)<w*.86) discard; }
           vec2 a=abs(q); float e=pow(a.x*a.x*a.x+a.y*a.y*a.y,.3333), sp=uSd[i].z>1.5?.2:uSd[i].z; dark=max(dark,1.-smoothstep(.95,2.0,e)); rim=max(rim,(1.-smoothstep(.98,1.14+.34*sp,e))*(.45+.55*sp)); }
         // three layers of the computed ocean, turned with the wind and at different sizes so nothing repeats
-        float near=1./(1.+dist*.011), calm=mix(.42,1.,smoothstep(1.,1.7,vS))*clamp(uAmp*.55,.4,1.45); vec2 wd=normalize(uWind), q=vec2(dot(p,wd),dot(p,vec2(-wd.y,wd.x)));
+        float near=1./(1.+dist*.011), calm=mix(.42,1.,smoothstep(1.,1.7,vS))*mix(.45,1.,lee(p))*clamp(uAmp*.55,.12,1.2)*uRip; vec2 wd=normalize(uWind), q=vec2(dot(p,wd),dot(p,vec2(-wd.y,wd.x)));
         vec3 a=oc(q/21.,uT/6.4), b=oc(vec2(q.x*.94-q.y*.34,q.x*.34+q.y*.94)/6.3+.37,uT/4.1), c0=oc(vec2(q.x*.97+q.y*.24,-q.x*.24+q.y*.97)/83.+.71,uT/12.);
         vec2 sl=(a.xy*.62+c0.xy*.60+b.xy*.52*smoothstep(.12,.75,near))*calm; sl=sl.x*wd+sl.y*vec2(-wd.y,wd.x); vec2 gr=vG+sl*(.35+.65*near); vec3 n=normalize(vec3(-gr.x,1.,-gr.y));
         float rough=mix(.27,.075,near), nv=max(dot(n,V),.001); if(dot(n,V)<0.) nv=.02;
         float F=.02+.98*pow(1.-nv,5.*exp(-2.69*rough))/(1.+22.7*pow(rough,1.5)); vec3 Rf=reflect(-V,n); Rf.y=abs(Rf.y)+.015+rough*.12; Rf=normalize(Rf);
-        vec3 refl=over(sky(Rf),Rf,1.+rough*11.); float day=1.-uNight*.8;
+        vec3 refl=over(sky(Rf),Rf,${high ? '4.3' : '3.4'}+rough*7.); // blurred: sharp clouds in every ripple make the sea look restless
+        float day=1.-uNight*.8;
         #ifdef HIGH
           if(uReflOn>.5){ vec4 s=uRM*vec4(vP.x,vP.y*.35,vP.z,1.); vec2 uv=s.xy/s.w+sl*vec2(.055,.10)*(.35+near)+vG*vec2(.02,.035); vec4 m=texture2D(uRefl,clamp(uv,.002,.998)); refl=mix(refl,m.rgb,m.a*.88); }
         #endif
@@ -185,14 +188,14 @@ export function makeSea(R, scene, high) {
       const e = env.sun.y; let i = 0; while (i < K.length - 2 && e > K[i + 1][0]) i++; const A = K[i], B = K[i + 1], q = Math.min(1, Math.max(0, (e - A[0]) / (B[0] - A[0])));
       U.uZen.value.copy(A[1]).lerp(B[1], q); U.uHor.value.copy(A[2]).lerp(B[2], q); U.uSunC.value.copy(A[3]).lerp(B[3], q); U.uDeep.value.copy(A[4]).lerp(B[4], q);
       env.night = U.uNight.value = 1 - ss(-.14, .04, e); const amb = A[5] + (B[5] - A[5]) * q, S = env.storm;
-      env.windA += dt * .012 * Math.sin(env.t * .021); env.windS = 1 + .16 * Math.sin(env.t * .05) + S * .28; env.amp = ROUGH * (1 + .20 * (1 - S) * Math.sin(env.t * .023) + .08 * Math.sin(env.t * .11) + S * .34);
+      env.windA += dt * .012 * Math.sin(env.t * .021); env.windS = 1 + .16 * Math.sin(env.t * .05) + S * .28; env.amp = (env.rough + (STORMY - env.rough) * S) * (1 + .14 * (1 - S) * Math.sin(env.t * .023) + .06 * Math.sin(env.t * .11));
       // colours from the scattering of sunlight; the hand-picked ones only take over at night
       const ad = U.uAdapt.value = adapt(e), day = 1 - env.night; if ((tick -= dt) <= 0 || !tick) { tick = .4; skyColour({ x: 0, y: 1, z: 0 }, env.sun, aZ); aH.setRGB(0, 0, 0); for (let q = 0; q < 4; q++) { const a = Math.atan2(env.sun.z, env.sun.x) + q * 1.5708 + .5; one.x = Math.cos(a) * .996; one.y = .09; one.z = Math.sin(a) * .996; aH.add(skyColour(one, env.sun, aT)); } aH.multiplyScalar(.25); sunColour(e, aS); }
       U.uZen.value.lerp(c1.copy(aZ).multiplyScalar(ad), day * .75); U.uHor.value.lerp(c1.copy(aH).multiplyScalar(ad), day * .75); U.uSunC.value.lerp(c1.copy(aS).multiplyScalar(1.10), day * .8);
       // over land the light that comes up from below is sand and grass, not sea
       land += ((shoreDist(cam.position.x, cam.position.z) < 1.02 ? 1 : 0) - land) * Math.min(1, dt * 1.5); { const k = .22 + .55 * Math.max(0, e); U.uBnc.value.set(U.uSunC.value.r * k * .62 + U.uHor.value.r * .14, U.uSunC.value.g * k * .55 + U.uHor.value.g * .14, U.uSunC.value.b * k * .38 + U.uHor.value.b * .12, land * .9); }
       const lit = 1 - env.night * .82; U.uStorm.value = S; U.uFlash.value = env.flash; U.uFog.value = .00078 + S * .00105; U.uZen.value.lerp(c1.copy(SZ).multiplyScalar(lit), S * .88); U.uHor.value.lerp(c1.copy(SH).multiplyScalar(lit), S * .86); U.uSunC.value.lerp(c1.copy(SS).multiplyScalar(lit), S * .85); U.uDeep.value.lerp(c1.copy(SD).multiplyScalar(lit), S * .7);
-      U.uT.value = env.t; U.uAmp.value = env.amp; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
+      U.uT.value = env.t; U.uAmp.value = env.amp; U.uRip.value = env.ripple; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
       sky.position.copy(cam.position);
       const dir = c1.copy(U.uSunC.value); sun.color.copy(dir); sun.intensity = 3.9 * (1 - env.night * .72) * (1 - S * .72);
       const L = env.night > .55 ? [-env.sun.x, Math.abs(env.sun.y) + .3, -env.sun.z] : [env.sun.x, Math.max(e, .14), env.sun.z], n = Math.hypot(...L);
