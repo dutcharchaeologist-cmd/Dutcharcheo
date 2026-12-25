@@ -2,6 +2,7 @@
 // Only used at high quality. On phones the scene is drawn straight to the screen.
 import * as THREE from '../vendor/three.module.min.js';
 import { env } from './sea.js';
+import { cloudU, cloudShade } from './clouds.js';
 
 const HF = THREE.HalfFloatType, V2 = () => new THREE.Vector2(), VERT = 'varying vec2 vU; void main(){ vU=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }';
 const depthFn = 'uniform sampler2D tD; uniform vec2 uNF; float lin(float d){ return uNF.x*uNF.y/(uNF.y-d*(uNF.y-uNF.x)); }';
@@ -14,7 +15,7 @@ export function makeGfx(R, scene, sea) {
   const main = rt({ depthBuffer: true, samples: 4 }); main.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
   const mirror = rt({ depthBuffer: true, samples: 2 }), aoA = rt({ type: THREE.UnsignedByteType }), aoB = rt({ type: THREE.UnsignedByteType }), rayA = rt(), rayB = rt(), down = [], up = []; for (let i = 0; i < 6; i++) { down.push(rt()); up.push(rt()); }
   const under = rt({ depthBuffer: true }); under.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType); // what lies under water: seabed, hulls, piles (layer 2)
-  const on = { mirror: true, ao: true, rays: true, under: true }, uc = new THREE.PerspectiveCamera(); uc.layers.set(2);
+  const vol = rt(), volB = rt(); const on = { shafts: true, mirror: true, ao: true, rays: true, under: true }, uc = new THREE.PerspectiveCamera(); uc.layers.set(2);
 
   // contact shadows: how much of the space just above each point is blocked
   const ao = pass({ tD: main.depthTexture, uNF: V2(), uP: V2(), uPx: V2() }, `${depthFn} uniform vec2 uP,uPx;
@@ -32,11 +33,14 @@ export function makeGfx(R, scene, sea) {
   // light shafts: bright sky around the sun, smeared away from it, cut off by masts and sails
   const rayMask = pass({ tD: main.depthTexture, t: main.texture, uS: V2(), uA: 1 }, 'uniform sampler2D tD,t; uniform vec2 uS; uniform float uA; void main(){ float sky=step(.99999,texture2D(tD,vU).r); vec2 d=(vU-uS)*vec2(uA,1.); vec3 c=min(texture2D(t,vU).rgb,vec3(6.)); gl_FragColor=vec4(c*sky*smoothstep(.75,.0,length(d)),1.); }');
   const ray = pass({ t: null, uS: V2(), uK: .9 }, 'uniform sampler2D t; uniform vec2 uS; uniform float uK; void main(){ vec2 d=(uS-vU)*uK/14.; float j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))); vec2 u=vU+d*j; vec3 c=vec3(0.); float w=1., s=0.; for(int i=0;i<14;i++){ c+=texture2D(t,u).rgb*w; s+=w; w*=.93; u+=d; } gl_FragColor=vec4(c/s,1.); }');
-  const fin = pass({ t: main.texture, tD: main.depthTexture, tAO: aoB.texture, tB: up[0].texture, tR: rayB.texture, uNF: V2(), uP: V2(), uRay: 0, uAO: 1, uT: 0, uPx: V2(), uSunV: new THREE.Vector3(), uSunC: null, uStorm: 0, uNight: 0 }, `${depthFn} uniform sampler2D t,tAO,tB,tR; uniform vec2 uP,uPx; uniform float uRay,uAO,uT,uStorm,uNight; uniform vec3 uSunV,uSunC;
+  // crepuscular rays: walk along the line of sight through the haze and ask at every step whether a cloud keeps the sun away
+  const volM = pass({ tD: main.depthTexture, uNF: V2(), uP: V2(), uCam: new THREE.Vector3(), uVM: new THREE.Matrix3(), uL: new THREE.Vector3(0, 1, 0) }, `${depthFn} uniform vec2 uP; uniform vec3 uCam,uL; uniform mat3 uVM; ${cloudShade} void main(){ float z=min(lin(texture2D(tD,vU).r),1500.); vec3 v=vec3((vU*2.-1.)*uP,-1.), w=uVM*v; float j=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))), s=0., k=0.; const int N=26; for(int i=0;i<N;i++){ float t=z*pow((float(i)+j)/float(N),1.6); vec3 p=uCam+w*t; float a=exp(-max(p.y,0.)/170.)*(.35+t/900.); s+=cshade(p.xz-uL.xz/max(uL.y,.16)*p.y)*a; k+=a; } gl_FragColor=vec4(s/max(k,1e-4)); }`); Object.assign(volM.uniforms, cloudU);
+  const volBlur = pass({ t: vol.texture, uPx: V2() }, 'uniform sampler2D t; uniform vec2 uPx; void main(){ float s=0.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++) s+=texture2D(t,vU+vec2(x,y)*uPx*1.3).r; gl_FragColor=vec4(s/9.); }');
+  const fin = pass({ tV: volB.texture, uVol: 0, t: main.texture, tD: main.depthTexture, tAO: aoB.texture, tB: up[0].texture, tR: rayB.texture, uNF: V2(), uP: V2(), uRay: 0, uAO: 1, uT: 0, uPx: V2(), uSunV: new THREE.Vector3(), uSunC: null, uStorm: 0, uNight: 0 }, `${depthFn} uniform sampler2D t,tAO,tB,tR,tV; uniform vec2 uP,uPx; uniform float uVol,uRay,uAO,uT,uStorm,uNight; uniform vec3 uSunV,uSunC;
     void main(){ vec3 c=texture2D(t,vU).rgb; vec3 bl=(texture2D(t,vU+vec2(uPx.x,0.)).rgb+texture2D(t,vU-vec2(uPx.x,0.)).rgb+texture2D(t,vU+vec2(0.,uPx.y)).rgb+texture2D(t,vU-vec2(0.,uPx.y)).rgb)*.25; c=max(c+clamp(c-bl,-.12,.12)*.38,0.);
       float dr=texture2D(tD,vU).r, z=lin(dr); if(uAO>.5&&dr<.99999){ float a=texture2D(tAO,vU).r; a=mix(1.,a,1.-smoothstep(90.,240.,z)); c*=mix(vec3(a),vec3(1.),vec3(.10,.07,.04)*(1.-a)+.0); }
       // sunlit haze between you and the distance
-      vec3 vd=normalize(vec3((vU*2.-1.)*uP,-1.)); float g=max(dot(vd,uSunV),0.), hz=(1.-exp(-min(z,2600.)*.00055))*step(dr,.99999); c+=uSunC*(pow(g,8.)*.20+pow(g,2.)*.03)*hz*(1.-uStorm*.85)*(1.-uNight);
+      vec3 vd=normalize(vec3((vU*2.-1.)*uP,-1.)); float g=max(dot(vd,uSunV),0.), hz=(1.-exp(-min(z,2600.)*.00055))*step(dr,.99999); float cv=texture2D(tV,vU).r, shaft=mix(1.,pow(smoothstep(.42,1.02,cv),1.6)*1.5,uVol); c+=uSunC*(pow(g,8.)*.20+pow(g,2.)*.05)*hz*shaft*(1.-uStorm*.85)*(1.-uNight); c+=uSunC*uVol*.16*pow(g,3.)*(shaft-.72)*step(.99999,dr)*(1.-uStorm)*(1.-uNight);
       c+=texture2D(tB,vU).rgb*.05+texture2D(tR,vU).rgb*uRay;
       vec2 v=vU-.5; c*=1.-dot(v,v)*(.62+uStorm*.25); gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
@@ -60,7 +64,7 @@ export function makeGfx(R, scene, sea) {
   let w = 0, h = 0; const sv = new THREE.Vector3();
   return {
     on,
-    size(W, H) { w = Math.max(2, W | 0); h = Math.max(2, H | 0); const f = (t, k) => t.setSize(Math.max(1, w / k | 0), Math.max(1, h / k | 0)); f(main, 1); f(mirror, 2); f(under, 2); f(aoA, 2); f(aoB, 2); f(rayA, 4); f(rayB, 4); for (let i = 0; i < 6; i++) { f(down[i], 2 << i); f(up[i], 2 << i); } },
+    size(W, H) { w = Math.max(2, W | 0); h = Math.max(2, H | 0); const f = (t, k) => t.setSize(Math.max(1, w / k | 0), Math.max(1, h / k | 0)); f(main, 1); f(mirror, 2); f(under, 2); f(aoA, 2); f(aoB, 2); f(rayA, 4); f(rayB, 4); f(vol, 4); f(volB, 4); for (let i = 0; i < 6; i++) { f(down[i], 2 << i); f(up[i], 2 << i); } },
     render(cam) {
       const ac = R.autoClear; R.autoClear = true; reflectScene(cam); underScene(cam); R.setClearColor(black, 1); R.setRenderTarget(main); R.render(scene, cam); R.autoClear = false;
       const tan = Math.tan(cam.fov * Math.PI / 360), nf = [cam.near, cam.far], P = [tan * cam.aspect, tan], px = (m, a, b) => m.uniforms.uPx.value.set(1 / a, 1 / b);
@@ -68,6 +72,7 @@ export function makeGfx(R, scene, sea) {
       let src = main; down.forEach((d, i) => { dn.uniforms.t.value = src.texture; dn.uniforms.uFirst.value = i ? 0 : 1; px(dn, src.width, src.height); draw(dn, d); src = d; }); let low = down[5]; for (let i = 4; i >= 0; i--) { upM.uniforms.t.value = low.texture; upM.uniforms.tB.value = down[i].texture; px(upM, low.width, low.height); draw(upM, up[i]); low = up[i]; }
       sv.copy(env.sun).transformDirection(cam.matrixWorldInverse); fin.uniforms.uSunV.value.copy(sv); const seen = -sv.z; let k = 0;
       if (on.rays && seen > .05 && env.night < .6) { const p = P0.copy(env.sun).multiplyScalar(2000).add(cam.position).project(cam), sx = p.x * .5 + .5, sy = p.y * .5 + .5; k = Math.min(1, (seen - .05) * 2.2) * (1 - env.storm * .95) * (1 - env.night) * Math.max(0, 1 - Math.max(0, Math.abs(p.x) - 1, Math.abs(p.y) - 1) * 1.2) * .20; if (k > .004) { rayMask.uniforms.uS.value.set(sx, sy); rayMask.uniforms.uA.value = w / h; draw(rayMask, rayA); ray.uniforms.uS.value.set(sx, sy); ray.uniforms.uK.value = .85; ray.uniforms.t.value = rayA.texture; draw(ray, rayB); ray.uniforms.uK.value = .16; ray.uniforms.t.value = rayB.texture; draw(ray, rayA); fin.uniforms.tR.value = rayA.texture; } }
+      fin.uniforms.uVol.value = on.shafts && env.night < .8 ? 1 : 0; if (fin.uniforms.uVol.value) { const q = volM.uniforms; q.uNF.value.set(...nf); q.uP.value.set(...P); q.uCam.value.copy(cam.position); q.uVM.value.setFromMatrix4(cam.matrixWorld); q.uL.value.copy(env.sun); draw(volM, vol); px(volBlur, vol.width, vol.height); draw(volBlur, volB); }
       const u = fin.uniforms; u.uRay.value = k; u.uNF.value.set(...nf); u.uP.value.set(...P); u.uPx.value.set(1 / w, 1 / h); u.uT.value = env.t; u.uSunC.value = sea.U.uSunC.value; u.uStorm.value = env.storm; u.uNight.value = env.night; draw(fin, null); R.autoClear = ac;
     }
   };

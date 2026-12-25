@@ -38,7 +38,7 @@ export const SHIPS = {
 
 // Positions follow the real chart (x = east, z = south); distances are squeezed.
 export const ISLANDS = [
-  { id: 'texel', name: 'Texel', x: -740, z: 0, rx: 118, rz: 74, rot: -0.5, h: 7, seed: 1.7, port: true },
+  { id: 'texel', name: 'Texel', x: -740, z: 0, rx: 118, rz: 74, rot: -0.5, h: 7, seed: 1.7, farm: true },
   { id: 'vlieland', name: 'Vlieland', x: -515, z: -370, rx: 96, rz: 40, rot: 0.45, h: 9, seed: 4.2 },
   { id: 'terschelling', name: 'Terschelling', x: -40, z: -615, rx: 134, rz: 46, rot: 0.22, h: 9, seed: 7.9, light: true },
   { id: 'ameland', name: 'Ameland', x: 540, z: -700, rx: 112, rz: 42, rot: 0.06, h: 8, seed: 11.3 },
@@ -47,7 +47,9 @@ export const ISLANDS = [
   { id: 'wieringen', name: 'Wieringen', x: -470, z: 245, rx: 72, rz: 48, rot: 0.3, h: 6, seed: 23.5, farm: true },
   { id: 'urk', name: 'Urk', x: 340, z: 685, rx: 50, rz: 42, rot: 0, h: 9, seed: 27.4, farm: true },
   { id: 'schokland', name: 'Schokland', x: 590, z: 770, rx: 32, rz: 76, rot: 0.1, h: 3.5, seed: 31.6, farm: true },
-  { id: 'marken', name: 'Marken', x: -340, z: 1035, rx: 54, rz: 46, rot: 0.5, h: 3.5, seed: 35.2, farm: true }
+  { id: 'marken', name: 'Marken', x: -520, z: 720, rx: 54, rz: 46, rot: 0.5, h: 3.5, seed: 35.2, farm: true },
+  // the mainland of Holland, with Amsterdam on its shore. Keep it last: the erosion maps only cover the islands above.
+  { id: 'amsterdam', name: 'Amsterdam', x: -1560, z: 560, rx: 680, rz: 900, rot: 0, h: 1.1, seed: 3.3, port: true, main: true }
 ];
 
 export const RARITY = {

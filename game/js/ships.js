@@ -25,7 +25,7 @@ export class Paint {
   geometry() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); return g; }
   mesh(shadow = true) { const m = new THREE.Mesh(this.geometry(), PAINT); m.castShadow = shadow; m.receiveShadow = true; return m; }
 }
-export const PAINT = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, envMap: null });
+export const PAINT = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .95 });
 
 // ---------- hull shape: used for the model, for walking on deck and for hit tests ----------
 export function hullOf(type) {

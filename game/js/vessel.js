@@ -108,7 +108,7 @@ export class Foe extends Vessel {
     if (this.sinking) return; const dx = me.x - this.x, dz = me.z - this.z, R = Math.hypot(dx, dz), hot = !safe && !this.prize && !me.sinking && R < (env.storm > .5 ? 120 : this.seen ? 330 : 210); let aim; // you can shake them off in a storm
    
     if (hot) { this.first = !this.seen; this.seen = true; const to = Math.atan2(dx, dz); if (R > 95) { aim = Math.atan2(dx + Math.sin(me.yaw) * me.speed * R * .03, dz + Math.cos(me.yaw) * me.speed * R * .03); this.sail = 1; } else { const side = Math.sin(to - this.yaw) >= 0 ? 1 : -1; aim = to - side * (R < 40 ? 2.1 : 1.5); this.sail = R < 45 ? .75 : .85; } }
-    else if (this.prize) { this.first = this.seen = false; aim = Math.atan2(-590 - this.x, 60 - this.z); this.sail = .7; if (Math.hypot(-590 - this.x, 60 - this.z) < 90 || R > 650) this.dead = true; } // on her way to Texel with your prize crew
+    else if (this.prize) { this.first = this.seen = false; aim = Math.atan2(-760 - this.x, 520 - this.z); this.sail = .7; if (Math.hypot(-760 - this.x, 520 - this.z) < 90 || R > 650) this.dead = true; } // on her way to Amsterdam with your prize crew
     else { this.first = this.seen = false; if (!this.goal || Math.hypot(this.goal[0] - this.x, this.goal[1] - this.z) < 45) { const a = Math.random() * 6.28, r = 80 + Math.random() * 190; this.goal = [this.home[0] + Math.cos(a) * r, this.home[1] + Math.sin(a) * r]; } aim = Math.atan2(this.goal[0] - this.x, this.goal[1] - this.z); this.sail = .6; }
     if (this.hp < this.d.hp * .5) this.sail = Math.min(this.sail, .42); // shot to pieces: slow enough to board
     // look ahead for shallows

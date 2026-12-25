@@ -46,3 +46,10 @@ for dy in (-1, 0, 1):
         a, b = (I + dx) % 14, (J + dy) % 14; q = P[b, a]; d = np.hypot((I + dx + .2 + q[..., 0] * .6 - U), (J + dy + .2 + q[..., 1] * .6 - W)); m = d < best; sec = np.where(m, best, np.minimum(sec, d)); idv = np.where(m, vals[b, a], idv); best = np.where(m, d, best)
 ed = np.clip((sec - best - .06) / .22, 0, 1); n = noise(50, 50, 71, 3); cc = (.60 + .34 * idv + (n - .5) * .3) * (.35 + .65 * ed); save('cobble', np.stack([cc, cc * .975, cc * .93], 2), ed ** .6 * 1.6 + n * .16, .5)
 print('ok', sorted(os.listdir(OUT)))
+# more kinds of ground: dark earth, dune moss with heather, crushed shells
+n = noise(7, 7, 81, 5); m = noise(60, 60, 82, 3); cl = np.clip((noise(26, 26, 83, 2) - .5) * 3 + .5, 0, 1); c = .52 + (n - .5) * .5 + (m - .5) * .34 + (cl - .5) * .22; save('earth', np.stack([c * 1.04, c * .98, c * .90], 2), cl * .8 + m * .5 + n * .6, .5)
+n = noise(6, 6, 91, 5); tuft = np.clip((noise(38, 38, 92, 2) - .42) * 3.2, 0, 1); f = noise(150, 150, 93, 2); her = np.clip((noise(11, 11, 94, 3) - .56) * 6, 0, 1); c = .40 + tuft * .34 + (f - .5) * .42 + (n - .5) * .3; save('moss', np.stack([c * (1 + her * .34), c * (1.02 - her * .22), c * (.72 + her * .42)], 2), tuft + f * .4, .5)
+rs = np.random.default_rng(17); sh = np.full((N, N), .46) + (noise(40, 40, 95, 3) - .5) * .3; hh = np.zeros((N, N)); tint = np.ones((N, N, 3)) * np.array([1, .95, .84])
+for i in range(int(2600)):
+    x, y, r, a, e, v = rs.random() * N, rs.random() * N, rs.uniform(3.5, 10) * HD, rs.random() * 6.28, rs.uniform(.45, .9), rs.uniform(.62, 1.0); q = int(r + 2); gy, gx = np.mgrid[-q:q + 1, -q:q + 1]; u, w = gx * np.cos(a) + gy * np.sin(a), (-gx * np.sin(a) + gy * np.cos(a)) / e; d = np.hypot(u, w) / r; k = d < 1; iy, ix = (int(y) + gy) % N, (int(x) + gx) % N; rib = .5 + .5 * np.cos(np.arctan2(w, u + r) * 16); val = v * (.70 + .30 * np.sqrt(np.clip(1 - d ** 2, 0, 1))) * (.86 + .14 * rib); sh[iy[k], ix[k]] = val[k]; hh[iy[k], ix[k]] = (.4 + i / 2600 * .5 + .5 * np.sqrt(np.clip(1 - d ** 2, 0, 1)))[k]; tint[iy[k], ix[k]] = [[1, .97, .90], [1, .90, .80], [.93, .95, 1.0], [1, .84, .70]][rs.integers(0, 4)]
+save('shell', sh[..., None] * tint, hh, .5)

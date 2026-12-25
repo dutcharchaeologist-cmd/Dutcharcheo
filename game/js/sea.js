@@ -2,6 +2,9 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { ISLANDS } from './data.js';
 import { noiseTex } from './art.js';
+import { setRelief, CITY, JETTY } from './terrain.js';
+import { loadGround } from './ground.js';
+import { skyColour, sunColour, skyU, skyLookup, makeAtmosphere, adapt } from './atmosphere.js';
 import { makeClouds, cloudU, cloudFn, cloudShade } from './clouds.js';
 
 // Gerstner waves: every point of the surface travels in a circle, so water bunches up into sharp crests and long troughs.
@@ -16,7 +19,7 @@ export const env = { t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun
 
 const isl = ISLANDS.map(i => ({ ...i, c: Math.cos(i.rot), s: Math.sin(i.rot) }));
 export function shoreDist(x, z) { // 1 = coast, larger = further out (in island radii)
-  let m = 9; for (const i of isl) { const dx = x - i.x, dz = z - i.z, u = (dx * i.c + dz * i.s) / i.rx, v = (-dx * i.s + dz * i.c) / i.rz, d = u * u + v * v; if (d < m) m = d; } return Math.sqrt(m);
+  let m = 9; for (const i of isl) { const dx = x - i.x, dz = z - i.z, u = (dx * i.c + dz * i.s) / i.rx, v = (-dx * i.s + dz * i.c) / i.rz; let d = u * u + v * v; if (i.main) { const q = 1 + (Math.sqrt(d) - 1) * i.rx / 50; d = q > 0 ? q * q : 0; } if (d < m) m = d; } return Math.sqrt(m);
 }
 const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const calm = (x, z) => .12 + .88 * ss(1, 1.9, shoreDist(x, z)), S3 = { x: 0, z: 0, h: 0, sx: 0, sz: 0, j: 1 };
@@ -37,8 +40,9 @@ export function bob(o, dt, size = .5) { const w = seaAt(o.x, o.z), dip = Math.mi
 const pixels = async url => { const i = new Image(); i.src = url; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height); };
 function slices(im, n, cols) { const rows = im.height / n, out = new Uint8Array(n * n * 4 * cols * rows), w = im.width * 4; let o = 0; for (let s = 0; s < cols * rows; s++) for (let y = 0; y < n; y++) { const a = ((s / cols | 0) * n + y) * w + (s % cols) * n * 4; out.set(im.data.subarray(a, a + n * 4), o); o += n * 4; } return out; }
 export const nature = {};
-export async function loadNature() {
-  const base = new URL('../assets/tex/', import.meta.url), [o, c] = await Promise.all([pixels(new URL('ocean.webp', base).href), pixels(new URL('cloud.webp', base).href)]);
+export async function loadNature(small) {
+  const ground = loadGround(small);
+  const base = new URL('../assets/tex/', import.meta.url), [e, o, c] = await Promise.all([pixels(new URL('erosion.webp', base).href), pixels(new URL('ocean.webp', base).href), pixels(new URL('cloud.webp', base).href)]); setRelief(e); await ground;
   const O = nature.ocean = new THREE.DataArrayTexture(slices(o, 256, 8), 256, 256, 32); O.wrapS = O.wrapT = THREE.RepeatWrapping; O.minFilter = THREE.LinearMipmapLinearFilter; O.magFilter = THREE.LinearFilter; O.generateMipmaps = true; O.anisotropy = 8; O.needsUpdate = true;
   const C = nature.cloud = new THREE.Data3DTexture(slices(c, 64, 8), 64, 64, 64); C.wrapS = C.wrapT = C.wrapR = THREE.RepeatWrapping; C.minFilter = C.magFilter = THREE.LinearFilter; C.needsUpdate = true;
 }
@@ -52,31 +56,32 @@ const K = [
   [.12, '#3f72a8', '#f3c08a', '#ffbf78', '#0f363d', .82], [.35, '#2f6cab', '#cfd6d2', '#ffe9c4', '#0c3a42', .98], [1, '#2462a6', '#bcd6e2', '#fff4e0', '#0b3f49', 1.08]
 ].map(k => [k[0], ...k.slice(1, 5).map(c => new THREE.Color(c)), k[5]]);
 
+const MOON = new THREE.Color('#3a5684');
 export function makeSea(R, scene, high) {
   const noise = noiseTex(), black = new THREE.DataTexture(new Uint8Array(4), 1, 1); black.needsUpdate = true;
   const U = {
     uT: { value: 0 }, uAmp: { value: 1 }, uSun: { value: env.sun }, uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uSunC: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() },
     uNight: { value: 0 }, uStorm: { value: 0 }, uFlash: { value: 0 }, uBolt: { value: env.boltDir }, uFog: { value: .00078 }, uNoise: { value: noise }, uO: { value: nature.ocean }, uWind: { value: new THREE.Vector2() }, uC: { value: new THREE.Vector3() }, uSh: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 1, 0)) }, uSd: { value: Array.from({ length: 6 }, () => new THREE.Vector3(1, 1, 0)) },
     uIsl: { value: isl.map(i => new THREE.Vector4(i.x, i.z, i.rx, i.rz)) }, uRot: { value: isl.map(i => new THREE.Vector3(i.c, i.s, i.seed)) },
-    uFoam: { value: new THREE.Vector2(.66, .42) }, uUnder: { value: black }, uUnderD: { value: black }, uView: { value: new THREE.Vector4(.1, 1000, 1, 1) }, uUnderOn: { value: 0 }, uRefl: { value: black }, uRM: { value: new THREE.Matrix4() }, uReflOn: { value: 0 }, ...cloudU
+    uAdapt: { value: 1 }, uBnc: { value: new THREE.Vector4(0, 0, 0, 0) }, ...skyU, uFoam: { value: new THREE.Vector2(.66, .42) }, uUnder: { value: black }, uUnderD: { value: black }, uView: { value: new THREE.Vector4(.1, 1000, 1, 1) }, uUnderOn: { value: 0 }, uRefl: { value: black }, uRM: { value: new THREE.Matrix4() }, uReflOn: { value: 0 }, ...cloudU
   };
   const clouds = makeClouds(R, U, nature.cloud, noise, high);
   const skyFn = `
-    uniform vec3 uSun,uZen,uHor,uSunC,uBolt; uniform float uNight,uStorm,uFlash; ${cloudFn}
-    vec3 sky(vec3 d){ float h=max(d.y,0.); vec3 c=mix(uHor,uZen,1.-exp(-h*3.1)); float s=max(dot(d,uSun),0.), low=1.-smoothstep(0.,.5,uSun.y); c+=uSunC*(pow(s,5.)*(.05+.18*low)+pow(s,40.)*(.14+.16*low)+pow(s,400.)*.6)*(1.-uNight*.8)*(1.-uStorm*.9)*(1.-.35*exp(-h*9.)); c+=vec3(.55,.62,.8)*uFlash*(.42+1.1*pow(max(dot(d,uBolt),0.),5.)); return c; }
+    uniform vec3 uSun,uZen,uHor,uSunC,uBolt; uniform float uNight,uStorm,uFlash,uAdapt; ${cloudFn} ${skyLookup}
+    vec3 sky(vec3 d){ float h=max(d.y,0.); vec3 c=mix(uHor,uZen,1.-exp(-h*3.1)); vec3 air=scatter(d,uSun)*uAdapt; air=max(mix(vec3(dot(air,vec3(.2126,.7152,.0722))),air,1.28),0.); c=mix(air,c,clamp(max(uNight*1.05,uStorm*.92),0.,1.)); float s=max(dot(d,uSun),0.), low=1.-smoothstep(0.,.5,uSun.y); c+=uSunC*(pow(s,5.)*(.02+.06*low)+pow(s,40.)*(.08+.10*low)+pow(s,400.)*.6)*(1.-uNight*.8)*(1.-uStorm*.9)*(1.-.35*exp(-h*9.)); c+=vec3(.55,.62,.8)*uFlash*(.42+1.1*pow(max(dot(d,uBolt),0.),5.)); return c; }
     vec3 over(vec3 c,vec3 d,float lod){ vec4 k=cl(d,lod); return c*(1.-k.a)+k.rgb+vec3(.6,.67,.85)*uFlash*k.a*(.4+2.2*pow(max(dot(d,uBolt),0.),6.)); }`;
 
   // ----- sky -----
   const skyM = new THREE.ShaderMaterial({
     uniforms: U, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }',
-    fragmentShader: `varying vec3 vD; uniform vec3 uDeep; ${skyFn}
+    fragmentShader: `varying vec3 vD; uniform vec3 uDeep; uniform vec4 uBnc; ${skyFn}
       void main(){ vec3 d=normalize(vD); vec3 c=sky(d); float hz=smoothstep(0.,.16,d.y);
         float s=dot(d,uSun); c+=uSunC*smoothstep(.99935,.99968,s)*${high ? '22.' : '3.'}*(1.-uNight)*(1.-uStorm);
         vec2 q=floor(d.xz/(d.y+.4)*240.); float st=fract(sin(dot(q,vec2(12.98,78.2)))*43758.5); c+=vec3(.9,.95,1.)*step(.9972,st)*uNight*hz*(1.-uStorm);
         float mo=dot(d,normalize(vec3(-uSun.x,-uSun.y+.12,-uSun.z))); c+=vec3(.85,.9,1.)*(smoothstep(.9994,.9997,mo)*1.8+pow(max(mo,0.),200.)*.25)*uNight*(1.-uStorm*.95);
         if(d.y>-.02) c=over(c,d,0.);
-        if(d.y<0.) c=mix(c,uDeep*1.6+uHor*.12,smoothstep(0.,-.12,d.y));
+        if(d.y<0.) c=mix(c,mix(uDeep*1.6+uHor*.12,uBnc.rgb,uBnc.w),smoothstep(0.,-.12,d.y));
         gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -97,9 +102,11 @@ export function makeSea(R, scene, high) {
     vec3 gerstner(vec2 p,float A,float t,out float J,out vec2 g){ vec2 d=vec2(0.),dh=vec2(0.); float h=0.,xx=1.,zz=1.,xz=0.; for(int i=0;i<NW;i++){ float f=W[i].z*dot(W[i].xy,p)-W[i].w*t, s=sin(f), c=cos(f), a=WA[i]*A, k=a*W[i].z, q=k*${STEEP.toFixed(3)}*s; d+=W[i].xy*a*${STEEP.toFixed(3)}*c; h+=a*s; dh+=W[i].xy*k*c; xx-=q*W[i].x*W[i].x; zz-=q*W[i].y*W[i].y; xz-=q*W[i].x*W[i].y; }
       J=xx*zz-xz*xz; g=vec2(zz*dh.x-xz*dh.y,xx*dh.y-xz*dh.x)/max(J,.15); return vec3(p.x+d.x,h,p.y+d.y); }`, N = isl.length;
   const shore = `uniform vec4 uIsl[${N}]; uniform vec3 uRot[${N}];
-    float shoreD(vec2 p){ float m=81.; for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; m=min(m,dot(q,q)); } return sqrt(m); }
-    float depthAt(vec2 p){ float m=1e9; vec2 b=vec2(9.); vec3 e=vec3(0.); for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float k=dot(q,q); if(k<m){ m=k; b=q; e=vec3(min(uIsl[i].z,uIsl[i].w),uRot[i].z,0.); } }
-      float a=atan(b.y,b.x), d=sqrt(m)*(1.+.055*sin(3.*a+e.y)+.035*sin(5.*a+e.y*2.)+.02*sin(9.*a+e.y*3.)); return (d-1.)*e.x*(d>1.?.30:.13); }`;
+    float shoreD(vec2 p){ float m=81.; for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float k=dot(q,q); if(uIsl[i].z>300.){ float e=max(0.,1.+(sqrt(k)-1.)*uIsl[i].z/50.); k=e*e; } m=min(m,k); } return sqrt(m); }
+    const vec4 CB[${CITY.water.length}]=vec4[${CITY.water.length}](${CITY.water.map(w => `vec4(${w.slice(0, 4).map(v => v.toFixed(1)).join(',')})`).join(',')});
+    // depth of the water in metres: the nearest shore counts, but harbour and canals are dug out
+    float depthAt(vec2 p){ float m=1e9; vec2 b=vec2(9.); vec3 e=vec3(0.); for(int i=0;i<${N};i++){ vec2 d=p-uIsl[i].xy; vec2 q=vec2(d.x*uRot[i].x+d.y*uRot[i].y,-d.x*uRot[i].y+d.y*uRot[i].x)/uIsl[i].zw; float R=min(uIsl[i].z,uIsl[i].w), k=(length(q)-1.)*R; if(k<m){ m=k; b=q; e=vec3(R,uRot[i].z,0.); } }
+      float a=atan(b.y,b.x), d=length(b)*(1.+(e.x>300.?.12:1.)*(.055*sin(3.*a+e.y)+.035*sin(5.*a+e.y*2.)+.02*sin(9.*a+e.y*3.))), h=(d-1.)*e.x*(d>1.?.30:.13); if(e.x>300.&&h<9.){ vec2 o=p-vec2(${JETTY.x.toFixed(2)},${JETTY.z.toFixed(2)}), J=vec2(${JETTY.dx.toFixed(5)},${JETTY.dz.toFixed(5)}), c=vec2(dot(o,J),-o.x*J.y+o.y*J.x); for(int i=0;i<${CITY.water.length};i++) if(c.x>CB[i].x-.4&&c.x<CB[i].y&&c.y>CB[i].z&&c.y<CB[i].w) h=max(h,2.6); } return h; }`;
   const mat = new THREE.ShaderMaterial({
     uniforms: U, transparent: true, premultipliedAlpha: true, defines: high ? { HIGH: 1 } : {},
     vertexShader: `uniform float uT,uAmp; uniform vec3 uC; varying vec3 vP; varying vec2 vG; varying float vS,vH; varying vec3 vJ; ${waves} ${shore}
@@ -166,11 +173,11 @@ export function makeSea(R, scene, high) {
   const sc = sun.shadow.camera; sc.near = 10; sc.far = 260; scene.add(sun, sun.target, hemi); sun.layers.enable(2); hemi.layers.enable(2); scene.fog = new THREE.FogExp2(0xffffff, .00085);
   const c1 = new THREE.Color(), c2 = new THREE.Color(), grey = new THREE.Color('#8f8b7c');
   const SZ = new THREE.Color('#29333d'), SH = new THREE.Color('#6c7a80'), SS = new THREE.Color('#8c979b'), SD = new THREE.Color('#0b262c'); // storm: zenith, horizon, light, deep water
-  let span = 0, first = true;
+  let span = 0, first = true, land = 0, envL = 0, tick = 0; const air = makeAtmosphere(R, env.sun), aZ = new THREE.Color(), aH = new THREE.Color(), aS = new THREE.Color(), aT = new THREE.Color(), one = { x: 0, y: 0, z: 0 };
   return {
     sky, water, sun, U,
-    reflect(R) { const gap = env.t - envT, turn = Math.abs(env.storm - envS) > .12; if (envT >= 0 && gap < (turn ? (high ? .6 : 3) : high ? 8 : 45)) return; if (env.flash > .02) return; envT = env.t; envS = env.storm; pm ||= new THREE.PMREMGenerator(R); const n = pm.fromScene(envScene, 0, .1, 50, { size: high ? 128 : 64 }); scene.environment = n.texture; rt?.dispose(); rt = n; },
-    clouds(dt, all) { clouds.update(dt, env, U.uWind.value, all || first); first = false; },
+    reflect(R) { const gap = env.t - envT, turn = Math.abs(env.storm - envS) > .12 || Math.abs(land - envL) > .3; if (envT >= 0 && gap < (turn ? (high ? .6 : 3) : high ? 8 : 45)) return; if (env.flash > .02) return; envT = env.t; envS = env.storm; envL = land; pm ||= new THREE.PMREMGenerator(R); const n = pm.fromScene(envScene, 0, .1, 50, { size: high ? 128 : 64 }); scene.environment = n.texture; rt?.dispose(); rt = n; },
+    clouds(dt, all) { air(); clouds.update(dt, env, U.uWind.value, all || first); first = false; },
     ships(list) { for (let i = 0; i < 6; i++) { const b = list[i], d = U.uSd.value[i]; if (!b) { d.z = -1; continue; } U.uSh.value[i].set(b.x, b.z, Math.cos(b.yaw), Math.sin(b.yaw)); d.set(b.d.B * .47, b.d.L * .485, Math.min(1, Math.abs(b.speed) / 11) + (b.sinking ? 2 : 0)); } },
     update(dt, cam, focus, size) {
       env.t += dt; env.day = (env.day + dt / 840) % 1;
@@ -179,6 +186,11 @@ export function makeSea(R, scene, high) {
       U.uZen.value.copy(A[1]).lerp(B[1], q); U.uHor.value.copy(A[2]).lerp(B[2], q); U.uSunC.value.copy(A[3]).lerp(B[3], q); U.uDeep.value.copy(A[4]).lerp(B[4], q);
       env.night = U.uNight.value = 1 - ss(-.14, .04, e); const amb = A[5] + (B[5] - A[5]) * q, S = env.storm;
       env.windA += dt * .012 * Math.sin(env.t * .021); env.windS = 1 + .16 * Math.sin(env.t * .05) + S * .28; env.amp = ROUGH * (1 + .20 * (1 - S) * Math.sin(env.t * .023) + .08 * Math.sin(env.t * .11) + S * .34);
+      // colours from the scattering of sunlight; the hand-picked ones only take over at night
+      const ad = U.uAdapt.value = adapt(e), day = 1 - env.night; if ((tick -= dt) <= 0 || !tick) { tick = .4; skyColour({ x: 0, y: 1, z: 0 }, env.sun, aZ); aH.setRGB(0, 0, 0); for (let q = 0; q < 4; q++) { const a = Math.atan2(env.sun.z, env.sun.x) + q * 1.5708 + .5; one.x = Math.cos(a) * .996; one.y = .09; one.z = Math.sin(a) * .996; aH.add(skyColour(one, env.sun, aT)); } aH.multiplyScalar(.25); sunColour(e, aS); }
+      U.uZen.value.lerp(c1.copy(aZ).multiplyScalar(ad), day * .75); U.uHor.value.lerp(c1.copy(aH).multiplyScalar(ad), day * .75); U.uSunC.value.lerp(c1.copy(aS).multiplyScalar(1.10), day * .8);
+      // over land the light that comes up from below is sand and grass, not sea
+      land += ((shoreDist(cam.position.x, cam.position.z) < 1.02 ? 1 : 0) - land) * Math.min(1, dt * 1.5); { const k = .22 + .55 * Math.max(0, e); U.uBnc.value.set(U.uSunC.value.r * k * .62 + U.uHor.value.r * .14, U.uSunC.value.g * k * .55 + U.uHor.value.g * .14, U.uSunC.value.b * k * .38 + U.uHor.value.b * .12, land * .9); }
       const lit = 1 - env.night * .82; U.uStorm.value = S; U.uFlash.value = env.flash; U.uFog.value = .00078 + S * .00105; U.uZen.value.lerp(c1.copy(SZ).multiplyScalar(lit), S * .88); U.uHor.value.lerp(c1.copy(SH).multiplyScalar(lit), S * .86); U.uSunC.value.lerp(c1.copy(SS).multiplyScalar(lit), S * .85); U.uDeep.value.lerp(c1.copy(SD).multiplyScalar(lit), S * .7);
       U.uT.value = env.t; U.uAmp.value = env.amp; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
       sky.position.copy(cam.position);
@@ -186,7 +198,8 @@ export function makeSea(R, scene, high) {
       const L = env.night > .55 ? [-env.sun.x, Math.abs(env.sun.y) + .3, -env.sun.z] : [env.sun.x, Math.max(e, .14), env.sun.z], n = Math.hypot(...L);
       sun.target.position.copy(focus); sun.position.set(focus.x + L[0] / n * 130, focus.y + L[1] / n * 130, focus.z + L[2] / n * 130);
       if (span !== size) { span = size; sc.left = sc.bottom = -size; sc.right = sc.top = size; sc.updateProjectionMatrix(); }
-      hemi.color.copy(U.uZen.value).lerp(U.uHor.value, .80); hemi.groundColor.copy(U.uHor.value).multiply(grey); hemi.intensity = 1.85 * amb * (1 + S * .3) + env.flash * 3.2; scene.environmentIntensity = .72 + S * .3; scene.fog.density = .00085 + S * .00125;
+      // nearly all soft light by day comes from the picture of the surroundings; at night the moon needs some help
+      hemi.color.copy(U.uZen.value).lerp(U.uHor.value, .80); hemi.groundColor.copy(U.uHor.value).multiply(grey); hemi.color.lerp(MOON, env.night * .6); hemi.groundColor.lerp(MOON, env.night * .4); hemi.intensity = (.42 + env.night * 2.6) * amb * (1 + S * .3) + env.flash * 3.2; scene.environmentIntensity = (high ? 1.42 : 1.5) * (1 + env.night * .5) + S * .45; scene.fog.density = .00085 + S * .00125;
       scene.fog.color.copy(c2.copy(U.uHor.value).lerp(U.uZen.value, .06));
     }
   };

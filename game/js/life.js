@@ -8,7 +8,7 @@ import { Trader } from './vessel.js';
 import * as snd from './audio.js';
 
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), rand = (a, b) => a + Math.random() * (b - a);
-const ROUND = [[-560, 90], [-330, -190], [150, -420], [430, -520], [860, -430], [640, 130], [180, 420], [-140, 620], [-600, 420]], NAMES = ['De Goede Hoop', 'De Vrouw Maria', 'Het Lam', 'De Jonge Tobias'];
+const ROUND = [[-730, 470], [-590, 90], [-330, -190], [150, -420], [430, -520], [860, -430], [640, 130], [180, 420], [-140, 560], [-330, 480], [-640, 540]], NAMES = ['De Goede Hoop', 'De Vrouw Maria', 'Het Lam', 'De Jonge Tobias'];
 
 export function makeLife(scene, fx, many) {
   const layer = o => { o.traverse(q => q.layers.set(1)); return o; };
@@ -17,7 +17,7 @@ export function makeLife(scene, fx, many) {
   // ----- porpoises -----
   const pod = { t: 18, on: 0, l: [] }; for (let k = 0; k < 3; k++) { const g = layer(model('porpoise')); g.visible = false; scene.add(g); pod.l.push({ g, s: k * .37, d: k * 2.6, up: false }); }
   // ----- barrels and crates washed ashore: smash them with your sword -----
-  const wash = []; ISLANDS.forEach((i, q) => { const n = i.id === 'texel' ? 3 : many ? 3 : 2; for (let k = 0; k < n; k++) { let a = (q * 2.1 + k * 2.3 + .7) % 6.283, r = 1.2, x, z, y; do { r -= .006; x = i.x + (Math.cos(a) * i.rx * i.c - Math.sin(a) * i.rz * i.s) * r; z = i.z + (Math.cos(a) * i.rx * i.s + Math.sin(a) * i.rz * i.c) * r; y = terrainH(x, z); } while (y < .75 && r > .5); const box = (q + k) % 3 === 0, g = layer(model(box ? 'crate' : 'barrel')); g.scale.setScalar(box ? .72 : .95); g.position.set(x, y - (box ? .10 : -.18), z); g.rotation.set(box ? .16 : 1.45, a * 3, box ? .1 : .2); scene.add(g); wash.push({ g, x, z, y, gone: 0 }); } });
+  const wash = []; ISLANDS.forEach((i, q) => { const n = i.main ? 0 : many ? 3 : 2; for (let k = 0; k < n; k++) { let a = (q * 2.1 + k * 2.3 + .7) % 6.283, r = 1.2, x, z, y; do { r -= .006; x = i.x + (Math.cos(a) * i.rx * i.c - Math.sin(a) * i.rz * i.s) * r; z = i.z + (Math.cos(a) * i.rx * i.s + Math.sin(a) * i.rz * i.c) * r; y = terrainH(x, z); } while (y < .75 && r > .5); const box = (q + k) % 3 === 0, g = layer(model(box ? 'crate' : 'barrel')); g.scale.setScalar(box ? .72 : .95); g.position.set(x, y - (box ? .10 : -.18), z); g.rotation.set(box ? .16 : 1.45, a * 3, box ? .1 : .2); scene.add(g); wash.push({ g, x, z, y, gone: 0 }); } });
   let trader = null, made = false;
   return {
     get trader() { return trader; }, seals, pod, wash,

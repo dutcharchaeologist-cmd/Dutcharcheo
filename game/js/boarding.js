@@ -4,6 +4,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { model, mat } from './models.js';
 import { env } from './sea.js';
+import { inHand } from './people.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t, rand = (a, b) => a + Math.random() * (b - a), wrap = a => { a = (a + Math.PI) % (2 * Math.PI); return (a < 0 ? a + 2 * Math.PI : a) - Math.PI; };
 // seconds: how long the sword goes up (your warning), the cut, and the moment he is open
@@ -11,7 +12,7 @@ const SAILOR = { hp: 3, dmg: 13, wind: .68, rest: .85, cool: [.8, 2.0], skill: .
 const A = V(0, 0, 0), B = V(0, 0, 0), C = V(0, 0, 0), UP = V(0, 1, 0), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S3 = V(1, 1, 1);
 
 function arm(h, m) { // a sword in the right hand
-  if (!h.blade) { h.blade = model('sword', { steel: mat('blade') }); h.blade.traverse(o => o.layers.set(1)); } const s = h.blade; s.position.set(-.005, -.088, .012); s.rotation.set(Math.PI / 2 - .30, 0, 0); s.visible = true; h.b.handR.add(s);
+  if (!h.blade) { h.blade = model('sword', { steel: mat('blade') }); h.blade.traverse(o => o.layers.set(1)); } h.blade.visible = true; inHand(h, h.blade);
 }
 export class Boarding {
   /** ctx: scene, P (you), me(), view, sfx, toast, spark(p, n), hurt(dmg, yaw) -> 'hit' | 'parry' | 'perfect', ok(ship, x, z, y, px, pz), won() */
