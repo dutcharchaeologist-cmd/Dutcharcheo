@@ -30,6 +30,7 @@
       <p><svg viewBox="0 0 26 20" class="wi" aria-hidden="true"><path d="M1 7H16a3.2 3.2 0 1 0-3-4.4M1 11.5H21.5a3 3 0 1 1-2.8 4M1 16H12a2 2 0 1 1-1.9 2.6"/></svg><span data-t="windL"></span><em id="windkn"></em></p>
       <p><svg viewBox="0 0 26 22" class="sa" aria-hidden="true"><path class="g" d="M12 1V16H3C6 11 9 6 12 1z"/><path d="M14 3C18 7 21 11 22 16H14z"/><path class="g" d="M2 18H24L21 21H5z"/></svg><span data-t="sail"></span><em id="sailpc"></em><button id="auto" aria-pressed="false">AUTO</button></p></div>
       <div id="rowwater" hidden><span data-t="water"></span><i class="w"><u id="waterbar"></u></i></div><p class="n" id="rowshot"><span data-t="shot"></span><em id="shot"></em></p><p class="n"><span data-t="aboard"></span><em id="hold"></em></p></div></div>
+  <div id="life" hidden><i><u id="lifebar"></u></i></div>
   <div id="bar" hidden><button data-item="sword"><kbd>1</kbd></button><button data-item="spade"><kbd>2</kbd></button></div>
   <div id="cross"></div>
   <div id="ring" hidden><svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="20"/><circle r="20" id="ringarc" pathLength="100" transform="rotate(-90)"/></svg><span id="ringtxt"></span></div>
@@ -37,10 +38,11 @@
   <button id="act" hidden><kbd>E</kbd><span id="acttxt"></span><i id="actbar"></i></button>
   <p id="toast" role="status"></p>
   <div id="stick" aria-hidden="true"><i></i></div>
-  <div id="pads"><button id="pjump" aria-label="Jump"></button><button id="pcut" aria-label="Swing"></button><button id="pup" aria-label="More sail"></button><button id="pdown" aria-label="Less sail"></button><button id="pfire" aria-label="Fire"><span id="ptime"></span></button></div>
+  <div id="pads"><button id="pjump" aria-label="Jump"></button><button id="pblock" aria-label="Parry" hidden></button><button id="pcut" aria-label="Swing"></button><button id="pup" aria-label="More sail"></button><button id="pdown" aria-label="Less sail"></button><button id="pfire" aria-label="Fire"><span id="ptime"></span></button></div>
 </div>
 
 <div id="panel" hidden><div id="sheet" role="dialog" aria-modal="true" tabindex="-1"><header><h2 id="ptitle"></h2><button id="pclose" aria-label="Close"></button></header><div id="pbody"></div></div></div>
+<div id="hurt"></div>
 <div id="fade"></div>
 <script type="module" src="js/main.js"></script>
 </body>

@@ -105,10 +105,12 @@ export class Trader extends Vessel {
 export class Foe extends Vessel {
   constructor(scene, type, x, z, name) { super(scene, type, { sail: 'foe', flag: 'burgundy', paint: 'black', stern: 'sun' }, true); Object.assign(this, { x, z, home: [x, z], name, anchor: false, sail: .6, yaw: Math.random() * 6.28, goal: null, seen: false, reload: [3, 3], turnSide: Math.random() < .5 ? 1 : -1 }); }
   think(dt, me, safe, fire) {
-    if (this.sinking) return; const dx = me.x - this.x, dz = me.z - this.z, R = Math.hypot(dx, dz), hot = !safe && !me.sinking && R < (env.storm > .5 ? 120 : this.seen ? 330 : 210); let aim; // you can shake them off in a storm
+    if (this.sinking) return; const dx = me.x - this.x, dz = me.z - this.z, R = Math.hypot(dx, dz), hot = !safe && !this.prize && !me.sinking && R < (env.storm > .5 ? 120 : this.seen ? 330 : 210); let aim; // you can shake them off in a storm
    
     if (hot) { this.first = !this.seen; this.seen = true; const to = Math.atan2(dx, dz); if (R > 95) { aim = Math.atan2(dx + Math.sin(me.yaw) * me.speed * R * .03, dz + Math.cos(me.yaw) * me.speed * R * .03); this.sail = 1; } else { const side = Math.sin(to - this.yaw) >= 0 ? 1 : -1; aim = to - side * (R < 40 ? 2.1 : 1.5); this.sail = R < 45 ? .75 : .85; } }
+    else if (this.prize) { this.first = this.seen = false; aim = Math.atan2(-590 - this.x, 60 - this.z); this.sail = .7; if (Math.hypot(-590 - this.x, 60 - this.z) < 90 || R > 650) this.dead = true; } // on her way to Texel with your prize crew
     else { this.first = this.seen = false; if (!this.goal || Math.hypot(this.goal[0] - this.x, this.goal[1] - this.z) < 45) { const a = Math.random() * 6.28, r = 80 + Math.random() * 190; this.goal = [this.home[0] + Math.cos(a) * r, this.home[1] + Math.sin(a) * r]; } aim = Math.atan2(this.goal[0] - this.x, this.goal[1] - this.z); this.sail = .6; }
+    if (this.hp < this.d.hp * .5) this.sail = Math.min(this.sail, .42); // shot to pieces: slow enough to board
     // look ahead for shallows
     const clear = a => { for (const r of [22, 44, 70]) if (terrainH(this.x + Math.sin(a) * r, this.z + Math.cos(a) * r) > -this.d.draft - 1.2) return r; return 99; }; const here = clear(this.yaw); if (here < 99) { const l = clear(this.yaw + .8), r = clear(this.yaw - .8); aim = this.yaw + (l === r ? this.turnSide : l > r ? 1 : -1) * 1.4; if (here < 30) this.sail = .4; if (Math.random() < dt * .3) this.goal = null; }
     this.steer = clamp(wrap(this.yaw - aim) * 1.8, -1, 1);

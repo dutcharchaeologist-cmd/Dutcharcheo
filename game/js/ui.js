@@ -17,7 +17,7 @@ export const rankOf = xp => { let r = RANKS[0]; for (const q of RANKS) if (xp >=
 export const isOpen = () => open;
 
 export function initUI(game) {
-  G = game; $('bmap').append(pic(UI.map)); $('bmenu').append(pic(UI.menu)); $('pclose').append(pic(UI.x)); $('pup').append(pic(UI.up)); $('pdown').append(pic(UI.down)); $('pfire').prepend(pic(UI.fire)); $('pjump').append(pic(UI.jump)); $('pcut').append(pic(UI.sword)); for (const b of $('bar').children) { b.prepend(pic(UI[b.dataset.item])); b.setAttribute('aria-label', t(b.dataset.item)); }
+  G = game; $('bmap').append(pic(UI.map)); $('bmenu').append(pic(UI.menu)); $('pclose').append(pic(UI.x)); $('pup').append(pic(UI.up)); $('pdown').append(pic(UI.down)); $('pfire').prepend(pic(UI.fire)); $('pjump').append(pic(UI.jump)); $('pcut').append(pic(UI.sword)); $('pblock').append(pic(UI.shield)); $('life').prepend(pic(UI.heart)); for (const b of $('bar').children) { b.prepend(pic(UI[b.dataset.item])); b.setAttribute('aria-label', t(b.dataset.item)); }
   document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { sfx.click(); show(b.dataset.open); }); $('pclose').onclick = () => { sfx.click(); hide(); };
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { save.lang = b.dataset.lang; store(); texts(); }); $('play').onclick = () => G.start();
   $('panel').addEventListener('pointerdown', e => { if (e.target === $('panel') && open !== 'sunk' && open !== 'found') hide(); }); texts();
@@ -39,8 +39,8 @@ export function show(k, arg) {
 let lastFind = null;
 const P = {
   help(b) {
-    const o = el('ol', 'how'); for (let i = 1; i < 6; i++) o.append(el('li', '', t('h' + i))); b.append(o, el('p', 'fact', t('hStorm')));
-    if (!G.touch) { const k = el('div', 'keys'); for (const [keys, x] of [[['W', 'A', 'S', 'D'], 'kMove'], [[t('mouse')], 'kLook'], [['E'], 'kAct'], [[t('click')], 'kHit'], [[lang() === 'nl' ? 'Spatie' : 'Space'], 'kJump'], [['1', '2'], 'kItem'], [['W', 'S'], 'kSail'], [['T'], 'kAuto'], [['M'], 'kMap']]) { const d = el('div'); keys.forEach(q => d.append(el('kbd', '', q))); d.append(el('span', '', t(x))); k.append(d); } b.append(k); }
+    const o = el('ol', 'how'); for (let i = 1; i < 6; i++) o.append(el('li', '', t('h' + i))); b.append(o, el('p', 'fact', t('hStorm')), el('p', 'fact red', t('hBoard')));
+    if (!G.touch) { const k = el('div', 'keys'); for (const [keys, x] of [[['W', 'A', 'S', 'D'], 'kMove'], [[t('mouse')], 'kLook'], [['E'], 'kAct'], [[t('click')], 'kHit'], [[lang() === 'nl' ? 'Spatie' : 'Space'], 'kJump'], [[t('right'), 'F'], 'kBlock'], [['1', '2'], 'kItem'], [['W', 'S'], 'kSail'], [['T'], 'kAuto'], [['M'], 'kMap']]) { const d = el('div'); keys.forEach(q => d.append(el('kbd', '', q))); d.append(el('span', '', t(x))); k.append(d); } b.append(k); }
     const a = el('div', 'acts'); a.append(btn(t(G.started ? 'resume' : 'play'), 'red', () => { hide(); if (!G.started) G.start(); })); b.append(a);
   },
   menu(b) {
@@ -113,7 +113,7 @@ let shownKn = 0;
 function dial(s) {
   $('windarrow').setAttribute('transform', `rotate(${s.wind + 180})`); $('nogo').setAttribute('transform', `rotate(${s.wind + 180})`); $('trail').style.opacity = Math.min(1, s.kn / 5); shownKn += (s.kn - shownKn) * .35; const f = n => sec(n).slice(0, -2);
   $('knots').textContent = f(Math.max(0, shownKn)); $('windkn').textContent = f(s.windKn) + ' kn'; $('sailpc').textContent = Math.round(s.sail * 100) + '%'; const a = $('auto'); a.setAttribute('aria-pressed', s.auto); $('ship').hidden = !s.sea; $('rowwater').hidden = !(s.water > .005 || s.leaks || s.swamp);
-  $('bar').hidden = !s.item; if (s.item) for (const b of $('bar').children) b.setAttribute('aria-pressed', b.dataset.item === s.item); $('pjump').hidden = $('pcut').hidden = !s.item;
+  $('bar').hidden = !s.item; if (s.item) for (const b of $('bar').children) b.setAttribute('aria-pressed', b.dataset.item === s.item); $('pjump').hidden = $('pcut').hidden = !s.item; $('pblock').hidden = !s.fight; $('life').hidden = !(s.fight || s.hp < 99.5); $('lifebar').style.width = Math.max(0, s.hp) + '%'; $('life').className = s.hp < 35 ? 'low' : '';
 }
 const cc = $('compass').getContext('2d');
 export function hud(s) {

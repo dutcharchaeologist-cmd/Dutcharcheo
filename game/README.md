@@ -24,6 +24,7 @@ Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, 
 | `js/gfx.js`, `js/clouds.js`, `js/grass.js` | Belichting en nabewerking, wolken met volume, gras |
 | `js/storm.js` | Onweer |
 | `js/people.js` | Mensen: skelet, houdingen, bemanning, haven en je eigen lijf |
+| `js/boarding.js` | Enteren: haken, plank, zwaardvechten, buit |
 | `js/cloth.js` | Zeilen en vlaggen als doek dat door de wind beweegt |
 | `js/voronoi.js`, `js/fracture.js` | Hout dat breekt: gaten in de romp en splinters |
 | `js/life.js` | Zeehonden, bruinvissen, koopvaarder, brand op verslagen schepen |
@@ -50,6 +51,10 @@ Pas `ROUGH` aan in `js/sea.js`: 1 is een briesje, 1.75 de huidige stand. Golven,
 - **Deeltjes** (`js/fx.js`): rook, spat en vuur worden op de videokaart berekend.
 - **Bliksem** (`js/storm.js`): een lijn die zichzelf steeds opnieuw breekt en vertakt.
 - **Volgcamera**: `chaseCam()` in `js/main.js`.
+
+## Enteren
+
+Een schip met 70% of minder over kun je enteren als je er langszij ligt (`boardable()` in `js/main.js`). Bovenaan `js/boarding.js` staan drie regels met cijfers voor matrozen, kapitein en je eigen mannen: hoeveel ze kunnen hebben, hoe hard ze raken en hoe lang hun waarschuwing duurt. Niemand gaat dood; wie verliest knielt. De beloning staat in `loot()`.
 
 ## Mensen
 

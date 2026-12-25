@@ -32,6 +32,16 @@ const POSE = {
   sit(p, t, h) { p.y = -h.H * .245; p.hips = [-.05, 0, 0]; p.spine = [.16 + soft(t * .5, h.s) * .02, 0, 0]; p.chest = [.12, soft(t * .4, h.s) * .06, 0]; p.head = [-.08, soft(t * .36, h.s) * .5, 0]; p.thighL = [-1.38, 0, .16]; p.thighR = [-1.42, 0, -.14]; p.shinL = [1.36, 0, 0]; p.shinR = [1.30, 0, 0]; h.ik(p, 'L', .15, h.H * .40, .36, 1, -.3, -.4); const k = Math.max(0, sin(t * .31 + h.s)) ** 6; h.ik(p, 'R', lerp(-.15, -.05, k), h.H * lerp(.40, .66, k), lerp(.36, .22, k), -1, -.5, -.2); },
   ears(p, t, h) { p.y = -.13; p.spine = [.22, 0, 0]; p.chest = [.16, 0, 0]; p.head = [.18, 0, 0]; p.thighL = [-.42, 0, .08]; p.thighR = [-.20, 0, -.08]; p.shinL = [.62, 0, 0]; p.shinR = [.52, 0, 0]; h.ik(p, 'L', .115, h.H * .82, .15, 1, .1, .2); h.ik(p, 'R', -.115, h.H * .82, .15, -1, .1, .2); },
   brace(p, t, h) { POSE.idle(p, t, h); p.y = -.06; p.x = 0; p.hips = [0, 0, 0]; p.spine = [.14 + soft(t * 2, h.s) * .05, 0, soft(t * 1.6, h.s + 1) * .06]; p.thighL = [-.18, 0, .20]; p.thighR = [-.10, 0, -.20]; p.shinL = [.34, 0, 0]; p.shinR = [.30, 0, 0]; p.head = [.10, soft(t, h.s) * .3, 0]; p.armL = [-.45, 0, .5]; p.armR = [-.30, 0, -.5]; p.foreL = p.foreR = [-.7, 0, 0]; },
+  // sword fighting: right foot in front, h.fs = what he is doing, h.fu = how far (0..1), h.mv = speed
+  fight(p, t, h) {
+    const st = h.fs, u = h.fu, e = u * u * (3 - 2 * u), a = Math.min(1, Math.abs(h.mv || 0) / 1.5), s = sin(h.ph), c = cos(h.ph), b = sin(t * 2.3 + h.s * 6), H = h.H, at = (x, y, z) => [x, y * H, z], mix = (P, R, k) => P.map((v, i) => v + (R[i] - v) * k);
+    const G = at(-.15, .70 + b * .008, .42), U = at(-.34, 1.04, .0), X = at(.22, .50, .42), Y = at(.0, .83, .36), Z = at(-.38, .58, .16); let hand = G, tw = 0, lean = .10;
+    if (st === 'wind') { hand = mix(G, U, Math.min(1, e * 1.4)); tw = -.55 * e; lean = .02; } else if (st === 'cut') { const k = Math.min(1, u * 1.35); hand = mix(U, X, k); hand[2] += Math.sin(k * Math.PI) * .16; tw = -.55 + 1.15 * k; lean = .26; } else if (st === 'rest') { hand = mix(X, G, e); tw = .60 * (1 - e); lean = .26 - .16 * e; } else if (st === 'parry') { hand = Y; tw = .15; lean = -.04; } else if (st === 'stagger') { hand = Z; tw = -.25; lean = -.30 + .22 * e; }
+    p.y = -.075 - .02 * a - (st === 'cut' ? .05 : 0); p.hips = [0, .38 + tw * .2, 0]; p.spine = [lean, tw * .4 - .10, 0]; p.chest = [.05, tw * .5 - .08, 0]; p.head = [-.05 - lean * .4, -.20 - tw * .7, 0]; const front = st === 'cut' ? -.62 : -.42;
+    p.thighR = [front + s * .30 * a, 0, -.10]; p.shinR = [.46 + .45 * Math.max(0, -c) * a, 0, 0]; p.thighL = [.24 - s * .30 * a, 0, .12]; p.shinL = [.34 + .45 * Math.max(0, c) * a, 0, 0]; p.armL = [.30, 0, .55 + b * .04]; p.foreL = [-.85, 0, 0]; h.ik(p, 'R', hand[0], hand[1], hand[2], -1, -.8, -.4);
+  },
+  watch(p, t, h) { POSE.idle(p, t, h); p.head = [-.02, soft(t * .5, h.s) * .3, 0]; h.ik(p, 'R', -.24, h.H * .60, .20, -1, -.4, -.5); h.ik(p, 'L', .20, h.H * .60, .02, 1, 0, -.6); },
+  yield(p, t, h) { p.y = -.41; p.spine = [.06 + soft(t * .6, h.s) * .03, 0, 0]; p.chest = [.04, 0, 0]; p.head = [.16, soft(t * .4, h.s) * .15, 0]; p.thighL = [-1.45, 0, .10]; p.shinL = [1.62, 0, 0]; p.thighR = [.12, 0, -.06]; p.shinR = [1.55, 0, 0]; p.footR = [.6, 0, 0]; const w = soft(t, h.s) * .012; h.ik(p, 'L', .25, h.H * (.98 + w), .14, 1, -.3, -.2); h.ik(p, 'R', -.25, h.H * (.98 - w), .14, -1, -.3, -.2); },
   jump(p, t, h) { p.spine = [.10, 0, 0]; p.chest = [.06, 0, 0]; p.head = [-.08, 0, 0]; p.thighL = [-.95, 0, .06]; p.thighR = [-.30, 0, -.06]; p.shinL = [1.15, 0, 0]; p.shinR = [.85, 0, 0]; p.footL = [.35, 0, 0]; p.footR = [.45, 0, 0]; p.armL = [-.5, 0, .55]; p.armR = [-.35, 0, -.55]; p.foreL = p.foreR = [-.6, 0, 0]; },
   wave(p, t, h) { POSE.idle(p, t, h); p.armR = [-2.5, 0, -.35 + sin(t * 7) * .10]; p.foreR = [-.35, 0, sin(t * 7) * .42]; p.head[0] = -.06; },
   panic(p, t, h) { const s = sin(t * 9 + h.s * 5); POSE.walk(p, t, h); p.L = p.R = null; p.armL = [-2.5 + s * .3, 0, .5]; p.armR = [-2.5 - s * .3, 0, -.5]; p.foreL = [-.5 + s * .4, 0, 0]; p.foreR = [-.5 - s * .4, 0, 0]; p.head = [-.2, s * .3, 0]; }
@@ -87,7 +97,7 @@ export class Human {
 
 // ---------- crew ----------
 const COATS = ['#2f5a86', '#87301f', '#4a6a4a', '#a8763a', '#5c4a66', '#7b7263', '#33505a'], FOE = ['#3b3330', '#5a2f28', '#2c3a3a', '#544430', '#3a2a20'];
-export const deckFloor = (h, m) => (x, z) => { const g = h.g, p = g.position, c = cos(g.rotation.y), n = sin(g.rotation.y), k = g.scale.y; return (m.H.walk(p.x + (x * c + z * n) * k, p.z + (z * c - x * n) * k) - p.y) / k - x * sin(g.rotation.z) + z * sin(g.rotation.x); };
+export const deckFloor = (h, m0) => (x, z) => { const m = h.deck || m0, g = h.g, p = g.position, c = cos(g.rotation.y), n = sin(g.rotation.y), k = g.scale.y; return (m.H.walk(p.x + (x * c + z * n) * k, p.z + (z * c - x * n) * k) - p.y) / k - x * sin(g.rotation.z) + z * sin(g.rotation.x); };
 export const landFloor = (h, ground) => (x, z) => { const g = h.g, p = g.position, c = cos(g.rotation.y), n = sin(g.rotation.y); return ground(p.x + x * c + z * n, p.z + z * c - x * n) - p.y; };
 export class Crew {
   constructor(m, foe, many, cap = foe ? '#5a1f1c' : null) {
@@ -110,10 +120,12 @@ export class Crew {
   /** you = {x, z} of the player on this deck: sailors step aside */
   update(dt, v, focus, cam, you = null) {
     if (this.late && has('sailor1')) { Object.assign(this, new Crew(...this.late)); this.late = null; } if (!this.men.length) return;
-    const far = Math.hypot(v.x - cam.x, v.z - cam.z), vis = far < 260; for (const h of this.men) h.g.visible = vis; if (this.cap) this.cap.g.visible = vis; if (!vis) return; this.acc = (this.acc || 0) + dt; if (far > 90 && this.acc < .09) return; dt = Math.min(.1, this.acc); this.acc = 0;
+    const far = Math.hypot(v.x - cam.x, v.z - cam.z), vis = far < 260; for (const h of this.men) h.g.visible = vis; if (this.cap) this.cap.g.visible = vis; if (!vis || this.busy) return; // busy = boarding.js moves them
+    if (this.tamed && !v.sinking) { for (const h of [...this.men, this.cap]) if (h) h.update(dt, 'yield'); return; } this.acc = (this.acc || 0) + dt; if (far > 90 && this.acc < .09) return; dt = Math.min(.1, this.acc); this.acc = 0;
     const kick = Math.max(...this.m.cannons.map(c => c.kick)); if (kick > .9) this.boom = .55; this.boom = Math.max(0, (this.boom || 0) - dt); const roll = -v.roll * .75, pit = -v.pitch * .75;
     let hot = 0; if (focus && !v.sinking) { const [lx, lz] = v.toLocal(focus.x, focus.z); if (Math.hypot(lx, lz) < 230 && focus.alert) hot = lx > 0 ? 1 : -1; }
     for (const h of this.men) {
+      if (h.away) continue;
       if (v.sinking) { h.ph += dt * 9; h.update(dt, 'panic'); continue; } h.wait -= dt; const j = this.pick(h, v, hot); if (j && j[4] !== h.job?.[4]) h.job = j; else if (j && h.job) h.job[0] = j[0]; const J = h.job; let act = 'idle';
       if (J) { const hurry = /^(gun|fix|pump|haul)/.test(J[4]); const there = h.go(J[1], J[2], dt, hurry ? 2.3 : 1.05); h.g.position.y = this.y(h.g.position.x, h.g.position.z); if (there) { h.face(J[3], dt); act = J[0]; } else act = 'walk'; } if (this.boom > 0 && J && J[4].startsWith('gun')) act = 'ears'; else if (this.hail > 0 && J && J[4].startsWith('idle')) act = 'wave';
       let look = null; if (you) { const g = h.g.position, dx = g.x - you.x, dz = g.z - you.z, d = Math.hypot(dx, dz); if (d < 1.05) { const w = this.m.H.half(g.z, this.m.H.mainY + .3) - .5, q = (1.05 - d) * Math.min(1, dt * 7); g.x = clamp(g.x + (d > .01 ? dx / d : 1) * q, -w, w); g.z += (d > .01 ? dz / d : 0) * q; } if (d < 4 && act !== 'ram') look = you; }
