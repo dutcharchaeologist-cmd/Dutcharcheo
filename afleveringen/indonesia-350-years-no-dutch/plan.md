@@ -90,3 +90,10 @@ De bronnen staan in `bronnen.csv` (45 punten, vooral Kees Groeneboer, *Weg tot h
 
 ## Aanvulling 24 december 2026: de levende wereld
 Na de beoordeling van de Japan-film is de regie aangescherpt. Zie `regie-levende-wereld.md`: het slotbeeld is eerst ontworpen (naamkaartjes klappen om van Nederlandse naar Indonesische namen), er komen negen 3D-gebeurtenissen (onder meer duizend pionnen, de schooldeur die terugkomt, boeken die openklappen en de meetlat van 350 jaar), en er ligt een voorstel voor een opening van ongeveer 43 seconden in plaats van 1 minuut 24.
+
+## YouTube (25 december 2026)
+
+- De film is op verzoek van de maker privé geüpload: https://www.youtube.com/watch?v=HUwGpNGUv6Y (Full HD, 13:10, zonder muziek).
+- Titel, beschrijving met hoofdstukken (`beschrijving-youtube.txt`) en 25 tags staan erop.
+- Nog te doen door de maker: muziek (daarna opnieuw uploaden), thumbnail, openbaar zetten. In de beschrijving staat nog geen link naar de Japan-film, omdat die nog privé is.
+- Nagekeken: 18.960 beelden, geen zwarte beelden, geen beeldsprongen, geluid gemiddeld -18 dB. Twee plekken waar de camera door het deurtje vloog zijn hersteld.
