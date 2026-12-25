@@ -125,7 +125,7 @@ Eén doorlopende camerareis over de kaart van Gordon uit 1786. Dat blijft het he
 
 Mensen in deze taferelen worden houten figuurtjes, in dezelfde stijl als de pionnen. Dat kan ik zelf bouwen en kost geen credits.
 
-Een stap verder is mogelijk: bewegende beelden van echte mensen, gemaakt met Higgsfield, als "levend schilderij" in een lijst op de tafel. Dat kost credits en moet in beeld als "AI-generated reconstruction" staan. Ik maak daarvoor eerst een kostenopgave en doe niets zonder akkoord.
+Geen AI-video: de maker heeft op 25 december 2026 besloten de taferelen niet met Higgsfield te maken. Alles wordt nagebouwd met houten figuurtjes.
 
 **Vaste regels uit de vorige film:**
 - Geen beeld langer dan acht seconden zonder dat er iets gebeurt.
