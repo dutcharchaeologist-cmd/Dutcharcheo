@@ -1,6 +1,6 @@
 // plek 2: de scheepshut. door het raam naar binnen, de bladzijde van 6 april 1652, de ton van de Compagnie
 import * as T from 'three';import {W,H,S,cam,ren,tx,mat,add,doek,font,baan,film,G,ss,s5,cl,mix,rnd} from './kern.js';
-import {kaars,kaarsen,flikker,nerf,hout2 as houtm,laadhout,planken,nerfuv,messing,bult} from './dingen.js';import {figmat,figuur,leven,loop,geefstaf,geefboek,inhand} from './figlaad_echt.js';import {natblad,watervlak} from './water.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {kaars,kaarsen,flikker,nerf,hout2 as houtm,laadhout,planken,nerfuv,messing,bult} from './dingen.js';import {figmat,figuur,leven,loop,geefstaf,geefboek,geefkruk,pchip,gang,draai,inhand} from './figlaad_echt.js';import {natblad,watervlak} from './water.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 await Promise.all([font('Fell','fell.woff2'),font('FellI','fell-i.woff2'),laadhout()]);const J=await (await fetch('dag.json')).json();
 S.environment=new T.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.12;S.background=new T.Color(0,0,0);
 const TB=.40,eik='#4f3825',don='#37281a';                                       // hoogte van het tafelblad

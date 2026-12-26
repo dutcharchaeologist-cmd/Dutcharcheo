@@ -49,8 +49,8 @@ K_('lo4','kniel','g',.80,kind=.9,vrouw=True,haars='lok',hlang=1.9,haar=(.24,.16,
 K_('lo5','loop','d',.66,kind=.8,vrouw=True,haars='krul',boven=(.55,.51,.42),onder=(.36,.31,.23),rokl=(.13,.125),jas=((.115,.130,.150),.36,None,.150,.05),arm='neer',lid=.0155,kraag=False,schoen=None)
 # ---------- 1825 [h/m]: Teenstra, De Meillon, Bell
 WM2=dict(kraag=False,schoen=None)
-K_('oud25','buig','d',.90,vrouw=True,dek='doek',dekkl=(.60,.57,.50),boven=(.50,.47,.40),onder=(.15,.095,.115),rokl=(.05,.165),cape=((.075,.095,.070),1.7),capeopen=(-.5,.08),arm='steun',pitch=6,lid=.0130,lach=-.2,leeft=70,**WM2)
-K_('oud25b','buig','d',.90,vrouw=True,dek='doek',dekkl=(.60,.57,.50),boven=(.50,.47,.40),onder=(.15,.095,.115),rokl=(.05,.165),cape=((.075,.095,.070),1.7),capeopen=(-.5,.08),arm='smeek',pitch=-6,lid=.0145,lach=-.6,leeft=70,**WM2)
+K_('oud25','buig','d',.90,pas=.33,vrouw=True,dek='doek',dekkl=(.60,.57,.50),boven=(.50,.47,.40),onder=(.15,.095,.115),rokl=(.05,.165),cape=((.075,.095,.070),1.7),capeopen=(-.5,.08),arm='steun',pitch=6,lid=.0130,lach=-.2,leeft=70,**WM2)
+K_('oud25b','buig','d',.90,pas=.42,vrouw=True,dek='doek',dekkl=(.60,.57,.50),boven=(.50,.47,.40),onder=(.15,.095,.115),rokl=(.05,.165),cape=((.075,.095,.070),1.7),capeopen=(-.5,.08),arm='smeek',pitch=-6,lid=.0145,lach=-.6,leeft=70,**WM2)
 ST_=dict(kl2=(.28,.07,.055),pat=1,p=(.16,.16))
 K_('jong25','sta','k',.80,kind=.45,haars='krul',boven=(.58,.55,.48),bovenpat=ST_,onder=(.22,.145,.085),broekw=.22,los=True,arm='neer',pitch=8,lid=.0150,lach=-.2,**WM2)
 K_('jong25w','kniel','k',.80,hemdvrij=True,kind=.45,haars='krul',boven=(.58,.55,.48),bovenpat=ST_,onder=(.22,.145,.085),broekw=.22,los=True,arm='reik',pitch=-8,lid=.0155,lach=-.8,**WM2)

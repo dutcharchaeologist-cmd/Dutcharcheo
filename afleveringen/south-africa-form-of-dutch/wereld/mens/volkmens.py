@@ -60,15 +60,18 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
     rug={'sta':1,'loop':4,'zit':6,'buig':34,'kniel':12,'kleermaker':14}[pose]+(4 if arm=='schrijf' else 0);v1,v2,v3,v4=[float(rg.uniform(*q)) for q in((-4,4),(-.5,.7),(-6,6),(-3,3))]
     if lus:                                                          # alle fasen van de pas, een keer per persoon uitgerekend
         S=pas or (.47 if (vrouw or rokl is not None or wikkel) else .55);c=KLAD.get((g.naam,'pas'));
-        def fase_(m,p,zak):zak=Lo.stap(m,p,S,3.+.25*max(0,pitch),zak);m.hoofd(-yaw*.3 if yaw else v3*.5,pitch*.7+1.3*math.cos(4*math.pi*p),v4*.5);Lo.armen_loop(m,arm,p,A2,zwaai);m.P.reken();return zak
+        def sta_(m):m.buig(rug=rug,draai=v1);benen(m,pose,v2);m.hoofd(-yaw if yaw else v3,pitch+(4 if pose!='sta' else 0),v4);armen(m,arm,hands);m.P.reken()
+        def fase_(m,p,zak):zak=Lo.stap(m,p,S,(3. if pose!='buig' else 24.)+.25*max(0,pitch),zak);m.hoofd(-yaw*.3 if yaw else v3*.5,pitch*.7+1.3*math.cos(4*math.pi*p),v4*.5);Lo.armen_loop(m,arm,p,A2,zwaai);m.P.reken();return zak
         if c is None:
             zak=None;PP=[]
             for j in range(NF):m2=Mens(V);zak=fase_(m2,j/NF,zak);PP.append(m2.P)
             c=KLAD[(g.naam,'pas')]=dict(P0=PP[0],M=[PP[(j+1)%NF].M for j in range(Lo.NW)],zak=zak,S=S)
-        fase_(m,mens.fase/NF,c['zak']);g.lus=dict(c,fase=mens.fase);c.setdefault('deel',g.lus)
+            if naam in STA2:                                         # na de laatste pas tot stilstand komen, zodat de kleding meezakt
+                m3=Mens(V);sta_(m3);A_=c['M'][-1];B_=m3.P.M;og=lambda u:{b:(machtR_((1-u)*A_[b][0]+u*B_[b][0]),(1-u)*A_[b][1]+u*B_[b][1]) for b in B_};c['E']=[og(u) for u in np.linspace(.1,1,10)]+[B_]*8
+        sta_(m) if mens.fase>=NF else fase_(m,mens.fase/NF,c['zak']);g.lus=dict(c,fase=mens.fase);c.setdefault('deel',g.lus)
         if 'FR' in c['deel']:g.lus['FR']=c['deel']['FR']
     else:m.buig(rug=rug,draai=v1);benen(m,pose,v2);m.hoofd(-yaw if yaw else v3,pitch+(4 if pose!='sta' else 0),v4);armen(m,arm,hands)
-    g.klaar();k=g.k=Kast(g);f=k.f;K=m.K;rm=k.tai+.03
+    g.klaar();k=g.k=Kast(g);k.klep=pose not in('kleermaker','kniel');f=k.f;K=m.K;rm=k.tai+.03
     lange=rokl is not None;losst=bool(jas or vest or mantel)
     if khoi:onder=onder if not man else (.23,.145,.085);rokl=rokl or (.30 if man and not kind else .20,.120 if man else .135);lange=True;schoen=None;gordel=None
     # benen
@@ -103,7 +106,7 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
     if vrij:g.bots=bt+g.bots[-1:];g.onder('hemd',('broek',),ruim=.05,ver=.9,zacht=(.03,.45))
     if hemd and instop and not lange:g.onder('broek',('hemd',));ringband(g,'tailleband',stofvan(onder,onderpat),k.tai+.12*f,.24*f,uit=.045,plooi=0,dik=.0,seed=sd,scheef=.0)
     if hemd and lange and instop and not schort and not khoi and not gordel:ringband(g,'tailleband',stofvan(rokkl or onder,rokpat),rm+.03*f,.20*f,uit=.045,plooi=1,dik=.03,seed=sd,scheef=.02)
-    if vest:F_,lo,hi=k.boven(k.tai-.75*f,.30,.02,0,laag=-.02,voor=.30,open_=k.vtop(k.tai-3,.10,.26),arms=.50,schouders=.75);g.draag('vest',stofvan(vest[0],vest[1] if len(vest)>1 else None),F_,lo,hi,.15*f**.5,vast=k.nekvast(None,schouder=.75),na=20,sim=False,vlak=4);g.onder('vest',('hemd',))
+    if vest:F_,lo,hi=k.boven(k.tai-.75*f,.30,.02,0,laag=-.02,voor=.30,open_=k.vtop(k.tai-3,.10,.26),arms=.30,schouders=.60);g.draag('vest',stofvan(vest[0],vest[1] if len(vest)>1 else None),F_,lo,hi,.15*f**.5,vast=k.nekvast(None,schouder=.75),na=20,sim=False,vlak=4);g.onder('vest',('hemd',))
     if jas:
         zj=k.y0+jas[1]*K;b1=.30+(jas[4] if len(jas)>4 else .03)*5;F_,lo,hi=k.boven(zj,.36,1.80,jasmouw,laag=.02,voor=.30,rok=max(1.55*f+(k.tai-zj)*.26,(jas[3] if len(jas)>3 else .122)*K*1.12),riem=k.tai-.1*f,riemoff=.30+buik*8,open_=k.vtop(zj-1,*(jasopen or (.22,b1))),schouders=.75)
         if rokjas:
@@ -112,6 +115,7 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
         g.draag('jas',stofvan(jas[0],jas[2] if len(jas)>2 else None,grof=1.1),F_,lo,hi,.16*f**.5,vast=k.nekvast(None,schouder=.7,manchet=.75 if arm=='hoog' else 0.),na=24,massa=.45,buig=2.6,stijf=40,vlak=4);g.onder('jas',('hemd','vest','broek','tailleband','rok'),ruim=.05 if not jasopen else .10,ver=.45 if not jasopen else .9)
     if schoot:schootkleed(g,stofvan(boven,bovenpat,grof=.9));ringband(g,'gordel',stofvan(boven,bovenpat,grof=.9),k.tai+.05*f,.34*f,uit=.05,plooi=3,dik=.06,seed=sd,scheef=.02)
     if mantel:mantel_los(g,'mantel',stofvan(mantel[0],mantel[4] if len(mantel)>4 else None,grof=1.8 if khoi else 1.2,ruw=1.),k.y0+max(.07,mantel[1])*K,mantel[2]*K*1.12,open_=opening or ((-.9,-.5) if khoi else (.22,.95)),off=.26,kraag=.0,armvrij=armvrij)
+    if mantel and khoi:vb_=(g.L.arm>.3)&(g.L.la>.80)&((g.L.P[:,0]>0) if armvrij else True);g.dek[g.bu[vb_]]=True        # armen onder de mantel kunnen er nooit doorheen prikken
     if mantel and not khoi:g.onder('mantel',('hemd','vest','broek','tailleband','schoot','gordel'),ruim=.06,ver=.7)
     if cape:mantel_los(g,'cape',stofvan(cape[0],cape[2] if len(cape)>2 else None),k.sch[1]-cape[1]*f,(1.95+.30*max(0,cape[1]-1.3))*f,open_=capeopen,off=.15,massa=.34,buig=1.1,h=.15,hoek=capeh)
     if gordel:ringband(g,'gordel',STOF(gordel),rm+.05,.34*f,uit=.07,plooi=3,dik=.10,seed=sd)
@@ -163,6 +167,8 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
     if mens.forceer:return g
     g.ao(n=12);g.schrijf();return g
 mens.lus=False;mens.fase=0;mens.forceer=None
+STA2={'jong25','oud25','oud25b'}                                      # stilstand uit dezelfde stofberekening als de pas
+def machtR_(R):u,_,v=np.linalg.svd(R);return u@np.diag([1,1,np.sign(np.linalg.det(u@v))])@v
 STAAN={'krotoa1','reede','secr','trek1','trek2','trek3','dien1','dien2','dien3','dien4','boer85','ank1','ank2','ank3','ank4','ank5','ank6'}   # kunnen ook stilstaan
 # de beschrijvingen zelf komen uit volk.py
 _t=open(VP).read();W=(.62,.59,.52);S_=lambda *v:np.array(v,F)
@@ -182,6 +188,7 @@ if __name__=='__main__':
             for mens.fase in range(NF):G.append(KL[n[1:]]())
             mens.lus=False;mens.fase=0;st=None
             if n[1:] in STAAN:mens.forceer='sta';st=KL[n[1:]]();mens.forceer=None
+            if n[1:] in STA2:mens.lus=True;mens.fase=NF;st=KL[n[1:]]();mens.lus=False;mens.fase=0
             schrijf_lus(G,G[0].lus['S'],sta=st)
         else:mens.naam=n;KL[n]()
         print(n,round(time.time()-t),'s',flush=True)

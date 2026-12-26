@@ -1,6 +1,6 @@
 // plek 3: de kaart van ca. 1656 komt tot leven. tuin, fort, portret, staf, herders met vee, water water
 import * as T from 'three';import {W,H,S,cam,ren,tx,mat,add,doek,font,baan,film,G,ss,s5,cl,mix,rnd} from './kern.js';
-import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,lijst} from './dingen.js';import {figmat,figuur,RUIS3,leven,loop,geefstaf,geefboek,inhand} from './figlaad_echt.js';import {natblad,WGLSL} from './water.js';import {tafelberg} from './berg.js';import {LU,koepel,planten,fort,huis,vlag} from './land.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,lijst} from './dingen.js';import {figmat,figuur,RUIS3,leven,loop,geefstaf,geefboek,geefkruk,pchip,gang,draai,inhand} from './figlaad_echt.js';import {natblad,WGLSL} from './water.js';import {tafelberg} from './berg.js';import {LU,koepel,planten,fort,huis,vlag} from './land.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 await Promise.all([font('Fell','fell.woff2'),font('FellI','fell-i.woff2'),laadhout()]);const J=await (await fetch('dag.json')).json();
 S.environment=new T.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.22;const sk=koepel(80);S.fog=new T.FogExp2(new T.Color(.80,.72,.58),.030);
 const X=v=>(v-1115)*.0125,Z=v=>(v-690)*.0125,TUIN=[1122,657],FO=[1086,703];

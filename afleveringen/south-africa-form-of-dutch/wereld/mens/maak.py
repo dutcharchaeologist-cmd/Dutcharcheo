@@ -23,9 +23,10 @@ def leesobj(p):
 def tri2(fv,ft):
     a=np.concatenate([fv[:,[0,1,2]],fv[:,[0,2,3]]]);b=np.concatenate([ft[:,[0,1,2]],ft[:,[0,2,3]]]);m=(a[:,0]!=a[:,1])&(a[:,1]!=a[:,2])&(a[:,0]!=a[:,2]);return a[m],b[m]
 NF=16
-def rond(FRk,fase,n0=10):
-    """laatste hele pas uit de stofberekening, netjes rondlopend gemaakt"""
-    C=FRk[-(NF+1):];n=len(FRk)-1-n0;j=(fase-(n-NF))%NF;return C[j]-(C[NF]-C[0])*(j/NF-.5)
+def rond(FRk,fase,n0=10,e=0):
+    """laatste hele pas uit de stofberekening, netjes rondlopend gemaakt. e: beelden aan het eind waarin iemand tot stilstand komt; fase NF is die stilstand"""
+    if fase>=NF:return FRk[-1]
+    F_=FRk[:len(FRk)-e];C=F_[-(NF+1):];n=len(F_)-1-n0;j=(fase-(n-NF))%NF;return C[j]-(C[NF]-C[0])*(j/NF-.5)
 KLAD={}
 class Figuur:
     def __init__(s,naam,V,lang=1.):
@@ -42,7 +43,7 @@ class Figuur:
         for r,w in zip(('african','asian','caucasian'),s.ras):i,x=doel(f'expression/units/{r}/mouth-open');np.add.at(Vm,i,x*w/sum(s.ras)*.62)
         s.dm=huid(s.P.M,Vm,WM)-s.o;s.Vm=Vm
         Va=s.V.copy();[np.add.at(Va,doel(q)[0],doel(q)[1]*w) for q,w in(('torso/torso-scale-depth-incr',.10),('torso/torso-scale-horiz-incr',.035))];s.da=huid(s.P.M,Va,WM)-s.o;s.da-=0
-        s.NKK=11;lu=getattr(s,'lus',None);s.KEYS=[tussen(lu['P0'] if lu else s.P,i/(s.NKK-1)) for i in range(s.NKK)]+(lu['M'] if lu else []);s.TIJD=[1+4*i for i in range(s.NKK)]+([1+4*(s.NKK-1)+2*(j+1) for j in range(len(lu['M']))] if lu else []);s.FR=lu['FR'] if lu and 'FR' in lu else [huid(M,s.V,WM) for M in s.KEYS]
+        s.NKK=11;lu=getattr(s,'lus',None);s.KEYS=[tussen(lu['P0'] if lu else s.P,i/(s.NKK-1)) for i in range(s.NKK)]+(lu['M']+lu.get('E',[]) if lu else []);s.TIJD=[1+4*i for i in range(s.NKK)]+([1+4*(s.NKK-1)+2*(j+1) for j in range(len(lu['M'])+len(lu.get('E',[])))] if lu else []);s.FR=lu['FR'] if lu and 'FR' in lu else [huid(M,s.V,WM) for M in s.KEYS]
         if lu:lu['FR']=s.FR
         s.bu=np.unique(s.L.t);inv=np.full(len(s.V),-1);inv[s.bu]=np.arange(len(s.bu));s.bt=inv[s.L.t];s.dek=np.zeros(len(s.V),bool);s.bots=[([f[s.bu] for f in s.FR],s.bt,.004)];return s
     def gew(s,v,k=4):
@@ -98,7 +99,7 @@ class Figuur:
                 p=p.replace('.npz','_L.npz')
                 if os.path.exists(p):FRk=list(np.load(p)['f'].astype(float))
                 else:FRk=simuleer((v,t),s.bots,s.TIJD,len(s.TIJD),0,vast=va,rek=RK,grond=s.m.y0+.02 if s.grond else None,neem=s.TIJD,**kw);np.savez(p,f=np.array(FRk,np.float32))
-                r=rond(FRk,lu['fase'])
+                r=rond(FRk,lu['fase'],e=len(lu.get('E',[])))
             elif os.path.exists(p):z=np.load(p);r=z['r'];FRk=list(z['f'])
             else:
                 L_=simuleer((v,t),s.bots,4,s.NKK,na,vast=va,rek=RK,grond=s.m.y0+.02 if s.grond else None,neem=4,**kw);r=L_[-1];FRk=L_[:s.NKK]

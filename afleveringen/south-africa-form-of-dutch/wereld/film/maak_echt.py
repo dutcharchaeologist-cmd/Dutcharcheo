@@ -6,7 +6,7 @@ def bouw(m,L=()):
         nonlocal h
         assert h.count(a)==n,(m,h.count(a),a[:110]);h=h.replace(a,b)
     i=re.search(r"import \{([^}]*)\} from './figlaad.js';",h);assert i,m
-    h=h.replace(i.group(0),"import {%s,leven,loop,geefstaf,geefboek,inhand} from './figlaad_echt.js';"%i.group(1))
+    h=h.replace(i.group(0),"import {%s,leven,loop,geefstaf,geefboek,geefkruk,pchip,gang,draai,inhand} from './figlaad_echt.js';"%i.group(1))
     v("function zetT(t,c){","function zetT(t,c){leven(t);")
     for a,b,*n in L:v(a,b,*(n or [1]))
     open(m+'2.js','w').write(h);print(m+'2.js',len(h))
@@ -73,8 +73,20 @@ bouw('plein',[("for(let i=0;i<46;i++)P(.20,.05,1.7,8.1+i*.215,.30+.006*rnd(i),-2
 ("f.position.set(p.x,.10*Math.abs(Math.sin(st)),p.z);f.rotation.y=Math.PI/2-(t*.55+i*1.2566)-Math.PI/2;f.armR.rotation.z=.6*Math.sin(st);f.armL.rotation.z=-.6*Math.sin(st+.5)","f.position.set(p.x,.05*Math.abs(Math.sin(st)),p.z);f.rotation.y=Math.PI/2-(t*.55+i*1.2566)-Math.PI/2;if(f.visible)loop(f,t*.62,i*.37)"),
 ("const VAD=await MM('heer1',","const VAD=await MM('Lheer1',"),
 ("VAD.position.set(p.x,.012*Math.abs(Math.sin(t*6))*(k<1||w>0?1:0),p.z);","VAD.position.set(p.x,0,p.z);if(VAD.visible)loop(VAD,1.55*k+1.9*w,.1,Math.max(ss(t,226.1,226.5)*(1-ss(t,229.5,229.9)),0));")])
-bouw('keuken',[("JO.hoofd.rotation.set(0,mix(.12*Math.sin(t*1.1),.62,n),mix(-.05,-.34,n));JO.armL.rotation.set(0,0,.55*n);JO.armR.rotation.set(0,0,.10*n)","JO.hoofd.rotation.set(0,mix(.12*Math.sin(t*1.1),-.66,n),mix(-.05,-.26,n));JO.armR.rotation.set(-.40*n,0,.44*n);JO.armL.rotation.set(0,0,.06*n)"),
-("x=a?QX-.60:","x=a?QX-.50:"),("NB.visible=t>270;","NB.visible=t>270&&!(t>299.4&&t<307.15);"),
+OUW=tussen('keuken',"{const [x,z,y,r]=kn(t,[[275.2","OU.rotation.set(.02*Math.sin(t*3.1)*lp,r,0);")
+JOW=tussen('keuken',"{const [x,z,y,r]=kn(t,[[298.4","JO.rotation.y=r;")
+OBW=tussen('keuken',"{const a=t<307.4,x=a?QX-.60","ss(t,300.2,301.8)):.42,0);")
+KRUK=tussen('keuken',"{const h=hout2('#6a4626'),q=add(new T.CylinderGeometry(.0105","OU.kruk=q}")
+bouw('keuken',[("OU=await MF('oud25',","OU=await MF('Loud25',"),("OUB=await MF('oud25b',","OUB=await MF('Loud25b',"),("JO=await MF('jong25',","JO=await MF('Ljong25',"),
+(KRUK,"geefkruk(OU,hout2('#6a4626'));"),
+# de oude vrouw: via het bankje de tafel op, later langs dezelfde weg eraf en links uit beeld
+(OUW,"""{const J=S.userData.ou??(S.userData.ou=(()=>{const p=pchip([[274.6,QX-1.62,QZ+.06],[276.3,QX-1.02,QZ],[277.1,QX-.74,QZ],[277.6,QX-.66,QZ],[278.4,QX-.36,QZ],[279.9,QX,QZ],[296.0,QX,QZ],[297.3,QX-.40,QZ+.01],[298.1,QX-.74,QZ+.03],[299.0,QX-1.02,QZ+.24],[300.2,QX-1.18,QZ+.82]]);return {p,g:gang(p,274.6,300.2)}})()),[x,z]=J.p(t),g=J.g(t),b=.218,y=t<290?b*ss(t,276.35,276.95)+(QY-b)*ss(t,277.75,278.35):QY-(QY-b)*ss(t,297.35,297.9)-b*ss(t,298.35,298.95),w=ss(g.v,.02,.16),lp=0;OU.visible=t<300.3;OU.position.set(x,y,z);OU.rotation.set(0,draai(kz,g.r,t<290?Math.max(w,1-ss(t,279.5,280.5)):Math.max(ss(t,295.8,296.5),w)),0);if(OU.visible)loop(OU,g.s,.15,1-w);"""),
+# haar kleinzoon: komt langs haar heen de tafel op, springt er later aan de andere kant af
+(JOW,"""{const J=S.userData.jo??(S.userData.jo=(()=>{const p=pchip([[297.5,QX-1.78,QZ-.70],[299.25,QX-1.02,QZ-.16],[299.8,QX-.76,QZ-.03],[300.35,QX-.40,QZ],[301.1,QX,QZ],[306.05,QX,QZ],[306.55,QX+.30,QZ+.03],[307.0,QX+.66,QZ+.09],[307.45,QX+.98,QZ+.08],[309.0,QX+1.66,QZ-.12],[309.35,QX+2.02,QZ-.38],[309.7,WA0[0]-.86*wd[0],WA0[1]-.86*wd[1]]]);return {p,g:gang(p,297.5,309.7)}})()),[x,z]=J.p(t),g=J.g(t),b=.218,y=t<303?b*ss(t,299.4,299.8)+(QY-b)*ss(t,300.0,300.4):t<309?Math.max(0,QY-2.885*Math.pow(Math.max(0,t-306.88),2)):.60*ss(t,309.0,309.35)-.24*ss(t,309.35,309.7),w=ss(g.v,.02,.20);JO.visible=t>297.4&&t<309.62;JO.position.set(x,y,z);JO.rotation.set(0,draai(kz,g.r,t<303?Math.max(w,1-ss(t,300.7,301.5)):Math.max(w,ss(t,306.0,306.4))),0);if(JO.visible)loop(JO,g.s,.3,1-w);"""),
+(OBW,"""{const a=t<307.4,J=S.userData.ob??(S.userData.ob=(()=>{const p=pchip([[300.1,QX-1.18,QZ+.82],[301.3,QX-.86,QZ+.50],[302.3,QX-.50,QZ+.36],[306.3,QX-.50,QZ+.36],[307.5,QX+.12,QZ+.54],[308.7,QX+.80,QZ+.40],[309.9,QX+1.32,QZ-.14],[310.9,QX+1.43,QZ-.63],[316,QX+1.44,QZ-.63]]);return {p,g:gang(p,300.1,316)}})()),[x,z]=J.p(t),g=J.g(t),w=ss(g.v,.02,.16),kv=ss(t,306.3,307.6);OUB.visible=t>=300.1;OUB.position.set(x,0,z);OUB.rotation.set(0,draai(t<305?.52:.42,g.r,t<305?Math.max(w,1-ss(t,301.7,302.6)):Math.max(w,ss(t,306.2,306.6)*(1-ss(t,310.4,311.2)))),0);if(OUB.visible)loop(OUB,g.s,.1,1-w);"""),
+("OUB.armR.rotation.set(0,0,a?-.55+1.15*n+.05*Math.sin(t*1.4):.30+.07*Math.sin(t*2.6));OUB.armL.rotation.set(0,0,a?-.60+1.10*n+.05*Math.sin(t*1.2+1):.22+.07*Math.sin(t*2.3+1));OUB.hoofd.rotation.set(0,.05*Math.sin(t*.8),a?mix(.0,.30,n):.10)","OUB.armR.rotation.set(0,0,mix(-.55+1.15*n+.05*Math.sin(t*1.4),.30+.07*Math.sin(t*2.6),kv));OUB.armL.rotation.set(0,0,mix(-.60+1.10*n+.05*Math.sin(t*1.2+1),.22+.07*Math.sin(t*2.3+1),kv));OUB.hoofd.rotation.set(0,.05*Math.sin(t*.8),mix(mix(.0,.30,n),.10,kv))"),
+("JO.hoofd.rotation.set(0,mix(.12*Math.sin(t*1.1),.62,n),mix(-.05,-.34,n));JO.armL.rotation.set(0,0,.55*n);JO.armR.rotation.set(0,0,.10*n)","JO.hoofd.rotation.set(0,mix(.12*Math.sin(t*1.1),-.66,n),mix(-.05,-.26,n));JO.armR.rotation.set(-.40*n,0,.44*n);JO.armL.rotation.set(0,0,.06*n)"),
+("NB.visible=t>270;","NB.visible=t>270&&!(t>299.4&&t<307.15);"),
 ("TS=await MF('teenstra',","OMS=[await MF('bied3',QX-2.45,QZ-2.5,-.80,1,0,ER),await MF('bied5',QX-1.98,QZ-2.9,-.95,1,0,ER),await MF('bied4',QX+2.75,QZ-3.1,-2.32,1,0,ER)],TS=await MF('teenstra',"),
 ("TS.visible=t>266&&t<307.2;","TS.visible=t>266&&t<307.2;OMS.forEach((f,i)=>{f.visible=t>271&&t<312;f.hoofd.rotation.set(0,.16*Math.sin(t*.45+i*2.2),.03*Math.sin(t*1.1+i))});"),
 ("diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.80,.92,.58),ld*smoothstep(.50,.72,a*.6+b*.4)*.55);","diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.80,.92,.62),ld*smoothstep(.50,.72,a*.6+b*.4)*.45);float lu=dot(diffuseColor.rgb,vec3(.30,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,lu*mix(vec3(1.06,1.0,.80),vec3(.92,1.02,.70),smoothstep(.36,.64,a*.55+b*.45)),.52*ld);"),

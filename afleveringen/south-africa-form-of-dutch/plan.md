@@ -207,3 +207,17 @@ Bronnen: `bronnen.csv`. Beelden: `beelden.csv`.
 - Kudde-scene (95,7 tot 102,7 s) opnieuw geregisseerd: wandeltempo, zon van opzij, echte begroeiing, schilderij weg voordat de camera erdoorheen zou vliegen.
 - Nog aan te sluiten op lopende figuren: Krotoa die binnenkomt, stoet van 1658, Van Reede en secretaris op de muur, spelende kinderen, ossenwagen en trek.
 - Pas verder renderen na het akkoord van de maker op versie 3 van de opening.
+
+## Stand 26 december, nacht: alle scenes tot 346 seconden geregisseerd
+
+- Twee onafhankelijke keuringen verwerkt. Alle personages zijn opnieuw gebouwd: hele handen, gladde zomen, natuurlijke wenkbrauwen, zachte haarlijn, broeken met vlakke voorkant, zittende geleerden met een gewaad over de schoot.
+- Khoekhoe: mantel altijd over borst en buik. In de kudde-scene loopt de voorste herder met zijn bedekte kant naar de kijker.
+- Kudde (95,7 tot 103 s): natuurlijke grond, moeder, kind en kalf lopen samen, scherpte blijft op de mensen.
+- Kamer (112 tot 134 s): Van Riebeeck en de herder kijken elkaar aan, Krotoa staat ertussen als tolk. Bij het citaat draait zij zich naar Van Riebeeck, bij "Remember her" kijkt zij in de lens. De lege lijst is nu donker, onbeschilderd doek.
+- Steiger (138 tot 149 s): smalle planken en een loopplank tot op het strand.
+- 1685 (196 tot 210 s): Van Reede en zijn secretaris met boek en veer zien een Khoekhoe man en een boer met elkaar praten, daarna drie spelende kinderen.
+- Veiling (299 tot 309 s): kleinzoon en grootmoeder kijken elkaar aan en reiken naar elkaar, er staan mensen op het erf.
+- Oude vrouw en kleinzoon lopen echt (`Loud25`, `Loud25b`, `Ljong25`): zij klimt met haar kruk via het bankje op de tafel, hij loopt langs haar heen, springt eraf en zij volgt hem tot de wagen. De stilstand komt uit dezelfde stofberekening als de pas (`STA2` in `volkmens.py`).
+- Trek (333 tot 344 s): wielen, ossen, jukken en ketting volgen het landschap.
+- Alles blijft een reconstructie: in beeld aanduiden met "Reconstruction" bij de eerste scene met mensen. Portret in de kamer: "traditionally identified as Jan van Riebeeck".
+- Volledig renderen gebeurt pas na het akkoord van de maker op versie 3 van de opening. Daarna bouwen: moskee (358 tot 451 s), paarl (451 tot 565 s), staat (565 tot 658 s), slot (658 tot 790 s).

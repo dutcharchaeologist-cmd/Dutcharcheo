@@ -96,7 +96,7 @@ def mantel_los(g,naam,mat,onder_,straal,open_=(.10,.55),off=.30,hoog=.12,massa=.
     """mantel van huid of stof die van de schouders valt. onder_: hoogte van de zoom (dm), straal: wijdte onderaan (dm), open_: halve opening bij de hals en bij de zoom"""
     lu=getattr(g,'lus',None);kd=KLAD.get((g.naam,naam))
     if lu and kd and lu['fase']>0:                                   # volgende fase van dezelfde pas
-        r=Gl.glad(rond(kd['f'],lu['fase'],1),kd['W_'],14,2);r=Gl.buiten(r,cKDTree(g.o[g.bu]),g.o[g.bu],normaal(g.o,g.L.t)[g.bu],.05,kd['W_']);N=normaal(r,kd['t']);[g.voeg(naam,mat,r,T1,uv,kd['W'],kd['ex'],None,None,N) for T1,uv in kd['L']];g.bots=g.bots+[g.bots[0]];return r,kd['t']
+        r=Gl.glad(rond(kd['f'],lu['fase'],1,len(lu.get('E',[]))),kd['W_'],14,2);r=Gl.buiten(r,cKDTree(g.o[g.bu]),g.o[g.bu],normaal(g.o,g.L.t)[g.bu],.05,kd['W_']);N=normaal(r,kd['t']);[g.voeg(naam,mat,r,T1,uv,kd['W'],kd['ex'],None,None,N) for T1,uv in kd['L']];g.bots=g.bots+[g.bots[0]];return r,kd['t']
     f=g.k.f;LP=LijfP(g);R,t0=g.P.M['spine01'];nk=R@g.L.J['neck01'][0]+t0;sh=[g.P.punt('upperarm01'+z) for z in('.L','.R')];ys=(sh[0][1]+sh[1][1])/2;zc=(sh[0][2]+sh[1][2])/2;br=abs(sh[0][0]-sh[1][0])/2;yt=ys+.10*f;r0=br+.42*f
     def F(Q):
         d,arm,kop=LP.afst(Q);ch,sh_=math.cos(math.radians(hoek)),math.sin(math.radians(hoek));xr=(Q[:,0]-nk[0])*ch-(Q[:,2]-zc)*sh_;zr=(Q[:,0]-nk[0])*sh_+(Q[:,2]-zc)*ch;k=np.clip((yt-Q[:,1])/(yt-onder_),0,1.1);r=r0+(straal-r0)*k**.8;a=np.arctan2(Q[:,0],Q[:,2]-zc);ko=np.maximum(np.hypot(Q[:,0],(Q[:,2]-zc)*(1.42-.30*k))-r*(1+.035*np.cos(7*a)*k),Q[:,1]-yt);e=smin(d-off*f,ko,.42*f);u=np.clip((nk[1]-Q[:,1])/(nk[1]-onder_),0,1);w=(open_[0]+(open_[1]-open_[0])*u)*f
@@ -108,7 +108,7 @@ def mantel_los(g,naam,mat,onder_,straal,open_=(.10,.55),off=.30,hoog=.12,massa=.
         p=p.replace('.npz','_L.npz');n0=g.NKK-1;Ta=[1,1+na]+[1+na+2*(j+1) for j in range(len(g.KEYS)-g.NKK)];ln=lambda fr:[fr[n0],fr[n0]]+list(fr[n0+1:]);R0,tt0=g.KEYS[n0]['spine01'];vr=(v-tt0)@R0;rk=[vr@M['spine01'][0].T+M['spine01'][1] for M in ln(g.KEYS)]
         if os.path.exists(p):FRk=list(np.load(p)['f'].astype(float))
         else:FRk=simuleer((v,t),[(ln(fr),tt,dk) for fr,tt,dk in g.bots],Ta,len(Ta),0,vast=va,rek=rk,grond=g.m.y0+.02 if g.grond else None,neem=Ta,massa=massa,buig=buig);np.savez(p,f=np.array(FRk,np.float32))
-        r=rond(FRk,0,1);KLAD[(g.naam,naam)]=kd=dict(f=FRk,t=t,L=[])
+        r=rond(FRk,0,1,len(lu.get('E',[])));KLAD[(g.naam,naam)]=kd=dict(f=FRk,t=t,L=[])
     elif os.path.exists(p):r=np.load(p)['r']
     else:r=simuleer((v,t),B,2,K,na,vast=va,rek=[v]*K,grond=g.m.y0+.02 if g.grond else None,neem=None,massa=massa,buig=buig);np.savez(p,r=r)
     W_=Gl.Weefsel(t,len(v));r=Gl.glad(r,W_,14,2);r=Gl.buiten(r,cKDTree(g.o[g.bu]),g.o[g.bu],normaal(g.o,g.L.t)[g.bu],.05,W_)

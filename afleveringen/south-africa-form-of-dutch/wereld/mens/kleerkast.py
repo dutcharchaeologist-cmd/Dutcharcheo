@@ -25,9 +25,13 @@ class Kast:
             e=smax(e,np.maximum(zoom-.14-Q[:,1],np.where(la>.8,(la-mouw-.10)*2.2,-1)),.05);return e,sn
         lo,hi=s.doos(zoom-.5,s.nek[1]+1.1*f_);return f,lo,hi
     def broek(s,zoom,wijd=.28,taille=None,off=.14):
-        yt=taille if taille is not None else s.tai-.1*s.f
+        yt=taille if taille is not None else s.tai-.1*s.f;klep=getattr(s,'klep',True) and yt>s.kr
+        if klep:                                                     # vlakke voorkant (klepbroek): de stof hangt als een recht pand van heup tot heup
+            P=s.L.P[s.L.arm<.3];yy=np.linspace(s.kr-.95*s.f,s.kr+1.0*s.f,14);zv=np.array([P[(np.abs(P[:,1]-y)<.16*s.f)&(np.abs(P[:,0])<1.15*s.f)][:,2].max() for y in yy]);zv=np.maximum(zv,np.interp(yy,yy[[0,-1]],[max(zv[0],zv[-1]-.34*s.f),zv[-1]]))
         def f(Q):
-            d,arm,la,kop=s.L.afst(Q);k=np.clip((s.kr-Q[:,1])/(s.kr-s.enk),0,1);o=off+wijd*np.sin(np.pi*np.clip(k*.85+.08,0,1))**.8;x=np.abs(Q[:,0]);e=d-o;mid=(.05-x)*(Q[:,1]<s.kr-1.0*s.f);e=np.where(Q[:,1]<s.kr-.9*s.f,smax(e,.07-x,.10),e);sn=np.maximum.reduce([zoom-Q[:,1],Q[:,1]-yt,np.where(arm>.3,1.,-1.)]);return smax(e,np.maximum(zoom-.14-Q[:,1],Q[:,1]-yt-.14),.05),sn
+            d,arm,la,kop=s.L.afst(Q);k=np.clip((s.kr-Q[:,1])/(s.kr-s.enk),0,1);o=off+wijd*np.sin(np.pi*np.clip(k*.85+.08,0,1))**.8;x=np.abs(Q[:,0]);e=d-o
+            if klep:e=smin(e,np.maximum.reduce([x-1.02*s.f,Q[:,2]-np.interp(Q[:,1],yy,zv)-.15*s.f,Q[:,1]-(s.kr+.85*s.f),s.kr-.74*s.f-Q[:,1],.15*s.f-Q[:,2]]),.30*s.f)
+            mid=(.05-x)*(Q[:,1]<s.kr-1.0*s.f);e=np.where(Q[:,1]<s.kr-.9*s.f,smax(e,.07-x,.10),e);sn=np.maximum.reduce([zoom-Q[:,1],Q[:,1]-yt,np.where(arm>.3,1.,-1.)]);return smax(e,np.maximum(zoom-.14-Q[:,1],Q[:,1]-yt-.14),.05),sn
         lo,hi=s.doos(zoom-.5,yt+.7,2.9);return f,lo,hi
     def nekvast(s,riem=None,br=.35,ster=.92,schouder=.55,manchet=0.):
         def w(v):

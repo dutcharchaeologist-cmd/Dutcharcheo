@@ -1,6 +1,6 @@
 // plek 5: de steiger van 1658, de school, 630 houten poppen, en in 1685 de muur van het slavenhuis
 import * as T from 'three';import {W,H,S,cam,ren,tx,mat,add,doek,font,baan,film,G,ss,s5,cl,mix,rnd} from './kern.js';
-import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,inktwoord,blokvlak} from './dingen.js';import {figmat,figuur,figdata,RUIS3,leven,loop,geefstaf,geefboek,inhand} from './figlaad_echt.js';import {watervlak} from './water.js';import {LU,koepel,planten,huis,vlag} from './land.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,inktwoord,blokvlak} from './dingen.js';import {figmat,figuur,figdata,RUIS3,leven,loop,geefstaf,geefboek,geefkruk,pchip,gang,draai,inhand} from './figlaad_echt.js';import {watervlak} from './water.js';import {LU,koepel,planten,huis,vlag} from './land.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 await Promise.all([font('Fell','fell.woff2'),font('FellI','fell-i.woff2'),laadhout()]);
 S.environment=new T.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.22;const sk=koepel(110);S.fog=new T.FogExp2(new T.Color(.62,.62,.60),.016);
 const HX=await laadhout();
