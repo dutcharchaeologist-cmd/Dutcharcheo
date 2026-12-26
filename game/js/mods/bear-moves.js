@@ -25,7 +25,7 @@ reflectedLight.directDiffuse+=directionalLights[0].color*diffuseColor.rgb*RECIPR
 #endif`;
 function furry(m, card) {
   m.customProgramCacheKey = () => 'coat' + !!card;
-  m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', LIGHT); if (card) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal=normalize(vNormal); nonPerturbedNormal=normal;'); };
+  m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', LIGHT); if (card) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal=normalize(vNormal);'); };
   m.needsUpdate = true;
 }
 export async function loadBears(g) {
