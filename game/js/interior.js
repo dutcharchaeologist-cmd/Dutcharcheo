@@ -24,7 +24,7 @@ const ROOM = `uniform sampler2D tRoom; uniform float uNightR,uDayR; varying vec4
     else { float y=q.y-y0; c=y<.95?vec3(.16,.09,.05)*(.8+.4*step(.08,fract(q.z*2.2))):vec3(.60,.55,.44); if(y<.16) c=mix(vec3(.75,.78,.80),vec3(.16,.28,.52),step(.5,fract(q.z*7.))*.5); }
     // something stands half way into the room
     float z=D*.52, s2=z/r.z; vec2 m=p+r.xy*s2; float far=1.; if(s2<t){ vec2 u=vec2((m.x-(h1(s+.11)-.5)*W*.7)/2.2+.5,(m.y-y0)/2.2); if(u.x>.01&&u.x<.99&&u.y>.0&&u.y<.99){ vec4 o=textureLod(tRoom,vec2((floor(h1(s+.5)*4.)+clamp(u.x,.01,.99))*.25,clamp(u.y,.01,.99)*.5),min(lod,3.)); if(o.a>.4){ c=o.rgb/max(o.a,.01); q=vec3(m,z); far=0.; } } }
-    float day=(.10+.62*exp(-q.z*.62))*uDayR; float lit=step(h1(s+.9),.62), cd=distance(q,vec3((h1(s+.11)-.5)*W*.7,y0+1.25,D*.5)); vec3 warm=vec3(1.,.55,.20)*(1.6/(1.+cd*cd*1.1))*lit; return c*(vec3(.92,.97,1.)*day+warm*(.10+uNightR*1.5)); }
+    float day=(.10+.62*exp(-q.z*.62))*uDayR; float lit=step(h1(s+.9),.62), cd=distance(q,vec3((h1(s+.11)-.5)*W*.7,y0+1.25,D*.5)); vec3 warm=vec3(1.,.62,.29)*(1.6/(1.+cd*cd*1.1))*lit, o=c*(vec3(.92,.97,1.)*day+warm*(.10+uNightR*1.5)); return mix(o,vec3(1.,.74,.46)*dot(o,vec3(.34,.56,.10)),.42*uNightR); } // by candlelight colours grow softer
 `;
 export function glassMat() {
   const m = new THREE.MeshStandardMaterial({ color: '#0c1214', roughness: .07, metalness: 0, vertexColors: false }); m.customProgramCacheKey = () => 'room'; const U = { tRoom: { value: roomTex() }, ...roomU };
@@ -36,7 +36,11 @@ export function glassMat() {
       #ifdef USE_INSTANCING
         wM=wM*instanceMatrix;
       #endif
-      vec4 gq=wM*vec4(transformed,1.); vec3 gn=normalize(mat3(wM)*normal), gu=normalize(cross(normalize(mat3(wM)*vec3(0.,1.,0.)),gn)), gv=cross(gn,gu), gd=gq.xyz-cameraPosition; vWin=win; vRay=vec3(dot(gd,gu),dot(gd,gv),dot(gd,-gn)); vSd=wseed+fract(wM[3].x*.137+wM[3].z*.311);`);
+      vec4 gq=wM*vec4(transformed,1.); vec3 gn=normalize(mat3(wM)*normal), gu=normalize(cross(normalize(mat3(wM)*vec3(0.,1.,0.)),gn)), gv=cross(gn,gu), gd=gq.xyz-cameraPosition; vWin=win; vRay=vec3(dot(gd,gu),dot(gd,gv),dot(gd,-gn)); vSd=wseed;
+      #if defined(USE_BATCHING) || defined(USE_INSTANCING)
+        vSd+=fract(wM[3].x*.137+wM[3].z*.311); // every house its own rooms. Not for a ship: she moves, and her rooms would change all the time
+      #endif
+      `);
     s.fragmentShader = ROOM + s.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       vec2 pane=(vWin.xy+vWin.zw)/vec2(.185,.215), pf=abs(fract(pane)-.5), pi=floor(pane); float lead=vWin.z>0.?smoothstep(.455,.475,max(pf.x,pf.y)):0.; vec2 tl=vec2(h1(pi.x*3.1+pi.y*7.7+vSd),h1(pi.x*5.3+pi.y*2.9+vSd))-.5; normal=normalize(normal+vec3(tl*.055,0.));`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nif(vWin.z>0.) totalEmissiveRadiance=room(vWin.xy,vWin.zw,normalize(vRay),vSd,clamp(log2(max(length(vRay)+2.,1.)*.16),0.,5.))*(1.-lead)*.80; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.045),lead);'); };
