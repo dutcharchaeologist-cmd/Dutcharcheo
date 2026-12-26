@@ -8,7 +8,7 @@ A model is mended once. After new photographs on a mended model: "again" does th
 - What no camera saw was a guess: palms, finger tips and the inside of sleeves and cuffs were dark. Skin and cloth now run on from the parts that were seen."""
 import sys, json, glob, struct, numpy as np, cv2
 from scipy.sparse import coo_matrix, diags; from scipy.sparse.csgraph import connected_components, dijkstra; from scipy.sparse.linalg import spsolve; from scipy.spatial import cKDTree
-from scipy.ndimage import gaussian_filter1d, maximum_filter, gaussian_filter, map_coordinates, distance_transform_edt
+from scipy.ndimage import gaussian_filter1d, maximum_filter, gaussian_filter, map_coordinates, distance_transform_edt, binary_fill_holes
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 ARMS = ['armL', 'armR', 'foreL', 'foreR', 'handL', 'handR']
 
@@ -90,6 +90,16 @@ def let_go(B):
         w = spread(F, n, w, known); w = np.maximum(w, 0); w /= w.sum(1, keepdims=True); p['W'] = w[k]
     return n_
 
+def follow(B, top=1.06, low=.93):
+    """Coat tail and apron move with the breeches underneath: they get the bone weights of the nearest breeches, so a knee no longer comes through when he walks."""
+    p0 = B.parts[0]; th = B.bone('thighL', 'thighR'); b = max((c for c in np.unique(p0['c']) if .4 < p0['W'][p0['c'] == c][:, th].sum(1).mean() < .75), key=lambda c: (p0['c'] == c).sum()); q = p0['c'] == b; T = cKDTree(p0['X'][q]); W0 = p0['W'][q]; n = 0; i, c = coat_of(B); p = B.parts[i]; t, _ = trunk(p, B, c); jobs = [(p, (p['c'] == c) & t[p['k']])]
+    for c in np.unique(p0['c']):  # an apron: hangs in front, from the chest to the knees
+        m = p0['c'] == c; X = p0['X'][m]
+        if c != b and m.sum() > 200 and X[:, 1].min() < .7 and X[:, 1].max() > 1.2 and X[:, 2].min() > -.12: jobs.append((p0, m))
+    for p, m in jobs:
+        m = np.nonzero(m & (p['X'][:, 1] < top))[0]; d, j = T.query(p['X'][m], k=12); w = 1 / (d + .01) ** 2; w /= w.sum(1, keepdims=True); f = ss(top, low, p['X'][m, 1])[:, None]; p['W'][m] = p['W'][m] * (1 - f) + (W0[j] * w[..., None]).sum(1) * f; n += len(m)
+    return n
+
 # ---------- skirts ----------
 def turn(a): c, d = np.cos(a), np.sin(a); return np.array([[c, -d, 0], [d, c, 0], [0, 0, 1]])
 def wider(B, deg):
@@ -131,12 +141,20 @@ def renormal(p, i):
     n = p['k'].max() + 1; V = p['X'][p['I']]; f = np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]); N = np.zeros((n, 3)); K = p['k'][p['I']]
     for j in range(3): e, g = V[:, (j + 1) % 3] - V[:, j], V[:, (j + 2) % 3] - V[:, j]; w = np.arccos(np.clip((e * g).sum(1) / np.maximum(np.linalg.norm(e, axis=1) * np.linalg.norm(g, axis=1), 1e-12), -1, 1)); np.add.at(N, K[:, j], f / np.maximum(np.linalg.norm(f, axis=1, keepdims=True), 1e-12) * w[:, None])
     N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); p['N'][i] = N[p['k'][i]]
+def unfold(p, i):
+    """Little folds that turned inside out show as a dark triangle: their points go to the mean of their neighbours until they face outwards again."""
+    k, F = p['k'], p['k'][p['I']]; n = k.max() + 1; X = np.zeros((n, 3)); X[k] = p['X']; mine = np.zeros(n, bool); mine[k[i]] = True; T = F[mine[F].all(1)]; e = edges(T); a = coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), (n, n)).tocsr(); N = np.zeros((n, 3)); N[k] = p['N']; c = 0
+    for _ in range(40):
+        V = X[T]; f = np.cross(V[:, 1] - V[:, 0], V[:, 2] - V[:, 0]); l = np.linalg.norm(f, axis=1); bad = ((f * N[T].mean(1)).sum(1) < 0) & (l > 2e-5)
+        if not bad.any(): break
+        c = max(c, bad.sum()); q = np.unique(T[bad]); X[q] = .5 * X[q] + .5 * (a[q] @ X) / np.maximum(np.asarray(a[q].sum(1)), 1)
+    p['X'][i] = X[k[i]]; renormal(p, i); print('  triangles that were inside out:', c, 'left:', int(bad.sum()))
 def off_cuffs(B, gap):
     """The front edge of a cloak that hangs over the arms stays clear of the cuffs, also when the arms move a little."""
     i, c = cloak_of(B); p = B.parts[i]; k = np.nonzero(p['c'] == c)[0]
     for S_, g in (('L', 1), ('R', -1)):
         h, y = B.R['hand' + S_], B.R['fore' + S_] - B.R['hand' + S_]; y = y / np.linalg.norm(y); a = p['X'][p['c'] == cuff_of(B, p, g)] - h; t = a @ y; R = np.linalg.norm(a - t[:, None] * y, axis=1).max(); lo, hi = t.min(), t.max()
-        X = p['X'][k]; u = (X - h) @ y; d = X - h - u[:, None] * y; r = np.linalg.norm(d, axis=1); w = R + gap * ss(lo - .07, lo - .01, u) * ss(hi + .08, hi + .01, u); q = (r < w) & (X[:, 0] * g > 0) & (u > lo - .07) & (u < hi + .08); X[q] += d[q] * (w / np.maximum(r, 1e-3) - 1)[q, None]; p['X'][k] = X
+        X = p['X'][k]; u = (X - h) @ y; d = X - h - u[:, None] * y; r = np.linalg.norm(d, axis=1); w = R + gap * ss(lo - .14, lo - .02, u) * ss(hi + .16, hi + .03, u); q = (r < w) & (X[:, 0] * g > 0) & (u > lo - .14) & (u < hi + .16); X[q] += d[q] * (w / np.maximum(r, 1e-3) - 1)[q, None]; p['X'][k] = X
     renormal(p, k)
 def stockings(p, B, top=.24):
     """Nobody sees the legs under a skirt, but when she sits the knees came through the apron. The stockings end at the calf."""
@@ -153,6 +171,12 @@ class Atlas:
         U = np.concatenate([p['uv'][p['I']] for p in B.parts if p['mat'] != 'strand']) * S; T = np.full((S, S), -1, np.int32); fx = lambda t: np.round((t - .5) * 256).astype(np.int32)
         for k, t in enumerate(U): cv2.polylines(T, [fx(t)], True, k, 2, cv2.LINE_8, 8)
         for k, t in enumerate(U): cv2.fillConvexPoly(T, fx(t), k, cv2.LINE_8, 8)
+        n_ = 0; many = np.zeros((S, S), np.uint8); tag = []
+        for p in B.parts:
+            if p['mat'] != 'strand': tag.append(p['c'][p['I'][:, 0]] + n_); n_ += p['c'].max() + 1
+        tag = np.concatenate(tag)
+        for c in np.unique(tag): m = np.zeros((S, S), np.uint8); [cv2.fillConvexPoly(m, fx(t), 1, cv2.LINE_8, 8) for t in U[tag == c]]; many += m
+        s.shared = many > 1
         s.on = T >= 0; s.t = q = T[s.on]; y, x = np.nonzero(s.on); a, b, c = U[q, 0], U[q, 1], U[q, 2]; d = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (c[:, 0] - a[:, 0]) * (b[:, 1] - a[:, 1]); d = np.where(np.abs(d) < 1e-9, 1e-9, d); x, y = x + .5, y + .5
         v = ((x - a[:, 0]) * (c[:, 1] - a[:, 1]) - (c[:, 0] - a[:, 0]) * (y - a[:, 1])) / d; w = ((b[:, 0] - a[:, 0]) * (y - a[:, 1]) - (x - a[:, 0]) * (b[:, 1] - a[:, 1])) / d; k = np.clip(np.stack([1 - v - w, v, w], 1), 0, 1); s.b = k / k.sum(1, keepdims=True)
         P = [p for p in B.parts if p['mat'] != 'strand']; n = np.cumsum([0] + [len(p['X']) for p in P]); s.v = np.concatenate([p['I'] + n[i] for i, p in enumerate(P)])[q]; s.part = np.searchsorted(n, s.v[:, 0], 'right') - 1; s.c = np.concatenate([p['c'] for p in P])[s.v[:, 0]]; s.X, s.N = s.of([p['X'] for p in P]), s.of([p['N'] for p in P])
@@ -175,7 +199,7 @@ class Flat:
     """A piece of clothing rolled out, as seen from outside. f = its triangles in part i, Q = the points in a frame of its own: y along it, z towards the middle column."""
     C, R = np.meshgrid(np.arange(W_, dtype=np.float32), np.arange(H_, dtype=np.float32)); ang = (C + .5 - W_ / 2) / W_ * 360
     def __init__(s, B, A, i, f, Q):
-        p = B.parts[i]; F = p['I'][f]; a = (np.arctan2(Q[:, 0], Q[:, 2]) / (2 * np.pi) + .5) * W_; y = (1 - Q[:, 1]) * H_; r = np.hypot(Q[:, 0], Q[:, 2]); Z = np.full((H_, W_), -1., np.float32); s.M = np.full((H_, W_, 2), -1, np.float32)
+        s.A = A; p = B.parts[i]; F = p['I'][f]; a = (np.arctan2(Q[:, 0], Q[:, 2]) / (2 * np.pi) + .5) * W_; y = (1 - Q[:, 1]) * H_; r = np.hypot(Q[:, 0], Q[:, 2]); Z = np.full((H_, W_), -1., np.float32); s.M = np.full((H_, W_, 2), -1, np.float32)
         for t in F:
             q = np.stack([a[t], y[t]], 1); q[:, 0] -= np.round((q[:, 0] - q[0, 0]) / W_) * W_; lo, hi = np.floor(q.min(0)).astype(int), np.ceil(q.max(0)).astype(int) + 1
             if (hi - lo).max() > 900: continue
@@ -185,9 +209,9 @@ class Flat:
         P = [q for q in B.parts if q['mat'] != 'strand']; n = np.cumsum([0] + [len(q['I']) for q in P]); j = next(k for k, q in enumerate(P) if q is p); mine = np.zeros(n[-1], bool); mine[n[j]:n[j + 1]] = f; s.px = np.nonzero(mine[A.t])[0]; m = np.cumsum([0] + [len(q['X']) for q in P])[j]; q = (Q[A.v[s.px] - m] * A.b[s.px][..., None]).sum(1); s.seen = Z > 0; s.near = distance_transform_edt(cv2.erode(s.seen.astype(np.uint8), ell(7)) == 0, return_distances=False, return_indices=True); s.u = ((np.arctan2(q[:, 0], q[:, 2]) / (2 * np.pi) + .5) * W_ - .5).astype(np.float32), ((1 - q[:, 1]) * H_ - .5).astype(np.float32)
     def at(s, q, k=slice(None)): x, y = s.u[0][k], s.u[1][k]; return np.concatenate([cv2.remap(q.astype(np.float32), x[i:i + 30000].reshape(-1, 1), y[i:i + 30000].reshape(-1, 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).reshape(-1, *q.shape[2:]) for i in range(0, max(1, len(x)), 30000)])
     def see(s, im): return look(im, s.M)[s.near[0], s.near[1]]  # the cloth runs on past its edges
-    def job(s, m, donor, dark=None):
+    def job(s, m, donor, dark=None, own_only=False):
         """[pixels of the atlas, weight, function that makes their colour from any picture of this person]"""
-        w = s.at(m); k = np.nonzero(w > .004)[0]; m = m.astype(np.float32)
+        w = s.at(m); w = np.where(s.A.shared[s.A.on][s.px], 0, w) if own_only else w; k = np.nonzero(w > .004)[0]; m = m.astype(np.float32)
         return s.px[k], w[k], lambda im: s.at(gb(fit(look(im, s.M), m, donor(s.see(im)), s.seen) * (1 if dark is None else dark[..., None]), .6), k)
     def from_(s, U, col, row=0): return cv2.remap(U, (col % W_).astype(np.float32), s.R + np.float32(row), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     def beside(s, a, b):
@@ -246,7 +270,7 @@ def coat(B, A, im, front=True, back=True, twin=False):
     i, c = coat_of(B); p = B.parts[i]; t, y0 = trunk(p, B, c); k, F, X = p['k'], p['k'][p['I']], p['X']; low = np.zeros(len(t), bool); low[k[(p['c'] == c) & (X[:, 1] < y0)]] = True; jobs = []
     f = t[F].all(1); u = np.unique(p['I'][f]); s = Flat(B, A, i, f, X - [0, X[u, 1].max() - .98, np.median(X[u, 2])]); y = s.R / H_ - .02; L = lab(look(im, s.M)); a = np.abs(s.ang); rows = s.seen & (y > .05); bad = odd_one(L, rows & ((front & (a > 12) & (a < 42)) | (back & (a > 128) & (a < 168))), s.seen)
     for g in (-1, 1):
-        e = s.ang * g; d = closed(bad & (e > 40) & (e < 132), 9); n = (d & rows).sum(0) / np.maximum(rows.sum(0), 1); w = np.abs(s.ang[0])[(n > .08) & (s.ang[0] * g > 0)]
+        e = s.ang * g; d = binary_fill_holes(closed(bad & (e > 40) & (e < 132), 9)); n = (d & rows).sum(0) / np.maximum(rows.sum(0), 1); w = np.abs(s.ang[0])[(n > .08) & (s.ang[0] * g > 0)]
         if len(w) < 8: continue
         z0, z1 = max(w.min() - 2, 38), min(w.max() + 2, 134); m = grown(d, 9) & (e > z0 - 3) & (e < z1 + 3); lf, lb = min(z0 - 13, (z1 - z0) * .6), min(172 - z1, (z1 - z0) * (.6 if front else 1)); q = (ss(.38, .62, (e - z0) / (z1 - z0)) if front and back else np.full_like(e, float(back)))[..., None]; at = lambda v0, v1, g=g: s.copies((min(v0 * g, v1 * g) + 180) * W_ / 360, abs(v1 - v0) * W_ / 360)
         jobs.append(s.job(np.clip(around(m, 5) * 1.25, 0, 1) * np.where(s.seen, ss(.005, .035, y), 0), lambda U, a=at(z0 - lf, z0), b=at(z1, z1 + lb), q=q: a(U) * (1 - q) + b(U) * q))
@@ -254,7 +278,7 @@ def coat(B, A, im, front=True, back=True, twin=False):
         s = Flat(B, A, i, (low & ~t)[F].all(1) & (X[p['I'][:, 0], 0] * g > 0), along(B, X, S_, g, 'arm', .30)); high = 1 - s.R / H_; d = B.R['arm' + S_] - B.R['hand' + S_]; end = (y0 - B.R['hand' + S_][1]) / d[1] * np.linalg.norm(d) + .30; top_ = s.seen * ss(end + .01, end - .04, high)
         if twin and S_ == 'R': w = s.at(top_); q = np.nonzero(w > .004)[0]; jobs.append((s.px[q], w[q], lambda im, l=left: s.at(gb(l.see(im)[:, ::-1], .6), q))); continue
         left = s; L = lab(look(im, s.M)); r = s.seen & (high > .36); med = np.array([np.median(L[r[:, c], c], 0) if r[:, c].sum() > 9 else (0, 0, 0) for c in range(W_)]); top = np.percentile(med[:, 0], 90); mid = np.median(med[med[:, 0] > top * .9], 0)
-        b, a = stretch((med[:, 0] > top * (.82 if top > 60 else .72)) & (np.abs(med[:, 1:] - mid[1:]).max(1) < 8), 61); ref = s.seen & ((s.C - b - (a - b) * .12) % W_ < (a - b) * .76); bad = closed(odd_one(L, ref, s.seen) & ~ref, 9); n = (bad & r).sum(0) / np.maximum(r.sum(0), 1); b, a = stretch((n < .12) | ref.any(0), 1)  # from b to a the sleeve is good
+        b, a = stretch((med[:, 0] > top * (.82 if top > 60 else .72)) & (np.abs(med[:, 1:] - mid[1:]).max(1) < 8), 61); ref = s.seen & ((s.C - b - (a - b) * .12) % W_ < (a - b) * .76); bad = binary_fill_holes(closed(odd_one(L, ref, s.seen) & ~ref, 9)) & ~ref; n = (bad & r).sum(0) / np.maximum(r.sum(0), 1); b, a = stretch((n < .12) | ref.any(0), 1)  # from b to a the sleeve is good
         if a - b > W_ * .93: continue
         m = grown(bad, 9) & ((s.C - a + 20) % W_ < b + W_ - a + 40); h = b + W_ - a; l = min(a - b, h * .56); k = ss(-.06, .06, ((s.C - a) % W_) / h - .5)[..., None]; jobs.append(s.job(np.clip(around(m, 5) * 1.25, 0, 1) * top_, lambda U, p=s.copies(a - l, l), q=s.copies(b, l), k=k: p(U) * (1 - k) + q(U) * k))
     return jobs
@@ -262,6 +286,37 @@ def coat(B, A, im, front=True, back=True, twin=False):
 def hem(B, A, im):
     """Hands of the photographs on the hem of a cloak: cloth from just above it takes their place."""
     i, c = cloak_of(B); p = B.parts[i]; X = p['X'] - [0, p['X'][p['c'] == c, 1].max() - .98, -.15]; s = Flat(B, A, i, p['c'][p['I'][:, 0]] == c, X); L = lab(look(im, s.M)); q = np.median(L[s.seen], 0); m = grown(closed(s.seen & (np.hypot(L[..., 1] - q[1], L[..., 2] - q[2]) > 6) & (s.R > 240), 6), 9) & s.seen; n = m.sum(0).max(); return [s.job(np.clip(gb(m, 5) * 1.25, 0, 1) * s.seen, lambda U: s.from_(U, s.C, -min(n + 12, 170)))]
+
+def cloak_stains(B, A, im):
+    """In the folds of a cloak the photographs left scraps of light background and skin: the nearest clean cloth takes their place. The rim counts too, so that no light dots stay along the seams."""
+    i, c = cloak_of(B); p = B.parts[i]; P = [q for q in B.parts if q['mat'] != 'strand']; j = next(k for k, q in enumerate(P) if q is p); m = (A.part == j) & (A.c == c); L = lab(im[A.on][None])[0]; o = np.median(L[m], 0); odd = A.full((m & ((L[:, 0] > o[0] + 14) | (np.hypot(L[:, 1] - o[1], L[:, 2] - o[2]) > 7))).astype(np.float32)) > .5; odd = (cv2.dilate(odd.astype(np.uint8), np.ones((5, 5))) > 0)[A.on] & m; rim = m & (cv2.erode(A.full(m.astype(np.float32)), np.ones((5, 5))) < .5)[A.on]; bad = np.nonzero(odd | rim)[0]; good = np.nonzero(m & ~odd & ~rim)[0]; d, k = cKDTree(np.c_[A.X[good], A.N[good] * .02]).query(np.c_[A.X[bad], A.N[bad] * .02], k=6); k = good[k]; return [(bad, np.ones(len(bad), np.float32), lambda im: im[A.on][k].mean(1))]
+def armpit(B, A, im):
+    """High on the inside of a sleeve, above where the rolled out sleeve ends, there was only shadow in the photographs: the cloth from just below it, mirrored, runs on up to the seam."""
+    i, c = coat_of(B); p = B.parts[i]; P = [q for q in B.parts if q['mat'] != 'strand']; j = next(k for k, q in enumerate(P) if q is p); w = A.of([q['W'][:, B.bone(*ARMS)].sum(1) for q in P]); _, y0 = trunk(p, B, c); L = lab(im[A.on][None])[0]; jobs = []
+    for S_, g in (('L', 1), ('R', -1)):
+        o = B.R['arm' + S_]; ax = o - B.R['fore' + S_]; ax /= np.linalg.norm(ax); h = (A.X - o) @ ax; h0 = (y0 - o[1]) / ax[1] - .05; mine = (A.part == j) & (A.c == c) & (A.X[:, 0] * g > 0) & (w > .3); out = mine & (h > h0 - .12) & (h < h0 + .14) & (A.N[:, 0] * g > .3)
+        if out.sum() < 200: continue
+        ref = np.median(L[out], 0); q = np.nonzero(mine & (h > h0) & (h < h0 + .17) & (A.N[:, 0] * g < .25) & (L[:, 0] < ref[0] * .62))[0]; src = np.nonzero(mine & (h < h0) & (h > h0 - .19))[0]
+        if len(q) < 60 or len(src) < 200: continue
+        X = A.X[q] - 2 * (h[q] - h0)[:, None] * ax; k = src[cKDTree(np.c_[A.X[src], A.N[src] * .03]).query(np.c_[X, A.N[q] * .03])[1]]; v = ss(h0 + .17, h0 + .14, h[q]) * ss(.25, .05, A.N[q, 0] * g); jobs.append((q, v, lambda im, k=k: im[A.on][k]))
+    return jobs
+def nape(B, A, b, face):
+    """A pale strip on the back of a dark neck: it gets the colour of the skin beside it."""
+    y = B.R['head'][1]; sk = A.part == face; r = sk & (A.N[:, 2] < 0) & (A.X[:, 1] > y - .10) & (A.X[:, 1] < y - .015); x = np.abs(A.X[:, 0]); C = b[A.on]; L = lab(C[:, :3][None])[0]; side = r & (x > .035) & (x < .075)
+    if side.sum() < 100: return 0
+    o = np.median(L[side], 0); q = np.nonzero(r & (x < .05) & (L[:, 0] > o[0] + 7))[0]
+    if len(q) < 60: return 0
+    l = L[q].copy(); l[:, 0] = o[0] + (l[:, 0] - np.median(l[:, 0])) * .25; l[:, 1:] = o[1:]; C[q, :3] = np.clip(cv2.cvtColor(l[None].astype(np.float32), cv2.COLOR_Lab2RGB)[0], 0, 1); b[A.on] = C; return len(q)
+def breeches(B, A, im):
+    """Fingers of the photographs on the breeches, just below the hem of the coat: cloth from lower on the same leg takes their place."""
+    p = B.parts[0]; th = B.bone('thighL', 'thighR'); c = max((c for c in np.unique(p['c']) if .4 < p['W'][p['c'] == c][:, th].sum(1).mean() < .75), key=lambda c: (p['c'] == c).sum()); jobs = []
+    for g in (1, -1):
+        f = (p['c'][p['I'][:, 0]] == c) & (p['X'][p['I']][..., 0] * g > 0).all(1); X = p['X'][np.unique(p['I'][f])]; X = X[(X[:, 1] > .6) & (X[:, 1] < .8)]; s = Flat(B, A, 0, f, p['X'] - [(X[:, 0].min() + X[:, 0].max()) / 2, 0, (X[:, 2].min() + X[:, 2].max()) / 2]); y, e = 1 - s.R / H_, s.ang * g; U = look(im, s.M); L = lab(U)
+        ref = s.seen & (y > .60) & (y < .95) & (e > 95) & (e < 165); low = s.seen & (y > .60) & (y < .70) & (e > 0) & (e < 165); q = L[low]; o, sd = np.median(q, 0), np.maximum(1.4826 * np.median(np.abs(q - np.median(q, 0)), 0), (3, 1.2, 1.2)); d = (L - o) / sd
+        bad = s.seen & (y > .69) & (y < .95) & (e > -50) & (e < 120) & ((np.hypot(d[..., 1], d[..., 2]) > 4.5) | (gb(d[..., 0], 2) < -2.6)); m = grown(closed(bad, 12), 9) & s.seen & (y > .68) & (e > -62) & (e < 130); r = np.nonzero(m.any(1))[0]
+        if not len(r): continue
+        h = min(r.max() - max(r.min(), 90) + 14, 200); jobs.append(s.job(np.clip(gb(m, 6) * 1.25, 0, 1) * s.seen, lambda U, s=s, h=h: s.from_(U, s.C, h), own_only=True))
+    return jobs
 
 # ---------- hands ----------
 def noise(P, f):  # soft spots, -1..1
@@ -323,19 +378,27 @@ def skin_points(B): return next(p for p in B.parts if p['mat'] == 'skin')['X'].c
 def craftsman(OUT):
     """The left hand of the shipwright, the best photographed one: places, directions, light and dark of the skin, trust."""
     B = Body(Glb(f'{OUT}/folk/wright.glb')); A = Atlas(B); h = Hand(B, A, 'L', skin_points(B), B.R); c = rd(f'{OUT}/tex/hd/folk/wright.webp')[A.on][h.px]; t = hand_tone([h], [c]); c, w = hand_skin(h, c, t, 9.); d = np.clip(c / t, .55, 1.4); m = lum(d)[:, None]; return h, (h.q, h.n, 1 + (m - 1) * .85 + (d - m) * .55, np.ones(len(c)))
+PIECES = {'woman1b': ('#3f4833', '#7d5a35'), 'woman1c': ('#7a5a2e', '#6d2a2c'), 'woman2b': ('#3f3a38', '#33343a'), 'woman2c': ('#6d3f33', '#3e5648')}  # skirt, jacket
+def dye(n, k, B, A, im, b):
+    """Skirt and jacket each get their own colour, the whole piece and nothing but the piece."""
+    if n + k not in PIECES: return np.zeros((S, S), bool)
+    i, c = coat_of(B); p = B.parts[0]; sk = sorted(skirts(p), key=lambda c: p['X'][p['c'] == c, 1].min())[0]; L = lab(im[A.on][None])[0]; C = b[A.on]
+    for m, new in (((A.part == 0) & (A.c == sk), PIECES[n + k][0]), ((A.part == i) & (A.c == c), PIECES[n + k][1])):
+        t = lab(np.array([[[int(new[j:j + 2], 16) / 255 for j in (1, 3, 5)]]], np.float32))[0, 0]; q = L[m]; o = np.median(q, 0); N = np.stack([np.clip(t[0] + (q[:, 0] - o[0]) * np.clip(t[0] / max(o[0], 4), .8, 1.35), 1, 97), t[1] + (q[:, 1] - o[1]) * .5, t[2] + (q[:, 2] - o[2]) * .5], 1).astype(np.float32); C[m] = np.c_[np.clip(cv2.cvtColor(N[None], cv2.COLOR_Lab2RGB)[0], 0, 1), np.ones(m.sum())]
+    b[A.on] = C; return A.full((((A.part == 0) & (A.c == sk)) | ((A.part == i) & (A.c == c))).astype(np.float32)) > .5
 def paint(n, B, OUT, X, R, zc):
     """X, R = points and joints before the arms were moved."""
     A = Atlas(B); hd, sm = f'{OUT}/tex/hd/folk/{n}', f'{OUT}/tex/folk/{n}'; old = rd(hd + '.webp'); H = [Hand(B, A, S_, X, R) for S_ in 'LR']; own = [old[A.on][h.px] for h in H]; tone = hand_tone(H, own); wrist = 9. if n == 'wright' else -.008; skin = []
-    if n == 'woman2': c = old[A.on][(A.part == H[0].i) & (A.X[:, 1] > B.R['head'][1] - .02) & (A.N[:, 2] > .3)]; L = lab(c[None])[0]; tone = np.median(c[(L[:, 1] > 9) & (L[:, 0] > 35)], 0)  # no camera saw her hands: they get the colour of her face
+    if n in ('woman2', 'scholar'): c = old[A.on][(A.part == H[0].i) & (A.X[:, 1] > B.R['head'][1] - .02) & (A.N[:, 2] > .3)]; L = lab(c[None])[0]; tone = np.median(c[(L[:, 1] > 9) & (L[:, 0] > 35)], 0) * (.92 if n == 'scholar' else 1)  # no camera saw her hands: they get the colour of her face
     m = None
-    if zc is not None: o, m = craftsman(OUT)
+    if zc is not None or n == 'scholar': o, m = craftsman(OUT)
     for h, c, S_ in zip(H, own, 'LR'):
         if m: h.at = h.on(o)
-        c, w = hand_skin(h, c, tone, wrist, m, 0. if n == 'woman2' or (n == 'woman1' and S_ == 'R') else 1.); skin.append((h.px, w, c))
+        c, w = hand_skin(h, c, tone, wrist, m, 0. if n in ('woman2', 'scholar') or (n == 'woman1' and S_ == 'R') else 1.); skin.append((h.px, w, c))
         if n == 'woman1': o, m = h, (h.q, h.n, np.clip(c / tone, .5, 1.5), np.ones(len(c)))  # her left hand is the example for the right
     lend = None
     if n == 'scholar': q = Body(Glb(f'{OUT}/folk/guide.glb')); lend = cuffs(q, Atlas(q), rd(f'{OUT}/tex/hd/folk/guide.webp'))[1]  # his own hardly showed under the cloak
-    jobs = (dress(B, A, old, zc) if zc is not None else []) + cuffs(B, A, old, lend)[0] + (coat(B, A, old, n != 'wright', n not in ('captain', 'scholar'), n == 'captain') if n != 'woman2' else []) + (hem(B, A, old) if n in ('captain', 'scholar') else []); jobs = [j for j in jobs if len(j[0])]; off, (iy, ix) = distance_transform_edt(~A.on, return_indices=True); W = np.zeros(len(A.t), np.float32); w_ = W.copy()
+    jobs = (dress(B, A, old, zc) if zc is not None else []) + cuffs(B, A, old, lend)[0] + coat(B, A, old, n != 'wright', n not in ('captain', 'scholar'), n == 'captain') + (hem(B, A, old) if n in ('captain', 'scholar') else []); jobs += breeches(B, A, old) if n in ('wright', 'sailor1', 'scholar') else []; jobs += armpit(B, A, old); jobs += cloak_stains(B, A, old) if n in ('captain', 'scholar') else []; jobs = [j for j in jobs if len(j[0])]; off, (iy, ix) = distance_transform_edt(~A.on, return_indices=True); W = np.zeros(len(A.t), np.float32); w_ = W.copy()
     for i, w, _ in jobs: w_[i] = np.maximum(w_[i], w)
     for i, w, _ in skin: W[i] = np.maximum(W[i], w)
     run = lambda v: np.where(((off <= 10) if v.ndim < 3 else (off <= 10)[..., None]), v[iy, ix], v)  # colour runs on a little past the edges, against seams
@@ -351,10 +414,13 @@ def paint(n, B, OUT, X, R, zc):
     nm = rd(hd + '_n.webp') * 2 - 1; z = nm.shape[0]; to = lambda q, h=cv2.INTER_AREA: cv2.resize(q.astype(np.float32), (z, z), interpolation=h); l = lum(to(new)); d = l - gb(l, 2.5); id_ = A.full((A.c + 1000 * A.part + 1).astype(np.float32)); same = to((cv2.erode(id_, np.ones((5, 5))) == cv2.dilate(id_, np.ones((5, 5)))) & A.on) > .9; k = 7.8 * (1 - .55 * (to(Wh) > .5)) * same; w = to(np.maximum(Wc, Wh))[..., None]; v = nm * (1 - w) + np.dstack([-np.gradient(d, axis=1) * k, np.gradient(d, axis=0) * k, np.ones_like(d)]) * w; sv(v / np.maximum(np.linalg.norm(v, axis=2, keepdims=True), 1e-6) * .5 + .5, hd + '_n.webp', 88)
     # other faces and colours: a see-through layer over the picture
     for f in sorted(glob.glob(sm + '-?.webp')):
-        q = rd(f, cv2.IMREAD_UNCHANGED); z = q.shape[0]; b = cv2.resize(np.dstack([q[..., :3] * q[..., 3:], q[..., 3]]), (S, S), interpolation=cv2.INTER_LINEAR); al = b[..., 3:]; now = cloth(old * (1 - al) + b[..., :3]); now = np.where((Wc > .01)[..., None], run(now), new); hand = np.concatenate([i for i, _, _ in skin]); t = b[A.on][hand]
+        q = rd(f, cv2.IMREAD_UNCHANGED); z = q.shape[0]; b = cv2.resize(np.dstack([q[..., :3] * q[..., 3:], q[..., 3]]), (S, S), interpolation=cv2.INTER_LINEAR); dyed = dye(n, f[-6], B, A, old, b); dyed = run(dyed); z_ = nape(B, A, b, H[0].i) if (n, f[-6]) == ('woman1', 'c') else 0; print('  nape', z_) if z_ else None; al = b[..., 3:]; now = cloth(old * (1 - al) + b[..., :3]); now = np.where(((Wc > .01) | dyed)[..., None], run(now), new); hand = np.concatenate([i for i, _, _ in skin]); t = b[A.on][hand]
         if np.median(t[:, 3]) > .5:  # another colour of skin: the hands go with the face
             e = t[:, 3] > .9; a = old[A.on][hand][e]; g = a.max(1) > .25; tn = np.median(t[e][g, :3] / np.maximum(a[g], .02), 0); c = now[A.on]; c[hand] = np.clip(new[A.on][hand] ** (1 / .92 if tn.mean() < 1 else 1) * tn, 0, 1); now[A.on] = c; now = np.where((Wh > .01)[..., None], run(now), now)
-        r = ch & ((np.abs(now - new).max(2) > .012) | (al[..., 0] > .02)); k = cv2.resize(r.astype(np.float32), (z, z), interpolation=cv2.INTER_AREA)[..., None]; c = cv2.resize(now * r[..., None], (z, z), interpolation=cv2.INTER_AREA); a = q[..., 3:] * (1 - k) + k; sv(np.dstack([np.where(k > 0, (q[..., :3] * q[..., 3:] * (1 - k) + c) / np.maximum(a, 1e-3), q[..., :3]), a]), f, 85)
+        else:
+            F = (A.part == H[0].i) & (A.X[:, 1] > B.R['head'][1] - .02) & (A.N[:, 2] > .3); a, e = old[A.on][F], b[A.on][F]; g = (e[:, 3] > .9) & (a.max(1) > np.percentile(a.max(1), 35)); tn = np.median(e[g, :3], 0) / np.median(a[g], 0) if g.sum() > 200 else np.ones(3)
+            if np.abs(tn - 1).max() > .08: c = now[A.on]; c[hand] = np.clip(new[A.on][hand] * tn, 0, 1); now[A.on] = c; h_ = np.zeros(len(A.t), np.float32); h_[hand] = 1; h_ = run(A.full(h_)) > .5; now = np.where(h_[..., None], run(now), now); dyed = dyed | h_; print('  hands go with the face of', f[-6], tn.round(2))
+        r = (ch | dyed) & ((np.abs(now - new).max(2) > .012) | (al[..., 0] > .02)); k = cv2.resize(r.astype(np.float32), (z, z), interpolation=cv2.INTER_AREA)[..., None]; c = cv2.resize(now * r[..., None], (z, z), interpolation=cv2.INTER_AREA); a = q[..., 3:] * (1 - k) + k; sv(np.dstack([np.where(k > 0, (q[..., :3] * q[..., 3:] * (1 - k) + c) / np.maximum(a, 1e-3), q[..., :3]), a]), f, 85)
     return (Wc > .5).sum(), (Wh > .5).sum()
 
 if __name__ == '__main__':
@@ -364,7 +430,8 @@ if __name__ == '__main__':
     if again: B2 = Body(g); zc and wider(B2, [-a for a in ARMS_OUT]); X, R = skin_points(B2), B2.R
     else:
         X, R = skin_points(B), dict(B.R); k = let_go(B)
-        if zc: wider(B, ARMS_OUT); renormal(B.parts[0], fall(B.parts[0], zc)); stockings(B.parts[0], B)
-        if n == 'scholar': off_cuffs(B, .03)
+        if zc: wider(B, ARMS_OUT); i_ = fall(B.parts[0], zc); renormal(B.parts[0], i_); unfold(B.parts[0], i_); stockings(B.parts[0], B)
+        if n == 'scholar': off_cuffs(B, .055)
+        if n not in WOMEN: print('  points that follow the breeches', follow(B))
     c, h = paint(n, B, OUT, X, R, zc); print(n, 'points that hung on the arms', k, 'new cloth', c, 'and skin', h, 'pixels')
     if not again: B.store(); note['mended'] = 1; g.save()
