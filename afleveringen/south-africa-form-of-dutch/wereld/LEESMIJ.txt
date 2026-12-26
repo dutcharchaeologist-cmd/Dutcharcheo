@@ -1,0 +1,8 @@
+3D-proef voor de opening (26 december 2026)
+1. schip/bouw.py UIT.glb 2048  -> schip met bemanning, tuigage en houtsnijwerk (gebruikt engine/voc_schip.py uit de skill tda-studio); schip/sloep.py -> roeisloep
+2. baai/hoogte.py -> hoogtekaart: echte hoogtes (terrarium-tegels z12) onder de kaart van ca. 1788
+3. baai/zee2.js met plan_zee2.js -> zeescene op zeeniveau; baai.js met plan_baai.js -> kaart die tot leven komt
+4. woord/inkt2.py en letters.py -> letters van bladzijde 4 overtrekken; woord/woord.js -> letters worden water
+5. plak.py k/n -> beide delen aan elkaar met bronregels; woord/geluid.py -> eigen geluidjes, geen muziek
+Rekenen: node render.js UITMAP k/n/van/tot BREEDTE (Full HD: ongeveer 4 tot 12 seconden per beeld)
+Niet in deze map: foto's, scans, schipbestanden en geluid.

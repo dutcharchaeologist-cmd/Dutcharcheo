@@ -1,0 +1,10 @@
+{
+  "name": "Australia",
+  "scope": "main",
+  "parts": 94,
+  "excluded": 0,
+  "look": "normal",
+  "source": "world-atlas 10m, modern outlines",
+  "relief": "Illustrative only. No measured elevations.",
+  "seconds": 8
+}

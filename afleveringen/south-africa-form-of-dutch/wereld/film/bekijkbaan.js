@@ -1,0 +1,3 @@
+// snelheid van de camera in beeldpunten per beeldje (1920 breed), om schokken te vinden
+import * as T from 'three';import {baan,cam,zetCam} from './kern.js';
+window.beeld=async()=>{};window.meet=(cb,a,b)=>{const R=[];let v0=null;for(let f=a;f<b;f++){const p=cb((f-.5)/24),q=cb((f+.5)/24);zetCam(p);const pt=[p.g.clone(),p.g.clone().lerp(p.p,.45),p.g.clone().add(p.g.clone().sub(p.p).multiplyScalar(.8))],A=pt.map(x=>x.clone().project(cam));zetCam(q);const B=pt.map(x=>x.clone().project(cam));let s=0;A.forEach((x,i)=>s=Math.max(s,Math.hypot(B[i].x-x.x,(B[i].y-x.y)*.5625)*960*[1,.8,.5][i]));s=Math.max(s,Math.abs(Math.log(p.d/q.d))*960*.5);R.push(s)}return R};

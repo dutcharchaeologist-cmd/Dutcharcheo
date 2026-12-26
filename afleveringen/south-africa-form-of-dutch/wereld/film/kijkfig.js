@@ -1,0 +1,8 @@
+import * as T from 'three';import {figmat,figuur} from './figlaad.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const W=window.BR||1280,H=Math.round(W*9/16),r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.toneMapping=T.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(r.domElement);
+const S=new T.Scene();S.background=new T.Color(0x0a0c12);S.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.30;const m=figmat();
+const L=VRAAG.get('L').split(','),st=+(VRAAG.get('st')||.42),dr=+(VRAAG.get('dr')||.25),n=L.length;for(let i=0;i<n;i++){const f=await figuur('fig/'+L[i]+'.fig',m);f.position.set((i-(n-1)/2)*st,0,0);f.rotation.y=-Math.PI/2+dr;S.add(f)}
+const vl=new T.Mesh(new T.PlaneGeometry(20,20).rotateX(-Math.PI/2),new T.MeshStandardMaterial({color:0x6b5a44,roughness:.8}));vl.receiveShadow=true;S.add(vl);
+const k=new T.SpotLight(0xffd2a0,52,12,.7,.6,1.6);k.position.set(-1.9,2.3,2.6);k.target.position.set(0,.4,0);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.bias=-.0004;k.shadow.normalBias=.004;S.add(k,k.target);const b=new T.DirectionalLight(0x9db8e8,.9);b.position.set(3,3,-2);S.add(b);
+// beeld 0 = alles, daarna dichtbij per groepje van drie
+const hh=+(VRAAG.get('h')||.62);window.beeld=async f=>{const c=new T.PerspectiveCamera(f?40:34,16/9,.02,60);if(!f){c.position.set(0,.85,Math.max(2.4,n*st*.86));c.lookAt(0,.48,0)}else{const x=(Math.min(n-1,(f-1)*3+1)-(n-1)/2)*st;c.position.set(x+.05,hh+.16,1.12*(st/.42));c.lookAt(x,hh,0)}r.render(S,c);return r.info.render.triangles};window.klaar=true;

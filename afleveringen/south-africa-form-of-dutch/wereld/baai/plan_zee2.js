@@ -1,0 +1,8 @@
+const sm=(x,a,b)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*x*(x*(6*x-15)+10)};
+// [tijd, x,hoogte,z, kijkrichting (graden vanaf zuid naar west), kanteling, beeldhoek]
+const K=[[0,1.95,.62,10.00,12,-74,30],[1.5,1.93,.21,10.24,22,-32,34],[3.2,1.88,.082,10.50,29.5,3.2,38],[6.0,1.82,.096,10.68,28,4.8,37],[9.0,1.765,.110,10.83,25.5,5.2,36.5]];
+function pad(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const h=(j,k)=>{const a=K[Math.max(0,j-1)],b=K[Math.min(K.length-1,j+1)];return (b[k]-a[k])/(b[0]-a[0]||1)},p=K[i],q=K[i+1],d=q[0]-p[0],u=Math.min(1,Math.max(0,(t-p[0])/d)),u2=u*u,u3=u2*u;return p.map((_,k)=>k?((2*u3-3*u2+1)*p[k]+(u3-2*u2+u)*d*(i?h(i,k):h(1,k)*.8)+(-2*u3+3*u2)*q[k]+(u3-u2)*d*(i==K.length-2?h(i,k)*.3:h(i+1,k))):t)}
+window.PLAN={lucht:1,stadmax:.1,tuin:0,ovr:1.55,lens:.0016,deel:window.DEEL||8,zon:[.90,.17,-.16],zonkleur:[1,.66,.38],zonkracht:4.3,hemel:.30,omg:.55,delen:t=>window.DEEL||(t<3.1?8:4),kaars:[],leven:1,
+rijk:1,schepen:[[1360,3120,.150,-1.875,1],[1322,3292,.150,-1.70,0],[1418,3300,.150,-1.95,0]],vaart:(i,t)=>{const q=[[1359,3124,-.8,2.2,-1.875],[1322,3292,-.5,1.3,-1.70],[1418,3300,-.4,1.2,-1.95]][i];return [q[0]+q[2]*t,q[1]+q[3]*t,q[4],1]},
+sloep:t=>[1398-.9*t,3114+2.9*t,-1.86,.062],meeuwen:7,meeuwplek:[1.38,.30,11.05],meeuwmaat:1.0,staat:t=>({op:1,leven:1,water:1,fort:.001,tuin:0,stad:-1}),
+cam:t=>{const p=pad(t),a=p[4]*Math.PI/180,k=p[5]*Math.PI/180,s=.0011,x=p[1]+s*Math.sin(t*1.7),y=p[2]+s*Math.sin(t*2.3+1),z=p[3];return [[x,y,z],[x-Math.sin(a)*Math.cos(k)*1.2,y+Math.sin(k)*1.2,z+Math.cos(a)*Math.cos(k)*1.2],p[6]]}};
