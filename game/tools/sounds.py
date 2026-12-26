@@ -18,10 +18,21 @@ def loop(n, f, a, b, x=.9, rms=.1, eq=None, k=.0, **o):  # from a to b seconds; 
     if only and n not in only: return
     y = rd(f); y = eq(y) if eq else y; y = soft(y, k) if k else y; y = y[int(a * SR):int(b * SR)]; m = int(x * SR); L = len(y) - m; t = np.linspace(0, 1, m); w = y[:L].copy(); w[:m] = y[:m] * np.sin(t * np.pi / 2) + y[L:] * np.cos(t * np.pi / 2); save(n, np.concatenate([w[-int(.1 * SR):], w, w[:int(.2 * SR)]]), rms=rms, **o); print('   loop', round(L / SR, 3))
 crack = lambda y: y + .9 * hp(y, 1400) * np.exp(-np.arange(len(y)) / SR * 6)  # a little more bite at the start of a shot
-shot('cannon1', 'cannon1', 0, 2.75, .7, eq=crack); shot('cannon2', 'cannon2', .19, 3, .6, eq=crack); shot('cannon3', 'cannon3', 0, 5, 1.6)
+# Cannon shots. A small speaker cannot play the deep boom, so every shot also needs a loud crack and a body between 200 and 4000 Hz: that comes from a recording
+# in the public domain (tools/raw/cannon-nps.mp3, U.S. National Park Service, soundbible.com/909), lower and longer for the larger guns, over the deep new ones.
+def slower(y, k): n = int(len(y) * k); return np.interp(np.linspace(0, len(y) - 1, n), np.arange(len(y)), y)
+def gun(n, k, deep=None, g=.8, echo=(), T=2.8, at=0):
+    if only and n not in only: return
+    a = slower(rd('cannon-nps'), k); y = np.zeros(int(T * SR)); m = min(len(a), len(y)); y[:m] += a[:m] / np.abs(a).max()
+    if deep: b = rd(deep)[int(at * SR):]; m = min(len(b), len(y)); y[:m] += g * b[:m] / np.abs(b).max()
+    d = y.copy()
+    for t, v, f in echo: q = int(t * SR); y[q:] += v * lp(d, f)[:len(y) - q]
+    y = np.tanh(y * 1.7); y[-int(.7 * SR):] *= np.linspace(1, 0, int(.7 * SR)) ** 1.5; save(n, y, peak=.97, kb=80, rate=44100)
+gun('cannon1', 1, 'cannon1', .55, T=2.4); gun('cannon2', 1.22, 'cannon2', .8, [(.34, .16, 2600)], 2.9, .19); gun('cannon3', 1.42, 'cannon3', .8, [(.42, .30, 2200), (.95, .22, 1500), (1.6, .14, 1000)], 4.8)
 shot('sword-clash', 'clash2', 0, 1, .3, .85, kb=80, rate=44100); shot('sword-hit', 'sword-hit2', 0, .6, .2, .9, kb=80, rate=44100); 
 shot('sword-whoosh', 'sword-whoosh', .45, .74, .04, .85, kb=80, rate=44100, eq=None, slow=(5, 4))
-shot('gull1', 'gull1', 0, 1.8, .2, .8); shot('gull2', 'gull2', 0, 2.4, .2, .8); shot('thunder', 'thunder', 0, 5, 1.8, .95); shot('bell', 'bell', .38, 4, 1.4, .8); shot('cheer', 'cheer', 0, 2.4, .5, .85); shot('pistol', 'pistol2', .55, 1.6, .4, .95, eq=crack)
+shot('gull1', 'gull1', 0, 1.8, .2, .8); shot('gull2', 'gull2', 0, 2.4, .2, .8); punch = lambda y: np.tanh(2.2 * (y + .9 * hp(np.tanh(9 * lp(y, 500)), 260)))  # overtones, so that a small speaker lets you hear a deep sound too
+shot('thunder', 'thunder', 0, 5, 1.8, .95, eq=punch); shot('bell', 'bell', .38, 4, 1.4, .8); shot('cheer', 'cheer', 0, 2.4, .5, .85); shot('pistol', 'pistol2', .55, 1.6, .4, .95, eq=lambda y: np.tanh(3 * crack(y)))
 loop('gulls', 'gulls', .1, 9, 1.2, .1); loop('storm', 'storm', .1, 9, 1.4, .16); loop('rain', 'rain', .1, 6, .9, .1, kb=56); loop('waves', 'waves', .3, 8, 1.2, .09, k=.35); loop('creak', 'creak2', .1, 7, 1.0, .1); loop('tavern', 'tavern', .1, 10, 1.4, .1); loop('fire', 'fire', .2, 6, .8, .06, k=.55); loop('under', 'under', .2, 7, 1.2, .12, eq=lambda y: hp(y, 45))
 if not only or 'steps' in only:  # single steps out of a walk
     y = rd('steps-stone'); e = np.convolve(np.abs(hp(y, 200)), np.ones(441) / 441, 'same'); on = []; i = 0

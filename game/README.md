@@ -124,11 +124,12 @@ Alle stappen na het 3D-beeld staan in `js/gfx.js`: gloed (`uBloom`), contrast (d
 
 ## Geluid
 
-Alle opnames in `assets/snd/` zijn in december 2026 nieuw gemaakt met AI, via het Higgsfield-account van The Dutch Archaeologist. Er zit geen geluid meer in van Myinstants of van onbekende makers. `js/audio.js` speelt ze af en maakt kleine geluidjes zelf. Een schot klinkt verder weg zachter, doffer en later.
+Bijna alle opnames in `assets/snd/` zijn in december 2026 nieuw gemaakt met AI, via het Higgsfield-account van The Dutch Archaeologist. Er zit geen geluid meer in van Myinstants of van onbekende makers. `js/audio.js` speelt ze af en maakt kleine geluidjes zelf. Een schot klinkt verder weg zachter, doffer en later.
 
 | Bestand | Inhoud | Gemaakt met |
 | --- | --- | --- |
-| `cannon1` t/m `3`, `sword-*`, `gull1`, `gull2`, `thunder`, `bell`, `cheer`, `pistol`, `step-stone*` | Losse geluiden | Mirelo SFX 2.0 |
+| `cannon1` t/m `3` | Kanonschoten | [SoundBible 909](https://soundbible.com/909-Cannon.html) van de Amerikaanse National Park Service (publiek domein), met daaronder een diepe dreun uit Mirelo SFX 2.0 |
+| `sword-*`, `gull1`, `gull2`, `thunder`, `bell`, `cheer`, `pistol`, `step-stone*` | Losse geluiden | Mirelo SFX 2.0 |
 | `gulls`, `waves`, `storm`, `rain`, `creak`, `tavern`, `fire`, `under` | Geluiden die doorlopen | Mirelo SFX 2.0 |
 | `music-harbour`, `music-sea`, `music-battle`, `music-tavern-dance` | Muziek | ElevenLabs Music 2.5 |
 | `say/nl-*`, `say/en-*` | Gesproken zinnen | Eleven v4, kant-en-klare stemmen |
@@ -136,6 +137,8 @@ Alle opnames in `assets/snd/` zijn in december 2026 nieuw gemaakt met AI, via he
 `tools/sounds.py` knipt en mengt de ruwe opnames, zodat een geluid zonder hoorbare naad doorloopt. Wie wanneer iets zegt en welke muziek erbij hoort, staat in `js/mods/voices.js`. In het menu kun je muziek en stemmen los uitzetten.
 
 Mag je hiermee geld verdienen? Volgens de voorwaarden van [Higgsfield](https://higgsfield.ai/terms-of-use-agreement) mag je alles wat je daar maakt commercieel gebruiken, zolang je ook de regels van de maker van het model volgt. Voor muziek zegt [ElevenLabs](https://elevenlabs.io/music-terms): in een gratis spel mag het, en in een spel waarin je iets verkoopt ook, zolang dat spel minder dan 500.000 dollar heeft opgeleverd en al je spellen samen minder dan 1 miljoen per jaar. Nagekeken op 26 december 2026; kijk het opnieuw na voordat je gaat verkopen.
+
+Let bij een nieuw geluid op kleine luidsprekers: een telefoon laat onder de 300 Hz bijna niets horen. Een kanonschot heeft dus ook een harde knal nodig, niet alleen een diepe dreun.
 
 Wil je een ander geluid, vervang dan het bestand en houd de naam gelijk. Bij een geluid dat doorloopt hoort ook de lengte in `LOOPS` in `js/audio.js`.
 

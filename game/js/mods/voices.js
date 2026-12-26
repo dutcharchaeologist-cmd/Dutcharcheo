@@ -12,7 +12,7 @@ export default g => {
   return {
     texts: { mMusic: ['Music', 'Muziek'], mVoice: ['Voices', 'Stemmen'] },
     menu: line => { line(g.t('mMusic'), sw('music')); line(g.t('mVoice'), sw('voices')); },
-    fire: mode => { if (mode === 'helm' && g.me.m.cannons.some(c => !(c.load > 0))) crew('fire', { gap: 14, d: 2, now: true }); },
+    fire: mode => { if (mode === 'helm' && g.me.m.cannons.some(c => !(c.load > 0))) crew('fire', { gap: 30, vol: .4 }); }, // softer than the guns, which come straight after it
     on(ev, a, b) {
       if (ev === 'ship') { was.holes = 0; was.anchor = true; } if (ev === 'fortDown') g.after(.6, () => sfx.cheer(6));
       if (ev === 'foeDown') { crew(b === 'sunk' ? 'sinks' : 'won', { gap: 5, now: true }); g.after(b === 'sunk' ? 1.7 : 2.4, () => sfx.cheer(5)); }
