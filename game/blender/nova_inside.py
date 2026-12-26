@@ -29,7 +29,7 @@ def bh_bunks():
         K.box(W - .05, .03, D - .1, 'plank', T(xm, .30, D / 2), 0, .5); K.bx(W, .085, .05, 'greywood', T(xm, 1.735, D - .02), .008, .98, 0, 2, .004, ends=0)
         for k in range(3): K.bx(W - .02, .23, .026, 'plank', T(xm, .60 + k * .25, .02), 0, (.66, .8, .58)[k], 0, 1, ends=0)
         K.grid(lambda u, v: V(xm + (u - .5) * (W - .04), .47 + .10 * (n1(u * 9 + i * 7, v * 5, 0, 1.2, 3 + i)) + .05 * math.sin(v * PI), .04 + v * (D - .06)), 11, 5, 'thatch', (0, 1, 0), 1.0, lambda u, v, p: (p.x / 1.1, p.z / 1.1)); straw(K, 26, (xm - .98, xm + .90, .62, .96), .575, 40 + i)
-    pillow(K, T(-2.80, .625, .50, 0, .12), .44, .66, .19, '#a89c82', 7); pillow(K, T(-.74, .625, .48, 0, -.18), .42, .60, .20, '#94876b', 7); pillow(K, T(2.84, .625, .5, 0, .16), .44, .64, .18, '#aea38a', 7)
+    pillow(K, T(-2.80, .625, .50, 0, .12), .44, .66, .19, '#958b77', 7); pillow(K, T(-.74, .625, .48, 0, -.18), .42, .60, .20, '#857a63', 7); pillow(K, T(2.84, .625, .5, 0, .16), .44, .64, .18, '#9a917c', 7)
     def cover(x0, x1, z0, z1, hue, seed, over, nu=20, nv=11, y0=.60, amp=.12, turn=0):
         """Blanket over the straw, with folds that fan out from where it was thrown back; over = how far it hangs down in front."""
         K.hue = rgb(hue); ph = seed * 1.7
@@ -39,7 +39,7 @@ def bh_bunks():
             if k: y = lerp(y0 + .035, .62, min(1, k * 3)) - over * max(0, k - .30) / .70 * (.72 + .55 * n1(u * 5, 0, 0, 1, seed + 3)); z = D + .052 + .020 * math.sin(u * 24 + ph + 2 * math.sin(u * 7)) * min(1, k * 1.5) - .014 * (k < .35)
             return V(x, y, z)
         K.sheet(f, nu, nv, 'dyed', None, .014, 1, False)
-    cover(-2.50, -1.12, .08, .955, '#6d3529', 1, .20); cover(-.34, .98, .16, .90, '#545b62', 2, 0, 20, 9, .61, .17, .5); cover(1.10, 2.58, .08, .955, '#74633f', 3, .30); cover(-.86, .30, .30, .88, '#a59b84', 6, 0, 12, 7, .60, .10, -.4)
+    cover(-2.50, -1.12, .08, .955, '#5c372d', 1, .20); cover(-.34, .98, .16, .90, '#4d5357', 2, 0, 20, 9, .61, .17, .5); cover(1.10, 2.58, .08, .955, '#685a40', 3, .30); cover(-.86, .30, .30, .88, '#928975', 6, 0, 12, 7, .60, .10, -.4)
     fin(K, 'bh_bunks', dist=.6, ground=0, angle=46, floor=.22)
 def ring_of_stones(K, R, n, seed, size=(.13, .10, .12)):
     r = random.Random(seed)
@@ -91,7 +91,7 @@ def bh_tub():
     def towel(u, v):
         q = (v - .40) * .80; a = -PI / 2 - .42 + u * .50
         if q < 0: return V(math.cos(a) * (.435 + q * .10 - .02), L + .012 - .07 * min(1, -q * 6), -math.sin(a) * (.435 + q * .10 - .02))
-        y = L + .012 - max(0, q - .012) * (1 + .10 * math.sin(u * 9)); rr = rad(min(y, L - .001) - L / 2) + .016 + (.012 + .011 * math.sin(u * 17 + 1)) * min(1, q * 6); return V(math.cos(a) * rr, y, -math.sin(a) * rr)
+        y = L + .012 - max(0, q - .012) * (1 + .025 * math.sin(u * 5 + 1)); rr = rad(min(y, L - .001) - L / 2) + .016 + (.012 + .011 * math.sin(u * 17 + 1)) * min(1, q * 6); return V(math.cos(a) * rr, y, -math.sin(a) * rr)
     K.sheet(lambda u, v: towel(1 - u, v), 9, 10, 'dyed', None, .006, 1, False)
     fin(K, 'bh_tub', dist=.45, ground=0, angle=44)
 def gear(K, M, r, teeth, th=.006, mat='iron', spokes=4, var=.9, rim=.16):
@@ -194,7 +194,7 @@ def bh_flute():
     """Flute of boxwood, 34 cm, lying on its side along x."""
     K = N(30); K.hue = rgb('#b98a4c'); M = T(0, .0135, 0, 0, 0, -PI / 2); K.lathe([(.0045, -.170), (.0095, -.170), (.0110, -.166), (.0118, -.150), (.0100, -.140), (.0092, -.10), (.0098, .02), (.0104, .072), (.0128, .078), (.0135, .086), (.0120, .096), (.0118, .118), (.0122, .152), (.0108, .160), (.0098, .170), (.0045, .170)], 10, 'glazed', M)
     for i, x in enumerate((-.118, -.090, -.062, -.026, .000, .026)): K.disc(.0032, .0006, 'black', T(x, .0232 if x < .0 else .0236, .0), 8, 0)
-    K.bx(.012, .0006, .009, 'black', T(.112, .0252, 0), 0, 1, 0, 1, ends=1); K.hue = rgb('#8a6030'); [K.torus(.0124, .0011, 'glazed', T(x, .0135, 0, 0, 0, PI / 2), 14, 4) for x in (.079, -.160)]
+    K.bx(.012, .0006, .009, 'black', T(.112, .0252, 0), 0, 1, 0, 1, ends=1); K.hue = rgb('#8a6030'); [K.torus(.0124, .0011, 'glazed', T(x, .0135, 0, 0, 0, PI / 2), 10, 3) for x in (.079, -.160)]
     fin(K, 'bh_flute', dist=.05, angle=46)
 @model
 def bh_musket():
@@ -243,7 +243,7 @@ def bh_pancakes():
     """Iron pan with a long handle and three pancakes."""
     K = N(34); r = K.r; K.lathe([(0, 0), (.118, .001), (.150, .032), (.153, .034), (.150, .036), (.118, .006), (0, .005)], 22, 'iron', None, .6); K.tube([V(0, .030, .148), V(0, .046, .22), V(0, .058, .40), V(0, .060, .60)], .0075, 'iron', 7, .006); K.torus(.014, .004, 'iron', T(0, .060, .612, 0, 0, PI / 2), 9, 5)
     for i, (x, z, q, y) in enumerate(((-.012, .008, .104, .007), (.014, -.010, .099, .0125), (-.004, .012, .101, .018))):
-        n = 20; P = [V(x, y + .0065, z)]; C = [(.80, .60, .33)]
+        n = 16; P = [V(x, y + .0065, z)]; C = [(.80, .60, .33)]
         for a, h, c in ((.40, .0062, 1), (.74, .0060, .92), (.93, .0052, .70), (1, .002, 1.12), (.98, -.0005, .9)):
             for k in range(n): t = k / n * math.tau; e = a * q * (1 + .035 * math.sin(3 * t + i * 2) + .02 * math.sin(7 * t + i)); p = V(x + math.cos(t) * e, y + h + .0022 * math.sin(3 * t + i) * a, z + math.sin(t) * e); P.append(p); m = n1(p.x * 60, i * 3, p.z * 60, 1, 5); g = c * lerp(.55, 1.15, m); C.append((.80 * g, .58 * g * lerp(.82, 1.06, m), .32 * g * lerp(.7, 1.1, m)))
         F = [[0, 1 + (k + 1) % n, 1 + k] for k in range(n)] + [[1 + j * n + k, 1 + j * n + (k + 1) % n, 1 + (j + 1) * n + (k + 1) % n, 1 + (j + 1) * n + k] for j in range(4) for k in range(n)]; K.tone = [rgb('#%02x%02x%02x' % tuple(int(clamp(v, 0, 1) * 255) for v in c)) for c in C]; K.soft(K.raw, P, F, 'tinted')

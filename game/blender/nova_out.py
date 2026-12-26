@@ -85,7 +85,7 @@ def floe2(): floe('floe2', 49, 5.4, 4.4, .75, 30)
 @model
 def floe3(): floe('floe3', 51, 8.2, 6.6, .90, 36, 3)
 @model
-def floe4(): floe('floe4', 53, 12.4, 9.4, 1.10, 44, 5)
+def floe4(): floe('floe4', 53, 13.0, 9.6, 1.10, 41, 5)
 @model
 def berg():
     """Small iceberg, 14 x 10 x 7 m, water line at y = 0."""
@@ -99,10 +99,14 @@ def berg():
                 if e_ > 0: p -= n * e_ * .96
             p = p * (1 + (w - .5) * .085 + (u - .5) * .075); P.append(M @ V(p.x * a, p.y * b, p.z * c))
         F = [[v.index for v in f.verts] for f in b_.faces]; b_.free(); F = [f for f in F if max(P[i].y for i in f) > -2.6]
-        def tone(p): h = ss((p.y - .1) / 2.4); w = ss((p.y + 1.3) / 1.2); g = .94 + .12 * n1(p.x, p.y * 2.2, p.z, .9, 31); return tuple(g * lerp(lerp(a0, a1, w), a2, h) for a0, a1, a2 in zip((.34, .60, .68), (.62, .84, .89), (.95, .99, 1.0)))
+        def tone(p): h = ss((p.y - .1) / 2.4); w = ss((p.y + 1.3) / 1.2); g = .94 + .12 * n1(p.x, p.y * 2.2, p.z, .9, 31); return tuple(g * lerp(lerp(a0, a1, w), a2, h) for a0, a1, a2 in zip((.40, .64, .71), (.68, .86, .90), (.93, .98, 1.0)))
         mesh_in(K, P, F, 'ice', t, 1, 2.0, tone)
         f0 = len(K.f) - 1
-    K.uv = [[(K.v[i].x * .125 + K.v[i].z * .03, .95 + K.v[i].y * .125 + K.v[i].z * .05) for i in f] if K.mats[m] == 'ice' else u for f, u, m in zip(K.f, K.uv, K.m)]
+    sn = K.mat('snow')  # above the waves the ice is white and dull like old snow, only the worn foot is clear
+    for k, f in enumerate(K.f):
+        c = sum((K.v[i] for i in f), V(0, 0, 0)) / len(f); n = (K.v[f[1]] - K.v[f[0]]).cross(K.v[f[2]] - K.v[f[0]]).normalized(); w = c.y > .75 + 1.3 * (n1(c.x, 0, c.z, .35, 41) - .5) + (1.4 if n1(c.x, c.y * .6, c.z, .28, 43) > .63 else 0); q = .135 if w else .10
+        if w: K.m[k] = sn
+        K.uv[k] = [((K.v[i].x * q + K.v[i].z * .35 * q) if abs(n.x) < .75 else K.v[i].z * q, (.95 if w else .60) + K.v[i].y * q + K.v[i].z * .3 * q * (abs(n.x) < .75)) for i in f]
     K.sf = [False] * len(K.sf)
     snow_on(K, .34, .42, slope=.70, bare=.06, tris=400, seed=12, step=.42, wide=.5, corner=.3, keep=lambda x, y, z: 1 if y > .3 else 0, ragged=.08); fin(K, 'berg', dist=3.0, angle=33)
 def hull26(z):
@@ -170,7 +174,7 @@ def hat_fox():
     lv = [(.93, -.012), (1.03, -.034), (1.26, -.036), (1.44, -.012), (1.49, .022), (1.40, .056), (1.20, .073), (1.06, .070), (1.08, .100), (1.02, .134), (.82, .164), (.50, .183), (.0, .190)]; P = []
     for j, (k, y) in enumerate(lv): f = .05 if 2 <= j <= 5 else .025; P += [V(math.sin(i / n * math.tau) * a * k * (1 + f * r.uniform(-1, 1)), y + (.008 if 1 <= j <= 6 else .004) * r.uniform(-1, 1) - (.010 * math.cos(i / n * math.tau * 2) if j < 7 else 0), math.cos(i / n * math.tau) * b * k * (1 + f * r.uniform(-1, 1))) for i in range(n)]
     K.round = True; K.raw(P, [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i] for j in range(len(lv) - 1) for i in range(n)], 'nova', 1, [(.52 + .46 * abs(2 * i / n - 1), .52 + .46 * (1 - j / 12)) for j in range(len(lv)) for i in range(n)], None, True)
-    for q in range(190):  # locks of hair, lying one over the other like tiles, all combed down and a little sideways
+    for q in range(176):  # locks of hair, lying one over the other like tiles, all combed down and a little sideways
         j = r.choice((1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 8, 8, 9, 9, 10)); u = r.uniform(0, n); i0 = int(u) % n; i1 = (i0 + 1) % n; t = r.random(); A, B_, C, D_ = P[j * n + i0], P[j * n + i1], P[(j + 1) * n + i0], P[(j + 1) * n + i1]; p = A.lerp(B_, u % 1).lerp(C.lerp(D_, u % 1), t); side = (B_ - A).normalized(); dn = (A.lerp(B_, u % 1) - C.lerp(D_, u % 1)).normalized(); nn = side.cross(dn).normalized(); nn = nn if nn.dot(p - V(0, .06, 0)) > 0 else -nn
         d = (dn + side * r.uniform(-.55, .55) + nn * r.uniform(.12, .42)).normalized(); l = r.uniform(.022, .042); w = r.uniform(.0062, .0105); g = r.uniform(.90, 1.10); x0 = r.uniform(.56, .90); e = p + d * l * .55 + nn * .003; f = [[0, 1, 3, 2], [2, 3, 4]]; Q = [p - side * w, p + side * w, e - side * w * .9, e + side * w * .9, p + d * l - nn * l * .15]; ok = (Q[1] - Q[0]).cross(Q[3] - Q[0]).dot(nn) > 0; K.raw(Q, f if ok else [h[::-1] for h in f], 'nova', g, [(x0, .56), (x0 + .05, .56), (x0, .68), (x0 + .05, .68), (x0 + .025, .82)], None, True)
     K.round = False; K.lathe([(.090, -.012), (.088, .05), (.06, .10), (0, .12)][::-1], 12, 'leather', T(0, 0, 0, 0, 0, 0, (1, 1, 1.14)), .5); fin(K, 'hat_fox', dist=.05, angle=80, floor=.45)
