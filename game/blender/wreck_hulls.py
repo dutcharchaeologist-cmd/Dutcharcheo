@@ -1,6 +1,7 @@
 """The hulls on the sea floor. Built from sections like a real ship: keel, floor timbers, futtocks, planking inside and out, and then most of it is taken away again."""
 from wreck_kit import *
 
+WH = (.46, .40, .32)
 class Hull:
     """Outside of the frames: at length z, s metres from the keel along the hull (port = plus). shape(z, side) -> half breadth of the floor, slope of the floor, turning circle of the bilge, slope of the side, height of the keel."""
     def __init__(s, shape, x0=0.): s.shape, s.x0, s.mem = shape, x0, {}
@@ -30,7 +31,7 @@ def loose(K, c, L, w, th, turn, pitch=0., roll=0., bow=.05, gnaw=(1, 1), n=4, y=
 def drift(K, c, rx, rz, h, turn=0., n=9, seed=1):
     """Low hill of sand whose edges run down below the floor."""
     n = max(6, round(n * .85)); M = T(c[0], 0, c[1], 0, turn); u = np.linspace(-1, 1, n + 1); u = np.sign(u) * np.abs(u) ** .9; X = np.stack(np.broadcast_arrays(u[None, :] * rx, 0., u[:, None] * rz), -1).astype(float); r = np.hypot(u[None, :], u[:, None]); X[..., 1] = h * np.clip(1 - r, 0, 1) ** 1.3 * (1 + .22 * rough(X * A((1, 0, 1)) + A((c[0], 0, c[1])), .8, seed)) + h * .10 * np.sin(X[..., 0] * 5 + seed) * (r < .8) - .05 * st(r, .75, 1.1) - .012
-    keep = X.copy(); K.skin([[M @ V(*p) for p in row] for row in keep], 'wksand', X[..., (2, 0)] / 2, flip=True)
+    keep = X.copy(); K.skin([[M @ V(*p) for p in row] for row in keep], 'wksand', [[((M @ V(*p)).z / 2, (M @ V(*p)).x / 2) for p in row] for row in X], flip=True)
 @model
 def wreck_big():
     K = W(3); q = K.q; ru = K.r.uniform
@@ -76,11 +77,11 @@ def wreck_big():
     # growth
     tr = K.tree(); hi = sorted(tops, key=lambda t: -t[2]); up = A((0, 1, 0))
     for i in (0, 2, 4, 5, 8, 12, 15, 19, 23): p, u, y = hi[i]; ax = np.cross(u, (0, 0, 1)); ax = ax * np.sign(ax[1]); mussels_on(K, tr, p - ax * ru(.10, .22), unit(u + up * .2), ru(.12, .16), 11, axis=ax, el=1.35)
-    for (x, z), k in (((-.15, -2.4), 12), ((-1.5, .8), 12), ((1.35, -5.2), 9), ((-2.75, 3.2), 12), ((-.2, 6.3), 11), ((1.9, 1.7), 8)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and mussels_on(K, tr, h[0], h[1], ru(.17, .25), k)
-    for i in (1, 3, 6, 9, 13): p, u, y = hi[i]; h = near(tr, p - A((0, .05, 0)), up); h and (anemone if i % 3 else fingers)(K, h[0], unit(h[1] + up), ru(.09, .15), ((.60, .54, .45), (.60, .27, .09))[i % 2])
-    for x, z in ((-.15, 3.4), (-.2, -6.7), (1.9, .4), (-2.6, -2.9)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and anemone(K, h[0], unit(h[1] + up), ru(.08, .13), (.60, .54, .45))
+    for (x, z), k in (((-.15, -2.4), 12), ((-1.6, .8), 12), ((.88, -5.2), 9), ((-2.75, 3.2), 12), ((-.2, 6.3), 11), ((.88, 4.4), 8)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and mussels_on(K, tr, h[0], h[1], ru(.14, .18), k, axis=(0, 0, 1), el=1.35)
+    for i in (1, 3, 6, 9, 13): p, u, y = hi[i]; h = near(tr, p - A((0, .05, 0)), up); h and (anemone if i % 3 else fingers)(K, h[0], unit(h[1] + up), ru(.09, .15), ((.46, .40, .32), (.60, .27, .09))[i % 2])
+    for x, z in ((-.15, 3.4), (-.2, -6.7), (1.9, .4), (-2.6, -2.9)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and anemone(K, h[0], unit(h[1] + up), ru(.08, .13), (.46, .40, .32))
     for i in range(5): p, u, y = hi[3 * i + 4]; barnacles_on(K, tr, p - A((0, .25, 0)), u, .20, 8, .016)
-    for i in range(4): p, u, y = hi[4 * i + 7]; h = cast(tr, p + u * .4 - A((0, .3, 0)), -u, 1); h and K.ball2(h[0], (.07, .05, .09), 'wksea', 7, 4, .35, 16, i, tone=[[rgb('#a08a3a')] * 8] * 5)
+    for i in range(4): p, u, y = hi[4 * i + 7]; h = cast(tr, p + u * .4 - A((0, .3, 0)), -u, 1); h and [K.ball2(h[0] + A((ru(-.01, .01), ru(-.05, .05), ru(-.03, .03))), (.035, ru(.035, .055), ru(.03, .05)), 'wksea', 7, 4, .5, 22, i * 3 + j, tone=[[A(rgb('#83764c')) * c for _ in range(8)] for c in (1.1, 1, .9, .7, .5)]) for j in range(2)]
     for i in range(16):
         h = cast(tr, (ru(-2.8, 3), 3, ru(-10, 10)), (0, -1, 0), 5)
         if h and h[0][1] > .12: tuft(K, h[0], unit(h[1] + up), ru(.12, .24), 6, ((.20, .19, .08), (.30, .15, .07))[i % 3 == 0])
@@ -135,7 +136,7 @@ def wreck_small():
     tr = K.tree(); up = A((0, 1, 0)); hi = sorted(tops, key=lambda t: -t[1])
     for i in (0, 2, 5): p, h = hi[i]; mussels_on(K, tr, p - up * .13, A((1., .2, 0)), .10, 8, .05, axis=up, el=1.3)
     for x, z in ((x0 + .1, 1.6), (x0 + .7, -2.4)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and mussels_on(K, tr, h[0], h[1], .18, 10, .05)
-    for i in (1, 3, 6): p, h = hi[i]; q_ = near(tr, p - up * .04, up); anemone(K, q_[0], unit(q_[1] + up), ru(.07, .11), ((.60, .54, .45), (.60, .27, .09))[i % 2])
+    for i in (1, 3, 6): p, h = hi[i]; q_ = near(tr, p - up * .04, up); anemone(K, q_[0], unit(q_[1] + up), ru(.07, .11), ((.46, .40, .32), (.60, .27, .09))[i % 2])
     for x, z in ((x0 - .8, 4.2), (x0 + 2.6, -1.6)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and barnacles_on(K, tr, h[0], h[1], .20, 8, .014)
     for i in range(12):
         h = cast(tr, (ru(-2.2, 2.2), 3, ru(-6, 6)), (0, -1, 0), 5)
@@ -161,7 +162,7 @@ def wreck_stern():
     drift(K, (.1, .2), 1.2, 1.5, .24, n=7, seed=5); tr = K.tree(); y_ = A((0, 1, 0))
     for p, n, k in ((at(.17, 3.45, 0), (1, .1, 0), 11), (R @ V(-.09, 2.2, -.55), (-1, .2, 0), 10), (at(-.25, 1.3, .7), (-1, .3, 0), 7)): mussels_on(K, tr, A(p), unit(A(n, float)), .15, k, axis=y_, el=1.3)
     for p, n in ((at(.15, 2.0, .1), (1, .2, 0)), (R @ V(-.09, 1.5, -.3), (-1, .1, 0))): barnacles_on(K, tr, A(p), unit(A(n, float)), .20, 8, .015)
-    for x, z in ((.0, .35), (-.1, .0)): h = cast(tr, tuple(at(x, 4.6, z)), (0, -1, 0), 5); h and anemone(K, h[0], unit(h[1] + y_), .12, (.60, .54, .45))
+    for p, n in ((at(.02, 3.8, -.02), y_), (R @ V(-.10, 1.0, -.62), (-1, .3, 0)), (at(-.42, 1.80, .75), (-.4, 1, 0))): h = near(tr, A(p), n); anemone(K, h[0], unit(h[1] + A(n, float)), .12, WH)
     for i in range(3): h = cast(tr, (ru(-.5, .6), 4.6, ru(-1, 1.2)), (0, -1, 0), 6); h and h[0][1] > .2 and tuft(K, h[0], unit(h[1] + y_), .2, 7)
     done(K, 'wreck_stern', {'wkwood': seawood(9, .6, .3), 'wkcrust': seairon(4)}, dist=.8, samples=64)
 @model

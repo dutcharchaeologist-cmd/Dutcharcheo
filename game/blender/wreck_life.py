@@ -6,7 +6,7 @@ def fish(K, rows, n=10, spot=None, mat='wksea', tone=None, z0=0., L=1.):
     a = np.linspace(0, TAU, n + 1); X = [[(w * math.sin(t) * (1 - .10 * math.cos(t) ** 2), c + (u if math.cos(t) > 0 else d) * math.cos(t), z) for t in a] for z, c, u, d, w in rows]; U = [[((z0 - z) / L, t / PI if t <= PI + 1e-6 else 2 - t / PI) for t in a] for z, *_ in rows]; K.spot = (spot, 0) if spot else None; K.skin(X, mat, U, tube=True, caps='', tone=tone); K.spot = None
 def fin(K, base, tip, spot='fin', mat='wksea', hue=(1, 1, 1), th=.0006, uv=None):
     """Thin fin between two lines of points, seen from both sides."""
-    b, t = A(base, float), A(tip, float); n = len(b); X = A([b, (b + t) / 2 + (t - b) * .02, t]); u = np.linspace(0, 1, n); U = [[(q, v) for q in u] for v in (.02, .5, .98)] if uv is None else uv; K.spot = (spot, 0) if spot else None; K.hue = hue; nrm = unit(np.cross(t[n // 2] - b[n // 2], b[-1] - b[0])); C = np.stack([np.tile(A(hue) * k, (n, 1)) for k in (.85, 1., 1.)]); K.skin(X + nrm * th, mat, U, tone=C); K.skin(X - nrm * th, mat, U, tone=C, flip=True); K.spot = None; K.hue = (1, 1, 1)
+    b, t = A(base, float), A(tip, float); n = len(b); X = A([b, (b + t) / 2 + (t - b) * .02, t]); u = np.linspace(0, 1, n); U = [[(q, v) for q in u] for v in (.02, .5, .98)] if uv is None else uv; K.spot = (spot, 0) if spot else None; K.hue = hue; nrm = unit(np.cross(t[n // 2] - b[n // 2], b[-1] - b[0])); C = np.stack([np.tile(A(hue) * k, (n, 1)) for k in (.85, 1., 1.)]); K.skin(X + nrm * th, mat, U, tone=C, flip=True); K.skin(X - nrm * th, mat, U, tone=C); K.spot = None; K.hue = (1, 1, 1)
 def eye(K, p, n, r, iris=(.55, .46, .24), k=8):
     a, b, n = frame(n); p = A(p, float); w = [i / k * TAU for i in range(k)]; ring = lambda q, h: [p + n * r * h + (a * math.cos(t) + b * math.sin(t)) * r * q for t in w]; V = [p + n * r * .50] + ring(.55, .42) + ring(1, .05); K.tone = [(.01, .01, .012)] + [(.012, .012, .014)] * k + [tuple(iris)] * k; F = [[0, 1 + i, 1 + (i + 1) % k] for i in range(k)] + [[1 + i, 1 + k + i, 1 + k + (i + 1) % k, 1 + (i + 1) % k] for i in range(k)]; K.raw([tuple(v) for v in V], F, 'wksea', 1.)
 def strip(K, X, tone, mat='wkweed', U=None): K.skin(X, mat, U, tone=tone)
@@ -99,7 +99,7 @@ def weed_a():
         n[0] += 1; f = q.uniform(.30, .52)
         for g in (-1, 1): d2 = d + s * g * f + u * q.uniform(-.22, .22) + UP * q.uniform(-.04, .10); frond(e - d * .003 + s * g * w * .45, d2, s * math.cos(.3 * g) + u * q.uniform(-.4, .4), w * .86, L * q.uniform(.78, 1.05), depth - 1, c * q.uniform(.88, 1.12))
     for i in range(6): a = i / 6 * TAU + q.uniform(-.3, .3); o = A((math.cos(a), 0, math.sin(a))); d = unit(o * q.uniform(.45, 1.2) + UP * q.uniform(.6, 1.1)); frond(o * .012 - UP * .015, d, unit(np.cross(d, UP)), .0125, .078 * q.uniform(.85, 1.2), 3, A((.115, .095, .030)) * q.uniform(.8, 1.3))
-    K.ball2((0, -.005, 0), (.035, .022, .035), 'wkcrust', 7, 4, .3, 25); done(K, 'weed_a', ground=0, dist=.10, sand=None)
+    K.ball2((0, -.005, 0), (.035, .022, .035), 'wkcrust', 7, 4, .3, 25); done(K, 'weed_a', ground=0, dist=.10, sand=None, angle=179)
 @model
 def mussels():
     """Clump of about 0.4 m, some shells gaping."""
