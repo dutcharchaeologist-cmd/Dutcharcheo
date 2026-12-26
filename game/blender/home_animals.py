@@ -6,7 +6,7 @@ from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import map_coordinates
 TINT.add('hairs'); FLAT.discard('hairs')
 # place of every part in the picture: left, bottom, right, top
-SPOT = dict(horse=(.004, .524, .996, .996), horse_leg_b=(.004, .262, .150, .516), horse_leg_b_in=(.004, .004, .150, .256), horse_leg_f=(.156, .300, .250, .516), horse_leg_f_in=(.256, .300, .350, .516), horse_shin_f=(.156, .152, .216, .294), horse_shin_f_in=(.222, .152, .282, .294), horse_shin_b=(.156, .004, .216, .146), horse_shin_b_in=(.222, .004, .282, .146),
+SPOT = dict(horse=(.004, .524, .640, .996), horse_head=(.648, .524, .996, .996), horse_leg_b=(.004, .262, .150, .516), horse_leg_b_in=(.004, .004, .150, .256), horse_leg_f=(.156, .300, .250, .516), horse_leg_f_in=(.256, .300, .350, .516), horse_shin_f=(.156, .152, .216, .294), horse_shin_f_in=(.222, .152, .282, .294), horse_shin_b=(.156, .004, .216, .146), horse_shin_b_in=(.222, .004, .282, .146),
             dog=(.356, .264, .676, .516), dog_in=(.356, .006, .676, .258), dog_leg=(.288, .152, .318, .294), dog_leg_in=(.320, .152, .350, .294), dog_leg_b=(.288, .004, .318, .146), dog_leg_b_in=(.320, .004, .350, .146), cat=(.682, .212, .996, .516), pigeon=(.682, .064, .860, .206), wing=(.866, .064, .996, .206))
 HAIR = (.684, .004, .994, .058)  # strands for loose locks: root on the left, tip on the right
 def smin(a, b, k): h = np.clip(.5 + .5 * (b - a) / k, 0, 1); return b + (a - b) * h - k * h * (1 - h)
@@ -65,7 +65,12 @@ def hide(K, c, name, tris, x0=0, S=1, smart=False):
     me = c.surface(tris)
     if smart: P = [tuple(v.co) for v in me.vertices]; b = bmesh.new(); b.from_mesh(me); bmesh.ops.triangulate(b, faces=b.faces[:]); F = [[v.index for v in f.verts] for f in b.faces]; b.free(); parts = [(P, F, lay(P, F, SPOT[name], True))]
     else:
-        P, F = side(me, x0, 1); U = lay(P, F, SPOT[name]); parts = [(P, F, U)]
+        P, F = side(me, x0, 1)
+        if name + '_head' in SPOT:  # neck and head lie apart from the trunk
+            hd_ = [np.mean([P[i] for i in f], 0) @ np.array([0, .60, .80]) > 1.300 for f in F]; U = [None] * len(F)
+            for w, box in ((False, SPOT[name]), (True, SPOT[name + '_head'])): I = [i for i in range(len(F)) if hd_[i] == w]; v = sorted({k for i in I for k in F[i]}); to = {k: n for n, k in enumerate(v)}; L = lay([P[k] for k in v], [[to[k] for k in F[i]] for i in I], box); U = [L[I.index(i)] if hd_[i] == w else U[i] for i in range(len(F))]
+        else: U = lay(P, F, SPOT[name])
+        parts = [(P, F, U)]
         if c.half and name + '_in' not in SPOT: parts.append(([(-x, y, z) for x, y, z in P], [f[::-1] for f in F], [u[::-1] for u in U]))
         else: P, F = side(me, x0, -1); parts.append((P, F, lay(P, F, SPOT[name + '_in'])))
     A, B, W = [], [], []
@@ -83,7 +88,7 @@ def lock(K, pts, nrm, w, th=.35, hue='#1a120d', tip=.10, root=.6):
     for j, p in enumerate(pts):
         t = (pts[min(j + 1, n - 1)] - pts[max(j - 1, 0)]).normalized(); N = nrm(p) if callable(nrm) else V(*nrm); N = (N - t * N.dot(t)).normalized(); s = t.cross(N); k = j / (n - 1); q = w * (lerp(root, 1.1, ss(k * 2.2)) if k < .45 else lerp(1.1, tip, ((k - .45) / .55) ** 1.5)); P += [p + s * q, p + N * q * th, p - s * q, p - N * q * th * .5]; u = lerp(HAIR[0] + .004, HAIR[2] - .004, k); U += [(u, v0), (u, v0 + .009), (u, v0 + .018), (u, v0 + .009)]
     for j in range(n - 1): F += [[j * 4 + i, j * 4 + 4 + i, j * 4 + 4 + (i + 1) % 4, j * 4 + (i + 1) % 4] for i in range(4)]
-    F += [[n * 4 - 1 - i for i in range(4)]]; K.raw(P, F, 'hairs', K.r.uniform(.85, 1.15), U)
+    F += [[n * 4 - 1 - i for i in range(4)]]; K.soft(K.raw, P, F, 'hairs', K.r.uniform(.85, 1.15), U)
 
 # ---------- horse: 1.55 m at the withers, measured from a draught horse photographed from the side ----------
 SHO, HIP = (.175, .98, .655), (.165, 1.18, -.50); KNEE, HOCK = (0, -.495, -.060), (0, -.645, -.160)  # where the legs turn on the body, and where the lower leg hangs on the upper leg
@@ -93,17 +98,19 @@ def ear(K, M, L, w, hue, inner, n=6, m=4):
     """Ear: a leaf rolled into a cup, open towards +z of M."""
     f = lambda u, v, d: (lambda a, r: M @ V(math.sin(a) * r, v * L, -math.cos(a) * r * .8 + .10 * L * v * v + d))(lerp(2.2, -2.2, u), w * (math.sin(min(1, .30 + v * .75) * PI) ** .75 * (1 - v ** 6) + .02))
     K.hue = rgb(hue); K.grid(lambda u, v: f(u, v, 0), n, m, 'tinted'); K.hue = rgb(inner); K.grid(lambda u, v: f(1 - u, v, .10 * w), n, m, 'tinted')
-@model
-def horse():
-    c = Clay((0, .72, -.98), (.40, 1.90, 1.70), .0105); c.F = c.spine([(1.06, -.64, .21, .18, .15), (1.15, -.53, .32, .24, .262), (1.20, -.40, .36, .28, .298), (1.19, -.26, .37, .29, .298), (1.16, -.12, .372, .315, .292), (1.125, .03, .375, .335, .305), (1.115, .18, .385, .34, .310), (1.12, .32, .392, .335, .298), (1.15, .44, .405, .345, .268), (1.16, .56, .38, .345, .252), (1.13, .68, .30, .31, .225), (1.08, .77, .19, .22, .175)], n=48)
+def horse_clay():
+    c = Clay((0, .72, -.98), (.40, 1.90, 1.70), .0105); c.F = c.spine([(1.06, -.64, .21, .18, .15), (1.15, -.53, .32, .24, .262), (1.20, -.40, .36, .28, .298), (1.19, -.26, .37, .29, .298), (1.16, -.12, .372, .315, .292), (1.125, .03, .375, .335, .305), (1.115, .18, .385, .34, .310), (1.12, .32, .392, .335, .298), (1.15, .44, .405, .345, .268), (1.16, .56, .38, .345, .252), (1.14, .68, .29, .285, .222), (1.10, .765, .18, .19, .172)], n=48)
     c.add(c.spine([(1.31, .66, .345, .36, .195), (1.434, .845, .292, .30, .130), (1.511, 1.007, .233, .238, .104), (1.585, 1.13, .172, .180, .088), (1.66, 1.205, .115, .125, .080)]), .075)
     c.add(c.spine([(*hd(d, 0)[1:], a, b, w) for d, a, b, w in ((0, .070, .095, .070), (.10, .092, .130, .098), (.19, .092, .158, .099), (.29, .082, .146, .082), (.38, .073, .096, .061), (.47, .066, .070, .052), (.55, .064, .066, .056), (.602, .048, .054, .048))]), .04)
     E = c.ell; q = hd(.17, -.070, .068); c.add(E(q, (.034, .098, .080), .55), .022); q = hd(.175, .050, .103); c.cut(E(q, (.018, .024, .024)), .014); q = hd(.150, .066, .082); c.add(E(q, (.024, .016, .040), .57), .014); q = hd(.30, .020, .062); c.add(E(q, (.014, .075, .013), -1.02), .016); q = hd(.27, -.005, .098); c.cut(E(q, (.018, .060, .020), .57), .022)  # cheek, eye, brow, cheek bone and the hollow under it
     q = hd(.548, .030, .054); c.add(E(q, (.020, .030, .030)), .015); c.cut(E(hd(.556, .034, .066), (.017, .022, .0125), .35), .008); c.cut(E(hd(.590, -.018, .03), (.055, .040, .0042), .57), .008); c.add(E(hd(.565, -.052), (.040, .032, .028)), .02)  # nostril, mouth, chin
-    c.add(E((.185, 1.24, .565), (.095, .30, .125), .50), .07); c.add(E((.185, .985, .60), (.090, .150, .150)), .06); c.cut(c.spine([(1.42, .33, .016, .016, .10), (1.16, .40, .018, .018, .10), (.93, .42, .014, .014, .09)], .335), .055); c.cut(c.spine([(1.46, 1.12, .016, .016, .05), (1.28, .97, .020, .020, .06), (1.10, .86, .016, .016, .07)], .175), .05)  # shoulder blade, upper arm, the line behind it, groove of the neck
-    c.add(E((.095, .965, .855), (.092, .130, .095)), .045); c.cut(c.spine([(1.16, .955, .02, .02, .010), (.86, .90, .02, .02, .010)]), .045)  # chest
+    c.add(E((.185, 1.24, .565), (.095, .30, .125), .50), .07); c.add(E((.185, .985, .60), (.090, .150, .150)), .06); c.cut(c.spine([(1.42, .33, .014, .014, .09), (1.16, .40, .016, .016, .09), (.93, .42, .012, .012, .08)], .335), .07); c.cut(c.spine([(1.46, 1.12, .016, .016, .05), (1.28, .97, .020, .020, .06), (1.10, .86, .016, .016, .07)], .175), .05)  # shoulder blade, upper arm, the line behind it, groove of the neck
+    c.add(E((.092, 1.02, .835), (.090, .115, .090)), .05); c.cut(c.spine([(1.16, .955, .02, .02, .010), (.86, .90, .02, .02, .010)]), .045)  # chest
     c.add(E((.215, 1.385, -.245), (.060, .055, .055)), .06); c.cut(E((.315, 1.255, -.165), (.040, .115, .075), -.2), .07); c.add(E((.155, 1.13, -.60), (.135, .230, .205)), .07); c.cut(c.spine([(1.40, -.665, .013, .013, .07), (1.18, -.71, .015, .015, .07), (1.00, -.71, .012, .012, .07)], .285), .05); c.cut(E((0, 1.02, -.86), (.018, .20, .06)), .05)  # hip bone, flank, thigh, the line in the hindquarter
-    for z in (.02, .12, .22): c.cut(c.spine([(1.32, z - .03, .009, .009, .05), (1.02, z + .05, .009, .009, .05)], .345), .06)  # a hint of ribs
+    return c
+@model
+def horse():
+    c = horse_clay()
     K = H(61); hide(K, c, 'horse', 2900); r = K.r
     for s in (1, -1):
         x, y, z = hd(.172, .050); K.hue = rgb('#0b0705'); K.ball(.0215, 'glazed', T(s * .0850, y, z, 0, 0, 0, (.78, 1, 1.05)), 11); K.hue = rgb('#20130d')
@@ -111,12 +118,38 @@ def horse():
         x, y, z = hd(-.008, .052); ear(K, T(s * .050, y, z, .16, s * .40, -s * .20), .150, .033, '#4a2817', '#2a1a11')
     # mane: falls to the left, a lock now and then to the right; every lock lies on the neck
     top = lambda t: (lambda w: (float(w[0]), float(w[1])))(PchipInterpolator([0, .2, .4, .6, .8, 1], [(1.605, .470), (1.668, .640), (1.708, .820), (1.732, .990), (1.752, 1.130), (1.785, 1.235)])(t)); G = lambda p: (c.out(p, .02) - c.out(p, 0)).normalized()
-    for i in range(38):
-        t = (i + .5) / 38; y, z = top(t); s = -1 if i % 8 == 5 else 1; L = (.25 + .10 * math.sin(t * PI) + r.uniform(-.04, .05)) * (1 if s > 0 else .6); d = r.uniform(-.03, .03); f = [c.out((s * a, y + e, z + g), q) for a, e, g, q in ((.004, .012, 0, .006), (.050, -.012, .012, .016), (.090, -L * .30, .040 + d * .4, .016), (.120, -L * .64, .066 + d, .015), (.130, -L, .080 + d * 1.6, .007))]; lock(K, f, lambda p: G(p), r.uniform(.026, .034), .28, ('#16100c', '#1f1610', '#0f0b09')[i % 3])
+    n = 26; ln = [(.23 + .09 * math.sin((i + .5) / n * PI)) * r.uniform(.80, 1.12) for i in range(n + 1)]; rows = 6; A = [[tuple(c.out(p, q)) for p, q in ((lambda y, z, L, w: (((-.034, y - .020, z - .004), .003), ((-.004, y + .018, z), .012), ((.050, y - .008, z + .010), .014), ((.092, y - L * .34, z + .036 + w), .014), ((.118, y - L * .68, z + .060 + w * 1.6), .012), ((.128, y - L, z + .076 + w * 2.2), .003)))(*top(i / n), ln[i], .010 * math.sin(i * 2.1)))] for i in range(n + 1)]
+    U = [(lerp(HAIR[0] + .004, HAIR[2] - .004, j / (rows - 1)), lerp(HAIR[1] + .001, HAIR[3] - .001, abs((i * .23) % 2 - 1))) for i in range(n + 1) for j in range(rows)]; K.hue = rgb('#17110d'); K.soft(K.raw, [V(*p) for q in A for p in q], [[i * rows + j, i * rows + j + 1, (i + 1) * rows + j + 1, (i + 1) * rows + j] for i in range(n) for j in range(rows - 1)], 'hairs', 1, U)
+    for i in range(24):
+        t = (i + .5) / 24; y, z = top(t); s = -1 if i % 15 == 7 else 1; L = (.27 + .09 * math.sin(t * PI) + r.uniform(-.05, .05)) * (1 if s > 0 else .55); d = r.uniform(-.03, .03); f = [c.out((s * a, y + e, z + g), q) for a, e, g, q in ((.004, .014, 0, .008), (.050, -.010, .012, .021), (.090, -L * .32, .040 + d * .4, .021), (.118, -L * .68, .066 + d, .018), (.130, -L * 1.04, .082 + d * 1.6, .007))]; lock(K, f, lambda p: G(p), r.uniform(.024, .036), .22, ('#16100c', '#241912', '#0f0b09')[i % 3])
     for i in range(7): a = (i - 3) * .013; lock(K, [c.out(hd(d, .06, a * k), o) for d, k, o in ((-.035, .6, .010), (.045, 1.1, .015), (.13, 1.5, .013), (.205 + .02 * (i % 3), 1.8, .006))], (0, .55, .84), .019, .30, ('#16100c', '#1f1610')[i % 2])  # forelock
     for i in range(20):  # tail
         a = i * 2.4; q = math.sqrt((i + .5) / 20); x, z = math.cos(a) * q, math.sin(a) * q; e = r.uniform(-.04, .04); lock(K, [(x * .020, 1.335 + .02 * z, -.800), (x * .034, 1.300, -.872 + z * .018), (x * .052, 1.14, -.905 + z * .040), (x * .070, .90, -.905 + z * .055), (x * .066 + e * .5, .66, -.895 + z * .055), (x * .040 + e, .44 + abs(e) + .05 * (1 - q), -.885 + z * .035)], (x + .001, .1, z - .25), .036, .5, ('#16100c', '#1f1610', '#0f0b09')[i % 3], .12, .7)
     finish(K, 'horse', dist=.40, floor=.30)
+@model
+def horse_harness():
+    """Bridle, collar and traces of a sledge horse; same origin as `horse`. The hook in the middle of the swingletree is at (0, .62, -1.27)."""
+    c = horse_clay(); K = H(72); g = lambda p: (c.out(p, .02) - c.out(p, 0)).normalized()
+    def strap(pts, w, o=.007, lay=True, loop=False):
+        Q = [c.out(p, o) if lay else V(*p) for p in pts]; P, F = [], []; n = len(Q)
+        for i, p in enumerate(Q): t = (Q[(i + 1) % n if loop else min(i + 1, n - 1)] - Q[i - 1 if loop else max(i - 1, 0)]).normalized(); N = g(p); s = t.cross(N).normalized(); P += [p + s * w / 2 - N * .004, p + N * .003, p - s * w / 2 - N * .004]
+        for i in range(n if loop else n - 1): j = (i + 1) % n; F += [[i * 3 + k, j * 3 + k, j * 3 + k + 1, i * 3 + k + 1] for k in (0, 1)]
+        K.raw(P, F, 'leather', .75)
+    for s in (1, -1):
+        strap([hd(d, u, s * x) for d, u, x in ((-.045, .085, .030), (-.030, .045, .075), (.06, .005, .100), (.17, -.030, .110), (.30, -.020, .090), (.42, -.005, .070), (.500, -.004, .062))], .024)
+        x, y, z = hd(.512, -.004, .066); K.torus(.026, .0042, 'iron', T(s * x, y, z, 0, 0, PI / 2), 12, 5); strap([hd(.055, u, s * x) for u, x in ((.012, .100), (.055, .098), (.092, .060), (.098, 0))], .024)
+        strap([hd(d, u, s * x) for d, u, x in ((-.02, .02, .085), (.03, -.06, .095), (.07, -.11, .070), (.09, -.135, 0))], .018); K.lathe([(.013, 0), (.011, .004), (0, .005)], 8, 'brass', Matrix.Translation(c.out(hd(.055, .012, s * .100), .010)) @ T(0, 0, 0, 0, 0, -s * PI / 2))
+        strap([hd(.512, -.004, s * .068), (s * .125, 1.36, 1.44), (s * .165, 1.42, 1.18), (s * .195, 1.52, .95), (s * .150, 1.66, .74)], .018, 0, False)
+    strap([hd(.36, .078 * math.cos(a) - .006, .072 * math.sin(a)) for a in [i / 16 * math.tau for i in range(16)]], .024, loop=True)
+    # collar: stuffed leather round the foot of the neck, wooden hames with brass knobs
+    cen, up = V(0, 1.335, .775), V(0, .80, -.60); ring = lambda a, k=1, o=.030: c.out(cen + up * math.cos(a) * .40 * k + V(1, 0, 0) * math.sin(a) * .26 * k, o); n = 26; Q = [ring(i / n * math.tau) for i in range(n + 1)]; K.soft(K.tube, Q, lambda t: .040 + .010 * math.sin(t * math.tau - PI / 2), 'leather', 9, caps=False, var=.6)
+    for s in (1, -1): K.tube([ring(s * a, 1, .072) + V(0, .02, .0) * (1 - a) for a in [lerp(.02, 2.75, i / 11) for i in range(12)]] , lambda t: .019 - .004 * abs(t * 2 - 1), 'waxed', 7, var=.9); p = ring(s * .10, 1, .085); K.tube([p, p + V(s * .035, .075, -.012), p + V(s * .050, .135, -.015)], .013, 'waxed', 7, .010, var=.9); K.ball(.020, 'brass', Matrix.Translation(p + V(s * .052, .150, -.016)), 9)
+    # traces, back strap and belly band, swingletree
+    band = [c.out((math.sin(a) * .33, 1.13 + math.cos(a) * .37, .16), .007) for a in [i / 26 * math.tau for i in range(26)]]; strap([tuple(p) for p in band], .055, .007, True, True)
+    for s in (1, -1):
+        a = ring(s * 1.62, 1, .085); K.tube([a, V(s * .345, 1.075, .16), V(s * .345, .92, -.45), V(s * .36, .70, -1.00), V(s * .37, .625, -1.22)], .011, 'leather', 6, var=.7); K.torus(.024, .006, 'iron', Matrix.Translation(a) @ T(0, 0, 0, 0, 0, PI / 2), 10, 5)
+    K.tube([V(-.41, .62, -1.225), V(0, .62, -1.235), V(.41, .62, -1.225)], lambda t: .017 + .012 * math.sin(t * PI), 'oak', 8, var=.9); K.torus(.024, .0065, 'iron', T(0, .62, -1.272, 0, PI / 2, PI / 2), 10, 5); [K.lathe([(.024, -.012), (.024, .012)], 9, 'iron', T(s * .37, .62, -1.225, 0, 0, PI / 2)) for s in (1, -1)]
+    done(K, 'horse_harness', dist=.15, floor=.35)
 @model
 def horse_leg_f():
     c = Clay((-.13, -.55, -.20), (.13, .20, .20), .0072, False); c.F = c.spine([(.06, 0, .115, .115, .060), (-.06, 0, .122, .122, .072), (-.204, -.005, .100, .104, .068), (-.300, -.022, .080, .084, .058), (-.400, -.043, .062, .064, .049), (-.495, -.060, .052, .052, .047)], 0, 30); c.add(c.ell((.026, -.17, .045), (.044, .13, .050)), .03); c.add(c.ell((.010, -.10, -.10), (.040, .060, .040)), .03); c.cut(c.spine([(-.10, -.02, .010, .010, .03), (-.38, -.055, .008, .008, .03)], .085), .03); K = H(62); hide(K, c, 'horse_leg_f', 460); finish(K, 'horse_leg_f', dist=.35, floor=.42)
@@ -138,29 +171,25 @@ def horse_shin_f(): shin('horse_shin_f', 64, False, -.485)
 def horse_shin_b(): shin('horse_shin_b', 65, True, -.535)
 
 # ---------- dog: kooikerhondje, 40 cm at the shoulder, measured from a photograph ----------
-RED, WHT = rgb('#a5521f'), rgb('#efe8dc'); tone = lambda K, c, a=.82, b=1.06: (lambda k: tuple(x * k for x in c))(K.r.uniform(a, b))
+RED, WHT = rgb('#8a451c'), rgb('#ebe3d6'); tone = lambda K, c, a=.82, b=1.06: (lambda k: tuple(x * k for x in c))(K.r.uniform(a, b))
 @model
 def dog():
-    c = Clay((0, .15, -.31), (.13, .47, .46), .0044); c.F = c.spine([(.295, -.235, .048, .040, .042), (.305, -.200, .070, .075, .062), (.315, -.145, .080, .082, .073), (.322, -.080, .082, .078, .071), (.318, 0, .084, .084, .074), (.302, .070, .092, .098, .082), (.295, .130, .094, .101, .082), (.300, .180, .082, .092, .071), (.305, .210, .055, .066, .050)])
+    c = Clay((0, .15, -.42), (.13, .54, .46), .0042); c.F = c.spine([(.295, -.235, .048, .040, .042), (.305, -.200, .070, .075, .062), (.315, -.145, .080, .082, .073), (.322, -.080, .082, .078, .071), (.318, 0, .084, .084, .074), (.302, .070, .092, .098, .082), (.295, .130, .094, .101, .082), (.300, .180, .082, .092, .071), (.305, .210, .055, .066, .050)])
     c.add(c.spine([(.345, .165, .058, .078, .060), (.378, .225, .050, .060, .051), (.402, .275, .045, .048, .046)]), .03); c.add(c.ell((0, .425, .318), (.049, .042, .056), .15), .022); c.add(c.spine([(.416, .350, .031, .032, .031), (.394, .390, .0225, .0240, .0235), (.383, .417, .0165, .0180, .0190)]), .016)
-    c.add(c.ell((.050, .275, -.185), (.036, .078, .066)), .03); c.add(c.ell((.050, .265, .130), (.032, .075, .048)), .03); c.cut(c.ell((.0300, .4325, .3585), (.0110, .0100, .0100)), .006); c.add(c.ell((.0275, .4435, .3575), (.0120, .0055, .0130), .2), .006); c.cut(c.ell((.010, .3700, .4150), (.022, .0020, .034), .62), .003)
-    K = H(66); hide(K, c, 'dog', 1500); r = K.r; K.hue = rgb('#120c0a'); K.ball(.0125, 'glazed', T(0, .3885, .4355, .4, 0, 0, (1.08, .88, .85)), 9)
+    c.add(c.ell((.050, .275, -.185), (.036, .078, .066)), .03); c.add(c.ell((.050, .265, .130), (.032, .075, .048)), .03); c.add(c.ell((0, .290, .228), (.040, .068, .026), .25), .02); c.add(c.ell((0, .216, -.01), (.020, .018, .10), .10), .025); c.add(c.ell((.034, .262, -.258), (.024, .062, .020), -.15), .018)  # chest fur, belly, trousers
+    c.add(c.spine([(.500, -.350, .008, .012, .007), (.470, -.372, .018, .024, .015), (.425, -.375, .023, .037, .021), (.378, -.345, .021, .036, .020), (.345, -.298, .016, .026, .017), (.332, -.250, .016, .018, .016)]), .012)  # plume
+    c.cut(c.ell((.0300, .4325, .3585), (.0110, .0100, .0100)), .006); c.add(c.ell((.0275, .4435, .3575), (.0120, .0055, .0130), .2), .006); c.cut(c.ell((.010, .3700, .4150), (.022, .0020, .034), .62), .003); c.add(c.ell((.0610, .3720, .2980), (.0100, .0600, .0320), .06, 0, -.10), .006); c.add(c.ell((.0480, .4300, .3040), (.0170, .0110, .0240), 0, 0, -.5), .010)  # eye, mouth, ear
+    K = H(66); hide(K, c, 'dog', 2100); r = K.r; K.hue = rgb('#120c0a'); K.ball(.0125, 'glazed', T(0, .3885, .4355, .4, 0, 0, (1.08, .88, .85)), 9)
     for s in (1, -1):
         K.hue = rgb('#1f1007'); K.ball(.0092, 'glazed', T(s * .0268, .4325, .3578), 9); K.hue = rgb('#2a170d'); [K.tube([V(s * (.0262 + .0085 * math.cos(a)), .4325 + k * .0068 * math.cos(a), .3578 + .0118 * math.sin(a)) for a in [lerp(-1.5, 1.5, i / 5) for i in range(6)]], lambda t: .0008 + .0013 * math.sin(t * PI), 'tinted', 4) for k in (1, -1)]
-        for i in range(11): a = (i - 5) / 5; lock(K, [(s * .036, .448 - .006 * abs(a), .312 + a * .020), (s * .058, .440, .309 + a * .026), (s * .068, .402, .306 + a * .034), (s * .069, .355, .305 + a * .038), (s * (.063 + r.uniform(-.004, .004)), .312 + .024 * abs(a) + r.uniform(-.012, .012), .307 + a * .034)], (s, .1, 0), .0140, .4, tone(K, RED, .75, 1.05))
-        for i in range(7): a = (i - 3) / 3; lock(K, [(s * .067, .362, .306 + a * .032), (s * .069, .325, .306 + a * .034), (s * .061, .285 + .024 * abs(a) + r.uniform(-.01, .01), .309 + a * .032)], (s, .1, 0), .0120, .45, '#1a100b')
-    hair = lambda p, d, L, w, hue, lift=.35: (lambda q, g: lock(K, [q - g * .004, q + (V(*d).normalized() + g * lift).normalized() * L * .40, q + (V(*d).normalized() + g * lift * .6 + V(0, -.12, 0)).normalized() * L * .75, q + (V(*d).normalized() + g * lift * .3 + V(0, -.30, 0)).normalized() * L], tuple(g), w, .42, hue))(c.out(p, 0), (c.out(p, .01) - c.out(p, 0)).normalized())
-    for i in range(20): a = r.uniform(-1, 1); y = r.uniform(.225, .345); hair((a * .045, y, .23), (a * .2, -1, .05), r.uniform(.055, .075), .0125, tone(K, WHT))  # bib
-    for i in range(14): z = lerp(.10, -.11, (i % 7) / 6); s = 1 if i < 7 else -1; hair((s * .030, .20, z), (s * .15, -1, -.45), r.uniform(.035, .050), .0115, tone(K, WHT))  # belly
-    for s in (1, -1):
-        for i in range(9): hair((s * .048, .305 - .014 * i, -.255), (s * .15, -1, -.35), .055, .0120, tone(K, WHT))  # trousers
-    bx = [(.335, -.250), (.352, -.305), (.392, -.352), (.445, -.372), (.492, -.360)]
-    for i in range(34):  # plume
-        t = (i + .3) / 34; a = i * 2.4; q = t * 4; k = min(3, int(q)); q -= k; y, z = lerp(bx[k][0], bx[k + 1][0], q), lerp(bx[k][1], bx[k + 1][1], q); e = V(0, bx[k + 1][0] - bx[k][0], bx[k + 1][1] - bx[k][1]).normalized(); d = (e * .9 + V(math.cos(a) * .55, -.30 + .15 * math.sin(a), -.35)).normalized(); L = .070 + .050 * math.sin(t * PI) + .015 * t; b = V(0, y, z); lock(K, [b, b + d * L * .38, b + d * L * .74 + V(0, -.010, 0), b + d * L + V(0, -.028, 0)], (math.cos(a), .5, math.sin(a)), .0165, .5, tone(K, WHT, .86, 1.04))
+        for i in range(6): a = (i - 2.5) / 2.5; lock(K, [(s * .067, .352 + .008 * abs(a), .298 + a * .022), (s * .070, .328, .298 + a * .025), (s * .064, .294 + .016 * abs(a) + r.uniform(-.008, .008), .300 + a * .024)], (s, .1, 0), .0085, .45, '#1a100b')
+        for i in range(5): y = .285 - .020 * i; lock(K, [(s * .036, y, -.262), (s * .038, y - .016, -.280), (s * .036, y - .040, -.283)], (s * .4, 0, -1), .0095, .45, tone(K, WHT))
+    for i in range(20):  # loose hair along the plume
+        t = i / 19; q = t * 3.99; bx = [(.345, -.300), (.385, -.352), (.430, -.385), (.470, -.378), (.498, -.352)]; k = int(q); q -= k; y, z = lerp(bx[k][0], bx[k + 1][0], q), lerp(bx[k][1], bx[k + 1][1], q); a = r.uniform(-.5, .5); u = lerp(-1.1, 1.3, t); d = V(a * .5, math.sin(u) * .8 - .10, -math.cos(u)).normalized(); L = r.uniform(.045, .070); b = V(a * .018, y - d.y * .012, z - d.z * .012); lock(K, [b, b + d * L * .5 + V(0, -.004, 0), b + d * L + V(0, -.016, 0)], (1 if i % 2 else -1, .3, 0), r.uniform(.0085, .0115), .5, tone(K, WHT, .9, 1.06))
     finish(K, 'dog', dist=.12, floor=.46)
 def dogleg(name, seed, pts, paw, hair):
     c = Clay((-.045, -.236, -.085), (.045, .05, .075), .0030, False); c.F = c.spine(pts, 0, 28); c.add(c.ell((0, -.2185, paw), (.0190, .0140, .0275)), .010); [c.cut(c.ell((q, -.2185, paw + .024), (.0015, .012, .014)), .003) for q in (-.0068, .0068)]; K = H(seed); hide(K, c, name, 300); r = K.r; K.hue = rgb('#1c1411'); [K.ball(.0040, 'glazed', T(q, -.2245, paw + .0255, 0, 0, 0, (.7, .8, 1.4)), 5) for q in (-.011, 0, .011)]
-    for y, z in hair: lock(K, [(0, y, z), (.002, y - .010, z - .016), (0, y - .034, z - .020), (0, y - .052, z - .010)], (.3 * r.uniform(-1, 1), 0, -1), .0105, .45, tone(K, WHT))
+    for y, z in hair: lock(K, [(0, y, z + .004), (.002, y - .014, z - .010), (0, y - .046, z - .006)], (.3 * r.uniform(-1, 1), 0, -1), .0105, .45, tone(K, WHT))
     finish(K, name, dist=.07, floor=.48)
 @model
 def dog_leg(): dogleg('dog_leg', 67, [(.022, 0, .034, .036, .022), (-.02, -.002, .034, .036, .025), (-.065, -.005, .0225, .0240, .0185), (-.115, -.004, .0170, .0180, .0150), (-.165, -.002, .0150, .0155, .0135), (-.196, 0, .0170, .0165, .0155)], .012, [(-.030 - .021 * i, -.022 + .002 * i) for i in range(6)])
@@ -174,7 +203,7 @@ def cat():
     for s in (1, -1): c.add(c.ell((s * .060, .062, -.016), (.034, .064, .074), .15), .020); c.add(c.spine([(.013, .010, .013, .012, .016), (.013, .060, .013, .011, .017), (.012, .086, .011, .010, .017)], s * .060), .010); c.add(c.spine([(.165, .036, .026, .028, .022), (.100, .060, .0185, .0195, .0170), (.045, .069, .0148, .0158, .0138), (.018, .072, .0136, .0146, .0136)], s * .0250), .012); c.add(c.ell((s * .0250, .0125, .084), (.0168, .0126, .0225)), .008)
     c.add(c.ell((0, .272, .046), (.0465, .0405, .0445)), .016); [c.add(c.ell((s * .0105, .2580, .0855), (.0138, .0108, .0125)), .007) for s in (1, -1)]; c.add(c.ell((0, .2475, .081), (.0110, .0075, .0100)), .006); c.add(c.ell((0, .2720, .0855), (.0082, .0150, .0095), -.25), .010); [c.cut(c.ell((s * .0208, .2790, .0838), (.0100, .0088, .0082)), .004) for s in (1, -1)]; [c.add(c.ell((s * .0285, .2600, .0600), (.0200, .0170, .0200)), .010) for s in (1, -1)]; [c.cut(c.ell((s * .009, .2500, .0945), (.0085, .0010, .0060), 0, 0, s * .35), .002) for s in (1, -1)]
     tl = [(-.02, .018, -.128), (-.078, .017, -.112), (-.112, .016, -.055), (-.115, .015, .012), (-.092, .015, .068), (-.046, .016, .110), (.002, .017, .124)]; c.add(c.tube3(CubicSpline(np.linspace(0, 1, 7), tl)(np.linspace(0, 1, 26)), .0168, .0130), .008); K = H(68); hide(K, c, 'cat', 1750, 0, S, True); r = K.r
-    for s in (1, -1): ear(K, T(s * .0285 * S, .300 * S, .036 * S, -.05, s * .25, -s * .24, S), .041, .0190, '#5d4731', '#b98a77', 6, 3); K.hue = rgb('#a8a040'); K.ball(.0090 * S, 'glazed', T(s * .0204 * S, .2790 * S, .0800 * S), 9); K.hue = (.004, .004, .003); K.lathe([(.0052 * S, 0), (.003 * S, .0010 * S), (0, .0013 * S)], 8, 'glazed', T(s * .0221 * S, .2792 * S, .0882 * S, PI / 2, s * .20, 0) @ T(0, 0, 0, 0, 0, 0, (.42, 1, 1.05)))
+    for s in (1, -1): ear(K, T(s * .0285 * S, .300 * S, .036 * S, -.05, s * .25, -s * .24, S), .041, .0190, '#5d4731', '#b98a77', 6, 3); K.hue = rgb('#7f7a34'); K.ball(.0084 * S, 'glazed', T(s * .0204 * S, .2788 * S, .0795 * S), 9); K.hue = (.004, .004, .003); K.lathe([(.0050 * S, 0), (.003 * S, .0010 * S), (0, .0013 * S)], 8, 'glazed', T(s * .0219 * S, .2790 * S, .0871 * S, PI / 2, s * .20, 0) @ T(0, 0, 0, 0, 0, 0, (.62, 1, 1.05)))
     K.hue = rgb('#b06a5c'); K.poly([(-.0050, .003), (.0050, .003), (0, -.0045)], .004, 'glazed', T(0, .2650 * S, .0962 * S, -.3), 0); K.hue = rgb('#efeae0')
     for s in (1, -1): [K.tube([V(s * .014 * S, (.2575 + .003 * (i - 1.5)) * S, .0955 * S), V(s * .045 * S, (.262 + .008 * (i - 1.5)) * S, .098 * S), V(s * .080 * S, (.255 + .014 * (i - 1.5)) * S, .083 * S)], .00035, 'glazed', 3, .0001, caps=False) for i in range(4)]
     finish(K, 'cat', dist=.09, floor=.46, ground=0)

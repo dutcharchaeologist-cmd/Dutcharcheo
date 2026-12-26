@@ -123,18 +123,10 @@ def carpet():
     m[(d == 33) | (d == 28) | (d == 7) | (d == 3)] = 4; m[d < 3] = 0; m[d < 1] = 4
     r0 = np.random.default_rng(3); c = np.array(pal, np.float32)[m]; ab = noise(H, W, 7, 5, 3)[..., None]; rowv = cv2.GaussianBlur(r0.random((H, 1)).astype(np.float32), (1, 0) if False else (1, 9), 2.2); c = c * (.86 + .28 * ab) * (.92 + .16 * (rowv[..., None] - .5) * 2.4) * (.88 + .24 * r0.random((H, W, 1)).astype(np.float32)); K = 4; c = np.repeat(np.repeat(c, K, 0), K, 1); yy, xx = np.mgrid[0:H * K, 0:W * K]; kn = np.sin((xx % K + .5) / K * np.pi) * np.sin((yy % K + .5) / K * np.pi); n = noise(H * K, W * K, 90, 8, 2); c = c * (.66 + .36 * kn + .22 * (n - .5))[..., None]; w = noise(H * K, W * K, 3, 9, 4)[..., None]; c = c * (.90 + .2 * w); save('carpet', c / 1.05, kn * .8 + n * .5, np.full(kn.shape, .96, np.float32), 1.6, None, 82, .5)
 
-# ---------- lid of the virginal: landscape above, soundboard with flowers in the middle, printed paper below ----------
+# ---------- lid of the virginal: a landscape of 1648 above, soundboard with flowers in the middle, printed paper below ----------
 def lidpaint():
-    W, H = 1024, 512; C = np.zeros((H, W, 3), np.float32); h = H // 2; y, x = np.mgrid[0:h, 0:W] / h; n1, n2 = noise(h, W, 3, 1, 5, False), noise(h, W, 7, 2, 5, False); sky = hx('#6f8fa8') * (1 - y[..., None]) + hx('#e2d3a8') * y[..., None]; cl = np.clip((n1 - .47) * 5, 0, 1)[..., None] * np.clip(1.1 - y * 1.1, 0, 1)[..., None]; c = sky * (1 - cl) + hx('#ddd3bd') * cl * (.75 + .5 * n2[..., None]); hz = .58 + .02 * np.sin(x * 2); far = np.clip((y - hz + .03 * noise(h, W, 6, 3, 3, False)) * 40, 0, 1)[..., None]; c = c * (1 - far) + (hx('#6d8278') * (1 - (y - .55)[..., None]) + hx('#5b5a34') * np.clip((y - .62) * 3, 0, 1)[..., None] * .8) * far * (.8 + .5 * n2[..., None])
-    wat = np.clip((y - .66) * 30, 0, 1) * np.clip((.80 + .05 * np.sin(x * 3 + 1) - y) * 30, 0, 1) * np.clip((x - .9) * 5, 0, 1) * np.clip((3.0 - x) * 4, 0, 1); c = c * (1 - wat[..., None]) + (hx('#a7b3a8') * (.85 + .3 * noise(h, W, 40, 4, 2, False)[..., None])) * wat[..., None]; r = random.Random(3); im = c.copy()
-    def tree(px, py, s, k):
-        for i in range(int(260 * s)): a, q = r.uniform(0, 6.28), math.sqrt(r.random()); X, Y = px + math.cos(a) * q * 60 * s, py - 62 * s + math.sin(a) * q * 52 * s; v = r.uniform(.6, 1.25) * (1.25 - .5 * (Y - py + 120 * s) / (120 * s)); cv2.circle(im, (int(X), int(Y)), max(1, int(r.uniform(2, 6) * s)), tuple(float(z) * v for z in k), -1, cv2.LINE_AA)
-        cv2.line(im, (int(px), int(py)), (int(px + 4 * s), int(py - 60 * s)), (.16, .11, .07), max(1, int(6 * s)), cv2.LINE_AA)
-    for px, py, s in ((60, 236, 1.7), (175, 226, 1.15), (960, 238, 1.8), (850, 220, 1.1), (520, 168, .45), (560, 170, .35), (300, 176, .5)): tree(px, py, s, hx('#43502a') if s > .6 else hx('#6a7a52'))
-    for px, py, s in ((640, 160, 1), (690, 162, .7)): cv2.fillPoly(im, [np.array([[px - 22 * s, py], [px + 22 * s, py], [px + 22 * s, py - 20 * s], [px, py - 40 * s], [px - 22 * s, py - 20 * s]], np.int32)], (.55, .33, .22), cv2.LINE_AA)
-    cv2.fillPoly(im, [np.array([[700, 160], [712, 160], [710, 110], [706, 92], [702, 110]], np.int32)], (.35, .37, .38), cv2.LINE_AA)
-    for px, py, k in ((420, 214, '#7c2a1e'), (436, 216, '#2c3a55'), (452, 213, '#c9b48a')): cv2.ellipse(im, (px, py - 10), (4, 11), 0, 0, 360, tuple(float(q) for q in hx(k)), -1, cv2.LINE_AA); cv2.circle(im, (px, py - 24), 3, (.75, .55, .42), -1, cv2.LINE_AA)
-    im = cv2.GaussianBlur(im, (0, 0), .8) * (.93 + .14 * noise(h, W, 80, 7, 2, False)[..., None]); C[:h] = im * hx('#fff0d0')
+    W, H = 1024, 512; C = np.zeros((H, W, 3), np.float32); h = H // 2; r = random.Random(3); im = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photo/home_lid.webp')).convert('RGB').resize((W, h), Image.LANCZOS)  # Salomon van Ruysdael, A Country Road, 1648 (Metropolitan Museum of Art, 437586, CC0)
+    C[:h] = np.clip(np.asarray(im, np.float32) / 255 * 1.12, 0, 1)
     b0, b1 = 262, 386; t = noise(b1 - b0, W, 3, 11, 3, False); g = noise(b1 - b0, W, 60, 12, 2, False); C[b0 - 6:b1 + 6] = hx('#c9a76c'); C[b0:b1] = hx('#c9a76c') * (.88 + .2 * t + .10 * g)[..., None]; im = C.copy()
     for i in range(46):
         px, py = r.uniform(20, W - 20), r.uniform(b0 + 14, b1 - 14); k = [hx(q) for q in ('#a3352a', '#e6dcc4', '#3d5688', '#c98a2c')][i % 4]
@@ -149,7 +141,19 @@ def lidpaint():
     cv2.circle(pap, (64, 58), 9, 1, -1, cv2.LINE_AA); cv2.line(pap, (0, 4), (128, 4), 1, 4); cv2.line(pap, (0, hh - 6), (128, hh - 6), 1, 4); [cv2.line(pap, (q, 9), (q + 8, 17), 1, 2, cv2.LINE_AA) for q in range(0, 128, 16)]; pp = np.tile(pap, (1, 8))[..., None]; C[p0:] = hx('#dccfa9') * (1 - pp) + hx('#2a211a') * pp; C[p0:] *= (.9 + .2 * noise(hh, W, 8, 14, 4, False))[..., None]
     save('lidpaint', C / 1.1, noise(H, W, 90, 15, 2, False) * .5, np.full((H, W), .82, np.float32), 1.0, None, 84)
 
+def waxwood():
+    """Old waxed oak, calmer and finer than the weathered planks of the ships. One picture = 1 m. Grain along u."""
+    N = 1024; r = np.random.default_rng(12); y, x = np.mgrid[0:N, 0:N].astype(np.float32) / N; st = lambda fu, fv, s, o=3: sum((.5 ** k) * cv2.resize(np.pad(np.random.default_rng(s * 17 + k).random((fv * 2 ** k, fu * 2 ** k)).astype(np.float32), 2, mode='wrap'), (int(N * (1 + 4 / (fu * 2 ** k))), int(N * (1 + 4 / (fv * 2 ** k)))), interpolation=cv2.INTER_CUBIC)[int(N * 2 / (fv * 2 ** k)):, int(N * 2 / (fu * 2 ** k)):][:N, :N] for k in range(o)) / sum(.5 ** k for k in range(o))
+    ph = y * 15 + 3.4 * st(2, 3, 1, 2) + .9 * st(4, 12, 2, 2); fr = ph - np.floor(ph); early = np.exp(-((fr - .12) / .11) ** 2); late = np.clip((fr - .55) / .45, 0, 1); fib = st(14, 420, 3, 1); tone = st(3, 9, 4, 3); c = .80 - .10 * early - .07 * late + (fib - .5) * .13 + (tone - .5) * .22; h = fib * .25 - early * .25; pore = np.zeros((N, N), np.float32)
+    for _ in range(15000):
+        a, b = r.random(2); i, j = int(a * N), int(b * N)
+        if r.random() > .16 + .84 * early[j, i]: continue
+        L = int(r.uniform(3, 14)); s = r.uniform(-.03, .03); v = r.uniform(.2, .6); q = (i + np.arange(L)) % N; w = (j + np.round(np.arange(L) * s).astype(int)) % N; pore[w, q] = np.maximum(pore[w, q], v)
+    ray = np.zeros((N, N), np.float32)
+    for _ in range(420): a, b = r.random(2) * N; cv2.ellipse(ray, (int(a), int(b)), (int(r.uniform(5, 17)), int(r.uniform(1, 2.4))), r.uniform(-16, -7), 0, 360, float(r.uniform(.3, 1)), -1, cv2.LINE_AA)
+    ray = cv2.GaussianBlur(ray, (0, 0), .8); c = c * (1 - pore * .42) + ray * .055; h = h - pore * 1.3 + ray * .1; save('waxwood', np.stack([c, c * (.985 - .02 * late), c * (.955 - .05 * late)], 2), h, np.clip(.66 + pore * .3 + (tone - .5) * .5, 0, 1), .55, 1 - pore * .35, 80)
+
 def wicker():
-    N = 256; y, x = np.mgrid[0:N, 0:N] / N; R, S = 16, 8; row = np.floor(y * R).astype(int); fy = y * R - row; ph = x * S * np.pi + (row % 2) * np.pi; over = np.sin(ph); r = np.random.default_rng(6); val = r.random((R, 1))[row, 0]; prof = np.sqrt(np.clip(1 - (fy * 2 - 1) ** 2, 0, 1)); h = prof * (.55 + .45 * over); st = np.cos((x * S * np.pi + np.pi / 2) % np.pi - np.pi / 2) if False else np.clip(1 - np.abs(((x * S + .5) % 1) - .5) * 5, 0, 1); hs = np.sqrt(st) * .55; stake = hs > h; H_ = np.maximum(h, hs); fib = noise(N, N, 24, 3, 2); c = (.50 + .45 * H_) * (.80 + .35 * val) * (.82 + .36 * fib); col = np.stack([c * 1.02, c * .90, c * .70], 2) * 1.05; col[stake] *= .82; deep = np.clip((H_ - .12) / .25, 0, 1); col *= (.25 + .75 * deep)[..., None]; save('wicker', col, H_ * 3.2, np.full((N, N), .95, np.float32), 1.0, .3 + .7 * deep, 86)
-for n, f in dict(delft=delft, carpet=carpet, lidpaint=lidpaint, wicker=wicker).items():
+    N = 256; y, x = np.mgrid[0:N, 0:N] / N; R, S = 16, 8; row = np.floor(y * R).astype(int); fy = y * R - row; ph = x * S * np.pi + (row % 2) * np.pi; over = np.sin(ph); r = np.random.default_rng(6); val = r.random((R, 1))[row, 0]; prof = np.sqrt(np.clip(1 - (fy * 2 - 1) ** 2, 0, 1)); h = prof * (.55 + .45 * over); st = np.cos((x * S * np.pi + np.pi / 2) % np.pi - np.pi / 2) if False else np.clip(1 - np.abs(((x * S + .5) % 1) - .5) * 5, 0, 1); hs = np.sqrt(st) * .55; stake = hs > h; H_ = np.maximum(h, hs); fib = noise(N, N, 24, 3, 2); c = (.50 + .45 * H_) * (.80 + .35 * val) * (.82 + .36 * fib); col = np.stack([c * 1.06, c * .82, c * .54], 2) * 1.0; col[stake] *= .82; deep = np.clip((H_ - .12) / .25, 0, 1); col *= (.25 + .75 * deep)[..., None]; save('wicker', col, H_ * 3.2, np.full((N, N), .95, np.float32), 1.0, .3 + .7 * deep, 86)
+for n, f in dict(delft=delft, carpet=carpet, lidpaint=lidpaint, waxwood=waxwood, wicker=wicker).items():
     if not WANT or n in WANT: f()

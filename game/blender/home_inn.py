@@ -7,7 +7,7 @@ def inn_table():
     for z, w in ((-.265, .262), (.002, .266), (.268, .258)): K.bx(1.66, .045, w, 'waxed', T(0, .7375, z, 0, K.r.uniform(-.002, .002)), .008, .95, n=7, wob=.0012)
     for s in (1, -1):
         K.bx(.068, .047, .80, 'waxed', T(s * .866, .7365, 0), .008, .82, n=3); [K.lathe([(.007, 0), (.006, .002), (0, .002)], 6, 'dark', T(s * .866, .76, z), 1.4) for z in (-.3, -.1, .1, .3)]
-    under(K, 1.46, .56, .715); done(K, 'inn_table', tris=1000, ground=0, paint=worn(.76, .3))
+    under(K, 1.46, .56, .715); done(K, 'inn_table', tris=820, ground=0, paint=worn(.76, .3))
 @model
 def inn_bench():
     K = H(2); K.bx(1.6, .042, .27, 'waxed', T(0, .459, 0), .010, .92, n=7, wob=.0015)
@@ -36,9 +36,9 @@ def inn_bar():
     jug(K, T(.62, y, -.10, 0, 2.6, 0, 1.25)); jug(K, T(1.10, y, -.12, 0, .7), hue='#8d8478')
     for i in range(4): plate(K, T(-.30, y + i * .009, -.10), .115 - i * .003, 14)
     for a, h, f in ((-1.0, .565, 0), (-.78, .565, 1), (-.58, .565, 0), (-.1, .565, 1), (.12, .565, 1), (.62, .565, 0), (.9, .565, 0), (.7, .135, 0)):
-        (tankard(K, T(a, h, -.08, 0, a * 9), 9) if f else jug(K, T(a, h, -.06, 0, a * 7, 0, 1.2), 10, ('#6d4527', '#83786a')[int(a * 10) % 2]))
+        (tankard(K, T(a, h, -.08, 0, a * 9), 7) if f else jug(K, T(a, h, -.06, 0, a * 7, 0, 1.2), 8, ('#6d4527', '#83786a')[int(a * 10) % 2]))
     cask(K, T(-.1, .29, -.02, 0, 0, PI / 2), .40, .16, .13, 10, 2, 'oak', .7, bung=False)
-    done(K, 'inn_bar', tris=3000, ground=0, dist=.5, paint=worn(1.05, .3, 4))
+    done(K, 'inn_bar', tris=2300, ground=0, dist=.5, paint=worn(1.05, .3, 4))
 def tap(K, M):
     """Brass tap pointing to +x, turned key on top."""
     K.tube([M @ V(*p) for p in ((0, 0, 0), (.05, 0, 0), (.075, -.006, 0), (.086, -.03, 0))], lambda t: .0115 - .003 * t, 'brass', 8); K.lathe([(.011, -.016), (.013, 0), (.011, .016), (.006, .02), (.006, .034), (0, .036)], 8, 'brass', M @ T(.045, 0, 0)); K.bx(.006, .013, .034, 'brass', M @ T(.045, .038, 0), .002)
@@ -54,13 +54,13 @@ def inn_shelf():
         elif k == 1: tankard(K, T(x, .213, .09, 0, 2.2 + i), 10)
         else: K.hue = rgb('#93431f'); K.lathe([(0, .002), (.04, 0), (.05, .012), (.082, .06), (.086, .075), (.078, .072), (.045, .02), (0, .016)], 13, 'glazed', T(x, .213, .09))
     for i in range(6): x = -.55 + i * .22; K.tube([V(x, .115, .02), V(x, .112, .045), V(x, .092, .052), V(x, .085, .04)], .003, 'iron', 5); K.r.random() < .75 and tankard(K, T(x, .038, .042, 0, PI / 2 + .15, 0, .82), 9, False)
-    done(K, 'inn_shelf', tris=1900, dist=.4, paint=worn(9, .3, 5))
+    done(K, 'inn_shelf', tris=1500, dist=.4, paint=worn(9, .3, 5))
 def tilewall(K, M, nx, ny, s=.13, seed=1, plain=.0):
     """Tiles of 13 cm. The picture `delft` holds 4 x 2 tiles in its upper two thirds."""
     r = random.Random(seed)
     for j in range(ny):
         for i in range(nx):
-            c, q = r.randrange(4), r.randrange(2); e = .004; u0, u1, v0, v1 = (c + e) / 4, (c + 1 - e) / 4, 1 - (q + 1 - e) / 3, 1 - (q + e) / 3; K.raw([(i * s, j * s, 0), ((i + 1) * s, j * s, 0), ((i + 1) * s, (j + 1) * s, 0), (i * s, (j + 1) * s, 0)], [[0, 1, 2, 3]], 'delft', r.uniform(.93, 1.05), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], M @ T(0, 0, r.uniform(0, .0012), r.uniform(-.004, .004), r.uniform(-.004, .004)), False)
+            c, q = r.randrange(4), r.randrange(2); e = .004; u0, u1, v0, v1 = (c + e) / 4, (c + 1 - e) / 4, 1 - (q + 1 - e) / 3, 1 - (q + e) / 3; K.raw([(0, 0, 0), (s, 0, 0), (s, s, 0), (0, s, 0)], [[0, 1, 2, 3]], 'delft', r.uniform(.93, 1.05), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], M @ T(i * s, j * s, r.uniform(0, .0012), r.uniform(-.008, .008), r.uniform(-.008, .008)), False)
 @model
 def hearth():
     K = H(6); W = 2.2
@@ -71,9 +71,9 @@ def hearth():
         K.bx(.10, .20, .52, 'waxed', T(s * 1.03, 1.57, .0), .006, .6, 2)
     K.bx(W, .20, .10, 'waxed', T(0, 1.57, .275), .007, .72, n=4); K.mould(2.10, .60, [(0, 1.665), (.015, 1.672), (.018, 1.70), (.04, 1.725), (.05, 1.75)], 'waxed', T(0, 0, 0), .66); K.bx(W, .032, .70, 'waxed', T(0, 1.766, 0), .007, .85, n=4)
     # frill: a gathered strip on the edge of the mantel, with a braid
-    folds(K, -1.08, 1.08, 1.535, 1.745, .338, .0085, 25, '#7c2420', nu=100, nv=3, seed=6, thick=.004); K.hue = rgb('#c79a4a'); K.bx(2.17, .012, .008, 'dyed', T(0, 1.742, .349), .002)
+    folds(K, -1.08, 1.08, 1.535, 1.745, .338, .0085, 25, '#6e2420', nu=100, nv=3, seed=6, thick=.004, back=False); K.hue = rgb('#c79a4a'); K.bx(2.17, .012, .008, 'dyed', T(0, 1.742, .349), .002)
     # hood
-    a, b, f0, f1 = 1.02, .84, .13, .02; g = lambda p, q, r, s: K.grid(lambda u, v: V(*p).lerp(V(*q), u).lerp(V(*s).lerp(V(*r), u), v), 4, 3, 'plaster', None, .95); g((-a, 1.78, f0), (a, 1.78, f0), (b, 2.6, f1), (-b, 2.6, f1))
+    a, b, f0, f1 = 1.02, .84, .13, .02; g = lambda p, q, r, s: K.grid(lambda u, v: V(*p).lerp(V(*q), u).lerp(V(*s).lerp(V(*r), u), v), 4, 3, 'plaster', None, .95, lambda u, v, w: ((w.x + w.z) / 2, w.y / 2)); g((-a, 1.78, f0), (a, 1.78, f0), (b, 2.6, f1), (-b, 2.6, f1))
     for s in (1, -1): (lambda l: g(*(l if s > 0 else [l[1], l[0], l[3], l[2]])))([(s * a, 1.78, f0), (s * a, 1.78, -.35), (s * b, 2.6, -.35), (s * b, 2.6, f1)])
     K.mould(1.66, .37, [(.01, 2.52), (.03, 2.545), (.05, 2.58), (.05, 2.6)], 'waxed', T(0, 0, -.165), .7)
     # iron fireback, firedogs with brass knobs, logs, embers
@@ -87,7 +87,7 @@ def hearth():
     for i, (x, r) in enumerate(((-.80, .125), (-.32, .14), (.32, .14), (.80, .125))): plate(K, T(x, 1.783 + r * .985, .175, PI / 2 - .20), r, 15, 'pewter')
     jug(K, T(-.56, 1.782, .235, 0, .4, 0, 1.0), 11); jug(K, T(0, 1.782, .225, 0, 2, 0, 1.15), 12, '#8d8478'); jug(K, T(.56, 1.782, .235, 0, 3, 0, 1.0), 11, '#6d4527')
     def soot(P, m): d = np.hypot(P[:, 0] / .62, np.maximum(0, P[:, 1] - .35) / 1.5); k = np.clip(1.15 - d, 0, 1) * (P[:, 2] < .02) * (P[:, 1] < 1.79) * (np.abs(P[:, 0]) < .9) * np.isin(m, ('brick', 'delft', 'stone')); return np.repeat((1 - .80 * k ** .8 * np.where(m == 'delft', .55, 1))[:, None], 3, 1)
-    done(K, 'hearth', tris=3300, dist=.7, ground=0, paint=soot)
+    done(K, 'hearth', tris=2800, dist=.7, ground=0, paint=soot)
 def embers(K, M, a, b, h, seed):
     """Low heap of glowing coals with ash and black lumps."""
     r = random.Random(seed); K.grid(lambda u, v: (lambda x, z: M @ V(x * a, h * max(0, 1 - x * x - z * z) ** .6 * (.75 + .5 * r.random()), -z * b))(u * 2 - 1, v * 2 - 1), 9, 7, 'ember', None, 1.1)
@@ -98,7 +98,7 @@ def logs():
     for i, (p, q, r) in enumerate((((-.36, .075, .10), (.34, .07, .13), .055), ((.37, .08, -.09), (-.33, .075, -.12), .058), ((-.30, .165, .06), (.32, .155, -.10), .050), ((.30, .17, .11), (-.26, .20, -.02), .045), ((-.16, .245, -.10), (.24, .235, .07), .040))): log(K, p, q, r, .5, 9, i + 10)
     embers(K, T(0, 0, 0), .33, .20, .075, 5); done(K, 'logs', tris=620, ground=0, dist=.35)
 @model
-def mug(): K = H(8); tankard(K, T(), 24); K.torus(.0475, .0014, 'pewter', T(0, .045), 24, 4); K.torus(.0462, .0014, 'pewter', T(0, .098), 24, 4); done(K, 'mug', tris=430, dist=.1)
+def mug(): K = H(8); tankard(K, T(), 24); K.torus(.0475, .0014, 'pewter', T(0, .045), 24, 4); K.torus(.0462, .0014, 'pewter', T(0, .098), 24, 4); done(K, 'mug', tris=760, dist=.1)
 @model
 def jug_small():
     K = H(9); jug(K, T(), 24, '#8a5a30'); K.torus(.0305, .0022, 'glazed', T(0, .170), 24, 4); K.torus(.0288, .0018, 'glazed', T(0, .181), 24, 4)
@@ -118,12 +118,13 @@ def bread():
     K.poly([(-.10, -.010), (.05, -.012), (.075, -.004), (.08, .006), (-.10, .008)], .0022, 'steel', T(.03, .0195, .088, -PI / 2, .25), 0, 1.2); K.tube([V(-.068, .024, .113), V(-.115, .026, .125), V(-.165, .025, .138)], lambda t: .0075 + .0015 * math.sin(t * PI), 'dark', 8, sq=.8, var=1.6); done(K, 'bread', dist=.12, ground=0)
 def loaf(K, M, a, b, h, cut=1, slice=False):
     """Farmhouse loaf: dark crust, floury scores on top. cut < 1 = the +x end was cut off and shows the crumb."""
-    x1 = a * cut if not slice else a; crust, crumb, fl = rgb('#8a4f22'), rgb('#e0c391'), rgb('#d8b98a'); n, m = 16, 12
-    def pt(u, w): x = lerp(-a, x1, u); k = math.sqrt(max(0, 1 - (x / a) ** 2)) ** .8 if not slice else 1; t = w * math.tau; y, z = math.sin(t), math.cos(t); y = max(y, -.28) if y < 0 else y; s = .010 * max(0, math.sin((x / a) * 9.4 + .8)) * max(0, y) if not slice else 0; return M @ V(x, (h * .22 + h * .78 * y) * (.25 + .75 * k) - s if y > -.27 else 0, z * b * k * (1 + .03 * math.sin(x * 40)))
-    for i in range(n if not slice else 1):
-        for j in range(m): u0, u1 = i / (n if not slice else 1), (i + 1) / (n if not slice else 1); x = lerp(-a, x1, (u0 + u1) / 2); top = math.sin((j + .5) / m * math.tau); g = max(0, math.sin((x / a) * 9.4 + .8)); K.hue = tuple(lerp(p, q, .55 * g * (top > .45)) * (1 if top > -.2 else .7) for p, q in zip(crust, fl)); K.raw([pt(u0, j / m), pt(u1, j / m), pt(u1, (j + 1) / m), pt(u0, (j + 1) / m)], [[0, 1, 2, 3]], 'tinted', 1)
-    K.hue = crumb; e = [pt(1, j / m) for j in range(m)]; K.raw(e, [list(range(m))], 'tinted', 1, None, None, False)
+    x1 = a * cut if not slice else a; crust, dark, fl = rgb('#93562a'), rgb('#5c3015'), rgb('#dcc195'); n, m = 17, 14; I = M.inverted(); sc = lambda x: max(0, math.sin((x / a) * 9.4 + .8)) ** .7
+    def pt(u, w): x = lerp(-a, x1, u); k = math.sqrt(max(0, 1 - (x / a) ** 2)) ** .8 if not slice else 1; t = w * math.tau; y, z = math.sin(t), math.cos(t); y = max(y, -.28) if y < 0 else y; s = .009 * sc(x) * max(0, y) if not slice else 0; return M @ V(x, (h * .22 + h * .78 * y) * (.25 + .75 * k) - s if y > -.27 else 0, z * b * k * (1 + .03 * math.sin(x * 40)))
+    def col(p): l = I @ p; q = noise3(np.array([[l.x, l.y, l.z]]), 60, 2)[0]; t = clamp((l.y / h - .35) * 2.2, 0, 1); c = [lerp(x, y, t) for x, y in zip(dark, crust)]; k = clamp(sc(l.x) * t * 1.0 - .38 + (q - .5) * .8, 0, .55) if not slice else 0; return tuple(lerp(x, y, k) * (.82 + .36 * q) for x, y in zip(c, fl))
+    K.vc = col; K.soft(K.grid, lambda u, v: pt(u, v), n if not slice else 1, m, 'tinted', lambda c: c - M @ V(clamp((I @ c).x, -a * .6, a * .6), h * .4, 0))
+    K.vc = lambda p: tuple(x * (.80 + .4 * noise3(np.array([[p.x, p.y, p.z]]), 160, 4)[0]) for x in rgb('#e4cb9c')); e = [pt(1, j / m) for j in range(m)]; K.raw(e, [list(range(m))], 'tinted', 1, None, None, False)
     if slice: e = [pt(0, j / m) for j in range(m)]; K.raw(e, [list(range(m))[::-1]], 'tinted', 1, None, None, False)
+    K.vc = None
 @model
 def candle():
     K = H(12); K.lathe([(0, 0), (.066, 0), (.070, .004), (.066, .010), (.040, .022), (.020, .034), (.012, .044), (.015, .050), (.010, .058), (.010, .072), (.030, .078), (.050, .080), (.052, .084), (.048, .083), (.016, .083), (.010, .092), (.012, .102), (.009, .112), (.0135, .130), (.0175, .150), (.0185, .160), (.0135, .160), (.0125, .150)], 24, 'brass')
@@ -141,7 +142,7 @@ def chandelier():
     for i in range(3): a = i / 3 * math.tau + .3; K.rod(V(math.cos(a) * .41, y + .026, math.sin(a) * .41), V(0, y + .255, 0), .0035, 'iron', n=5)
     for i in range(6):
         a = i / 6 * math.tau; M = T(math.cos(a) * .41, y + .026, math.sin(a) * .41); K.lathe([(.008, 0), (.010, .012), (.036, .018), (.038, .022), (.014, .022), (.013, .042), (.011, .042)], 10, 'iron', M); K.hue = rgb('#efe0b8'); h = .13 + .012 * math.sin(i * 2.4); K.lathe([(.0112, .03), (.0110, h), (.007, h + .001), (0, h - .002)], 8, 'glazed', M); K.rod(M @ V(0, h, 0), M @ V(.001, h + .012, 0), .0011, 'black', n=4)
-    done(K, 'chandelier', tris=760, dist=.3)
+    done(K, 'chandelier', tris=620, dist=.3)
 @model
 def shuffle():
     K = H(15); L, W, y = 4.2, .70, .82
@@ -155,7 +156,7 @@ def shuffle():
         x = -1.86 + i * .93; K.bx(.07, .075, .62, 'waxed', T(x, y - .073, 0), .006, .5)
         for s in (1, -1): K.bx(.075, .10, .075, 'waxed', T(x, .05, s * .24), .006, .5, 1); K.lathe([(.024, .10), (.036, .115), (.022, .15), (.034, .28), (.040, .40), (.030, .54), (.020, .64), (.033, .665), (.026, .71)], 9, 'waxed', T(x, 0, s * .24), .58)
         K.bx(.045, .05, .42, 'waxed', T(x, .06, 0), .005, .5)
-    K.bx(3.72, .05, .045, 'waxed', T(0, .065, 0), .005, .5, n=4); done(K, 'shuffle', tris=1500, ground=0, dist=.5)
+    K.bx(3.72, .05, .045, 'waxed', T(0, .065, 0), .005, .5, n=4); done(K, 'shuffle', tris=1050, ground=0, dist=.5)
 def disc(name, mat, seed):
     K = H(seed); K.lathe([(0, .0012), (.030, 0), (.0335, .0012), (.035, .0045), (.035, .0175), (.0335, .0208), (.031, .022), (.0285, .0215), (.0275, .0195), (.0255, .0195), (.0245, .0212), (.014, .0205), (.0125, .0188), (.0105, .0188), (.0095, .0205), (0, .0200)], 30, mat); done(K, name, tris=330, dist=.05)
 @model
@@ -167,5 +168,5 @@ def inn_barrels():
     K = H(18); R, L = .30, .80; h = R + math.sqrt((2 * R) ** 2 - .305 ** 2) + .012
     for i, (x, y, a) in enumerate(((-.305, R, .3), (.305, R, 1.9), (.0, h, 4.0))): cask(K, T(x, y, 0, PI / 2, 0, 0) @ Matrix.Rotation(a, 4, 'Y'), L, R, .245, 15, 4, 'oak', (.82, .7, .78)[i]); tap(K, T(x, y - .13, L / 2 - .03, 0, -PI / 2)) if i == 2 else K.lathe([(.013, 0), (.011, .03), (0, .03)], 7, 'waxed', T(x, y - .13, L / 2 - .03, PI / 2), .5)
     for z in (-.26, .26): K.bx(1.20, .05, .07, 'waxed', T(0, .025, z), .006, .5); [K.poly([(0, 0), (.13, 0), (.13, .02), (0, .10)], .06, 'waxed', T(s * .60, .05, z, 0, 0 if s < 0 else PI) @ T(-.02 if s < 0 else -.02, 0, 0), .004, .6) for s in (-1, 1)]
-    done(K, 'inn_barrels', tris=1500, ground=0, dist=.6)
+    done(K, 'inn_barrels', tris=1200, ground=0, dist=.6)
 
