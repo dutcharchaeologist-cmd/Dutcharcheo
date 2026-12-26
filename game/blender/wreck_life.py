@@ -1,4 +1,4 @@
-"""Life on the North Sea floor, measured from photographs. Fish swim towards +z; in the game a fish has its origin in the middle of its body."""
+"""Life on the North Sea floor. Shapes and colours are drawn from general knowledge of the species, not measured from photographs: check them before calling them exact. Fish swim towards +z; in the game a fish has its origin in the middle of its body."""
 from wreck_kit import *
 UP = A((0., 1., 0.))
 def fish(K, rows, n=10, spot=None, mat='wksea', tone=None, z0=0., L=1.):
