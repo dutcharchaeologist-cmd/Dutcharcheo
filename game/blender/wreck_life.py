@@ -39,16 +39,16 @@ def herring_fish():
 @model
 def flounder():
     """0.35 m, right side up as it lies on the sand: origin under the body, nose to +z. The rim is thin, so that it can ripple."""
-    K = W(74); zs = np.linspace(.150, -.128, 15); half = lambda z: .092 * max(0, 1 - abs((z - .012) / .142) ** 2.3) ** .62 + .004; hs = lambda z: .030 * max(0, 1 - abs((z - .045) / .185) ** 2.2) ** .8 + .003; uvs = np.linspace(-1, 1, 13); X, U = [], []
+    K = W(74); zs = np.r_[.1555, .151, np.linspace(.142, -.128, 14)]; half = lambda z: .092 * max(0, 1 - abs((z - .012) / .1435) ** 2.2) ** .60 + .0025; hs = lambda z: .030 * max(0, 1 - abs((z - .045) / .185) ** 2.2) ** .8 + .003; uvs = np.linspace(-1, 1, 13); X, U = [], []
     for z in zs:
         w = half(z); row = []
-        for u in uvs: a = abs(u); body = max(0, 1 - (a / .80) ** 2.2) ** .75; y = .004 + hs(z) * body + (.0045 * math.sin(z * 190 + (3 if u > 0 else 0)) * st(a, .82, 1) if a > .8 else 0); row.append((u * w, y, z))
-        X.append(row); U.append([((.150 - z) / .345 * .985 + .005, .5 + u * w / .205) for u in uvs])
+        for u in uvs: a = abs(u); body = max(0, 1 - (a / .80) ** 2.2) ** .75; y = .004 + hs(z) * body + (.0045 * (1 + math.sin(z * 190 + (3 if u > 0 else 0))) * float(st(a, .82, 1)) if a > .8 and z < .13 else 0); row.append((u * w, y, z))
+        X.append(row); U.append([((.156 - z) / .345 * .985 + .005, .5 + u * w / .205) for u in uvs])
     K.spot = ('flounder', 0); X = A(X); K.skin(X, 'wksea', U); K.spot = None; K.hue = (.62, .60, .55); K.skin(X[::2, ::3] * A((1, 0, 1)) + A((0, .001, 0)), 'wksea', None, flip=True); K.hue = (1, 1, 1)
     K.spot = ('flounder', 0); b = [(x, .007, -.124) for x in (-.017, -.008, 0, .008, .017)]; t = [(-.036, .004, -.178), (-.018, .007, -.186), (0, .006, -.188), (.018, .008, -.186), (.036, .004, -.178)]; K.skin([b, [tuple((A(p) + A(q)) / 2 + A((0, .003, 0))) for p, q in zip(b, t)], t], 'wksea', [[(.79 + .1 * v, .30 + .1 * i) for i in range(5)] for v in (0, 1, 2)])
     K.skin([[(.030, .030, .052), (.036, .028, .040)], [(.050, .026, .040), (.052, .024, .022)], [(.066, .021, .030), (.064, .020, .012)]], 'wksea', [[(.8, .1), (.8, .2)], [(.86, .1), (.86, .2)], [(.92, .1), (.92, .2)]], flip=True); K.spot = None
-    for x, z in ((.020, .112), (-.010, .118)): y = .004 + hs(z) * .93; K.ball2((x, y, z), (.0105, .0085, .0115), 'wksea', 8, 4, tone=[[A((.20, .165, .09))] * 9] * 5); eye(K, (x + .001, y + .0066, z + .001), (.25 if x > 0 else -.15, 1, .1), .0056, (.62, .50, .20))
-    K.hue = (.06, .05, .03); K.line([(.012, .0085, .150), (.022, .0110, .143), (.027, .0125, .132)], .0016, 'wksea', 4); K.hue = (1, 1, 1); done(K, 'flounder', ground=0, dist=.08, sand=None)
+    for x, z in ((.020, .112), (-.010, .118)): y = .004 + hs(z) * .93; K.ball2((x, y, z), (.0100, .0070, .0112), 'wksea', 8, 4, tone=[[A((.105, .082, .042)) * c] * 9 for c in (1, 1.1, 1, .8, .6)]); eye(K, (x + .001, y + .0052, z + .001), (.35 if x > 0 else -.25, 1, .15), .0050, (.30, .20, .06))
+    K.hue = (.06, .05, .03); K.line([(.006, .0100, .1530), (.017, .0120, .146), (.024, .0140, .134)], .0013, 'wksea', 4); K.hue = (1, 1, 1); done(K, 'flounder', ground=0, dist=.08, sand=None)
 
 @model
 def crab():

@@ -2,6 +2,7 @@
 Usage: python wreck.py <out.glb> [--cache folder] [--only name,name]
 With --cache every model is kept in that folder: --only builds just those again (no glb), without --only everything that is missing is built and the glb is put together. Then:
   gltf-transform quantize out.glb ../assets/wreck.glb --quantize-position 14 --quantize-normal 8 --quantize-color 8
+  python home_pack.py ../assets/wreck.glb
 Pictures: python wreck_tex.py ../assets/tex"""
 import wreck_kit
 from wreck_kit import *

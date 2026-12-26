@@ -167,13 +167,13 @@ def wreck_stern():
     done(K, 'wreck_stern', {'wkwood': seawood(9, .6, .3), 'wkcrust': seairon(4)}, dist=.8, samples=64)
 @model
 def wreck_ribs():
-    K = W(33); ru = K.r.uniform; tops = []
+    K = W(33); ru = K.r.uniform; tops, tang = [], []
     for i, (z, h, l, tw) in enumerate(((-1.72, 1.25, -.10, .10), (-.88, 1.86, .06, -.08), (-.02, 1.52, -.16, .05), (.92, 2.02, .10, .12), (1.70, .92, .22, -.2))):
         M = T(-.35 + ru(-.1, .1), -.45, z, l, tw, ru(-.05, .1)); n = 8; P, U = [], []
         for t in np.linspace(0, 1, n + 1): a = .18 + 1.12 * t; r = 1.75; P.append(M @ V(.95 - math.sin(a) * r * .95 + .55, (1 - math.cos(a)) * r * (h + .45) / 1.32, 0)); U.append(M.to_3x3() @ V(math.sin(a) * .7 + .3, math.cos(a), 0))
-        P = [M @ V(1.05 - 1.75 * math.sin(.15 + 1.2 * t), .05 + (h + .42) * (1 - math.cos(.15 + 1.2 * t)) / (1 - math.cos(1.35)), 0) for t in np.linspace(0, 1, n + 1)]; T_ = np.gradient(A(P), axis=0); U = [np.cross(t, M.to_3x3() @ V(0, 0, 1)) for t in T_]; timber(K, P, .21, .20, U, gnaw=(1, 1.3), wob=.16, taper=[1, 1.05, 1, .9, .74]); tops.append(A(P[-1]))
+        P = [M @ V(1.05 - 1.75 * math.sin(.15 + 1.2 * t), .05 + (h + .42) * (1 - math.cos(.15 + 1.2 * t)) / (1 - math.cos(1.35)), 0) for t in np.linspace(0, 1, n + 1)]; T_ = np.gradient(A(P), axis=0); U = [np.cross(t, M.to_3x3() @ V(0, 0, 1)) for t in T_]; timber(K, P, .21, .20, U, gnaw=(1, 1.3), wob=.16, taper=[1, 1.05, 1, .9, .74]); tops.append(A(P[-1])); tang.append(unit(A(P[-1]) - A(P[-2])))
     timber(K, [(-.62 + .03 * z, .74 + .03 * z, z) for z in np.linspace(-1.35, 1.25, 5)], .30, .06, (-.9, .42, 0), ring='plank', gnaw=(1.5, 1.5)); loose(K, (.95, .4), 2.4, .28, .06, .4, .04, .1, .04, n=4); tr = K.tree(); up = A((0, 1, 0))
-    for i in (1, 3): mussels_on(K, tr, tops[i] - up * .25, A((1., .3, 0)), .13, 10, axis=up, el=1.4)
+    for i in (1, 3): mussels_on(K, tr, tops[i] - tang[i] * .25, A((1., .3, 0)), .12, 10, axis=tang[i], el=1.35)
     barnacles_on(K, tr, tops[2] - up * .3, unit(A((-1, .4, 0))), .18, 8, .015); h = near(tr, tops[0] - up * .04, up); anemone(K, h[0], unit(h[1] + up), .11, (.60, .27, .09)); h = near(tr, tops[2] - up * .04, up); anemone(K, h[0], unit(h[1] + up), .10); drift(K, (.3, -1.2), .8, .9, .12, n=8, seed=4); drift(K, (.45, 1.2), .9, .9, .14, n=8, seed=7)
     for i in range(3): h = cast(tr, (ru(-.6, .9), 3, ru(-1.5, 1.6)), (0, -1, 0), 4); h and tuft(K, h[0], unit(h[1] + up), .16, 6)
     done(K, 'wreck_ribs', {'wkwood': seawood(12, .7, .4)}, dist=.7, samples=64)

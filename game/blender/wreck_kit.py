@@ -183,7 +183,10 @@ def mussels_on(K, tr, p, n, R=.18, k=12, L=.06, axis=None, el=1.):
         h = cast(tr, p + a * R * .95 * ra + n * .3, -n, .7)
         if h and abs((h[0] - p) @ n) < R * .4 and h[1] @ n > .5: D.append((h[0], R * .52, R * .24))
     for i, (c, r, y) in enumerate(D): lump(K, c, n, r, y, int(K.q.integers(1, 90)), 9 if i == 0 else 7, 'bed', axis, el)
-    for i in range(max(4, round(k * .6))): c, r, y = D[int(K.q.random() * len(D))]; w = K.q.random() * TAU; s = K.q.uniform(.25, 1.0); o = a * math.cos(w) * ra + b * math.sin(w) * rb; q = c + o * r * s + n * y * (.95 - 1.0 * s * s); shell(K, q - n * .015, unit(n * (1.05 - .55 * s) + o * s + (K.q.random(3) - .5) * .9), L * K.q.uniform(.75, 1.25), K.q.random() * 6)
+    for i in range(max(4, round(k * .7))):
+        c, r, y = D[int(K.q.random() * len(D))]; w = K.q.random() * TAU; s = K.q.uniform(.25, 1.0); o = a * math.cos(w) * ra + b * math.sin(w) * rb; q = c + o * r * s + n * y * (.95 - 1.0 * s * s)
+        if tr.find_nearest(Vector(q))[3] > y * .9 + .012: continue  # beside the timber
+        shell(K, q - n * .015, unit(n * (1.05 - .55 * s) + o * s + (K.q.random(3) - .5) * .9), L * K.q.uniform(.75, 1.25), K.q.random() * 6)
 def barnacles_on(K, tr, p, n, R=.2, k=14, r=.011): patch(K, tr, p, n, R, k, lambda q, m, _: barnacle(K, q, m, r * K.q.uniform(.6, 1.5)))
 
 # ---------- colours ----------
@@ -215,7 +218,7 @@ def alive(f):
     def g(K, *a, **b): was = K.live; K.live = True; r = f(K, *a, **b); K.live = was; return r
     return g
 shell, barnacle, anemone, fingers, tuft, lump = map(alive, (shell, barnacle, anemone, fingers, tuft, lump))
-TRIS = dict(wreck_big=14700, wreck_small=9000, wreck_stern=2100, wreck_ribs=1350, wk_gun=1750, wk_guns=2850, wk_anchor=1950, wk_logs=2250, wk_chest=2300, wk_jars=2650, wk_barrels=2450, wk_bricks=2050, wk_blocks=2250, wk_shoes=1500, wk_plates=1500, wk_bell=1500, wk_millstone=1150, wk_sword=950, wk_line=800, div_bell=1750, crab=1250, seastone=1150, weed_a=1150, starfish=520, flounder=540)  # what each model may weigh
+TRIS = dict(wreck_big=14700, wreck_small=9000, wreck_stern=2100, wreck_ribs=1350, wk_gun=1750, wk_guns=2850, wk_anchor=1950, wk_logs=2250, wk_chest=2300, wk_jars=2650, wk_barrels=2450, wk_bricks=2050, wk_blocks=2250, wk_shoes=1500, wk_plates=1500, wk_bell=1500, wk_millstone=1150, wk_sword=950, wk_line=800, div_bell=1850, crab=1250, seastone=1150, weed_a=1150, starfish=520, flounder=600)  # what each model may weigh
 def slim(o, target, keep):
     """Leaves out the points that are missed least until `target` triangles are left. keep = points that must stay."""
     n = sum(len(p.vertices) - 2 for p in o.data.polygons)
@@ -233,6 +236,7 @@ def done(K, name, paint=None, ground=0., dist=.9, angle=80, samples=48, sand=(.0
     P, N = np.empty(nv * 3, np.float32), np.empty(nv * 3, np.float32); me.vertices.foreach_get('co', P); me.vertices.foreach_get('normal', N); g = lambda q: np.stack([q[0::3], q[2::3], -q[1::3]], 1); P, N = g(P), g(N); mi = np.zeros(nv, int); mi[li] = np.repeat(A(K.m), [len(f) for f in K.f]); mats = np.array(K.mats)[mi] if len(K.mats) else []
     if ground is not None: k = st(P[:, 1] - ground, -.02, .10); v = np.where((P[:, 1] < ground)[:, None], np.maximum(v, .50), v); v = v * (.35 + .65 * k)[:, None] + (.65 - .65 * k)[:, None] * .55
     w = mats == 'wksand'; v[w] = np.minimum(1, v[w] / .86) if ground is None else mix(np.ones(3), np.minimum(1, v[w] / .84), st(P[w][:, 1] - ground, .0, .06))  # sand is as light as the sea floor where it meets it
+    v[np.isin(mats, ['bellname', 'slateface', 'bellwater'])] = .95  # these get their picture or light from the game
     v = v * np.array(K.vc, np.float32)
     for m, f in (paint or {}).items():
         w = mats == m

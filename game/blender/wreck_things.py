@@ -94,7 +94,7 @@ def wk_chest():
             x = lerp(x0, x1, u) + .012 * math.sin(j * .5 + seed) + r.uniform(-.003, .003, nu + 1)
             if j <= a: t_ = j / a; X[j] = np.stack([x, lerp(.292, .484, t_) + .05 * math.sin(t_ * PI) + amp * w(j) * (.4 + .6 * math.sin(t_ * PI)), np.full(nu + 1, lerp(back, d / 2, t_))], -1)
             else: X[j] = np.stack([x + (x - (x0 + x1) / 2) * .012 * (j - a), np.full(nu + 1, .484 - (j - a) * lv * .92), d / 2 + .055 + amp * w(j) * .9 + r.uniform(-.003, .003, nu + 1)], -1)
-        X = drape(X, lu, lv, hit, steps=150, it=7, bend=.04, pin=np.s_[[0, a]]); n = noise3(X, 9, seed)[..., None]; C = A(rgb(col)) * (.70 + .5 * n) * (1 - .30 * np.linspace(0, 1, nv + 1)[:, None, None] ** 2); K.skin([[at(*p) for p in q] for q in X], 'wkcloth', [[(i * lu / .30, j * lv / .30) for i in range(nu + 1)] for j in range(nv + 1)], tone=C, flip=True); print('silk', X.min((0, 1)).round(2), X.max((0, 1)).round(2))
+        X = drape(X, lu, lv, hit, steps=150, it=7, bend=.04, pin=np.s_[[0, a]]); n = noise3(X, 9, seed)[..., None]; C = A(rgb(col)) * (.70 + .5 * n) * (1 - .30 * np.linspace(0, 1, nv + 1)[:, None, None] ** 2); K.skin([[at(*p) for p in q] for q in X], 'wkcloth', [[(i * lu / .30, j * lv / .30) for i in range(nu + 1)] for j in range(nv + 1)], tone=C, flip=True)
     v0 = len(K.v); silk(-.36, .02, '#8b7754', 1, -.10, (10, 9), 17, 4.2); silk(.09, .28, '#6d4d42', 3, -.02, (9, 5), 10, 2.6); K.pins += list(range(v0, len(K.v)))
     drift(K, (.05, .42), .75, .35, .12, n=7, seed=3); drift(K, (-.55, .0), .35, .5, .16, n=6, seed=5)
     dress(K, K.tree(), [(.42, -.20, .10, 7), (-.50, .1, .09, 6)], [(.50, .16, .08, 8, .009)], [(.44, .02, .07, WHITE)]); done(K, 'wk_chest', WOOD, dist=.4, samples=64, sand=(.03, .4))
@@ -236,7 +236,7 @@ def wk_bell():
     X = A([[M @ V(-math.cos(t) * .1032, y, -math.sin(t) * .1032 * -1) for t in np.linspace(PI / 2 - 1.13, PI / 2 + 1.13, 19)] for y in (.206, .158)]); 
     if X[0, 0, 0] > X[0, -1, 0]: X = X[:, ::-1]
     if X[:, :, 1].mean() < .118: X = A([[M @ V(-math.cos(t) * .1032, y, -math.sin(t) * .1032) for t in np.linspace(PI / 2 - 1.13, PI / 2 + 1.13, 19)] for y in (.206, .158)])
-    K.hue = (.95, .95, .95); K.hold += tuple(range(len(K.v), len(K.v) + 38)); K.skin(X, 'bellname', [[(i / 18, v) for i in range(19)] for v in (0., 1.)], flip=bool(np.cross(X[0, 10] - X[0, 9], X[1, 9] - X[0, 9])[1] < 0)); K.hue = (1, 1, 1); drift(K, (.0, -.02), .34, .30, .040, n=9, seed=4); tr = K.tree(); print('band', X[0, 0].round(3), X[0, -1].round(3), X[1, 9].round(3))
+    K.hue = (.95, .95, .95); K.hold += tuple(range(len(K.v), len(K.v) + 38)); K.skin(X, 'bellname', [[(i / 18, v) for i in range(19)] for v in (0., 1.)], flip=bool(np.cross(X[0, 10] - X[0, 9], X[1, 9] - X[0, 9])[1] < 0)); K.hue = (1, 1, 1); drift(K, (.0, -.02), .34, .30, .040, n=9, seed=4); tr = K.tree()
     dress(K, tr, [(-.10, .09, .04, 5)], [(.08, .08, .05, 7, .006)]); done(K, 'wk_bell', {'wksea': seastuff(9, .2, 12), 'wkcrust': seairon(5)}, dist=.25, samples=64, sand=None)
 @model
 def wk_millstone():
@@ -280,7 +280,7 @@ def div_bell():
     """Diving bell after Treileben, 1664. Origin = underside of the lead platform; mouth at 0.62 m, crown at 1.95 m, rope to 10 m. Material bellwater = the water surface inside."""
     K = W(64); y0 = .62; H = 1.30; R = .625; M = T(0, y0, 0); out = [(R - .012, 0), (R + .006, .002), (R + .010, .05), (R - .020, .085), (.568, .28), (.536, .50), (.546, .515), (.545, .548), (.530, .562), (.490, .88), (.497, .897), (.495, .928), (.482, .94), (.455, 1.07), (.405, 1.155), (.30, 1.235), (.13, 1.275), (.10, 1.30), (0, 1.305)]
     def lead(X): g = noise3(X, 4, 4) * .6 + noise3(X, 15, 5) * .4; run = noise3(X * A((1, .16, 1)), 9, 6); c = mix(rgb('#73787a'), rgb('#8f918e'), st(g, .25, .78)); c = mix(c, rgb('#a9a9a2'), st(run, .58, .86) * .45); return mix(c, rgb('#5f6956'), st(X[..., 1] + .3 * g, .40, .0) * .45)
-    K.spot = ('grit', 3.4); K.turn(out, 24, 'wksea', M, bumps=.006, freq=3, tone=lead, size=2); K.hue = (.085, .095, .10); K.turn([(R - .012, 0), (R - .040, .04), (.525, .40), (.470, .85), (.42, 1.06), (.30, 1.19), (0, 1.24)], 18, 'wksea', M, inside=True, size=2)
+    inn = [(R - .036, .03), (.572, .13), (.525, .40), (.496, .66), (.468, .87), (.42, 1.06), (.30, 1.19), (0, 1.24)]; m = len(out); v0 = len(K.v); K.spot = ('grit', 3.4); K.turn(out[::-1] + inn, 24, 'wksea', M, bumps=.006, freq=3, tone=lambda X: np.where(np.arange(len(X))[:, None, None] < m, lead(X), A((.20, .215, .22)) * (.8 + .4 * noise3(X, 7, 3))[..., None]), size=2); K.hold += tuple(range(v0, len(K.v)))  # outside and inside in one piece
     K.spot = None; w = H / 3; r = .525; K.hue = (1, 1, 1); a16 = np.linspace(0, TAU, 23)[:-1]; K.hold += (len(K.v),); K.raw([(math.cos(t) * r, y0 + w, -math.sin(t) * r) for t in a16], [list(range(22))], 'bellwater', 1., [(.5 + .5 * math.cos(t), .5 + .5 * math.sin(t)) for t in a16])
     for s in (0, PI / 2): K.spot = ('grit', .6); K.hue = tuple(A(rgb('#6f7476'))); K.line([M @ T(0, 1.29, 0, 0, s) @ V(math.cos(g_) * .075, math.sin(g_) * .115, 0) for g_ in np.linspace(0, PI, 9)], .020, 'wksea', 6, size=2)
     for i in range(3):  # lugs and ropes for the platform
