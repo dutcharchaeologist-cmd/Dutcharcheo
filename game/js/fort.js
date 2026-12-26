@@ -59,7 +59,7 @@ class Raid extends Boarding {
   /** May someone stand here? */
   static ok(f, x, z, y) { if (groundH(x, z) - y > .7) return false; for (const o of f.solids) if (Math.hypot(x - o.x, z - o.z) < o.r + .30) return false; return true; }
   update(dt, landed) {
-    const P = this.ctx.P; this.t += dt; const S = this.fort.S;
+    if (this.shown) return; const P = this.ctx.P; this.t += dt; const S = this.fort.S;
     if (this.phase === 'quiet') {
       for (const m of this.men) { const h = m.h, g = h.g.position; h.mv = 0; m.beat -= dt; if (m.boss) h.update(dt, 'watch'); else { if (m.beat < 0) { m.beat = 5 + Math.random() * 9; const a = Math.random() * 6.28; m.way = Math.random() < .6 ? [m.post[0] + Math.cos(a) * 2.6, m.post[1] + Math.sin(a) * 2.6] : null; } const go = m.way && this.walk(m, ...m.way, 1.1, dt); if (go) { h.face(Math.atan2(m.way[0] - g.x, m.way[1] - g.z), dt, 4); h.pace = .5; } else h.face(m.post[2], dt, 2); g.y = groundH(g.x, g.z); h.update(dt, go ? 'walk' : 'idle'); } }
       if (landed && (this.inside(P.x, P.z, -1) || this.men.some(m => Math.hypot(m.h.g.position.x - P.x, m.h.g.position.z - P.z) < 9.5))) { this.phase = 'fight'; this.ctx.sfx.bell(); this.ctx.sfx.draw(); this.ctx.toast('tAlarm', true); for (const m of this.mates) this.set(m, 'guard'); this.pair(); }
@@ -69,11 +69,11 @@ class Raid extends Boarding {
       if (this.phase === 'fight' && !this.left) { this.phase = 'won'; for (const m of this.mates) this.set(m, 'cheer'); this.ctx.fortWon(this.fort); }
       if (this.looted) { const l = this.fort.lid.rotation; l.x += (-1.75 - l.x) * Math.min(1, dt * 4); }
     }
-    for (const m of this.mates) { const h = m.h, g = h.g.position; if (m.st === 'follow' || (m.st === 'cheer' && m.t > 4)) { m.t += dt; h.mv = 0; const d = Math.hypot(P.x - g.x, P.z - g.z), go = d > 3.2 + this.mates.indexOf(m) * .6 && this.walk(m, P.x, P.z, d > 7 ? 4.6 : 2.6, dt); if (go) h.face(Math.atan2(P.x - g.x, P.z - g.z), dt, 6); g.y = groundH(g.x, g.z); h.pace = .5; h.update(dt, go ? 'walk' : 'idle', d < 6 ? { x: P.x, y: P.y + 1.6, z: P.z } : null); } else this.tick(m, dt); }
+    for (const m of this.mates) { if (m.puppet) continue; const h = m.h, g = h.g.position; if (m.st === 'follow' || (m.st === 'cheer' && m.t > 4)) { m.t += dt; h.mv = 0; const d = Math.hypot(P.x - g.x, P.z - g.z), go = d > 3.2 + this.mates.indexOf(m) * .6 && this.walk(m, P.x, P.z, d > 7 ? 4.6 : 2.6, dt); if (go) h.face(Math.atan2(P.x - g.x, P.z - g.z), dt, 6); g.y = groundH(g.x, g.z); h.pace = .5; h.update(dt, go ? 'walk' : 'idle', d < 6 ? { x: P.x, y: P.y + 1.6, z: P.z } : null); } else this.tick(m, dt); }
     if (this.phase !== 'quiet' || this.mates.length) this.apart(dt);
   }
   /** Your men go back on board. */
-  home() { for (const m of this.mates) { const h = m.h; h.away = false; h.floor = m.floor; if (h.blade) h.blade.removeFromParent(); this.me.m.body.add(h.g); const [x, z] = this.me.crew.spot(h.i, this.me.crew.men.length); h.g.position.set(x, this.me.H.walk(x, z), z); h.g.rotation.set(0, 0, 0); h.job = null; } this.mates = []; }
+  home() { for (const m of this.mates) { if (m.puppet) continue; const h = m.h; h.away = false; h.floor = m.floor; if (h.blade) h.blade.removeFromParent(); this.me.m.body.add(h.g); const [x, z] = this.me.crew.spot(h.i, this.me.crew.men.length); h.g.position.set(x, this.me.H.walk(x, z), z); h.g.rotation.set(0, 0, 0); h.job = null; } this.mates = []; }
 }
 
 /** All forts together. ctx = the same as for boarding, plus fortWon(fort) and boom(gun, fort). */
@@ -82,7 +82,8 @@ export class Forts {
     this.ctx = ctx; this.save = save; this.now = null; this.list = FORTS; save.forts ||= {}; const L = []; for (const f of FORTS) { f.group = new THREE.Group(); f.fires = []; scene.add(f.group); build(f, L, scene); }
     this.B = batch(L); scene.add(this.B.root); this.wait = 0; this.halo = null; const P = FORTS.flatMap(f => f.fires.flat()), c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), k = g.createRadialGradient(32, 32, 0, 32, 32, 32); k.addColorStop(0, '#fff'); k.addColorStop(.25, '#fff8'); k.addColorStop(1, '#fff0'); g.fillStyle = k; g.fillRect(0, 0, 64, 64); this.halo = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(P, 3)), new THREE.PointsMaterial({ map: new THREE.CanvasTexture(c), color: '#ff8a30', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, size: 3.4 })); this.halo.frustumCulled = false; scene.add(this.halo);
   }
-  cleared(f) { const t = this.save.forts[f.id]; return !!t && Date.now() - t < BACK * 60000; }
+  /** free = the forts that the captain has taken, while you sail along on somebody else's ship. */
+  cleared(f) { if (this.free) return this.free.has(f.id); const t = this.save.forts[f.id]; return !!t && Date.now() - t < BACK * 60000; }
   /** A new garrison, for example because the story needs one. */
   arm(id) { delete this.save.forts[id]; const f = FORTS.find(q => q.id === id); if (f.raid && f.raid.phase !== 'fight') f.raid.reset(); }
   update(dt, cam, P, landed, me) {

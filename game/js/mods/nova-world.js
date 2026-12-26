@@ -2,7 +2,8 @@
 // All places are in metres from the middle: x = east, z = south, y = up from the sea.
 import { AT, U as LU, coast, groundMaterial, height, now, rng, textures } from './nova-place.js';
 
-const MATS = [['tinted', '#ffffff', null, .85], ['glazed', '#ffffff', null, .26], ['dyed', '#ffffff', 'cloth', .93, 0, .6], ['ember', '#ff5a1a', null, .8], ['flame', '#ffd27a', null, .5], ['metal', '#ffffff', null, .33, .7], ['find_print', '#ffffff', 'find_print', .9, 0, .3], ['snow', '#ffffff', 'snow', .9, 0, .8], ['ice', '#ffffff', 'ice', .18, 0, .7], ['novawood', '#ffffff', 'nova', .92, 0, 1]];
+const MATS = [['tinted', '#ffffff', null, .85], ['glazed', '#ffffff', null, .26], ['dyed', '#ffffff', 'cloth', .93, 0, .6], ['ember', '#ff5a1a', null, .8], ['flame', '#ffd27a', null, .5], ['metal', '#ffffff', null, .33, .7], ['birch', '#dcc090', 'waxwood', .42, 0, .3], ['find_print', '#eaeaea', 'find_print', 1, 0, 1],
+  ['snow', '#dbe2ea', 'snow', .9, 0, 1], ['ice', '#dcebec', 'ice', .55, 0, .8], ['greywood', '#a39a8d', 'wood', .95, 0, 1], ['oldwood', '#977b5b', 'wood', .92, 0, 1], ['plank', '#8d6c4a', 'waxwood', .8, 0, .7], ['canvas', '#a8987c', 'cloth', .96, 0, .7], ['rock', '#b3afa9', 'earth', .92, 0, 1.3], ['nova', '#ffffff', 'nova', .95, 0, .8]];
 /** How the light and the weather are. day = hour of the game (its sun and stars follow), sun = [compass direction, height] in radians. */
 export const MOODS = {
   august: { day: .30, sun: [2.2, .30], sunI: 3.4, sunC: '#ffe2bd', hemi: 1.3, env: .55, zen: '#5f8fbe', hor: '#d9e2e6', fog: .0022, fogC: '#cfdbe2', snow: .12, blow: .1, stars: 0, aurora: 0 },
@@ -13,7 +14,7 @@ export const MOODS = {
   june: { day: .34, sun: [3.6, .42], sunI: 3.9, sunC: '#fff0d4', hemi: 1.4, env: .6, zen: '#4f86bd', hor: '#dfe9ee', fog: .0016, fogC: '#d3e0e8', snow: 0, blow: 0, stars: 0, aurora: 0 }
 };
 let loading = null;
-export const loadNova = g => loading ||= (MATS.forEach(m => g.defMat(...m)), g.load(['nova']).then(() => { for (const [n, c, k] of [['ember', '#ff4408', 1.6], ['flame', '#ffb040', 2.2]]) { const m = g.mat(n); m.emissive.set(c); m.emissiveIntensity = k; } return g.has('bh_walls'); }, () => { loading = null; return false; }));
+export const loadNova = g => loading ||= (MATS.forEach(m => g.defMat(...m)), g.load(['nova']).then(() => { for (const [n, c, k] of [['ember', '#ff4408', 1.6], ['flame', '#ffb040', 2.2]]) { const m = g.mat(n); m.emissive.set(c); m.emissiveIntensity = k; } g.mat('canvas').side = g.THREE.DoubleSide; return g.has('bh_walls'); }, () => { loading = null; return false; }));
 
 export function makeWorld(g) {
   const { THREE, env, clamp, lerp, quality: many } = g, group = new THREE.Group(), ox = -26000, oz = 2400, oy = 60; group.position.set(ox, oy, oz); group.visible = false; const C = s => new THREE.Color(s), ss = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
