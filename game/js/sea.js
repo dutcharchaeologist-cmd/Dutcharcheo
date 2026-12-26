@@ -68,7 +68,7 @@ export function makeSea(R, scene, high) {
   const noise = noiseTex(), black = new THREE.DataTexture(new Uint8Array(4), 1, 1); black.needsUpdate = true;
   const U = {
     uT: { value: 0 }, uAmp: { value: 1 }, uSun: { value: env.sun }, uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uSunC: { value: new THREE.Color() }, uDeep: { value: new THREE.Color() },
-    uNight: { value: 0 }, uStorm: { value: 0 }, uFlash: { value: 0 }, uBolt: { value: env.boltDir }, uFog: { value: .00078 }, uNoise: { value: noise }, uO: { value: nature.ocean }, uWind: { value: new THREE.Vector2() }, uC: { value: new THREE.Vector3() }, uSh: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 1, 0)) }, uSd: { value: Array.from({ length: 6 }, () => new THREE.Vector3(1, 1, 0)) },
+    uNight: { value: 0 }, uMist: { value: 0 }, uStorm: { value: 0 }, uFlash: { value: 0 }, uBolt: { value: env.boltDir }, uFog: { value: .00078 }, uNoise: { value: noise }, uO: { value: nature.ocean }, uWind: { value: new THREE.Vector2() }, uC: { value: new THREE.Vector3() }, uSh: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 1, 0)) }, uSd: { value: Array.from({ length: 6 }, () => new THREE.Vector3(1, 1, 0)) },
     uIsl: { value: isl.map(i => new THREE.Vector4(i.x, i.z, i.rx, i.rz)) }, uRot: { value: isl.map(i => new THREE.Vector3(i.c, i.s, i.seed)) },
     uAdapt: { value: 1 }, uRip: { value: 1 }, uSwell: { value: 0 }, uReflY: { value: 0 }, uBnc: { value: new THREE.Vector4(0, 0, 0, 0) }, ...skyU, uFoam: { value: new THREE.Vector2(.66, .42) }, uUnder: { value: black }, uUnderD: { value: black }, uView: { value: new THREE.Vector4(.1, 1000, 1, 1) }, uUnderOn: { value: 0 }, uRefl: { value: black }, uRM: { value: new THREE.Matrix4() }, uReflOn: { value: 0 }, ...cloudU
   };
@@ -82,12 +82,13 @@ export function makeSea(R, scene, high) {
   const skyM = new THREE.ShaderMaterial({
     uniforms: U, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }',
-    fragmentShader: `varying vec3 vD; uniform vec3 uDeep; uniform vec4 uBnc; ${skyFn}
+    fragmentShader: `varying vec3 vD; uniform vec3 uDeep; uniform vec4 uBnc; uniform float uMist; ${skyFn}
       void main(){ vec3 d=normalize(vD); vec3 c=sky(d); float hz=smoothstep(0.,.16,d.y);
         float s=dot(d,uSun); c+=uSunC*smoothstep(.99935,.99968,s)*${high ? '22.' : '3.'}*(1.-uNight)*(1.-uStorm);
         vec2 q=floor(d.xz/(d.y+.4)*240.); float st=fract(sin(dot(q,vec2(12.98,78.2)))*43758.5); c+=vec3(.9,.95,1.)*step(.9972,st)*uNight*hz*(1.-uStorm);
         float mo=dot(d,normalize(vec3(-uSun.x,-uSun.y+.12,-uSun.z))); c+=vec3(.85,.9,1.)*(smoothstep(.9994,.9997,mo)*1.8+pow(max(mo,0.),200.)*.25)*uNight*(1.-uStorm*.95);
         if(d.y>-.02) c=over(c,d,0.);
+        c=mix(c,uHor,uMist*(1.-smoothstep(.04,.66,d.y)));
         if(d.y<0.) c=mix(c,mix(uDeep*1.6+uHor*.12,uBnc.rgb,uBnc.w),smoothstep(0.,-.12,d.y));
         gl_FragColor=vec4(c,1.);
         #include <tonemapping_fragment>
@@ -202,7 +203,7 @@ export function makeSea(R, scene, high) {
       U.uZen.value.lerp(c1.copy(aZ).multiplyScalar(ad), day * .75); U.uHor.value.lerp(c1.copy(aH).multiplyScalar(ad), day * .75); U.uSunC.value.lerp(c1.copy(aS).multiplyScalar(1.10), day * .8);
       // over land the light that comes up from below is sand and grass, not sea
       land += ((shoreDist(cam.position.x, cam.position.z) < 1.02 ? 1 : 0) - land) * Math.min(1, dt * 1.5); { const k = .22 + .55 * Math.max(0, e); U.uBnc.value.set(U.uSunC.value.r * k * .62 + U.uHor.value.r * .14, U.uSunC.value.g * k * .55 + U.uHor.value.g * .14, U.uSunC.value.b * k * .38 + U.uHor.value.b * .12, land * .9); }
-      const lit = 1 - env.night * .82; U.uStorm.value = S; U.uFlash.value = env.flash; U.uFog.value = .00078 + S * .00105; U.uZen.value.lerp(c1.copy(SZ).multiplyScalar(lit), S * .88); U.uHor.value.lerp(c1.copy(SH).multiplyScalar(lit), S * .86); U.uSunC.value.lerp(c1.copy(SS).multiplyScalar(lit), S * .85); U.uDeep.value.lerp(c1.copy(SD).multiplyScalar(lit), S * .7);
+      const lit = 1 - env.night * .82; U.uStorm.value = S; U.uFlash.value = env.flash; U.uMist.value = env.mist || 0; U.uFog.value = .00078 + S * .00105; U.uZen.value.lerp(c1.copy(SZ).multiplyScalar(lit), S * .88); U.uHor.value.lerp(c1.copy(SH).multiplyScalar(lit), S * .86); U.uSunC.value.lerp(c1.copy(SS).multiplyScalar(lit), S * .85); U.uDeep.value.lerp(c1.copy(SD).multiplyScalar(lit), S * .7);
       U.uT.value = env.t; env.swell = env.high * (1 + .10 * Math.sin(env.t * .031 + 1) + wild * (STORM_SWELL - 1)); U.uSwell.value = env.swell; U.uReflY.value += (seaHeight(focus.x, focus.z) - U.uReflY.value) * Math.min(1, dt * 3 + (dt ? 0 : 1)); U.uAmp.value = env.amp; U.uRip.value = env.ripple; U.uWind.value.set(Math.sin(env.windA), Math.cos(env.windA)); U.uC.value.copy(cam.position);
       sky.position.copy(cam.position);
       const dir = c1.copy(U.uSunC.value); sun.color.copy(dir); sun.intensity = 3.9 * (1 - env.night * .72) * (1 - S * .72);

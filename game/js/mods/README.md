@@ -42,7 +42,7 @@ Events for `on`: `start` (first time out of the title screen), `ship`(me) (a new
 - Sound: `g.sfx.<name>(...)`, `g.snd.say(id, { d, side, gap })` (a spoken line, assets/snd/say), `g.snd.bed(name, volume)` (a sound that goes on, call it every frame, 0 = off: tavern, fire, under, creak, storm, rain, waves, gulls), `g.snd.bus()` for sounds of your own.
 - Places: `g.isle(id)`, `g.nearestIsle(x, z)` → `{ i, d }` (d = metres from the coast), `g.edge(isle, x, z)` (1 = coast), `g.groundH`, `g.terrainH`, `g.seaHeight`, `g.digSpot(isle)`, `g.jettyPoint(along, side)`, `g.JETTY`, `g.solids` (push `{ x, z, r }`), `g.NPCS`.
 - Making: `g.model(name, swap)`, `g.mat(name, colour)`, `g.defMat(name, colour, texture, roughness, metalness, relief)` (a new material, before you load the model that uses it), `g.has(name)`, `await g.load(['file'])` (assets/file.glb, all named objects in it become models), `new g.Human('sailor1', { coat, seed, scale })`, `new g.Room(g, {...})` (js/room.js), `g.Paint`, `g.inHand`, `g.THREE`.
-- Panels: `g.panels.name = (b, arg) => {...}` with title text `name`; `g.el(tag, class, text)`, `g.btn(text, class, f)`, `g.pic(svg)`, `g.shopTabs.push({ id, label, draw(b) })`, `g.t(key, ...words)`, `g.L({ en, nl })`, `g.num(n)`.
+- Panels: `g.panels.name = (b, arg) => {...}` with title text `name` (`g.panels.name.cls` = extra class, `.keys = true` = the keyboard goes to `g.keys` while it is open); `g.el(tag, class, text)`, `g.btn(text, class, f)`, `g.pic(svg)`, `g.shopTabs.push({ id, label, draw(b) })`, `g.t(key, ...words)`, `g.L({ en, nl })`, `g.num(n)`.
 - `g.save.<your part>`: saved with `g.keep()`. Old saves do not have it, so start with `g.save.x ||= ...`.
 
 ## House rules

@@ -29,6 +29,7 @@ const POSE = {
   kneel(p, t, h) { POSE.hammer(p, t, h); p.y = -.40; p.thighL = [-1.45, 0, .10]; p.shinL = [1.62, 0, 0]; p.thighR = [.12, 0, -.06]; p.shinR = [1.55, 0, 0]; p.footR = [.6, 0, 0]; p.spine[0] = .10; const y = h.H * -.10; p.R.y += y - .12; p.L.y += y - .12; },
   lean(p, t, h) { p.y = -.02; p.spine = [.34, 0, 0]; p.chest = [.16, soft(t * .3, h.s) * .10, 0]; p.head = [-.38 + soft(t * .4, h.s) * .06, soft(t * .33, h.s + 1) * .6, 0]; p.thighL = [-.10, 0, .05]; p.thighR = [.12, 0, -.05]; p.shinL = [.10, 0, 0]; p.shinR = [.10, 0, 0]; h.ik(p, 'L', .24, h.H * .575, .36, 1, -.5, -.2); h.ik(p, 'R', -.24, h.H * .575, .36, -1, -.5, -.2); },
   look(p, t, h) { POSE.idle(p, t, h); p.head = [-.05, soft(t * .3, h.s) * .5, 0]; p.chest[1] = p.head[1] * .4; h.ik(p, 'R', -.075, h.H * .905, .165, -1, -.5, .2); },
+  point(p, t, h) { POSE.idle(p, t, h); p.armR = [-1.42 + soft(t * .7, h.s) * .04, 0, -.10]; p.foreR = [-.10, 0, 0]; p.head = [-.05, 0, 0]; p.chest[1] = .14; },
   sit(p, t, h) { p.y = -h.H * .245; p.hips = [-.05, 0, 0]; p.spine = [.16 + soft(t * .5, h.s) * .02, 0, 0]; p.chest = [.12, soft(t * .4, h.s) * .06, 0]; p.head = [-.08, soft(t * .36, h.s) * .5, 0]; p.thighL = [-1.38, 0, .16]; p.thighR = [-1.42, 0, -.14]; p.shinL = [1.36, 0, 0]; p.shinR = [1.30, 0, 0]; h.ik(p, 'L', .15, h.H * .40, .36, 1, -.3, -.4); const k = Math.max(0, sin(t * .31 + h.s)) ** 6; h.ik(p, 'R', lerp(-.15, -.05, k), h.H * lerp(.40, .66, k), lerp(.36, .22, k), -1, -.5, -.2); },
   ears(p, t, h) { p.y = -.13; p.spine = [.22, 0, 0]; p.chest = [.16, 0, 0]; p.head = [.18, 0, 0]; p.thighL = [-.42, 0, .08]; p.thighR = [-.20, 0, -.08]; p.shinL = [.62, 0, 0]; p.shinR = [.52, 0, 0]; h.ik(p, 'L', .115, h.H * .82, .15, 1, .1, .2); h.ik(p, 'R', -.115, h.H * .82, .15, -1, .1, .2); },
   brace(p, t, h) { POSE.idle(p, t, h); p.y = -.06; p.x = 0; p.hips = [0, 0, 0]; p.spine = [.14 + soft(t * 2, h.s) * .05, 0, soft(t * 1.6, h.s + 1) * .06]; p.thighL = [-.18, 0, .20]; p.thighR = [-.10, 0, -.20]; p.shinL = [.34, 0, 0]; p.shinR = [.30, 0, 0]; p.head = [.10, soft(t, h.s) * .3, 0]; p.armL = [-.45, 0, .5]; p.armR = [-.30, 0, -.5]; p.foreL = p.foreR = [-.7, 0, 0]; },
@@ -120,11 +121,14 @@ export class Crew {
   /** Your men sail her home: one of them takes the wheel. */
   taken() { this.tamed = true; const h = this.guard = new Human('sailor1', { coat: '#2f5a86' }); h.g.position.set(0, this.m.helm.y, this.m.helm.z - .1); this.m.body.add(h.g); if (this.cap && !this.cap.die) this.cap.g.visible = false; }
   spot(i, n) { const { H, d } = this.m, z = lerp(H.main.z0 + 1.6, Math.min(H.main.z1, d.L / 2) - (this.m.type === 'jacht' ? 5.4 : 6), n > 1 ? i / (n - 1) : .6); return [(i % 2 ? -1 : 1) * H.half(z, H.mainY) * .46, z]; }
+  /** From a place on deck to what they are staring at. */
+  aim(v, x, z) { const [lx, lz] = v.toLocal(this.gaze.x, this.gaze.z); return [lx - x, lz - z]; }
   /** What should this sailor do now? [pose, x, z, facing] */
   pick(h, v, hot) {
     const m = this.m, H = m.H, holes = m.holes.filter(q => q.open), i = h.i;
     if (!this.foe && holes[i]) { const q = holes[i]; return ['kneel', q.x - q.side * .15, q.z, q.side * Math.PI / 2, 'fix' + m.holes.indexOf(q)]; }
     if (!this.foe && v.water > .04 && i === this.men.length - 1) return ['pump', m.pump.x, m.pump.z, Math.PI, 'pump'];
+    if (this.gaze) { const [lx] = v.toLocal(this.gaze.x, this.gaze.z), s = Math.abs(lx) < 3 ? (h.gz ||= 1) : lx > 0 ? 1 : -1, z = lerp(H.main.z0 + 1.6, Math.min(H.main.z1, m.d.L / 2) - 5.4, this.men.length > 1 ? i / (this.men.length - 1) : .6); h.gz = s; let zz = z; for (const c of m.cannons) if (Math.abs(c.z - zz) < .9) zz = c.z + 1.25; return [i % 3 ? 'look' : 'point', s * (H.half(zz, H.mainY + .4) - .72), zz, Math.atan2(...this.aim(v, s * H.half(zz, H.mainY) * .6, zz)), 'gaze' + s]; } // something out there: everybody to the rail
     const guns = m.cannons.filter(c => c.load > 0 || hot === c.side), g = guns.length ? guns[i % guns.length] : null; if (g && i < guns.length * 2) { const s = i >= guns.length ? 1 : -1; return [g.load > .5 || (this.foe && hot && sin(h.t * .5) > 0) ? 'ram' : 'brace', g.x - g.side * .95, g.z + s * .62, g.side * Math.PI / 2 + s * .25, 'gun' + m.cannons.indexOf(g) + s]; }
     if (Math.abs(v.sail - v.sailNow) > .06) { const [x, z] = this.spot(i, this.men.length); return ['haul', x * .55, z, x > 0 ? -.6 : .6, 'haul']; }
     if (env.storm > .5 && !v.anchor) { const [x, z] = this.spot(i, this.men.length); return ['brace', x, z, 0, 'storm']; } // they hold on tight
@@ -140,7 +144,7 @@ export class Crew {
     for (const h of this.men) {
       if (h.away) continue;
       if (v.sinking) { h.ph += dt * 9; h.update(dt, 'panic'); continue; } h.wait -= dt; const j = this.pick(h, v, hot); if (j && j[4] !== h.job?.[4]) h.job = j; else if (j && h.job) h.job[0] = j[0]; const J = h.job; let act = 'idle';
-      if (J) { const hurry = /^(gun|fix|pump|haul)/.test(J[4]); const there = h.go(J[1], J[2], dt, hurry ? 2.3 : 1.05); h.g.position.y = this.y(h.g.position.x, h.g.position.z); if (there) { h.face(J[3], dt); act = J[0]; } else act = 'walk'; } if (this.boom > 0 && J && J[4].startsWith('gun')) act = 'ears'; else if (this.hail > 0 && J && J[4].startsWith('idle')) act = 'wave';
+      if (J) { const hurry = /^(gun|fix|pump|haul)/.test(J[4]); const there = h.go(J[1], J[2], dt, hurry ? 2.3 : 1.05); h.g.position.y = this.y(h.g.position.x, h.g.position.z); if (there) { if (this.gaze && J[4].startsWith('gaze')) J[3] = j?.[3] ?? J[3]; h.face(J[3], dt); act = J[0]; } else act = 'walk'; } if (this.boom > 0 && J && J[4].startsWith('gun')) act = 'ears'; else if (this.hail > 0 && J && J[4].startsWith('idle')) act = 'wave';
       let look = null; if (you) { const g = h.g.position, dx = g.x - you.x, dz = g.z - you.z, d = Math.hypot(dx, dz); if (d < 1.05) { const w = this.m.H.half(g.z, this.m.H.mainY + .3) - .5, q = (1.05 - d) * Math.min(1, dt * 7); g.x = clamp(g.x + (d > .01 ? dx / d : 1) * q, -w, w); g.z += (d > .01 ? dz / d : 0) * q; } if (d < 4 && act !== 'ram') look = you; }
       h.g.rotation.z = roll * cos(h.g.rotation.y) + pit * sin(h.g.rotation.y); h.g.rotation.x = pit * cos(h.g.rotation.y) - roll * sin(h.g.rotation.y); h.update(dt, act, look);
     }
