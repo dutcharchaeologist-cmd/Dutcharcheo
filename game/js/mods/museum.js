@@ -114,6 +114,6 @@ export default g => {
     },
     update(dt) { M.box = Math.min(300, M.box + count() * .8 * dt / 60); if (g.inside || g.mode !== 'land') return; const d = Math.hypot(P.x - dx, P.z - dz); if (sign) sign.visible = d < 260; if (!room && d < 30 && g.has('case_table') && g.has('find_pipe')) build(); },
     act: mode => mode === 'land' && dx && !g.carry && Math.hypot(P.x - dx, P.z - dz) < 1.9 ? { k: 'muIn', f: enter } : null,
-    inspect, enter, get room() { return room; }, have, count, things, M
+    get OUT() { const [x, z] = g.jettyPoint(...DOOR); return { x, z }; }, inspect, enter, get room() { return room; }, have, count, things, M
   };
 };
