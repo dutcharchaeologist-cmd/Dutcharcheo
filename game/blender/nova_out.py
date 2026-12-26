@@ -28,7 +28,7 @@ def drift_pile():
     for i in range(4): z = -.56 + i * .36; q = r.uniform(.10, .14); L = r.uniform(1.0, 1.6); a = r.uniform(-.2, .2); c = r.uniform(-.25, .25); trunk(K, (c - L, .37 + q * .3, z - a * L), (c + L, .36 + q * .3, z + a * L), q, q * .85, 8, 3, bend=.015, ends=(r.choice((1, 2)), 1), seed=60 + i)
     for i in range(2): z = -.22 + i * .34; q = r.uniform(.09, .12); trunk(K, (-1.3 + i * .3, .60, z + .22), (1.1 + i * .2, .61, z - .16), q, q * .8, 8, 3, bend=.02, ends=(1, 3), seed=70 + i)
     bar(K, (-1.2, .06, 1.02), (.9, .74, .42), .19, .036, 'oldwood', .7, 3, .006, .004); bar(K, (.25, .05, 1.12), (1.75, .52, .30), .17, .034, 'oldwood', 1, 3, .006, .004); trunk(K, (-1.72, .05, .62), (-.7, .95, -.1), .06, .045, 7, 3, ends=(1, 2), seed=81)
-    snow_on(K, .10, .085, slope=.50, bare=.16, tris=760, seed=9, step=.13, wide=.13, corner=.07); fin(K, 'drift_pile', dist=.6, ground=0, angle=50)
+    snow_on(K, .10, .085, slope=.50, bare=.16, tris=660, seed=9, step=.13, wide=.13, corner=.07); fin(K, 'drift_pile', dist=.6, ground=0, angle=50)
 @model
 def hand_sled():
     """Hauling sledge, 2 m, front = +z, with its rope lying in front."""
@@ -48,22 +48,22 @@ def sled_load():
     for i, (x, y, q, L, z) in enumerate(((-.22, .375, .088, .95, -.14), (-.03, .370, .084, 1.05, -.06), (.17, .380, .094, .90, -.20), (-.13, .520, .078, 1.0, -.10), (.07, .525, .082, .86, -.02), (-.02, .655, .066, .92, -.16), (.29, .345, .055, .70, 0))): a = r.uniform(-.03, .03); trunk(K, (x - a, y, z - L), (x + a, y, z + L), q, q * r.uniform(.8, .95), 9, 3, bend=.012, ends=(1, r.choice((1, 2, 3))), seed=100 + i)
     for z in (-.55, .38): K.tube([V(-.37, .26, z), V(-.335, .40, z + .01), V(-.225, .56, z), V(-.09, .715, z), V(.05, .72, z), V(.17, .58, z - .01), V(.30, .43, z), V(.36, .33, z), V(.355, .26, z)], .012, 'rope', 5, caps=False)
     snow_on(K, .045, .05, slope=.58, bare=.24, tris=420, seed=4, step=.09, wide=.08, corner=.04, skip=('rope',)); fin(K, 'sled_load', dist=.3, ground=.26, angle=50)
-DEEP = lambda y0, y1, k=1.0: (lambda p: tuple(lerp(a, b, ss((p.y - y0) / (y1 - y0))) * k for a, b in zip((.56, .79, .85), (1.0, 1.0, 1.0))))
+DEEP = lambda y0, y1, k=1.0: (lambda p: tuple(lerp(a, b, ss((p.y - y0) / (y1 - y0))) * k for a, b in zip((.62, .82, .87), (1.0, 1.0, 1.0))))
 def ridge(name, seed, W, D, Hh, up):
     """Pressure ridge: slabs pushed over and under each other, some on end, rubble and blown snow in between."""
     K = N(seed); r = K.r; n = 17
     for i in range(n):
-        x = lerp(-W / 2 + .7, W / 2 - .7, (i * 7 % n + .5) / n) + r.uniform(-.25, .25); env = math.sin(clamp((x + W / 2) / W, .04, .96) * PI) ** .6; w, d = r.uniform(1.3, 2.5), r.uniform(1.2, 2.2) * (.6 + .5 * env); th = r.uniform(.20, .46); end = i in up; sg = r.choice((-1, 1)); tilt = sg * (r.uniform(1.10, 1.40) if end else r.uniform(.35, .95)); z = r.uniform(-.5, .5) * D * (.25 if end else .5) * (1 - .3 * env); y = Hh - d * .46 if end else r.uniform(.14, .60) * Hh * env * (1.05 - abs(z) / D); shard(K, T(x, y + .05, z, tilt, r.uniform(-.8, .8), r.uniform(-.38, .38)), w, d, th, seed * 100 + i, r.randint(5, 8), 1.0, r.uniform(.94, 1.06), 1, 3 if end else 2, abs(tilt) > .5)
-    for i in range(12): x, z = r.uniform(-W / 2 + .1, W / 2 - .1), r.choice((-1, 1)) * r.uniform(.24, .48) * D; q = r.uniform(.16, .38); cut(K, T(x, q * .35, z, r.uniform(-.4, .4), r.random() * 6, r.uniform(-.4, .4)), (q * 1.3, q * .7, q), seed * 100 + 50 + i, 'ice', 4, r.uniform(.95, 1.08), DEEP(-q * .7, q * .5))
+        x = lerp(-W / 2 + .7, W / 2 - .7, (i * 7 % n + .5) / n) + r.uniform(-.25, .25); env = math.sin(clamp((x + W / 2) / W, .04, .96) * PI) ** .6; w, d = r.uniform(1.3, 2.5), r.uniform(1.2, 2.2) * (.6 + .5 * env); th = r.uniform(.20, .46); end = i in up; sg = r.choice((-1, 1)); tilt = sg * (r.uniform(1.02, 1.36) if end else r.uniform(.35, .95)); d = Hh * r.uniform(.86, 1.12) if end else d; z = r.uniform(-.5, .5) * D * (.25 if end else .5) * (1 - .3 * env); y = d * .47 * math.sin(abs(tilt)) - .02 if end else r.uniform(.12, .48) * Hh * env * (1.05 - abs(z) / D); shard(K, T(x, y + .05, z, tilt, r.uniform(-.8, .8), r.uniform(-.38, .38)), w, d, th, seed * 100 + i, r.randint(5, 8), 1.0, r.uniform(.94, 1.06), 1, 3 if end else 2, abs(tilt) > .5)
+    for i in range(12): x, z = r.uniform(-W / 2 + .1, W / 2 - .1), r.choice((-1, 1)) * r.uniform(.24, .48) * D; q = r.uniform(.16, .38); shard(K, T(x, q * .75, z, r.uniform(-.6, .6), r.random() * 6, r.uniform(-.5, .5)), q * 2.5, q * 2.0, q * .9, seed * 100 + 50 + i, r.randint(5, 6), 1, r.uniform(.95, 1.06), 1, 1, False)
     P = []; nx, nz = 14, 6  # snow blown against the foot
     for j in range(nz + 1):
         for i in range(nx + 1): u, v = i / nx * 2 - 1, j / nz * 2 - 1; e = max(0, 1 - (abs(u) ** 2.4 + abs(v) ** 2.2)); x, z = u * W * .53, v * D * .56; P.append(V(x + (n1(x, 0, z, 1.1, seed) - .5) * .5, -.05 + (Hh * .30 * e ** .7) * (.4 + 1.2 * n1(x, 1, z, .8, seed + 2)), z + (n1(x, 2, z, 1.1, seed) - .5) * .4))
     mesh_in(K, P, [[j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i][::-1] for j in range(nz) for i in range(nx)], 'snow')
     snow_on(K, .10, .17, slope=.60, bare=.16, tris=340, seed=seed, step=.22, wide=.2, corner=.12, keep=lambda x, y, z: 1 if y > .22 else 0); fin(K, name, dist=1.0, ground=-.05, angle=30)
 @model
-def ice_ridge1(): ridge('ice_ridge1', 46, 7.0, 3.0, 2.2, (2, 7, 9, 12))
+def ice_ridge1(): ridge('ice_ridge1', 46, 7.0, 3.0, 2.3, (1, 4, 7, 9, 12, 15))
 @model
-def ice_ridge2(): ridge('ice_ridge2', 47, 7.0, 3.0, 2.0, (4, 6, 11))
+def ice_ridge2(): ridge('ice_ridge2', 47, 7.0, 3.0, 2.2, (2, 4, 6, 11, 13))
 def floe(name, seed, w, d, th, n, bits=0):
     """Drifting floe: surface at y = .30, raised rim of snow, breaks blue-green, under water a pale foot that runs on a little."""
     K = N(seed); r = K.r; E = rim(n, w, d, r, seed, 7 + (w > 6) * 2); m = min(w, d) / 2; Y = .30; e = lambda x: 1 - x / m
@@ -71,9 +71,9 @@ def floe(name, seed, w, d, th, n, bits=0):
     for j, (k, h, a) in enumerate(top):
         for p in E: q = p * k; P.append(V(q.x, Y + h * (.5 + 1.0 * n1(p.x * 1.7, j * .3, p.z * 1.7, 1, seed + 5)) + (n1(q.x, 0, q.z, .7, seed + 3) - .5) * a * 2, q.z)); b = ss((n1(q.x, 7, q.z, .55, seed + 9) - .56) * 7) * (.5 if j > 3 else 1); C.append((1 - .24 * b, 1 - .12 * b, 1 - .04 * b))
     F = [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i] for j in range(len(top) - 1) for i in range(n)]; K.round = True; K.tone = C; K.raw(P, F, 'snow', .98, [(p.x / 2, p.z / 2) for p in P]); K.round = False; edge = P[-n:]
-    lv = [(e(.025), .0, (1, 1, 1)), (1.0, -.07, (.93, .98, .99)), (e(-.02), -.25, (.72, .89, .92)), (e(.05), -.33, (.60, .81, .86)), (e(-.16), -.45, (.74, .92, .94)), (e(.10), -.30 - th * .55, (.50, .76, .82)), (e(.55), -th, (.34, .58, .66))]; Q, C = [], []
+    lv = [(e(.025), .0, (1, 1, 1)), (1.0, -.07, (.93, .98, .99)), (e(-.02), -.25, (.72, .89, .92)), (e(.05), -.33, (.60, .81, .86)), (e(-.16), -.45, (.74, .92, .94)), (e(.55), -th, (.34, .58, .66))]; Q, C = [], []
     for j, (k, y, c) in enumerate(lv):
-        for i, p in enumerate(E): g = r.uniform(.92, 1.06); s = r.uniform(-.055, .055) if 0 < j < 6 else 0; l = max(.1, p.length); Q.append(edge[i].copy() if j == 0 else V(p.x * (k + s / l), Y + y * r.uniform(.85, 1.15), p.z * (k + s / l))); C.append(tuple(x * g for x in c))
+        for i, p in enumerate(E): g = r.uniform(.92, 1.06); s = r.uniform(-.055, .055) if 0 < j < 5 else 0; l = max(.1, p.length); Q.append(edge[i].copy() if j == 0 else V(p.x * (k + s / l), Y + y * r.uniform(.85, 1.15), p.z * (k + s / l))); C.append(tuple(x * g for x in c))
     K.tone = C; K.raw(Q, [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i] for j in range(len(lv) - 1) for i in range(n)], 'ice')
     for i in range(bits): a = r.random() * 6.28; q = r.uniform(.40, .74); x, z = math.cos(a) * w / 2 * q, math.sin(a) * d / 2 * q; s = r.uniform(.5, .95); shard(K, T(x, Y + .16 * s, z, r.choice((-1, 1)) * r.uniform(.25, .6), r.random() * 6, r.uniform(-.4, .4)), s * 1.6, s * 1.2, s * .34, seed * 10 + i, 7, rows=2)
     if bits: snow_on(K, .05, .13, slope=.72, bare=.1, corner=.12, tris=60 * bits, seed=seed, step=.10, wide=.16, box=(-w * .4, w * .4, -d * .4, d * .4), keep=lambda x, y, z: 1 if y > Y + .10 else 0)
@@ -104,7 +104,7 @@ def berg():
         f0 = len(K.f) - 1
     K.uv = [[(K.v[i].x * .125 + K.v[i].z * .03, .95 + K.v[i].y * .125 + K.v[i].z * .05) for i in f] if K.mats[m] == 'ice' else u for f, u, m in zip(K.f, K.uv, K.m)]
     K.sf = [False] * len(K.sf)
-    snow_on(K, .34, .42, slope=.70, bare=.06, tris=460, seed=12, step=.42, wide=.5, corner=.3, keep=lambda x, y, z: 1 if y > .3 else 0, ragged=.08); fin(K, 'berg', dist=3.0, angle=26)
+    snow_on(K, .34, .42, slope=.70, bare=.06, tris=400, seed=12, step=.42, wide=.5, corner=.3, keep=lambda x, y, z: 1 if y > .3 else 0, ragged=.08); fin(K, 'berg', dist=3.0, angle=33)
 def hull26(z):
     """Half width of the hole for the ship: 26 m long, bow at +z."""
     t = z / 13.0; return 3.75 * (1 - max(0, t) ** 3.2) ** .75 * (1 - .42 * max(0, -t) ** 3) if abs(t) < 1 else 0
@@ -120,7 +120,7 @@ def ice_ship():
         s = (i + r.uniform(.25, .75)) / n * L[-1]; w = r.uniform(1.9, 3.3); h = r.uniform(2.1, 3.3) * high(s); tilt = r.uniform(.62, 1.12); p, a = at(s, h * .5 * math.cos(tilt) + r.uniform(.05, .22)); shard(K, T(p.x, h * .5 * math.sin(tilt) - r.uniform(-.05, .30), p.z, 0, a) @ T(0, 0, 0, tilt, 0, 0) @ T(0, 0, 0, 0, r.uniform(-.4, .4), r.uniform(-.16, .16)), w, h, r.uniform(.24, .52), 5500 + i, r.randint(5, 6), 1, r.uniform(.95, 1.05), 1, 2, False)
     for i in range(26):  # second row, broken and lying across the first
         s = (i + r.random()) / 26 * L[-1]; k = high(s); o = r.uniform(1.1, 2.6); p, a = at(s, o); w = r.uniform(1.2, 2.6); shard(K, T(p.x, max(.18, (1.05 - .34 * o) * k + r.uniform(-.1, .35)), p.z, 0, a + r.uniform(-.6, .6)) @ T(0, 0, 0, r.uniform(-.25, .75), 0, r.uniform(-.45, .45)), w, w * r.uniform(.6, .95), r.uniform(.22, .46), 5600 + i, r.randint(5, 6), 1, r.uniform(.95, 1.06), 1, 2, False)
-    for i in range(11): p, a = at(r.uniform(0, L[-1]), r.uniform(1.6, 3.4)); q = r.uniform(.20, .44); cut(K, T(p.x, q * .4 + .08, p.z, r.random(), r.random() * 6), (q * 1.3, q * .8, q), 5700 + i, 'ice', 4, 1.04, DEEP(-q * .8, q * .6))
+    for i in range(16): p, a = at(r.uniform(0, L[-1]), r.uniform(1.6, 3.4)); q = r.uniform(.22, .46); shard(K, T(p.x, q * .8 + .08, p.z, r.uniform(-.6, .6), r.random() * 6, r.uniform(-.5, .5)), q * 2.5, q * 2.0, q * .95, 5700 + i, r.randint(5, 6), 1, r.uniform(.95, 1.06), 1, 1, False)
     m = 50; rows = [(.05, .42, 0), (.8, .52, .5), (1.9, .30, .7), (3.0, .12, .5), (4.0, -.10, 0)]; P = []
     for o, h, k in rows: P += [(lambda p: V(p.x, h * (.3 + 1.4 * n1(p.x, 0, p.z, .6, 21)) + (n1(p.x, 3, p.z, 1.4, 22) - .5) * k * .5 if h > 0 else h, p.z))(at(i / m * L[-1], o + (n1(i * .7, o, 0, 1, 23) - .5) * .9 * (o > .1))[0]) for i in range(m)]
     mesh_in(K, P, [[j * m + i, j * m + (i + 1) % m, (j + 1) * m + (i + 1) % m, (j + 1) * m + i] for j in range(len(rows) - 1) for i in range(m)], 'snow'); fin(K, 'ice_ship', dist=1.2, ground=-.06, angle=30)
@@ -128,7 +128,7 @@ GREY = lambda k: (lambda p: tuple(k * c for c in (1, .985, .96)))
 def rock_snow(name, seed, parts, tris):
     K = N(seed); r = K.r
     for i, (x, z, a, b, c) in enumerate(parts): chunk(K, T(x, b * .62, z, r.uniform(-.15, .15), r.random() * 6, r.uniform(-.15, .15)), (a, b, c), seed + i * 3, 'rock', 11, 3 if a > .32 else 2, .16, r.uniform(.8, 1.05), low=-.6)
-    snow_on(K, .085, .075, slope=.62, bare=.12, corner=.10, tris=tris, seed=seed, step=.10, wide=.14); fin(K, name, dist=.6, ground=0, angle=30)
+    snow_on(K, .085, .075, slope=.62, bare=.12, corner=.10, tris=tris, seed=seed, step=.10, wide=.14); fin(K, name, dist=.6, ground=0, angle=62)
 @model
 def rock_snow1(): rock_snow('rock_snow1', 56, ((0, 0, .72, .52, .56), (.78, .25, .34, .26, .30), (-.55, .50, .26, .18, .22), (.40, -.52, .22, .15, .20)), 330)
 @model
@@ -138,11 +138,11 @@ def cairn():
     """Heap of stones round a pole of 2.7 m with a rag tied to it."""
     K = N(58); r = K.r
     for j, (R, n, y, q) in enumerate(((.66, 10, .14, .22), (.46, 8, .35, .20), (.29, 5, .55, .185), (.12, 3, .74, .165))):
-        for i in range(n): a = i / n * math.tau + j * .4 + r.uniform(-.1, .1); k = r.uniform(.8, 1.2); chunk(K, T(math.cos(a) * R, y + r.uniform(-.02, .03), math.sin(a) * R, r.uniform(-.25, .25), r.random() * 6, r.uniform(-.25, .25)), (q * k * 1.15, q * .66 * r.uniform(.85, 1.2), q * k), 580 + j * 20 + i, 'rock', 9, 2, .16, r.uniform(.72, 1.1), low=-.25)
+        for i in range(n): a = i / n * math.tau + j * .4 + r.uniform(-.1, .1); k = r.uniform(.8, 1.2); chunk(K, T(math.cos(a) * R, y + r.uniform(-.02, .03), math.sin(a) * R, r.uniform(-.25, .25), r.random() * 6, r.uniform(-.25, .25)), (q * k * 1.15, q * .66 * r.uniform(.85, 1.2), q * k), 580 + j * 20 + i, 'rock', 9, 2, .16, r.uniform(.72, 1.1), low=-.08)
     chunk(K, T(0, .3, 0), (.5, .42, .5), 600, 'rock', 6, 2, .1, .5, low=0); trunk(K, (.02, .4, 0), (-.06, 2.70, .05), .040, .028, 8, 4, bend=.010, ends=(0, 1), seed=7)
     for i in range(3): K.torus(.044, .009, 'rope', T(-.045, 2.44 + i * .017, .044, .06 * i), 9, 4)
     K.sheet(lambda u, v: V(-.045 + .035 + u * .46 + .02 * math.sin(v * 5), 2.50 - v * .13 * (1 - .35 * u) - .16 * u ** 1.6 + .02 * math.sin(u * 9), .046 + .05 * math.sin(u * 7.5 + v) * u), 9, 2, 'canvas', None, .004, .62, True)
-    snow_on(K, .065, .06, slope=.58, bare=.14, corner=.06, tris=430, seed=5, step=.09, wide=.09); fin(K, 'cairn', dist=.4, ground=0, angle=34)
+    snow_on(K, .065, .06, slope=.58, bare=.14, corner=.06, tris=370, seed=5, step=.09, wide=.09); fin(K, 'cairn', dist=.4, ground=0, angle=62)
 @model
 def grave():
     """Low heap of stones, 2.1 m long, with a plain board at the head (-z)."""
@@ -152,7 +152,7 @@ def grave():
         if all((x - a) ** 2 + (z - b) ** 2 > .20 ** 2 for a, b in pts): pts.append((x, z)); chunk(K, T(x, max(.05, h), z, r.uniform(-.2, .2), r.random() * 6, r.uniform(-.2, .2)), (q * 1.2, q * .60, q), 700 + i, 'rock', 9, 2, .16, r.uniform(.72, 1.08), low=.05)
     for i in range(16): a = i / 16 * math.tau + r.uniform(-.06, .06); q = r.uniform(.11, .16); chunk(K, T(math.cos(a) * .46, .05, math.sin(a) * 1.0, r.uniform(-.2, .2), r.random() * 6), (q * 1.2, q * .7, q), 760 + i, 'rock', 9, 2, .16, r.uniform(.7, 1.02), low=.0)
     K.poly([(-.155, 0), (.155, 0), (.150, .78), (.105, .86), (.0, .90), (-.105, .86), (-.150, .78)], .036, 'greywood', T(0, .06, -1.02, -.05, 0, .02), .008, .95, 1)
-    K.grid(lambda u, v: V((u - .5) * .8, .10 * (1 - (2 * u - 1) ** 2) * (1 - (2 * v - 1) ** 4), (v - .5) * 1.9), 4, 6, 'snow', (0, 1, 0)); snow_on(K, .055, .065, slope=.60, bare=.16, corner=.05, tris=440, seed=8, step=.09, wide=.09); fin(K, 'grave', dist=.4, ground=0, angle=34)
+    K.grid(lambda u, v: V((u - .5) * .8, .10 * (1 - (2 * u - 1) ** 2) * (1 - (2 * v - 1) ** 4), (v - .5) * 1.9), 4, 6, 'snow', (0, 1, 0)); snow_on(K, .055, .065, slope=.60, bare=.16, corner=.05, tris=390, seed=8, step=.09, wide=.09); fin(K, 'grave', dist=.4, ground=0, angle=62)
 @model
 def torch():
     """Burning stick, 62 cm; flame3 stands at 0, .56, 0."""
@@ -170,9 +170,9 @@ def hat_fox():
     lv = [(.93, -.012), (1.03, -.034), (1.26, -.036), (1.44, -.012), (1.49, .022), (1.40, .056), (1.20, .073), (1.06, .070), (1.08, .100), (1.02, .134), (.82, .164), (.50, .183), (.0, .190)]; P = []
     for j, (k, y) in enumerate(lv): f = .05 if 2 <= j <= 5 else .025; P += [V(math.sin(i / n * math.tau) * a * k * (1 + f * r.uniform(-1, 1)), y + (.008 if 1 <= j <= 6 else .004) * r.uniform(-1, 1) - (.010 * math.cos(i / n * math.tau * 2) if j < 7 else 0), math.cos(i / n * math.tau) * b * k * (1 + f * r.uniform(-1, 1))) for i in range(n)]
     K.round = True; K.raw(P, [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i] for j in range(len(lv) - 1) for i in range(n)], 'nova', 1, [(.52 + .46 * abs(2 * i / n - 1), .52 + .46 * (1 - j / 12)) for j in range(len(lv)) for i in range(n)], None, True)
-    for q in range(230):  # locks of hair, lying one over the other like tiles, all combed down and a little sideways
+    for q in range(190):  # locks of hair, lying one over the other like tiles, all combed down and a little sideways
         j = r.choice((1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 8, 8, 9, 9, 10)); u = r.uniform(0, n); i0 = int(u) % n; i1 = (i0 + 1) % n; t = r.random(); A, B_, C, D_ = P[j * n + i0], P[j * n + i1], P[(j + 1) * n + i0], P[(j + 1) * n + i1]; p = A.lerp(B_, u % 1).lerp(C.lerp(D_, u % 1), t); side = (B_ - A).normalized(); dn = (A.lerp(B_, u % 1) - C.lerp(D_, u % 1)).normalized(); nn = side.cross(dn).normalized(); nn = nn if nn.dot(p - V(0, .06, 0)) > 0 else -nn
-        d = (dn + side * r.uniform(-.55, .55) + nn * r.uniform(.12, .42)).normalized(); l = r.uniform(.020, .040); w = r.uniform(.0055, .0095); g = r.uniform(.90, 1.10); x0 = r.uniform(.56, .90); e = p + d * l * .55 + nn * .003; f = [[0, 1, 3, 2], [2, 3, 4]]; Q = [p - side * w, p + side * w, e - side * w * .9, e + side * w * .9, p + d * l - nn * l * .15]; ok = (Q[1] - Q[0]).cross(Q[3] - Q[0]).dot(nn) > 0; K.raw(Q, f if ok else [h[::-1] for h in f], 'nova', g, [(x0, .56), (x0 + .05, .56), (x0, .68), (x0 + .05, .68), (x0 + .025, .82)], None, True)
+        d = (dn + side * r.uniform(-.55, .55) + nn * r.uniform(.12, .42)).normalized(); l = r.uniform(.022, .042); w = r.uniform(.0062, .0105); g = r.uniform(.90, 1.10); x0 = r.uniform(.56, .90); e = p + d * l * .55 + nn * .003; f = [[0, 1, 3, 2], [2, 3, 4]]; Q = [p - side * w, p + side * w, e - side * w * .9, e + side * w * .9, p + d * l - nn * l * .15]; ok = (Q[1] - Q[0]).cross(Q[3] - Q[0]).dot(nn) > 0; K.raw(Q, f if ok else [h[::-1] for h in f], 'nova', g, [(x0, .56), (x0 + .05, .56), (x0, .68), (x0 + .05, .68), (x0 + .025, .82)], None, True)
     K.round = False; K.lathe([(.090, -.012), (.088, .05), (.06, .10), (0, .12)][::-1], 12, 'leather', T(0, 0, 0, 0, 0, 0, (1, 1, 1.14)), .5); fin(K, 'hat_fox', dist=.05, angle=80, floor=.45)
 # ---------- the open boat ----------
 BL = 3.75
@@ -185,7 +185,7 @@ def sec(z, q):
 @model
 def boat_open():
     """Open boat ("schuit") of 7.5 m. Origin on the water line in the middle, bow = +z."""
-    K = N(62); r = K.r; nu = 15; S = 7; qs = [0, .17, .33, .48, .62, .75, .88, 1.0]; zz = [-BL + 2 * BL * (i / nu - .055 * math.sin(i / nu * math.tau)) for i in range(nu + 1)]
+    K = N(62); r = K.r; nu = 14; S = 7; qs = [0, .17, .33, .48, .62, .75, .88, 1.0]; zz = [-BL + 2 * BL * (i / nu - .055 * math.sin(i / nu * math.tau)) for i in range(nu + 1)]
     for s in (1, -1):
         for k in range(S):  # planks that overlap like roof tiles
             P, U = [], []; o = r.random() * 3; v = r.choice((.78, .92, .86, .70)) * r.uniform(.92, 1.08); m = 'oldwood'
@@ -197,10 +197,10 @@ def boat_open():
             for j in range(5): x, y = sec(z, j / 4); P.append(V(s * max(0, x - .034), y + (.03 if j == 0 else 0), z)); U.append((z / 2 + o, j * .2))
         F = [[5 * i + j, 5 * i + j + 1, 5 * i + 6 + j, 5 * i + 5 + j] for i in range(nu) for j in range(4)]; K.raw(P, F if s < 0 else [f[::-1] for f in F], 'oldwood', .82, U)
         P = [V(s * (bw(z) + dx), sheer(z) + dy, z) for z in zz for dx, dy in ((.028, -.055), (.034, .012), (.020, .028), (-.050, .028), (-.052, -.040))]; n = 5; F = [[n * i + j, n * i + n + j, n * i + n + j + 1, n * i + j + 1] for i in range(nu) for j in range(4)]; K.raw(P, F if s > 0 else [f[::-1] for f in F], 'oldwood', 1.02, [(z / 2, j * .05) for z in zz for j in range(5)])
-        for z in [-2.9 + i * .72 for i in range(9)]:  # ribs
+        for z in [-2.9 + i * .82 for i in range(8)]:  # ribs
             P = []
             for j in range(6): x, y = sec(z, .04 + j / 5 * .94); P += [V(s * max(.0, x - q), y + (.02 if j < 3 else 0) + (.015 if q > .04 else 0), z + w) for q, w in ((.026, .026), (.074, .022), (.074, -.022), (.026, -.026))]
-            F = [[4 * j + i, 4 * j + i + 1, 4 * j + i + 5, 4 * j + i + 4] for j in range(5) for i in range(3)]; K.raw(P, F if s < 0 else [f[::-1] for f in F], 'oldwood', r.uniform(.85, 1.02))
+            F = [[4 * j + i, 4 * j + i + 1, 4 * j + i + 5, 4 * j + i + 4] for j in range(5) for i in range(3)]; K.soft(K.raw, P, F if s < 0 else [f[::-1] for f in F], 'oldwood', r.uniform(.85, 1.02))
     for s, top in ((1, 1.02), (-1, .90)):  # stem and stern post grow out of the keel
         P = [V(0, keel(z) - .030, s * z) for z in (0, 1.6, 2.6, 3.1, 3.45, 3.68)] + [V(0, y, s * (BL + dz)) for y, dz in ((.04, .025), (.25, .035), (.55, .055), (top, .080))]; K.tube(P, .046, 'oldwood', 4, .040, var=.80, sq=1.0)
     K.box(1.05, .028, 5.2, 'oldwood', T(0, -.225, 0), .004, .80, cut=3)  # floor
@@ -211,15 +211,15 @@ def boat_open():
         t = j / (m - 1); c = A.lerp(B, t); q = .092 * (.50 + .50 * math.sin(clamp(t, .02, .98) * PI) ** .5) * (.70 if j in (2, 5, 8, 11) else 1 + .10 * math.sin(j * 2.1))
         for i in range(n): a = i / n * math.tau; k = q * (1 + .20 * math.sin(a * 4 + t * 5) + .08 * math.sin(a * 7 - t * 11)); P.append(c + V(math.cos(a) * k, 0, math.sin(a) * k * .9)); U.append((t * 1.5, i / n * .35))
     K.soft(K.raw, P, [[j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n] for j in range(m - 1) for i in range(n)] + [list(range(n)), [(m - 1) * n + i for i in range(n)][::-1]], 'canvas', .80, U)
-    for j in (2, 5, 8, 11): c = A.lerp(B, j / (m - 1)); [K.torus(.066, .009, 'rope', T(c.x, c.y + e, c.z, .1), 9, 4) for e in (0, .02)]
+    for j in (2, 5, 8, 11): c = A.lerp(B, j / (m - 1)); K.torus(.067, .013, 'rope', T(c.x, c.y, c.z, .1), 8, 4)
     for s in (1, -1): K.rod(V(0, 3.72, 1.94), V(s * (bw(1.35) - .01), sheer(1.35), 1.35), .009, 'rope', n=5)
     K.rod(V(0, 3.75, 1.95), V(0, sheer(BL) + .05, BL + .04), .009, 'rope', n=5)
-    for i, (x, z0, y) in enumerate(((-.62, -2.2, .33), (-.70, -1.9, .345), (.64, -2.25, .33), (.73, -2.0, .345))):  # oars on the thwarts
-        s = 1 if x > 0 else -1; K.rod(V(x, y, z0 + 1.0), V(x - s * .10, y + .015, z0 + 3.7), .021, 'greywood', .017, 6, var=1.0); K.poly([(-.030, 0), (.030, 0), (.075, .55), (.070, .92), (-.070, .92), (-.075, .55)], .020, 'greywood', T(x, y, z0 + 1.02, -PI / 2 - .003, 0, 0), .004, 1.05, 2)
-    cask(K, T(.27, .0, -.72, PI / 2, .1, 0), .52, .19, .16, 11, 2, 'oldwood', 1.0, bung=False); K.bx(.62, .32, .42, 'plank', T(-.12, -.04, -.72, 0, .08), .008, .9, 0, 1, ends=1)  # provisions
+    for i, (x, z0, y) in enumerate(((-.79, -2.2, .285), (-.87, -1.9, .30), (.80, -2.25, .285), (.88, -2.0, .30))):  # oars on the thwarts
+        s = 1 if x > 0 else -1; K.rod(V(x, y, z0 + 1.0), V(x - s * .10, y + .015, z0 + 3.7), .021, 'greywood', .017, 6, var=1.0); K.poly([(-.030, 0), (.030, 0), (.075, .55), (.070, .92), (-.070, .92), (-.075, .55)], .020, 'greywood', T(x, y, z0 + 1.02, -PI / 2 - .003, 0, 0), 0, 1.05, 2)
+    staves(K, T(.27, .0, -.72, PI / 2, .1, 0), .52, .19, .16, 11, 2, 'oldwood', 1.0, (-.40, -.2, .2, .40), inside=False); [K.lathe([(.14, 0), (0, 0)] if e > 0 else [(0, 0), (.14, 0)], 11, 'oldwood', T(.27, .0, -.72, PI / 2, .1, 0) @ T(0, e * .24, 0), .8) for e in (1, -1)]; K.bx(.62, .32, .42, 'plank', T(-.12, -.04, -.72, 0, .08), .008, .9, 0, 1, ends=1)  # provisions
     def tarp(u, v):  # canvas lashed over the bow
         a = 1 - 2 * u; z = lerp(2.42, 3.50, v); b = bw(z) + .036; k = abs(a); return V(clamp(a * 1.10, -1, 1) * b, sheer(z) + .035 + .15 * (1 - a * a) * (.55 + .6 * n1(u * 3, 0, v * 3, 1, 4)) - (max(0, k - .90) * 1.6) + .012 * math.sin(v * 17 + a * 9) - .10 * (v < .01) * (1 - k), z)
-    K.sheet(tarp, 12, 5, 'canvas', None, .01, .72, False); K.tube([tarp(u / 10, .30) + V(0, .012, 0) for u in range(11)], .009, 'rope', 5); K.tube([tarp(u / 10, .75) + V(0, .012, 0) for u in range(11)], .009, 'rope', 5)
+    K.sheet(tarp, 12, 5, 'canvas', None, .01, .72, False); K.tube([tarp(u / 8, .30) + V(0, .012, 0) for u in range(9)], .009, 'rope', 4); K.tube([tarp(u / 8, .75) + V(0, .012, 0) for u in range(9)], .009, 'rope', 4)
     def tarp2(u, v): a = 1 - 2 * u; z = .10 + v * .76; return V(-.12 + a * .48, .31 - .50 * abs(a) ** 2.6 + .025 * math.sin(v * 13 + a * 6) - .12 * (2 * v - 1) ** 4, z)
     K.sheet(tarp2, 10, 5, 'canvas', None, .01, .66, False); K.tube([tarp2(u / 8, .45) + V(0, .012, 0) for u in range(9)], .009, 'rope', 5)
     snow_on(K, .028, .09, slope=.72, bare=.46, tris=200, seed=14, step=.07, box=(-1.1, 1.1, -3.9, 3.9), top=.95, keep=lambda x, y, z: 1 if y > .18 else 0); fin(K, 'boat_open', dist=.6, angle=44)

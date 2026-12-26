@@ -3,12 +3,14 @@ from home_kit import *
 import home_kit
 from mathutils.bvhtree import BVHTree
 FREE = dict(snow=1, ice=.66, greywood=1, oldwood=1, plank=1.5, rock=1.3, canvas=4, dyed=3)  # seamless pictures that may run on past the edge -> how fine they lie: 1 = metres / 2
+ASTINT = dict(rope=rgb('#a88a5c'), black=(.006, .005, .004), leather=rgb('#5e3b25'))  # these go along with 'tinted': fewer pieces to draw
 PICS = {'nova', 'find_print'}  # pictures counted from the top left corner
 SOFT.update(snow=.42, ice=.34, canvas=.25); METAL['lead'] = rgb('#5f656b'); CACHE = [None]
 WHITE = (1, 1, 1)
 class N(H):
     """Kit whose snow, ice, grey wood and rock keep their real scale, and take a colour per point (tone)."""
     def raw(s, verts, faces, mat, var=1.0, uvs=None, M=None, smooth=True, jitter=0.0, grain=None):
+        if mat in ASTINT: h, v_, s.hue, s.vc = s.hue, s.vc, ASTINT[mat], None; s.raw(verts, faces, 'tinted', var, uvs, M, smooth, jitter, grain); s.hue, s.vc = h, v_; return
         if mat in PICS and uvs: uvs = [(a, 1 - b) for a, b in uvs]
         if mat not in FREE: return super().raw(verts, faces, mat, var, uvs, M, smooth, jitter, grain)
         v0, f0 = len(s.v), len(s.f); Kit.raw(s, verts, faces, mat, var, uvs, M, smooth, jitter, grain); seen, to, keep, F = {}, [], [], []
@@ -57,12 +59,12 @@ def fold(ts, k):
         u = clamp(u + d * q, 0, .998) if -1e-6 <= u + d * q <= .998 else (.998 if u < .5 else 0); o.append(u)
     return o
 def mesh_in(K, P, F, mat, tris=0, var=1.0, scale=2.0, tone=None):
-    """Loose mesh into the kit, with fewer triangles if asked; picture laid on from above."""
+    """Loose mesh into the kit, with fewer triangles if asked; picture laid on from above, and down the steep sides as well."""
     if tris and sum(len(f) - 2 for f in F) > tris:
         me = bpy.data.meshes.new('t'); me.from_pydata([tuple(p) for p in P], [], F); ob = bpy.data.objects.new('t', me); bpy.context.collection.objects.link(ob); d = ob.modifiers.new('d', 'DECIMATE'); d.ratio = tris / sum(len(f) - 2 for f in F); bpy.context.view_layer.update(); m2 = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); P = [Vector(v.co) for v in m2.vertices]; F = [list(p.vertices) for p in m2.polygons]; bpy.data.objects.remove(ob); bpy.data.meshes.remove(m2)
     if not F: return
     if tone: K.tone = [tone(p) for p in P]
-    K.round = True; K.raw(P, F, mat, var, [(p[0] / scale, p[2] / scale) for p in P]); K.round = False
+    K.round = True; K.raw(P, F, mat, var, [((p[0] + .4 * p[1]) / scale, (p[2] - 1.25 * p[1]) / scale) for p in P]); K.round = False
 def snow_on(K, depth=.05, cell=.08, box=None, slope=.62, bare=0.0, corner=0.0, seed=1, skip=(), tris=0, step=None, wide=None, ragged=.16, keep=None, top=60, lumps=.5, f=1.1, crumb=6):
     """Lets snow fall on everything built so far: it lies where the surface is flat enough, thins out to nothing at an edge, and heaps up against anything that rises beside it (corner).
     bare = share blown clean, keep(x, y, z) -> 0..1 = how much stays there."""
@@ -163,9 +165,9 @@ def trunk(K, a, b, r0, r1=None, n=9, rows=None, mat='greywood', bend=.010, wob=.
 def shard(K, M, w, d, th, seed=0, n=8, crust=1.0, var=1.0, deep=1.0, rows=3, under=True):
     """Broken slab of ice, lying flat in M with its upper side at y = 0: white crust on top, blue-green and clear in the breaks. crust = 0: bare ice on top as well."""
     R = random.Random(seed); ph = R.random() * 6.28; A = [(i + R.uniform(-.36, .36)) / n * math.tau + ph for i in range(n)]; E = [(math.cos(a) * w / 2 * R.uniform(.76, 1.06), math.sin(a) * d / 2 * R.uniform(.76, 1.06)) for a in A]; P, C = [], []
-    lv = [(-.0, .955, (1, 1, 1)), (-.12, 1.0, (.90, .97, .98)), (-.52, 1.0, (.70, .88, .91)), (-1.0, .95, (.56, .78, .84))] if rows > 2 else [(0, .96, (1, 1, 1)), (-.16, 1.0, (.86, .95, .97)), (-1.0, .96, (.60, .82, .87))]
+    lv = [(-.0, .955, (1, 1, 1)), (-.12, 1.0, (.90, .97, .98)), (-.52, 1.0, (.74, .89, .92)), (-1.0, .95, (.62, .81, .86))] if rows > 2 else [(0, .98, (1, 1, 1)), (-1.0, .97, (.66, .85, .89))] if rows < 2 else [(0, .96, (1, 1, 1)), (-.16, 1.0, (.86, .95, .97)), (-1.0, .96, (.66, .85, .89))]
     for j, (y, k, c) in enumerate(lv):
-        for i in range(n): q = k * R.uniform(.955, 1.03) if j > 1 else k; P.append(V(E[i][0] * q, y * th * (R.uniform(.86, 1.12) if j > 1 else 1), E[i][1] * q)); g = R.uniform(.88, 1.1); C.append(tuple(min(1.1, lerp(1, x, deep) * g) for x in c))
+        for i in range(n): q = k * R.uniform(.955, 1.03) if j > 1 else k; P.append(V(E[i][0] * q, y * th * (R.uniform(.86, 1.12) if j > 1 or rows < 2 else 1), E[i][1] * q)); g = R.uniform(.88, 1.1); C.append(tuple(min(1.1, lerp(1, x, deep) * g) for x in c))
     m = len(lv); F = [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i][::-1] for j in range(m - 1) for i in range(n)] + ([[(m - 1) * n + i for i in range(n)]] if under else [])
     F = [f[::-1] for f in F]; K.tone = C; K.raw(P, F, 'ice', var, None, M)
     top = [P[i] for i in range(n)]; g = .9 + .1 * crust; K.tone = [(g, g, 1)] * n; K.raw(top, [list(range(n))[::-1]], 'snow' if crust else 'ice', var * (.97 if crust else .9), None, M)
@@ -211,7 +213,7 @@ def staves(K, M, L, R, r, n=14, rows=3, mat='oak', var=.85, hoops=(-.44, -.30, .
 def fin(K, name, tint=None, **k):
     """Bake, then make the shade in snow and ice blue instead of brown."""
     home_kit.CACHE = None; k.setdefault('floor', .30); k.setdefault('power', 1.0); o = done(K, name, **k); OUT.pop(); me = o.data; n = len(me.loops); c = np.empty(n * 4, np.float32); a = me.color_attributes['Col'].data; a.foreach_get('color', c); c = c.reshape(-1, 4); m = np.repeat(np.array(K.mats)[np.array(K.m)], [len(f) for f in K.f])
-    for q, cold, p in (('snow', (.50, .70, 1.02), 1.5), ('ice', (.50, .74, .88), 1.0)):
+    for q, cold, p in (('snow', (.50, .70, 1.02), 1.5), ('ice', (.60, .79, .88), 1.0)):
         i = m == q
         if not i.any(): continue
         g = np.clip(c[i, :3] / np.array([1, 1, 1]), 0, 1); s = np.clip(g[:, 0:1] / .86, 0, 1); f = np.array(cold) + (1 - np.array(cold)) * s ** p; warm = np.stack([np.ones(len(s)), .94 + .06 * s[:, 0], .87 + .13 * s[:, 0]], 1); c[i, :3] = np.clip(g / warm * f * (1.06 if q == 'snow' else 1), 0, 1)
