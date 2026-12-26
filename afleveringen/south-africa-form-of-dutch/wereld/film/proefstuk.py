@@ -8,8 +8,8 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)));UIT=sys.argv[1]
 L=[('hkud3',2296,2474,'Illustrative reconstruction. Table Mountain from modern elevation data.'),
 ('kam1',3040,3181,"Her words: the Commander's journal, 21 June 1658. Our translation. Illustrative scene."),
 ('stg1',3398,3531,"After the Commander's journal, March 1658. Illustrative reconstruction."),
-('veil1',7238,7378,'After M.D. Teenstra, eyewitness, 1825. Illustrative reconstruction.'),
-('trk1',7996,8131,'Relief from modern elevation data. Illustrative scene.')]
+('veil2',7226,7372,'After M.D. Teenstra, eyewitness, 1825. Illustrative reconstruction.'),
+('trk2',7992,8131,'Relief from modern elevation data. Illustrative scene.')]
 ss=lambda x,a,b:(lambda t:t*t*(3-2*t))(float(np.clip((x-a)/(b-a),0,1)))
 F=ImageFont.truetype('tex/LibreCaslonText_wght.ttf',27);F.set_variation_by_axes([430])
 def regel(s):
