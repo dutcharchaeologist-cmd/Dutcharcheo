@@ -17,3 +17,5 @@ PY
 
 # Photo-like skin and clothes: look at every person from all sides and put the pictures in photo/folk back on. Needs: pip install opencv-python-headless scipy
 for n in sailor1 sailor2 captain guide scholar wright woman1 woman2; do python folk_views.py $n "$T/v"; python folk_photo.py $n "$T/v" photo/folk ../assets/tex; done
+# What the photographs and the cloth simulation left wrong: hands painted on clothes, dark palms, belts and aprons that hang on the arms. The shipwright and the guide go first, others borrow skin and linen from them.
+for n in wright guide sailor1 sailor2 captain scholar woman1 woman2; do python folk_mend.py $n ../assets; done
