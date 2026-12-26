@@ -19,8 +19,8 @@ def ice(N=512):
         return b2 - b1
     big, fine = cracks(9, 21, .30), cracks(46, 22, .14); k1 = np.exp(-(big / .0045) ** 2) + .30 * np.exp(-big / .030); k2 = np.exp(-(fine / .0030) ** 2) * np.clip((noise(N, N, 5, 14, 3) - .42) * 5, 0, 1); bub = np.zeros((N, N), np.float32)
     for _ in range(420): a, b, q = r.random() * N, r.random() * N, r.uniform(.6, 2.2); cv2.circle(bub, (int(a * 16), int(b * 16)), int(q * 16), float(r.uniform(.3, 1)), -1, cv2.LINE_AA, 4)
-    bub = blur(bub, .5) * np.clip((w2 - .42) * 4, 0, 1); white = np.clip(.55 * milk + .85 * k1 + .55 * k2 + .5 * bub, 0, 1); streak = noise(N, N, 3, 15, 3); lay = .5 + .5 * np.sin((y * 7 + (w - .5) * 2.6) * math.tau)
-    base = hx('#6fb3bd') * (1 - w2[..., None]) + hx('#a9dcdf') * w2[..., None]; base = base * (.93 + .10 * lay[..., None]); C = base * (1 - white[..., None] * .8) + hx('#eef8f8') * white[..., None] * .8
+    bub = blur(bub, .5) * np.clip((w2 - .42) * 4, 0, 1); white = np.clip(.75 * milk + .60 * k1 + .40 * k2 + .5 * bub, 0, 1); streak = noise(N, N, 3, 15, 3); lay = .5 + .5 * np.sin((y * 7 + (w - .5) * 2.6) * math.tau)
+    base = hx('#93b9bf') * (1 - w2[..., None]) + hx('#cfe3e4') * w2[..., None]; base = base * (.95 + .07 * lay[..., None]); C = base * (1 - white[..., None] * .8) + hx('#eef8f8') * white[..., None] * .8
     h = w * 10 + w2 * 7 + milk * .8 - k1 * 1.7 - k2 * .8 + blur(np.random.default_rng(9).random((N, N)).astype(np.float32), 1.6) * 1.2; H.save('ice', C, h, np.clip(.20 + .46 * milk + .30 * k1 + .15 * bub, 0, 1), .50, np.clip(1 - .15 * k1, 0, 1), 84)
 def nova(N=512):
     """Four pictures of N/2: two log ends, the dial of the clock, white fur."""
@@ -36,10 +36,10 @@ def nova(N=512):
         t = ('XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI')[h]; a = h / 12 * math.tau; ws = [dict(I=.040, V=.085, X=.085)[c] for c in t]; o = -sum(ws) / 2
         for ch, w in zip(t, ws):
             q = lambda dx, r: P(r, a + (o + w / 2 + dx) / .78); hi, lo = .93, .66
-            for (x0, r0, x1, r1, th) in dict(I=[(0, hi, 0, lo, 9)], V=[(-.030, hi, 0, lo, 9), (.030, hi, 0, lo, 4)], X=[(-.030, hi, .030, lo, 9), (.030, hi, -.030, lo, 4)])[ch]: cv2.line(im, q(x0, r0), q(x1, r1), 1., th, cv2.LINE_AA, 4)
+            for (x0, r0, x1, r1, th) in dict(I=[(0, hi, 0, lo, 13)], V=[(-.030, hi, 0, lo, 13), (.030, hi, 0, lo, 6)], X=[(-.030, hi, .030, lo, 13), (.030, hi, -.030, lo, 6)])[ch]: cv2.line(im, q(x0, r0), q(x1, r1), 1., th, cv2.LINE_AA, 4)
             o += w
         cv2.circle(im, P(.56, a + math.tau / 24), int(5 * 16), 1., -1, cv2.LINE_AA, 4)
-    im = cv2.resize(im, (n, n), interpolation=cv2.INTER_AREA); w = noise(n, n, 9, 71, 4, False); chip = np.clip((w - .60) * 9, 0, 1); C[n:, :n] = (hx('#cdbf9c') * (.80 + .35 * w[..., None])) * (1 - .88 * im[..., None]) + hx('#1d1713') * .88 * im[..., None]; C[n:, :n] = C[n:, :n] * (1 - chip[..., None]) + hx('#3b332c') * chip[..., None]; Rg[n:, :n] = .6; Hh[n:, :n] = -chip * 1.2 + im * .3
+    im = cv2.resize(im, (n, n), interpolation=cv2.INTER_AREA); w = noise(n, n, 9, 71, 4, False); chip = np.clip((w - .69) * 9, 0, 1) * .8; C[n:, :n] = (hx('#cdbf9c') * (.80 + .35 * w[..., None])) * (1 - .88 * im[..., None]) + hx('#1d1713') * .88 * im[..., None]; C[n:, :n] = C[n:, :n] * (1 - chip[..., None]) + hx('#3b332c') * chip[..., None]; Rg[n:, :n] = .6; Hh[n:, :n] = -chip * 1.2 + im * .3
     f = np.full((n * 2, n * 2), .62, np.float32); r = np.random.default_rng(8); u = np.full((n * 2, n * 2), .0, np.float32)  # fur: thousands of hairs, combed down
     for i in range(9000):
         px, py = r.random() * n * 2, r.random() * n * 2; a = math.pi / 2 + r.normal(0, .30) + .5 * math.sin(px / 40) * .6; L = r.uniform(22, 52); v = float(.52 + .48 * i / 9000 * r.uniform(.8, 1.05)); q = r.uniform(-.25, .25); pts = [(px, py)]

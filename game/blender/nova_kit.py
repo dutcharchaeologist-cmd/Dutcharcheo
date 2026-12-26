@@ -2,12 +2,14 @@
 from home_kit import *
 import home_kit
 from mathutils.bvhtree import BVHTree
-FREE = {'snow', 'ice', 'greywood', 'rock'}  # seamless pictures that may run on past the edge: x and z in metres / 2
-SOFT.update(snow=.42, ice=.34); FLAT.update({'lead'}); CACHE = [None]
+FREE = dict(snow=1, ice=.66, greywood=1, oldwood=1, plank=1.5, rock=1.3, canvas=4, dyed=3)  # seamless pictures that may run on past the edge -> how fine they lie: 1 = metres / 2
+PICS = {'nova', 'find_print'}  # pictures counted from the top left corner
+SOFT.update(snow=.42, ice=.34, canvas=.25); METAL['lead'] = rgb('#5f656b'); CACHE = [None]
 WHITE = (1, 1, 1)
 class N(H):
     """Kit whose snow, ice, grey wood and rock keep their real scale, and take a colour per point (tone)."""
     def raw(s, verts, faces, mat, var=1.0, uvs=None, M=None, smooth=True, jitter=0.0, grain=None):
+        if mat in PICS and uvs: uvs = [(a, 1 - b) for a, b in uvs]
         if mat not in FREE: return super().raw(verts, faces, mat, var, uvs, M, smooth, jitter, grain)
         v0, f0 = len(s.v), len(s.f); Kit.raw(s, verts, faces, mat, var, uvs, M, smooth, jitter, grain); seen, to, keep, F = {}, [], [], []
         for p in s.v[v0:]:
@@ -20,8 +22,8 @@ class N(H):
             if len(set(g)) == len(pick) > 2: F.append(([g[i] for i in pick], [q[1][i] for i in pick], *q[2:]))
         for n, L in enumerate((s.f, s.uv, s.m, s.k, s.smooth)): L[f0:] = [x[n] for x in F]
         if F:
-            lo = [min(u[i] for f in F for u in f[1]) for i in (0, 1)]; sp = [max(u[i] for f in F for u in f[1]) - lo[i] for i in (0, 1)]; o = [s.r.random() * max(0, .998 - q) if q < .998 else 0 for q in sp]; s.uv[f0:] = [[(u[0] - lo[0] + o[0], u[1] - lo[1] + o[1]) for u in f[1]] for f in F]
-        s.sf += [s.round] * len(F); s.fm += [s.firm] * len(F); tn, s.tone = s.tone, None; tn = tn and dict(zip(to, tn)); s.c += [[tn[i] for i in f[0]] if tn else WHITE for f in F]
+            z = FREE[mat]; F = [(f[0], [(a * z, b * z) for a, b in f[1]], *f[2:]) for f in F]; s.uv[f0:] = [f[1] for f in F]; lo = [min(u[i] for f in F for u in f[1]) for i in (0, 1)]; sp = [max(u[i] for f in F for u in f[1]) - lo[i] for i in (0, 1)]; o = [s.r.random() * max(0, .998 - q) if q < .998 else 0 for q in sp]; s.uv[f0:] = [[(u[0] - lo[0] + o[0], u[1] - lo[1] + o[1]) for u in f[1]] for f in F]
+        s.sf += [s.round] * len(F); s.fm += [s.firm] * len(F); tn, s.tone = s.tone, None; tn = tn and dict(zip(to, tn)); s.c += [[tn[i] for i in f[0]] if tn else s.hue if mat in TINT else WHITE for f in F]
 def mesh_in(K, P, F, mat, tris=0, var=1.0, scale=2.0, tone=None):
     """Loose mesh into the kit, with fewer triangles if asked; picture laid on from above."""
     if tris and sum(len(f) - 2 for f in F) > tris:
@@ -32,7 +34,7 @@ def mesh_in(K, P, F, mat, tris=0, var=1.0, scale=2.0, tone=None):
 def snow_on(K, depth=.05, cell=.08, box=None, slope=.62, bare=0.0, corner=0.0, seed=1, skip=(), tris=0, step=None, wide=None, ragged=.16, keep=None, top=60, lumps=.5, f=1.1):
     """Lets snow fall on everything built so far: it lies where the surface is flat enough, thins out to nothing at an edge, and heaps up against anything that rises beside it (corner).
     bare = share blown clean, keep(x, y, z) -> 0..1 = how much stays there."""
-    fc = [q for q, m in zip(K.f, K.m) if K.mats[m] not in skip]; bvh = BVHTree.FromPolygons([tuple(v) for v in K.v], fc); down = V(0, -1, 0); step = step or cell * 1.05; wide = wide or max(cell * 1.4, depth * 1.6)
+    fc = [q for q, m in zip(K.f, K.m) if K.mats[m] not in ('ember', 'flame', *skip)]; bvh = BVHTree.FromPolygons([tuple(v) for v in K.v], fc); down = V(0, -1, 0); step = step or cell * 1.05; wide = wide or max(cell * 1.4, depth * 1.6)
     used = {i for q in fc for i in q}; xs, zs = [K.v[i].x for i in used], [K.v[i].z for i in used]; x0, x1, z0, z1 = box or (min(xs) - .01, max(xs) + .01, min(zs) - .01, max(zs) + .01); nx, nz = max(1, math.ceil((x1 - x0) / cell)), max(1, math.ceil((z1 - z0) / cell)); X = lambda i: x0 + (x1 - x0) * i / nx + .00037; Zz = lambda j: z0 + (z1 - z0) * j / nz + .00041
     G = np.array([[X(i), 0, Zz(j)] for j in range(nz + 1) for i in range(nx + 1)]); rag = (noise3(G, 6 * f, seed) - .5) * 2 * ragged; pat = noise3(G, f, seed + 7) * .65 + noise3(G, 2.7 * f, seed + 8) * .35; lum = noise3(G, 2.2 * f, seed + 3)
     def hit(x, z):
@@ -65,7 +67,7 @@ def snow_on(K, depth=.05, cell=.08, box=None, slope=.62, bare=0.0, corner=0.0, s
                     for g in (far, near):
                         if g[q] + cell < g[k] - 1e-6: g[k] = g[q] + cell; ch = True
         if not ch: break
-    def thick(k): d = min(1, far[k] / wide); return (depth * math.sqrt(max(0, 1 - (1 - d) ** 2)) * (1 - lumps / 2 + lumps * lum[k]) + corner * math.exp(-near[k] / max(.05, corner * 1.3)) * min(1, d + .3)) * (keep(G[k][0], node[k], G[k][2]) if keep else 1)
+    def thick(k): d = min(1, far[k] / wide); return (depth * math.sqrt(max(0, 1 - (1 - d) ** 2)) * (1 - lumps / 2 + lumps * lum[k]) + corner * math.exp(-near[k] / max(.05, corner * 1.3)) * min(1, d + .3)) * ss((pat[k] - bare * .8) / .11 + .12) * (keep(G[k][0], node[k], G[k][2]) if keep else 1)
     top_ = {k: node[k] + thick(k) for k in node}
     for _ in range(2):
         new = {}
@@ -99,7 +101,7 @@ def snow_on(K, depth=.05, cell=.08, box=None, slope=.62, bare=0.0, corner=0.0, s
     if len(P) > 3: mesh_in(K, P, F, 'snow', tris)
 def endgrain(K, ring, cell, var=1.0, flip=False, spin=0):
     """Sawn or chopped end of a log: the picture shows its rings. ring = points round the edge."""
-    n = len(ring); cx, cy = .25 + .5 * (cell % 2), .25; K.raw(ring, [list(range(n))[::-1] if flip else list(range(n))], 'nova', var, [(cx + math.cos(i / n * math.tau + spin) * .238, cy + math.sin(i / n * math.tau + spin) * .238) for i in range(n)], None, True)
+    n = len(ring); cx, cy = .25 + .5 * (cell % 2), .25; K.raw(ring, [list(range(n))[::-1] if flip else list(range(n))], 'nova', var, [(cx + math.cos(i / n * math.tau + spin) * .232, cy + math.sin(i / n * math.tau + spin) * .232) for i in range(n)], None, True)
 def trunk(K, a, b, r0, r1=None, n=9, rows=None, mat='greywood', bend=.010, wob=.09, var=1.0, ends=(1, 1), seed=0, flare=0, tw=.5):
     """Driftwood: no bark, not quite round, not quite straight. ends: 0 = open, 1 = cut (rings show), 2 = worn round, 3 = broken off."""
     a, b = V(*a), V(*b); R = random.Random(seed * 7 + 3); r1 = r0 * .86 if r1 is None else r1; L = (b - a).length; t = (b - a) / L; u = t.orthogonal().normalized(); v = t.cross(u); rows = rows or max(2, round(L / .8)); w = [1 + R.uniform(-wob, wob) for _ in range(n)]; ph, sp = R.uniform(0, 6.28), R.uniform(-tw, tw); bd = (u * math.cos(ph) + v * math.sin(ph)) * bend * L; o = (R.random(), R.random()); var *= R.uniform(.88, 1.08)
@@ -121,14 +123,14 @@ def trunk(K, a, b, r0, r1=None, n=9, rows=None, mat='greywood', bend=.010, wob=.
 def shard(K, M, w, d, th, seed=0, n=8, crust=1.0, var=1.0, deep=1.0, rows=3):
     """Broken slab of ice, lying flat in M with its upper side at y = 0: white crust on top, blue-green and clear in the breaks. crust = 0: bare ice on top as well."""
     R = random.Random(seed); ph = R.random() * 6.28; A = [(i + R.uniform(-.36, .36)) / n * math.tau + ph for i in range(n)]; E = [(math.cos(a) * w / 2 * R.uniform(.76, 1.06), math.sin(a) * d / 2 * R.uniform(.76, 1.06)) for a in A]; P, C = [], []
-    lv = [(-.0, .955, (.93, .98, 1.0)), (-.10, 1.0, (.74, .93, .96)), (-.50, 1.0, (.46, .80, .87)), (-1.0, .95, (.36, .70, .80))] if rows > 2 else [(0, .96, (.93, .98, 1)), (-.14, 1.0, (.66, .90, .94)), (-1.0, .96, (.38, .72, .82))]
+    lv = [(-.0, .955, (1, 1, 1)), (-.12, 1.0, (.90, .97, .98)), (-.52, 1.0, (.70, .88, .91)), (-1.0, .95, (.56, .78, .84))] if rows > 2 else [(0, .96, (1, 1, 1)), (-.16, 1.0, (.86, .95, .97)), (-1.0, .96, (.60, .82, .87))]
     for j, (y, k, c) in enumerate(lv):
         for i in range(n): q = k * R.uniform(.955, 1.03) if j > 1 else k; P.append(V(E[i][0] * q, y * th * (R.uniform(.86, 1.12) if j > 1 else 1), E[i][1] * q)); g = R.uniform(.88, 1.1); C.append(tuple(min(1.1, lerp(1, x, deep) * g) for x in c))
     m = len(lv); F = [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i][::-1] for j in range(m - 1) for i in range(n)] + [[(m - 1) * n + i for i in range(n)]]
     F = [f[::-1] for f in F]; K.tone = C; K.raw(P, F, 'ice', var, None, M)
     top = [P[i] for i in range(n)]; g = .9 + .1 * crust; K.tone = [(g, g, 1)] * n; K.raw(top, [list(range(n))[::-1]], 'snow' if crust else 'ice', var * (.97 if crust else .9), None, M)
-def chunk(K, M, size, seed=0, mat='rock', cuts=10, sub=2, rough=.10, var=1.0, tone=None, smooth=True):
-    """Stone or lump: a ball cut off by flat planes, so that it has faces and worn edges."""
+def chunk(K, M, size, seed=0, mat='rock', cuts=10, sub=2, rough=.10, var=1.0, tone=None, smooth=True, low=None):
+    """Stone or lump: a ball cut off by flat planes, so that it has faces and worn edges. low = leave out what faces down more than this."""
     R = random.Random(seed); b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=sub, radius=1); pl = []
     for _ in range(cuts): n = V(R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, 1)).normalized(); pl.append((n, R.uniform(.58, .90)))
     A = np.array([tuple(v.co) for v in b.verts]); nz = noise3(A + seed * 1.37, 2.2, seed % 97)
@@ -141,7 +143,7 @@ def chunk(K, M, size, seed=0, mat='rock', cuts=10, sub=2, rough=.10, var=1.0, to
     P = [v.co.copy() for v in b.verts]
     b.verts.index_update()
     if tone: K.tone = [tone(p) for p in P]
-    K.raw(P, [[v.index for v in f.verts] for f in b.faces], mat, var, None, M, smooth); b.free()
+    R3 = M.to_3x3(); K.raw(P, [[v.index for v in f.verts] for f in b.faces if low is None or (R3 @ (f.verts[1].co - f.verts[0].co).cross(f.verts[2].co - f.verts[0].co)).normalized().y > low], mat, var, None, M, smooth); b.free()
 def cut(K, M, size, seed=0, mat='ice', cuts=9, var=1.0, tone=None, keep=(.55, .92), low=None):
     """Lump with sharp flat breaks: a block from which slices are cut."""
     R = random.Random(seed); b = bmesh.new(); bmesh.ops.create_cube(b, size=2)
@@ -169,7 +171,7 @@ def staves(K, M, L, R, r, n=14, rows=3, mat='oak', var=.85, hoops=(-.44, -.30, .
 def fin(K, name, tint=None, **k):
     """Bake, then make the shade in snow and ice blue instead of brown."""
     home_kit.CACHE = None; o = done(K, name, **k); OUT.pop(); me = o.data; n = len(me.loops); c = np.empty(n * 4, np.float32); a = me.color_attributes['Col'].data; a.foreach_get('color', c); c = c.reshape(-1, 4); m = np.repeat(np.array(K.mats)[np.array(K.m)], [len(f) for f in K.f])
-    for q, cold, p in (('snow', (.50, .70, 1.02), 1.5), ('ice', (.42, .74, .92), 1.1)):
+    for q, cold, p in (('snow', (.50, .70, 1.02), 1.5), ('ice', (.50, .74, .88), 1.0)):
         i = m == q
         if not i.any(): continue
         g = np.clip(c[i, :3] / np.array([1, 1, 1]), 0, 1); s = np.clip(g[:, 0:1] / .86, 0, 1); f = np.array(cold) + (1 - np.array(cold)) * s ** p; warm = np.stack([np.ones(len(s)), .94 + .06 * s[:, 0], .87 + .13 * s[:, 0]], 1); c[i, :3] = np.clip(g / warm * f * (1.06 if q == 'snow' else 1), 0, 1)

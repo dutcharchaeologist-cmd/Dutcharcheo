@@ -19,13 +19,13 @@ def bh_bunks():
     K = N(20); r = K.r; W = 2.1; D = 1.0; L = 6.4; xs = [-3.15, -1.05, 1.05, 3.15]
     for x in xs:
         for z in (.07, D - .05): K.bx(.095, 1.78 if z > .5 else 1.70, .095, 'greywood', T(x, .89 if z > .5 else .85, z, 0, r.uniform(-.05, .05)), .010, r.uniform(.8, 1.0), 1, 2, .004, ends=1)
-        for i in range(3): m = (('oak', .62), ('greywood', .8), ('oak', .72))[(i + xs.index(x)) % 3]; K.bx(.028, .235, D - .16, m[0], T(x, .46 + i * .243, D / 2), .005, m[1], 2, 1, ends=1)
+        for i in range(3): m = (('plank', .62), ('greywood', .8), ('plank', .72))[(i + xs.index(x)) % 3]; K.bx(.028, .235, D - .16, m[0], T(x, .46 + i * .243, D / 2), .005, m[1], 2, 1, ends=1)
         K.bx(.07, .08, D - .10, 'greywood', T(x, 1.70, D / 2), .008, .8, 2, 1, ends=1)
     for i in range(3):
         xm = xs[i] + W / 2
-        for k in range(2): m = (('oak', .70), ('oak', .58), ('greywood', .86), ('oak', .66), ('timber', 1.1))[(i * 2 + k) % 5]; K.bx(W - .02, .185, .032, m[0], T(xm, .345 + k * .19, D + .005, 0, 0, r.uniform(-.006, .006)), .007, m[1], 0, 3, .003, ends=1)
-        K.box(W - .05, .03, D - .1, 'oak', T(xm, .30, D / 2), 0, .45); K.bx(W, .085, .05, 'greywood', T(xm, 1.735, D - .02), .008, .92, 0, 2, .004, ends=1)
-        for k in range(3): K.bx(W - .02, .23, .026, 'oak', T(xm, .60 + k * .25, .02), .005, (.52, .6, .46)[k], 0, 1, ends=0)
+        for k in range(2): m = (('plank', .70), ('plank', .58), ('greywood', .86), ('plank', .66), ('timber', 1.1))[(i * 2 + k) % 5]; K.bx(W - .02, .185, .032, m[0], T(xm, .345 + k * .19, D + .005, 0, 0, r.uniform(-.006, .006)), .007, m[1], 0, 3, .003, ends=1)
+        K.box(W - .05, .03, D - .1, 'plank', T(xm, .30, D / 2), 0, .45); K.bx(W, .085, .05, 'greywood', T(xm, 1.735, D - .02), .008, .92, 0, 2, .004, ends=1)
+        for k in range(3): K.bx(W - .02, .23, .026, 'plank', T(xm, .60 + k * .25, .02), .005, (.52, .6, .46)[k], 0, 1, ends=0)
         K.grid(lambda u, v: V(xm + (u - .5) * (W - .04), .44 + .09 * (n1(u * 9 + i * 7, v * 5, 0, 1.2, 3 + i)) + .05 * math.sin(v * PI), .04 + v * (D - .08)), 14, 6, 'thatch', (0, 1, 0), .95, lambda u, v, p: (p.x / 1.4, p.z / 1.4))
         straw(K, 16, (xm - .95, xm + .95, .70, .97), .56, 40 + i)
     pillow(K, T(-2.88 + .10, .60, .50, 0, .1), .42, .66, .16, '#b9ab8c', 6); pillow(K, T(.86 - 1.62, .60, .48, 0, -.15), .40, .62, .17, '#a89a7c', 6); pillow(K, T(2.88, .60, .5, 0, .2), .42, .64, .15, '#bdb196', 6)
@@ -57,7 +57,7 @@ def bh_hood():
     for q in range(4):
         M = T(0, 0, 0, 0, q * PI / 2); n = 6
         for i in range(n):  # tapering boards
-            u0, u1 = i / n * 2 - 1, (i + 1) / n * 2 - 1; m, v = (('oak', .66), ('oak', .52), ('timber', 1.0), ('greywood', .74), ('oak', .60), ('oak', .72))[(i * 5 + q * 3) % 6]; o = r.uniform(0, .008); g = .006
+            u0, u1 = i / n * 2 - 1, (i + 1) / n * 2 - 1; m, v = (('plank', .66), ('plank', .52), ('timber', 1.0), ('greywood', .74), ('plank', .60), ('plank', .72))[(i * 5 + q * 3) % 6]; o = r.uniform(0, .008); g = .006
             def P(y, h, u, d): t = (y - y0) / (y1 - y0); w = lerp(a, b, t); return V(u * w, y, w + d + o)
             low = y0 - r.uniform(0, .03); V8 = [P(low, 0, u0 + g, 0), P(low, 0, u1 - g, 0), P(y1, 0, u1 - g * 3, 0), P(y1, 0, u0 + g * 3, 0)]; I = [p - V(0, .010, .026) for p in V8]; K.raw(V8 + I, [[0, 1, 2, 3], [7, 6, 5, 4], [4, 5, 1, 0], [5, 6, 2, 1], [7, 4, 0, 3], [6, 7, 3, 2]], m, v * r.uniform(.9, 1.1), None, M, False, .04, 1)
             if i < 3: w = 2 * b / 3; K.bx(w - .006, y2 - y1 + .06, .026, m, M @ T(-b + w * (i + .5), (y1 + y2) / 2 + .01, b + .002), .004, v * .9, 1, 1, ends=1)
@@ -66,18 +66,18 @@ def bh_hood():
     fin(K, 'bh_hood', dist=.6, angle=40)
 @model
 def bh_tub():
-    K = N(23); n = 22; L, R, r0 = 1.52, .54, .435; M = T(0, L / 2, 0); hole = lambda i, j: i in (15, 16, 17, 18) and j in (2, 3, 4); rad = staves(K, M, L, R, r0, n, 8, 'oak', .82, (-.46, -.38, -.27, .13, .30, .38, .46), hole)
+    K = N(23); n = 22; L, R, r0 = 1.52, .54, .435; M = T(0, L / 2, 0); hole = lambda i, j: i in (15, 16, 17, 18) and j in (2, 3, 4); rad = staves(K, M, L, R, r0, n, 8, 'plank', .82, (-.46, -.38, -.27, .13, .30, .38, .46), hole)
     for y, s in ((L - .035, 1), (.04, -1)):
-        for i in range(5): w = 2 * (r0 - .02) / 5; x = -r0 + .02 + w * (i + .5); q = lambda e: math.sqrt(max(0, (r0 - .02) ** 2 - e * e)); e = [x - w / 2 + .001, x, x + w / 2 - .001]; f = [(k, y, q(k)) for k in e] + [(k, y, -q(k)) for k in e[::-1]]; K.raw(f, [[0, 1, 2, 3, 4, 5]], 'oak', K.r.uniform(.55, .8), None, None, True, 0, 2); K.raw(f, [[5, 4, 3, 2, 1, 0]], 'oak', .25, None, None, True, 0, 2)
+        for i in range(5): w = 2 * (r0 - .02) / 5; x = -r0 + .02 + w * (i + .5); q = lambda e: math.sqrt(max(0, (r0 - .02) ** 2 - e * e)); e = [x - w / 2 + .001, x, x + w / 2 - .001]; f = [(k, y, q(k)) for k in e] + [(k, y, -q(k)) for k in e[::-1]]; K.raw(f, [[0, 1, 2, 3, 4, 5]], 'plank', K.r.uniform(.55, .8), None, None, True, 0, 2); K.raw(f, [[5, 4, 3, 2, 1, 0]], 'plank', .25, None, None, True, 0, 2)
     ang = lambda i: i / n * math.tau; a0, a1 = ang(15), ang(19); yl, yh = -L / 2 + L * 2 / 8, -L / 2 + L * 5 / 8  # opening with a thick edge
     P = lambda a, y, d: M @ V(math.cos(a) * (rad(y) + d), y, -math.sin(a) * (rad(y) + d))
-    for a in (a0, a1): K.raw([P(a, lerp(yl, yh, j / 3), d) for j in range(4) for d in (0, -.024)], [[2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2] if a == a1 else [2 * j + 2, 2 * j + 3, 2 * j + 1, 2 * j] for j in range(3)], 'oak', .9)
-    for y in (yl, yh): K.raw([P(lerp(a0, a1, j / 4), y, d) for j in range(5) for d in (0, -.024)], [[2 * j, 2 * j + 2, 2 * j + 3, 2 * j + 1] if y == yh else [2 * j + 1, 2 * j + 3, 2 * j + 2, 2 * j] for j in range(4)], 'oak', .9)
+    for a in (a0, a1): K.raw([P(a, lerp(yl, yh, j / 3), d) for j in range(4) for d in (0, -.024)], [[2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2] if a == a1 else [2 * j + 2, 2 * j + 3, 2 * j + 1, 2 * j] for j in range(3)], 'plank', .9)
+    for y in (yl, yh): K.raw([P(lerp(a0, a1, j / 4), y, d) for j in range(5) for d in (0, -.024)], [[2 * j, 2 * j + 2, 2 * j + 3, 2 * j + 1] if y == yh else [2 * j + 1, 2 * j + 3, 2 * j + 2, 2 * j] for j in range(4)], 'plank', .9)
     # the piece that was cut out hangs open on two leather hinges
     H0 = P(a1, 0, .012); D = Matrix.Translation(H0) @ Matrix.Rotation(-1.9, 4, 'Y') @ Matrix.Translation(-H0)
-    for i in range(4): b0, b1 = lerp(a0, a1, (i + .03) / 4), lerp(a0, a1, (i + .97) / 4); q = [D @ P(b, lerp(yl + .01, yh - .01, j / 2), d) for d in (0, -.024) for j in range(3) for b in (b0, b1)]; K.raw(q, [[0, 1, 3, 2], [2, 3, 5, 4], [8, 9, 7, 6], [10, 11, 9, 8], [6, 7, 1, 0], [4, 5, 11, 10], [2, 4, 10, 8], [0, 2, 8, 6], [7, 9, 3, 1], [9, 11, 5, 3]], 'oak', K.r.uniform(.68, .95), None, None, False, 0, 1)
+    for i in range(4): b0, b1 = lerp(a0, a1, (i + .03) / 4), lerp(a0, a1, (i + .97) / 4); q = [D @ P(b, lerp(yl + .01, yh - .01, j / 2), d) for d in (0, -.024) for j in range(3) for b in (b0, b1)]; K.raw(q, [[0, 1, 3, 2], [2, 3, 5, 4], [8, 9, 7, 6], [10, 11, 9, 8], [6, 7, 1, 0], [4, 5, 11, 10], [2, 4, 10, 8], [0, 2, 8, 6], [7, 9, 3, 1], [9, 11, 5, 3]], 'plank', K.r.uniform(.68, .95), None, None, False, 0, 1)
     for y in (lerp(yl, yh, .22), lerp(yl, yh, .8)): bar(K, D @ P(lerp(a0, a1, .06), y, .012), D @ P(lerp(a0, a1, .5), y, .014), .014, .045, 'leather', .7, 1); K.bx(.05, .05, .02, 'leather', T(*P(a1 + .05, y, .008), 0, a1 + PI / 2), .004, .7)
-    K.disc(.40, .03, 'oak', T(0, .42, 0), 14, .004, .35); K.hue = rgb('#cfc4ab'); K.sheet(lambda u, v: V(-.26 + u * .34, L - .02 - (0 if v < .35 else (v - .35) * .62), .20 + min(v, .35) * .72 + (.018 * math.sin(u * 14) * (v > .35))), 9, 7, 'dyed', None, .006, 1, True)
+    K.disc(.40, .03, 'plank', T(0, .42, 0), 14, .004, .35); K.hue = rgb('#cfc4ab'); K.sheet(lambda u, v: V(-.26 + u * .34, L - .02 - (0 if v < .35 else (v - .35) * .62), .20 + min(v, .35) * .72 + (.018 * math.sin(u * 14) * (v > .35))), 9, 7, 'dyed', None, .006, 1, True)
     fin(K, 'bh_tub', dist=.45, ground=0, angle=44)
 def gear(K, M, r, teeth, th=.006, mat='iron', spokes=4, var=.9, rim=.16):
     """Toothed wheel lying in the plane y = 0 of M."""
@@ -145,12 +145,12 @@ def book(K, M, w, d, t, hue, open_=False):
 @model
 def bh_table():
     K = N(28); r = K.r; top = .76
-    for i in range(3): m = (('oak', .74), ('greywood', .92), ('oak', .64))[i]; K.bx(1.62 + r.uniform(-.03, .03), .042, .232, m[0], T(r.uniform(-.012, .012), top - .021, -.236 + i * .236, 0, r.uniform(-.006, .006)), .008, m[1], 0, 4, .002)
+    for i in range(3): m = (('plank', .74), ('greywood', .92), ('plank', .64))[i]; K.bx(1.62 + r.uniform(-.03, .03), .042, .232, m[0], T(r.uniform(-.012, .012), top - .021, -.236 + i * .236, 0, r.uniform(-.006, .006)), .008, m[1], 0, 4, .002)
     for s in (1, -1):  # trestles
         x = s * .56; bar(K, (x, .69, -.33), (x, .69, .33), .07, .075, 'greywood', .85, 1)
         for z in (1, -1): bar(K, (x + s * .10, 0, z * .30), (x - s * .01, .69, z * .20), .058, .062, 'greywood', .9, 2, .008, .003); bar(K, (x - s * .09, 0, z * .27), (x, .62, z * .16), .04, .045, 'greywood', .8, 1)
-        bar(K, (x + s * .055, .26, -.27), (x + s * .055, .26, .27), .03, .055, 'oak', .66, 1)
-    bar(K, (-.56, .30, 0), (.56, .30, 0), .045, .06, 'oak', .7, 1)
+        bar(K, (x + s * .055, .26, -.27), (x + s * .055, .26, .27), .03, .055, 'plank', .66, 1)
+    bar(K, (-.56, .30, 0), (.56, .30, 0), .045, .06, 'plank', .7, 1)
     book(K, T(-.52, top, -.10, 0, .22), .19, .27, .062, '#6b4630'); book(K, T(-.505, top + .062, -.085, 0, -.16), .15, .21, .040, '#d9c9a0'); book(K, T(-.60, top, .20, 0, 1.25), .105, .16, .032, '#7a5a3a')
     for s in (1, -1):  # open book, with print
         K.hue = rgb('#e9dcbc'); K.sheet(lambda u, v: V(-.02 + s * (.004 + u * .145), top + .006 + .024 * math.sin(min(1, u * 1.35) * PI * .62 + .35) * (1 - .55 * u), .10 + (v - .5) * -.215) if s > 0 else V(-.02 - .149 + u * .145, top + .006 + .024 * math.sin(min(1, (1 - u) * 1.35) * PI * .62 + .35) * (1 - .55 * (1 - u)), .10 + (v - .5) * -.215), 7, 2, 'tinted', None, .012, 1, True)
@@ -164,10 +164,10 @@ def bh_table():
 @model
 def bh_chest():
     K = N(29); W, D, H = 1.12, .50, .46; r = K.r
-    for i in range(3): h = .125; y = .07 + h * (i + .5); [K.bx(W - .01 * i, h - .003, .026, 'oak', T(0, y, s * (D / 2 - .013 - .010 * i), s * -.08), .005, (.66, .58, .70)[i] * (1 if s > 0 else .9), 0, 2, .001, ends=1) for s in (1, -1)]
-    for s in (1, -1): K.poly([(-D / 2 + .012, .05), (D / 2 - .012, .05), (D / 2 - .045, .445), (-D / 2 + .045, .445)], .028, 'oak', T(s * (W / 2 - .022), 0, 0, 0, PI / 2), .004, .62, 2); K.bx(.06, .05, D + .01, 'timber', T(s * (W / 2 - .10), .025, 0), .007, .8, 2, 1, ends=1)
-    K.bx(W + .05, .034, D - .02, 'oak', T(0, H + .010, 0), .010, .78, 0, 3, .001)
-    for s in (1, -1): K.bx(.03, .05, D - .03, 'oak', T(s * (W / 2 + .012), H - .024, 0), .006, .6, 2, 1, ends=1)
+    for i in range(3): h = .125; y = .07 + h * (i + .5); [K.bx(W - .01 * i, h - .003, .026, 'plank', T(0, y, s * (D / 2 - .013 - .010 * i), s * -.08), .005, (.66, .58, .70)[i] * (1 if s > 0 else .9), 0, 2, .001, ends=1) for s in (1, -1)]
+    for s in (1, -1): K.poly([(-D / 2 + .012, .05), (D / 2 - .012, .05), (D / 2 - .045, .445), (-D / 2 + .045, .445)], .028, 'plank', T(s * (W / 2 - .022), 0, 0, 0, PI / 2), .004, .62, 2); K.bx(.06, .05, D + .01, 'timber', T(s * (W / 2 - .10), .025, 0), .007, .8, 2, 1, ends=1)
+    K.bx(W + .05, .034, D - .02, 'plank', T(0, H + .010, 0), .010, .78, 0, 3, .001)
+    for s in (1, -1): K.bx(.03, .05, D - .03, 'plank', T(s * (W / 2 + .012), H - .024, 0), .006, .6, 2, 1, ends=1)
     for x in (-.36, .36): K.bx(.046, .006, D - .015, 'iron', T(x, H + .029, 0), .001, .9, 2, 1, ends=1); K.bx(.044, .30, .006, 'iron', T(x, .27, D / 2 - .008, -.08), .001, .85, 1, 1, ends=1); K.bx(.050, .07, .006, 'iron', T(x, H - .015, D / 2 - .008), .001, .9, 1, 1, ends=1)
     K.bx(.15, .13, .008, 'iron', T(0, .33, D / 2 - .012, -.08), .002, .95, 1, 1, ends=1); K.bx(.040, .15, .010, 'iron', T(0, .39, D / 2 - .003, -.05), .003, 1.15, 1, 1, ends=1); K.lathe([(.008, 0), (.012, .004), (.008, .006)], 8, 'black', T(.03, .31, D / 2 - .002, PI / 2))
     for x in (-.36, 0, .36):
@@ -187,12 +187,12 @@ def bh_musket():
     K = N(31); A = T(0, .012, .235, -.150, 0, 0)  # local y = along the barrel, z = away from the wall (lock side = +x)
     S = [(.0, .036, .050, -.030), (.05, .044, .066, -.030), (.16, .038, .058, -.022), (.27, .028, .042, -.010), (.36, .025, .034, -.002), (.44, .027, .036, 0), (.60, .026, .034, 0), (.90, .021, .028, .002), (1.38, .017, .020, .006)]; n = 10; P, U = [], []
     for y, a, b, z in S: P += [A @ V(math.cos(i / n * math.tau) * a, y, z + math.sin(i / n * math.tau) * b * (1 if math.sin(i / n * math.tau) < 0 else .72)) for i in range(n + 1)]; U += [(y / 2, i / n * .2) for i in range(n + 1)]
-    K.soft(K.raw, P, [[j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1] for j in range(len(S) - 1) for i in range(n)] + [list(range(n)), [(len(S) - 1) * (n + 1) + i for i in range(n)][::-1]], 'oak', .58, U)
+    K.soft(K.raw, P, [[j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1] for j in range(len(S) - 1) for i in range(n)] + [list(range(n)), [(len(S) - 1) * (n + 1) + i for i in range(n)][::-1]], 'plank', .58, U)
     K.lathe([(.0185, .40), (.0185, .62), (.0150, .70), (.0135, 1.50), (.0155, 1.505), (.0155, 1.53), (.0095, 1.53), (.0095, 1.48)], 12, 'steel', A @ T(0, 0, .024), .8); K.rod(A @ V(0, .72, -.014), A @ V(0, 1.44, -.010), .0045, 'timber', n=6); K.bx(.005, .008, .012, 'steel', A @ T(0, 1.50, .044), .001)
     for y in (.80, 1.10, 1.36): K.torus(.0205, .0024, 'iron', A @ T(0, y, .012), 12, 4)
     K.bx(.007, .19, .034, 'steel', A @ T(.029, .47, .004), .002, .8, 1, 1, ends=1); K.tube([A @ V(.036, .42, .004), A @ V(.044, .47, .030), A @ V(.044, .52, .044), A @ V(.042, .555, .036)], .0045, 'steel', 6); K.bx(.022, .030, .014, 'steel', A @ T(.040, .565, .026), .002, .7); K.tube([A @ V(.0, .36, -.036), A @ V(0, .30, -.070), A @ V(0, .19, -.062)], .0045, 'iron', 6)
     K.tube([A @ V(*p) for p in ((.042, .555, .042), (.060, .50, .070), (.066, .38, .060), (.054, .26, .055), (.060, .16, .075), (.052, .05, .060))], .0042, 'rope', 6)
-    B = T(.20, 0, .20, -.135, 0, .035); K.tube([B @ V(0, y, 0) for y in (.05, .6, 1.20)], .0125, 'oak', 8, .010, var=.7); K.lathe([(0, .0), (.006, .02), (.013, .06), (.0135, .075)], 7, 'iron', B); K.lathe([(.013, 0), (.014, .05), (.012, .06)], 8, 'iron', B @ T(0, 1.16, 0)); K.tube([B @ V(*p) for p in ((-.055, 1.345, 0), (-.052, 1.29, 0), (-.030, 1.245, 0), (0, 1.225, 0), (.030, 1.245, 0), (.052, 1.29, 0), (.055, 1.345, 0))], .0065, 'iron', 6)
+    B = T(.20, 0, .20, -.135, 0, .035); K.tube([B @ V(0, y, 0) for y in (.05, .6, 1.20)], .0125, 'plank', 8, .010, var=.7); K.lathe([(0, .0), (.006, .02), (.013, .06), (.0135, .075)], 7, 'iron', B); K.lathe([(.013, 0), (.014, .05), (.012, .06)], 8, 'iron', B @ T(0, 1.16, 0)); K.tube([B @ V(*p) for p in ((-.055, 1.345, 0), (-.052, 1.29, 0), (-.030, 1.245, 0), (0, 1.225, 0), (.030, 1.245, 0), (.052, 1.29, 0), (.055, 1.345, 0))], .0065, 'iron', 6)
     fin(K, 'bh_musket', dist=.15, ground=0, angle=46)
 @model
 def bh_shoes():
@@ -206,7 +206,7 @@ def bh_shoes():
         F = [[j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i][::-1] for j in range(len(st) - 1) for i in range(n) if not (j in (1, 2, 3) and i in (2, 3, 4, 5))] + [list(range(n)), [(len(st) - 1) * (n + 1) + i for i in range(n)][::-1]]; K.soft(K.raw, P, F, 'greywood', 1.0, U, M)
         ring = []  # collar of fur round the opening
         for i in range(15): q = i / 14 * math.tau; ring.append(V(math.cos(q) * .036, .089 + .004 * math.sin(q * 2), -.046 + math.sin(q) * .072))
-        K.tube([M @ p for p in ring], lambda t: .013 + .0035 * math.sin(t * 40), 'pelt', 6, caps=False, jitter=0); K.raw([ring[i] + V(0, -.012, 0) for i in range(14)], [list(range(14))[::-1]], 'black', 1, None, M)
+        K.tube([M @ p for p in ring], lambda t: .013 + .0035 * math.sin(t * 40), 'nova', 6, caps=False, jitter=0); K.raw([ring[i] + V(0, -.012, 0) for i in range(14)], [list(range(14))[::-1]], 'black', 1, None, M)
     fin(K, 'bh_shoes', dist=.1, ground=0, angle=50)
 @model
 def bh_prints():
