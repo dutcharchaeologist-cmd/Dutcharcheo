@@ -6,14 +6,14 @@ import { save, store, wipe } from './save.js';
 import { ICON, UI, sailTex, flagTex, sternTex } from './art.js';
 import { edge, isle, JETTY } from './world.js';
 import { sfx, mute } from './audio.js';
-import { buy, TEST_MODE } from './pay.js';
+import { buy, redeem, TEST_MODE, PUBLIC_KEY } from './pay.js';
 import { each } from './mods.js';
 
 export const $ = id => document.getElementById(id);
 export const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 export const btn = (txt, cls, fn) => { const b = el('button', 'btn ' + (cls || ''), txt); b.type = 'button'; b.onclick = () => { sfx.click(); fn(b); }; return b; };
 export const pic = html => { const d = document.createElement('template'); d.innerHTML = html; return d.content.firstElementChild; }; // only used with our own drawings
-let G, open = null, tab = 'sets', ask = null;
+let G, open = null, tab = 'up', ask = null;
 
 export const rankOf = xp => { let r = RANKS[0]; for (const q of RANKS) if (xp >= q.xp) r = q; return r; };
 export const isOpen = () => open;
@@ -79,13 +79,14 @@ export const panels = {
   sunk(b) { b.append(el('p', '', t('sunkText'))); const a = el('div', 'acts'); a.append(btn(t('sunkGo'), 'red', () => { G.respawn(); hide(); })); b.append(a); },
   map(b) { const m = el('div', 'map'); m.append(chart(1000, 640)); b.append(m); if (G.voyage?.digs) b.append(digMaps(G.voyage)); b.append(el('p', 'note', t('mapNote'))); },
   shop(b) {
-    if (ask && ask !== 'wipe') { const s = ask, x = el('div', 'box'); x.append(el('h3', '', t('pTitle')), el('p', '', `${L(s.name)}: ${eur(s.eur)}`), el('p', '', t('pText'))); const a = el('div', 'acts'); a.append(btn(t('pGo'), 'red', async q => { q.disabled = true; try { const r = await buy(s); if (r.ok) grant(s); } catch { /* checkout unavailable */ } ask = null; show('shop'); }), btn(t('pNo'), '', () => { ask = null; show('shop'); })); x.append(a); b.append(x); return; }
-    const w = el('div', 'tabs'); for (const [k, x] of [...shopTabs.map(q => [q.id, q.label]), ['sets', 'sSets'], ['sail', 'sSail'], ['paint', 'sPaint'], ['stern', 'sStern'], ['flag', 'sFlag']]) { const q = el('button', '', t(x)); q.type = 'button'; q.setAttribute('aria-pressed', tab === k); q.onclick = () => { tab = k; G.applyLook(); show('shop'); }; w.append(q); } b.append(w);
+    if (ask === 'code') { const x = el('div', 'box'), i = el('textarea', 'code'), m = el('p', 'pay'); i.rows = 4; i.spellcheck = false; const a = el('div', 'acts'); a.append(btn(t('pCodeOk'), 'red', async () => { const id = await redeem(i.value), s = SETS.find(q => q.id === id); if (!s) { m.textContent = t('pCodeBad'); return; } grant(s); ask = null; show('shop'); }), btn(t('pNo'), '', () => { ask = null; show('shop'); })); x.append(el('h3', '', t('pCode')), el('p', '', t('pCodeT')), i, m, a); b.append(x); return; }
+    if (ask && ask !== 'wipe') { const s = ask, x = el('div', 'box'); x.append(el('h3', '', t('pTitle')), el('p', '', `${L(s.name)}: ${eur(s.eur)}`), el('p', '', t(TEST_MODE ? 'pText' : 'pTextL'))); const a = el('div', 'acts'); a.append(btn(t('pGo'), 'red', async q => { q.disabled = true; try { const r = await buy(s); if (r.ok) grant(s); ask = r.code ? 'code' : null; } catch { ask = null; toast('pFail', true); } show('shop'); }), btn(t('pNo'), '', () => { ask = null; show('shop'); })); x.append(a); b.append(x); return; }
+    if (tab === 'up' && !shopTabs.some(q => q.id === 'up')) tab = 'sets'; const w = el('div', 'tabs'); for (const [k, x] of [...shopTabs.map(q => [q.id, q.label]), ['sets', 'sSets'], ['sail', 'sSail'], ['paint', 'sPaint'], ['stern', 'sStern'], ['flag', 'sFlag']]) { const q = el('button', '', t(x)); q.type = 'button'; q.setAttribute('aria-pressed', tab === k); q.onclick = () => { tab = k; G.applyLook(); show('shop'); }; w.append(q); } b.append(w);
     const own = shopTabs.find(q => q.id === tab); if (own) { own.draw(b); return; }
     if (tab === 'sets') for (const s of SETS) { const x = el('div', 'set'); x.style.setProperty('--c', s.col); x.append(el('h3', '', L(s.name)), el('p', '', L(s.text))); const a = el('div', 'acts'), own = save.sets.includes(s.id); a.append(btn(t(own ? 'sUse' : 'sTry'), '', () => { if (own) { Object.assign(save.equip, s.items); store(); } G.applyLook({ ...save.equip, ...s.items }); })); if (own) a.append(el('span', '', t('sOwned'))); else a.append(btn(`${t('sBuy')} ${eur(s.eur)}`, '', () => { ask = s; G.applyLook({ ...save.equip, ...s.items }); show('shop'); })); x.append(a); b.append(x); }
     else { const g = el('div', 'items'); for (const i of COSMETICS[tab]) { const key = `${tab}:${i.id}`, own = save.owned.includes(key), on = save.equip[tab] === i.id, x = el('div', 'it' + (on ? ' on' : '')), set = SETS.find(s => s.id === i.set); const im = document.createElement(tab === 'paint' ? 'i' : 'img'); if (tab === 'paint') im.style.background = `linear-gradient(${i.c[0]} 62%,${i.c[1]} 62% 78%,#a3703f 78%)`; else { im.alt = ''; im.src = thumb(tab, i.id); } im.onclick = () => G.applyLook({ ...save.equip, [tab]: i.id }); const d = el('div'); d.append(el('b', '', L(i)), el('small', '', on ? t('sUsed') : own ? t('sOwned') : set ? t('sInSet', L(set.name)) : i.story ? t('sStory') : `${num(i.g)} ${t('guilders')}`)); x.append(im, d);
       if (on) x.append(el('span')); else if (own) x.append(btn(t('sUse'), '', () => { save.equip[tab] = i.id; store(); G.applyLook(); show('shop'); })); else if (set || i.story) x.append(btn(t('sTry'), '', () => G.applyLook({ ...save.equip, [tab]: i.id }))); else x.append(btn(t('sBuy'), 'red', () => { if (save.g < i.g) { toast('tNoMoney', true); G.applyLook({ ...save.equip, [tab]: i.id }); return; } save.g -= i.g; save.owned.push(key); save.equip[tab] = i.id; store(); purse(); sfx.coin(); G.applyLook(); show('shop'); })); g.append(x); } b.append(g); }
-    b.append(el('p', 'note', t('sNote')));
+    if (tab === 'sets' && PUBLIC_KEY) { const a = el('div', 'acts'); a.append(btn(t('pCode'), '', () => { ask = 'code'; show('shop'); })); b.append(a); } b.append(el('p', 'note', t('sNote')));
   }
 };
 function grant(s) { if (!save.sets.includes(s.id)) save.sets.push(s.id); for (const k in s.items) { const q = `${k}:${s.items[k]}`; if (!save.owned.includes(q)) save.owned.push(q); } Object.assign(save.equip, s.items); store(); G.applyLook(); sfx.find(); toast('tNewSet', false, L(s.name)); }

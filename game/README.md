@@ -135,6 +135,8 @@ Alle opnames in `assets/snd/` zijn in december 2026 nieuw gemaakt met AI, via he
 
 `tools/sounds.py` knipt en mengt de ruwe opnames, zodat een geluid zonder hoorbare naad doorloopt. Wie wanneer iets zegt en welke muziek erbij hoort, staat in `js/mods/voices.js`. In het menu kun je muziek en stemmen los uitzetten.
 
+Mag je hiermee geld verdienen? Volgens de voorwaarden van [Higgsfield](https://higgsfield.ai/terms-of-use-agreement) mag je alles wat je daar maakt commercieel gebruiken, zolang je ook de regels van de maker van het model volgt. Voor muziek zegt [ElevenLabs](https://elevenlabs.io/music-terms): in een gratis spel mag het, en in een spel waarin je iets verkoopt ook, zolang dat spel minder dan 500.000 dollar heeft opgeleverd en al je spellen samen minder dan 1 miljoen per jaar. Nagekeken op 26 december 2026; kijk het opnieuw na voordat je gaat verkopen.
+
 Wil je een ander geluid, vervang dan het bestand en houd de naam gelijk. Bij een geluid dat doorloopt hoort ook de lengte in `LOOPS` in `js/audio.js`.
 
 ## Storm
@@ -145,16 +147,27 @@ In `js/storm.js` staat hoe vaak en hoe lang het stormt (`FIRST`, `CALM` en `LAST
 
 Voeg in `js/data.js` een regel toe aan `FINDS` en in `js/art.js` een tekening aan `ICON` met dezelfde `id`. De rest gaat vanzelf.
 
+## Handel en een sterker schip
+
+`js/mods/trade.js`. Elke plaats maakt iets goedkoop en vraagt om iets anders (`PLACES`). Prijzen schommelen langzaam en bewegen mee als je veel koopt of verkoopt. Prijzen, goederen en feiten staan in `GOODS`, de verbeteringen aan het schip in `UPS`. Alles gaat met verdiende guldens. Zinkt je schip, dan ben je de lading kwijt.
+
+De feiten zijn nagezocht: haring als goudmijn (1624, [R. Unger](https://en.wikipedia.org/wiki/Herring_buss)), kaas van Texel (Guicciardini, 1567, [Slow Food](https://www.fondazioneslowfood.com/en/slow-food-presidia/texel-sheep-cheese/)), 13.659 palen ([Paleis op de Dam](https://paleisamsterdam.nl/ontdek/een-nieuw-stadhuis-voor-amsterdam)), Leids laken ([Museum De Lakenhal](https://lakenhal.nl/en/story/leiden-cloth)) en de verovering van de Banda-eilanden in 1621 ([Wikipedia](https://en.wikipedia.org/wiki/Governorate_of_the_Banda_Islands)). Waar de koopman om vraagt is door ons bedacht, maar past bij de plaats: Urk leefde van de visserij en Schokland had hout nodig voor de zeewering.
+
+## Testverslag en voortgang meenemen
+
+`js/mods/service.js`. In het menu meet **Testverslag** twaalf seconden hoe soepel het spel loopt en zet dat met het apparaat en eventuele fouten in een tekst die je kunt kopiëren. Er wordt niets vanzelf verstuurd. **Voortgang meenemen** maakt een code waarmee je op een ander apparaat verder speelt.
+
 ## Echte betalingen
 
-Nu ontgrendelt "Koop" een set gratis, met een melding dat het een test is. Voor echte verkoop is nodig:
+Nu ontgrendelt "Koop" een set gratis, met een melding dat het een test is. Alles in de winkel is alleen uiterlijk: geen lootboxen en geen voordeel in gevechten.
 
-1. een eigen website voor de game, met een kleine server;
-2. een betaalprovider zoals Mollie of Stripe;
-3. accounts, zodat aankopen niet verdwijnen als iemand de browser wist;
-4. voorwaarden, btw en regels voor verkoop aan minderjarigen.
+Verkopen kan zonder eigen server, met aankoopcodes die alleen jij kunt maken:
 
-De server moet de betaling bevestigen voordat een set opengaat. Alles in de winkel is alleen uiterlijk: geen lootboxen en geen voordeel in gevechten.
+1. `node tools/codes.mjs key` maakt één keer een sleutelpaar. Zet de openbare sleutel in `PUBLIC_KEY` in `js/pay.js`. De geheime sleutel blijft op je computer: maak een reservekopie en deel hem nooit.
+2. `node tools/codes.mjs make delft 500 > delft.txt` maakt 500 codes voor een set. Je webwinkel stuurt elke koper er één, bijvoorbeeld met een app voor digitale producten.
+3. Zet het adres van elk product in `CHECKOUT` en zet `TEST_MODE` op `false`.
+
+Het spel controleert of een code echt van jou komt. Het ziet niet of iemand zijn code aan een vriend geeft; daarvoor zijn accounts en een server nodig. Regel ook voorwaarden, btw en de regels voor verkoop aan minderjarigen.
 
 ## Bronnen en licentie
 

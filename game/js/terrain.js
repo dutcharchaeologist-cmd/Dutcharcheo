@@ -29,7 +29,7 @@ export const wash = (i, x, z) => relief && !i.main ? pick(relief[ISLANDS.indexOf
 export const DEEP = -30; // the open sea: deeper than the lowest trough of a storm wave (about 14 m), so that you never see the bottom there
 /** The bottom at m metres from the coast (m below 0): a shelf that runs down to 9 m, and past it the bottom drops away. */
 const shelf = m => m > -30 ? m * .30 : Math.max(DEEP, -9 + (m + 30) * .20);
-for (const i of ISLANDS) i.reach = Math.max(i.rx, i.rz) * (1 + 136 / Math.min(i.rx, i.rz)); // from here on it is as deep as the open sea
+for (const i of ISLANDS) i.reach = Math.max(i.rx, i.rz) * (1 + 136 / Math.min(i.rx, i.rz)) * 1.12; // from here on it is as deep as the open sea
 export function isleRaw(i, x, z) {
   const d = edge(i, x, z), t = 1 - d, R = Math.min(i.rx, i.rz); if (t < 0) return shelf(t * R);
   const y = Math.min(t * R * .13, 1.5) + ss(.06, .4, t) * .7, ridge = 1 - Math.abs(noise(x * .045 + i.seed, z * .045) * 2 - 1), n = ridge * .7 + noise(x * .11, z * .11 + i.seed) * .3;
