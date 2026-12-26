@@ -28,10 +28,10 @@
   <div id="tools"><button data-open="story" aria-label="Logbook" id="blog"></button><button data-open="map" aria-label="Map" id="bmap"></button><button data-open="menu" aria-label="Menu" id="bmenu"></button></div>
   <div id="slotR"></div>
   <div id="ship"><svg id="rose" viewBox="-50 -50 100 100" aria-hidden="true"><circle class="rim" r="47.5"/><circle class="face" r="46"/><g id="ticks"></g><path id="nogo"/><path class="top" d="M-2.6-44 2.6-44 1.2-38 0-32-1.2-38z"/><g id="trail"><path d="M-9 9-13 24M-6 13-9 25M9 9 13 24M6 13 9 25"/></g><path class="hull" d="M0-19C6.5-11 7.5 1 5.5 14H-5.5C-7.5 1-6.5-11 0-19z"/><path class="mast" d="M0-7V10M-4.5-1H4.5"/><g id="windarrow"><path d="M0-22-6.5-37 0-33.2 6.5-37z"/></g></svg>
-    <div id="log"><div id="nav"><p id="speed"><b id="knots">0,0</b> <i>kn</i></p>
-      <p><svg viewBox="0 0 26 20" class="wi" aria-hidden="true"><path d="M1 7H16a3.2 3.2 0 1 0-3-4.4M1 11.5H21.5a3 3 0 1 1-2.8 4M1 16H12a2 2 0 1 1-1.9 2.6"/></svg><span data-t="windL"></span><em id="windkn"></em></p>
-      <p><svg viewBox="0 0 26 22" class="sa" aria-hidden="true"><path class="g" d="M12 1V16H3C6 11 9 6 12 1z"/><path d="M14 3C18 7 21 11 22 16H14z"/><path class="g" d="M2 18H24L21 21H5z"/></svg><span data-t="sail"></span><em id="sailpc"></em><button id="auto" aria-pressed="false">AUTO</button></p></div>
-      <div id="rowwater" hidden><span data-t="water"></span><i class="w"><u id="waterbar"></u></i></div><p class="n" id="rowshot"><span data-t="shot"></span><em id="shot"></em></p><p class="n"><span data-t="aboard"></span><em id="hold"></em></p></div></div>
+    <div id="log"><p id="speed"><b id="knots">0,0</b><i>kn</i><button id="auto" aria-pressed="false">AUTO</button></p>
+      <p><span><svg viewBox="0 0 26 20" class="wi" aria-hidden="true"><path d="M1 7H16a3.2 3.2 0 1 0-3-4.4M1 11.5H21.5a3 3 0 1 1-2.8 4M1 16H12a2 2 0 1 1-1.9 2.6"/></svg><b class="vh" data-t="windL"></b><em id="windkn"></em></span><span><svg viewBox="0 0 26 22" class="sa" aria-hidden="true"><path class="g" d="M12 1V16H3C6 11 9 6 12 1z"/><path d="M14 3C18 7 21 11 22 16H14z"/><path class="g" d="M2 18H24L21 21H5z"/></svg><b class="vh" data-t="sail"></b><em id="sailpc"></em></span></p>
+      <p><span id="rowshot"><svg viewBox="0 0 22 22" class="ba" aria-hidden="true"><circle cx="10" cy="13" r="8"/><path d="M15 7q2-5 6-4"/></svg><b class="vh" data-t="shot"></b><em id="shot"></em></span><span id="rowhold" hidden><svg viewBox="0 0 24 20" class="ho" aria-hidden="true"><path d="M2 9V6q0-4 4-4h12q4 0 4 4v3zM2 11h20v8H2z"/></svg><b class="vh" data-t="aboard"></b><em id="hold"></em></span></p>
+      <div id="rowwater" hidden><span data-t="water"></span><i class="w"><u id="waterbar"></u></i></div></div></div>
   <div id="life" hidden><i><u id="lifebar"></u></i></div>
   <div id="bar" hidden><button data-item="sword"><kbd>1</kbd></button><button data-item="spade"><kbd>2</kbd></button></div>
   <div id="cross"></div>

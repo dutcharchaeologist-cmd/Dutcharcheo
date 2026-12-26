@@ -16,6 +16,7 @@ Every file here is one part: `export default g => { ...; return { hooks } }`. A 
 | `marks()` | list of `{ x, z, c: colour }` for the compass |
 | `chart(ctx2d, f, scale)` | draw on the big sea chart, `f(x, z)` gives `[px, py]` |
 | `voyages(b)`, `cabinet(b, res)`, `menu(line)` | add to those panels. `line(label, ...buttons)` |
+| `picture(find)` | an element to show instead of the drawing of a find |
 | `key(k)` | a key was pressed; return true if it was yours |
 | `fire(mode)` | click / fire button; return true to replace the normal shot or cut |
 | `ammo()` | what goes into the next gun: `{ kind, dmg, n: pieces, spread }` |
@@ -24,6 +25,8 @@ Every file here is one part: `export default g => { ...; return { hooks } }`. A 
 | `dig(m)` | the spade hit something; return true to take over and call `g.unearth(m)` later (set `m.dig.find` to choose the find) |
 | `tune(name, value, ...)` | change a number: `'pay'` (value of a find, id), `'music'` (harbour, sea, battle, tavern-dance or null) |
 | `walk(dt, forward, sideways, run)` | return true to move the player yourself (mode `land`) |
+| `draw(dt, renderer)` | just before the picture is drawn, also behind panels: the place for a `Viewer` (js/viewer.js) |
+| `cover()` | return true while something of yours covers the whole screen; then the world is not drawn |
 | `cam(dt, camera)` | change the camera after it has been placed |
 | `steer()` | -1..1, when nobody holds the wheel |
 | `beaten()` | hp ran out; return true to replace the normal return to the ship |

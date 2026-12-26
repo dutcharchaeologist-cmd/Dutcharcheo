@@ -7,7 +7,7 @@ import { ICON, UI, sailTex, flagTex, sternTex } from './art.js';
 import { edge, isle, JETTY } from './world.js';
 import { sfx, mute } from './audio.js';
 import { buy, redeem, TEST_MODE, PUBLIC_KEY } from './pay.js';
-import { each } from './mods.js';
+import { each, first } from './mods.js';
 
 export const $ = id => document.getElementById(id);
 export const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -94,7 +94,7 @@ const thumbs = {}; function thumb(k, id) { return thumbs[k + id] ||= (() => { co
 const tag = f => { const e = el('span', 'tag', L(RARITY[f.r])); e.style.setProperty('--c', RARITY[f.r].col); return e; };
 export function findSmall(f, fn) { const c = el(fn ? 'button' : 'div', 'f'); c.append(pic(ICON[f.id]), el('b', '', L(f.name)), el('span', '', f.year)); if (fn) c.onclick = () => { sfx.click(); fn(); }; return c; }
 function unknown(f) { const c = el('div', 'f no'); c.append(pic(ICON[f.id]), el('b', '', '?'), el('span', '', t('cUnknown'))); return c; }
-export function findBig(f) { const x = el('div', 'big'), d = el('div'); d.append(tag(f), el('h3', '', L(f.name)), el('p', 'pay', f.year), el('p', '', L(f.fact))); x.append(pic(ICON[f.id]), d); return x; }
+export function findBig(f) { const x = el('div', 'big'), d = el('div'); d.append(tag(f), el('h3', '', L(f.name)), el('p', 'pay', f.year), el('p', '', L(f.fact))); x.append(first('picture', f) || pic(ICON[f.id]), d); return x; }
 export const vText = v => v.digs ? (v.digs.length > 1 ? t('vDig3t', v.digs.map(d => isle(d.isle).name).join(', ')) : t('vDig1t', isle(v.digs[0].isle).name)) : t('vHuntt', v.foe.name, isle(v.foe.isle).name);
 
 // ---------- charts ----------
@@ -144,7 +144,7 @@ const NS = 'http://www.w3.org/2000/svg', polar = (r, d) => { const a = d * Math.
 let shownKn = 0;
 function dial(s) {
   $('windarrow').setAttribute('transform', `rotate(${s.wind + 180})`); $('nogo').setAttribute('transform', `rotate(${s.wind + 180})`); $('trail').style.opacity = Math.min(1, s.kn / 5); shownKn += (s.kn - shownKn) * .35; const f = n => sec(n).slice(0, -2);
-  $('knots').textContent = f(Math.max(0, shownKn)); $('windkn').textContent = f(s.windKn) + ' kn'; $('sailpc').textContent = Math.round(s.sail * 100) + '%'; const a = $('auto'); a.setAttribute('aria-pressed', s.auto); $('ship').hidden = !s.sea; $('rowwater').hidden = !(s.water > .005 || s.leaks);
+  $('knots').textContent = f(Math.max(0, shownKn)); $('windkn').textContent = Math.round(s.windKn); $('sailpc').textContent = Math.round(s.sail * 100) + '%'; const a = $('auto'); a.setAttribute('aria-pressed', s.auto); $('ship').hidden = !s.sea; $('rowwater').hidden = !(s.water > .005 || s.leaks);
   $('bar').hidden = !s.item; if (s.item) for (const b of $('bar').children) b.setAttribute('aria-pressed', b.dataset.item === s.item); $('pjump').hidden = $('pcut').hidden = !s.item; $('pblock').hidden = !s.fight; $('life').hidden = !(s.fight || s.hp < 99.5); $('lifebar').style.width = Math.max(0, s.hp) + '%'; $('life').className = s.hp < 35 ? 'low' : '';
 }
 const cc = $('compass').getContext('2d');
@@ -154,6 +154,6 @@ export function hud(s) {
   for (const m of s.marks) { let x = px(m.b); if (x == null) { const d = Math.atan2(Math.sin(m.b - s.bearing), Math.cos(m.b - s.bearing)); x = d < 0 ? 16 : w - 16; } x = Math.max(16, Math.min(w - 16, x)); cc.fillStyle = m.c; cc.strokeStyle = '#1a1714'; cc.lineWidth = 4; cc.beginPath(); cc.moveTo(x, 62); cc.lineTo(x - 12, 82); cc.lineTo(x + 12, 82); cc.closePath(); cc.stroke(); cc.fill(); }
   cc.fillStyle = '#f0b83a'; cc.fillRect(w / 2 - 2, 6, 4, 14);
   $('goal').textContent = s.goal + (s.dist ? ` (${s.dist}\u00a0m)` : ''); dial(s);
-  $('waterbar').style.width = s.water * 100 + '%'; $('rowwater').className = s.water > .35 || s.leaks ? 'bad' : ''; $('shot').textContent = s.shot; $('hold').textContent = s.hold; $('cross').className = s.aim ? 'aim' : ''; $('cross').hidden = s.helm;
+  $('waterbar').style.width = s.water * 100 + '%'; $('rowwater').className = s.water > .35 || s.leaks ? 'bad' : ''; $('shot').textContent = s.shot; $('hold').textContent = s.hold; $('rowhold').hidden = !s.hold; $('cross').className = s.aim ? 'aim' : ''; $('cross').hidden = s.helm;
   $('act2').hidden = !s.act2; if (s.act2) $('act2').lastElementChild.textContent = s.act2; const a = $('act'); a.hidden = !s.act; if (s.act) { $('acttxt').textContent = s.act; $('actbar').style.width = (s.prog || 0) * 100 + '%'; } $('pup').hidden = $('pdown').hidden = !s.helm; $('pfire').hidden = !(s.helm || s.aim); guns(s.guns, s.helm);
 }
