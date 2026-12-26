@@ -7,7 +7,7 @@
 // The bones do everything, also the height and the tilt of the body: r.y and r.pitch are what the game still has to add, and that is 0.
 // The paws do not slide as long as the animal moves forward with r.v. Good speeds: bear walk 1.2 (0.6 to 2), run 7 (3.5 to 9); fox trot 1.5 (0.8 to 2.2).
 // A change of kind may come at any moment: the old movement runs over into the new one by itself.
-// The last argument is optional: { look, tilt } = turn the head towards something, in radians (look > 0 = to its left, tilt > 0 = up).
+// The last argument is optional: { look, tilt, mouth } = turn the head towards something, in radians (look > 0 = to its left, tilt > 0 = up); mouth 0..1 = how far the bear opens its mouth (growl).
 // r also has: steps = how many paws came down since the last call (for the sound of snow), up = 0..1 how far it stands upright, done = a pounce is over.
 import { clone } from '../../vendor/SkeletonUtils.js';
 
@@ -31,7 +31,7 @@ function furry(m, card) {
 export async function loadBears(g) {
   g.defMat('bearfur', '#ffffff', 'bearfur', .92, 0, .62); g.defMat('bearhair', '#ffffff', 'bearhair', .92, 0, .5); g.defMat('bearskin', '#ffffff', null, .28);
   if (!g.has('bear')) await g.load(['bear']);
-  const h = g.mat('bearhair'); h.alphaTest = .38; h.alphaToCoverage = true; h.side = g.THREE.DoubleSide; furry(h, true); furry(g.mat('bearfur'));
+  const h = g.mat('bearhair'); h.alphaTest = .38; h.alphaToCoverage = !!h.normalMap; h.side = g.THREE.DoubleSide; furry(h, true); furry(g.mat('bearfur')); // without a relief picture = the light version for phones, which has no smooth edges
 }
 /** A bear or a fox of its own, with its own bones (a normal copy would share them with every other one). */
 function fresh(g, name, r) {
@@ -50,7 +50,7 @@ const put = (o, i, ...v) => { for (let k = 0; k < v.length; k++) o[i + k] = v[k]
 const LEGS = ['FL', 'FR', 'BL', 'BR'], sideOf = l => l % 2 ? -1 : 1;
 const known = new WeakMap();
 function begin(bones, spec) {
-  const root = bones.root, V = root.position.constructor, Q = root.quaternion.constructor, v = () => new V(), s = { V, Q, rest: {}, legs: [], kind: null, t: null, tk: 0, ph: 0, a: new Float64Array(SIZE), b: new Float64Array(SIZE), out: new Float64Array(SIZE), from: null, mix: 1, mixT: .3, spec, tmp: Array.from({ length: 8 }, v), q: Array.from({ length: 8 }, () => new Q()), clock: 0, r: { y: 0, pitch: 0, v: 0, steps: 0, up: 0, done: false }, down: [1, 1, 1, 1], old: null, look: 0, tilt: 0 };
+  const root = bones.root, V = root.position.constructor, Q = root.quaternion.constructor, v = () => new V(), s = { V, Q, rest: {}, legs: [], kind: null, t: null, tk: 0, ph: 0, a: new Float64Array(SIZE), b: new Float64Array(SIZE), out: new Float64Array(SIZE), from: null, mix: 1, mixT: .3, spec, tmp: Array.from({ length: 8 }, v), q: Array.from({ length: 8 }, () => new Q()), clock: 0, r: { y: 0, pitch: 0, v: 0, steps: 0, up: 0, done: false }, down: [1, 1, 1, 1], old: null, look: 0, tilt: 0, mouth: 0 };
   for (const n in bones) s.rest[n] = bones[n].position.clone();
   const at = n => { const p = v(); for (let b = bones[n]; b && s.rest[b.name.replace(/^fox_/, '').replace(/_\d+$/, '')]; b = b.parent) p.add(s.rest[b.name.replace(/^fox_/, '').replace(/_\d+$/, '')]); return p; };
   LEGS.forEach((n, l) => { const f = l < 2 ? spec.front : spec.hind, j1 = at(`leg${n}1`), j2 = at(`leg${n}2`), j3 = spec.paw ? at(`leg${n}3`) : new V(j2.x, 0, f.toe), a = j2.clone().sub(j1), b = j3.clone().sub(j2), C = a.y * b.y + a.z * b.z, D = a.z * b.y - a.y * b.z; s.legs.push({ n: [1, 2, 3].map(i => bones[`leg${n}${i}`]), j1: s.rest[`leg${n}1`], a, b, R: hypot(C, D), f0: atan2(D, C), la: a.length(), lb: b.length(), ankle: j3, toe: spec.paw ? new V(j3.x, 0, f.toe) : j3, heel: spec.paw ? new V(j3.x, 0, f.heel) : j3, front: l < 2 }); });
@@ -130,7 +130,7 @@ function pose(bones, spec, kinds, kind, t, speed, opt) {
   const v = PACE[K] ? max(.05, speed || 0) : 0; if (v) { const [L, duty] = PACE[K](v); s.duty = duty; s.S = L * duty; s.ph = frac(s.ph + dt * v / L); }
   const o = s.b; o.fill(0); kinds[K](o, s, s.clock, v);
   // head towards something
-  const e = 1 - exp(-dt * 4); s.look += (clamp(opt?.look || 0, -1.35, 1.35) - s.look) * e; s.tilt += (clamp(opt?.tilt || 0, -.6, .6) - s.tilt) * e; if (abs(s.look) + abs(s.tilt) > .001) { const f = opt && K !== 'run' ? .25 : 1; o[NK + 1] = o[NK + 1] * f + s.look * .50; o[HD + 1] = o[HD + 1] * f + s.look * .42; if (bones.spine2) o[S2 + 1] += s.look * .10; o[NK] -= s.tilt * .55; o[HD] -= s.tilt * .45; }
+  const e = 1 - exp(-dt * 4); s.look += (clamp(opt?.look || 0, -1.35, 1.35) - s.look) * e; s.tilt += (clamp(opt?.tilt || 0, -.6, .6) - s.tilt) * e; s.mouth += (clamp(opt?.mouth || 0, 0, 1) - s.mouth) * (1 - exp(-dt * 9)); o[JW] = max(o[JW], s.mouth * .52); o[HD] -= s.mouth * .10; if (abs(s.look) + abs(s.tilt) > .001) { const f = opt && K !== 'run' ? .25 : 1; o[NK + 1] = o[NK + 1] * f + s.look * .50; o[HD + 1] = o[HD + 1] * f + s.look * .42; if (bones.spine2) o[S2 + 1] += s.look * .10; o[NK] -= s.tilt * .55; o[HD] -= s.tilt * .45; }
   if (s.mix < 1) { s.mix = min(1, s.mix + dt / s.mixT); const w = s.from === 'rear' ? s.mix ** 1.8 * (2.8 - 1.8 * s.mix) : sm(0, 1, s.mix); for (let i = 0; i < SIZE; i++) s.out[i] = lerp(s.a[i], o[i], w); } else s.out.set(o);
   solve(bones, s, s.out); r.steps = 0; for (let l = 0; l < 4; l++) { const i = LG + l * LN, d = s.out[i + 1] < .006 && s.out[i + 5] < .5 ? 1 : 0; if (d && !s.down[l]) r.steps++; s.down[l] = d; }
   r.v = v || (K === 'pounce' && s.tk > .95 && s.tk < 1.57 ? 1.35 : 0); r.up = clamp(-s.out[3], 0, 1); return r;
