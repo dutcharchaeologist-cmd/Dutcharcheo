@@ -1,6 +1,7 @@
 // The wire between the players on one ship. claude.ai carries small messages between people who have the game open at the same moment (its `room`).
 // Outside claude.ai, or with only the public link, there is no wire: open() then throws 'none'.
 // Whatever comes in was made by somebody else's browser. It is never trusted: num, int, arr and word cut it to size, and nothing of it becomes HTML.
+import { use } from '../host.js';
 
 export const num = (v, a, b, d = 0) => typeof v === 'number' && Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d;
 export const int = (v, a, b, d = 0) => Math.round(num(v, a, b, d));
@@ -12,9 +13,8 @@ const LETTERS = 'BCDFGHJKLMNPRSTVWXZ'; // no vowels, so no words by accident
 export const newCode = () => [...crypto.getRandomValues(new Uint32Array(4))].map(n => LETTERS[n % LETTERS.length]).join('');
 export const cleanCode = s => String(s ?? '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
 
-let ask = null;
-/** The room of claude.ai, or null. Asked for only when somebody wants to play together. It can take a minute before the answer is no. */
-export const getRoom = () => ask ||= Promise.race([Promise.resolve().then(() => window.claude?.use?.('room')).catch(() => null), new Promise(r => setTimeout(r, 62000, null))]).then(r => { if (!r?.join) { ask = null; return null; } return r; });
+/** The room of claude.ai, or null. Asked for only when somebody wants to play together. */
+export const getRoom = () => use('room').then(r => r?.join ? r : null);
 
 export class Wire {
   static async open(code) { const room = await getRoom(); if (!room) throw new Error('none'); return new Wire(await room.join('kaper-' + code.toLowerCase()), code); }

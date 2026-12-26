@@ -1,4 +1,5 @@
 // Practical things: a test report (how well does it run on this device), and taking your progress along to another device.
+import { around, full } from '../host.js';
 const errors = new Map(); let t0 = 0;
 const note = m => { m = String(m || 'unknown').slice(0, 240); if (/ResizeObserver|Script error\.?$/.test(m)) return; errors.set(m, (errors.get(m) || 0) + 1); if (errors.size > 24) errors.delete(errors.keys().next().value); };
 addEventListener('error', e => { if (e.message) note(`${e.message} @${(e.filename || '').split('/').pop()}:${e.lineno}`); }); addEventListener('unhandledrejection', e => note('promise: ' + (e.reason?.message || e.reason)));
@@ -29,24 +30,26 @@ export default g => {
   }
   g.panels.report = b => {
     b.append(el('p', '', t(last ? last.word : 'svIntro', last ? last.fps.toFixed(0) : 0))); const a = el('div', 'acts'); if (last) { const x = area(last.text, true), c = btn(t('svCopy'), 'red', () => copy(x, c)); b.append(x); a.append(c); if (last.word !== 'svFine' && save.gfx !== 'low') a.append(btn(t('svLow'), '', () => { save.gfx = 'low'; g.keep(); location.reload(); })); }
-    a.append(btn(t(last ? 'svAgain' : 'svStart'), last ? '' : 'red', measure)); b.append(a, el('p', 'note', t('svNote')));
+    if (last) a.append(around('comment', btn(t('svComment'), 'blue'))); a.append(btn(t(last ? 'svAgain' : 'svStart'), last ? '' : 'red', measure)); b.append(a, el('p', 'note', t('svNote')));
   };
   g.panels.move = b => {
     b.append(el('p', '', t('svMove'))); const x = el('div', 'box'); x.append(el('h3', '', t('svOut')), el('p', '', t('svOutT'))); const o = area('', true); o.hidden = true; const m = btn(t('svMake'), 'red', async () => { if (o.hidden) { o.value = await pack(save); o.hidden = false; m.textContent = t('svCopy'); } else copy(o, m); }); x.append(o, m); b.append(x);
     const y = el('div', 'box'), i = area(''), msg = el('p', 'pay'); i.placeholder = 'KAPER1...'; seen = null; const k = btn(t('svRead'), 'red', async () => { if (seen) { for (const q in save) delete save[q]; Object.assign(save, seen); g.store(); g.G.freeze(); location.reload(); return; } try { const s = await unpack(i.value, g.SHIPS); seen = s; msg.textContent = t('svFound', num(s.g), Object.keys(s.finds).length, g.L(g.SHIPS[s.ship].name)); k.textContent = t('svYes'); } catch { msg.textContent = t('svBad'); } }); i.oninput = () => { seen = null; msg.textContent = ''; k.textContent = t('svRead'); };
     y.append(el('h3', '', t('svIn')), el('p', '', t('svInT')), i, msg, k); b.append(y);
   };
+  for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, () => { if (g.isOpen() === 'menu') g.show('menu'); });
   return {
     texts: {
+      svFull: ['Full screen', 'Volledig scherm'], svShare: ['Show it to a friend', 'Laat het een vriend zien'], svShareB: ['Share', 'Delen'], svComment: ['Leave a comment here', 'Zet een reactie bij het spel'],
       report: ['Test report', 'Testverslag'], svReport: ['Does it run well?', 'Loopt het goed?'], svOpen: ['Test report', 'Testverslag'], svIntro: ['Play on for twelve seconds while the game measures how smoothly it runs on this device. Best at sea or in town.', 'Speel twaalf seconden door terwijl het spel meet hoe soepel het op dit apparaat loopt. Het best op zee of in de stad.'], svStart: ['Measure', 'Meten'], svAgain: ['Measure again', 'Opnieuw meten'], svBusy: ['Measuring... {0}', 'Meten... {0}'],
       svFine: ['It runs smoothly here: {0} pictures a second.', 'Het loopt hier soepel: {0} beelden per seconde.'], svOk: ['It runs all right here: {0} pictures a second.', 'Het loopt hier redelijk: {0} beelden per seconde.'], svSlow: ['It stutters here: {0} pictures a second. "Fast" will help.', 'Het hapert hier: {0} beelden per seconde. "Snel" helpt.'], svLow: ['Set to Fast', 'Zet op Snel'], svCopy: ['Copy', 'Kopiëren'], svCopied: ['Copied', 'Gekopieerd'], svByHand: ['Select and copy it', 'Selecteer en kopieer het'],
       svNote: ['Copy the report and send it to the maker of the game. It holds your device and browser, no name. Nothing is sent by itself.', 'Kopieer het verslag en stuur het naar de maker van het spel. Er staat in welk apparaat en welke browser je hebt, geen naam. Er wordt niets vanzelf verstuurd.'],
       move: ['Take your progress along', 'Voortgang meenemen'], svSave: ['Another device?', 'Ander apparaat?'], svMoveB: ['Take progress along', 'Voortgang meenemen'], svMove: ['Your progress is kept in this browser. With a code you go on playing on another device.', 'Je voortgang staat in deze browser. Met een code speel je op een ander apparaat verder.'],
       svOut: ['From this device', 'Van dit apparaat'], svOutT: ['Make a code and send it to yourself, for instance by mail.', 'Maak een code en stuur die naar jezelf, bijvoorbeeld per mail.'], svMake: ['Make a code', 'Maak een code'], svIn: ['To this device', 'Naar dit apparaat'], svInT: ['Paste the code here. It replaces the progress on this device.', 'Plak hier de code. Die vervangt de voortgang op dit apparaat.'], svRead: ['Check the code', 'Code nakijken'], svFound: ['Found: {0} guilders, finds: {1}, ship: {2}.', 'Gevonden: {0} gulden, vondsten: {1}, schip: {2}.'], svYes: ['Yes, replace', 'Ja, vervangen'], svBad: ['This code is not complete. Copy all of it.', 'Deze code klopt niet. Kopieer hem helemaal.']
     },
-    css: '.svt{width:100%;box-sizing:border-box;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:9px;border:2px solid var(--ink);background:#fff;color:var(--ink);resize:vertical;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}',
+    css: '.line:has(claude-share[hidden]),.acts:has(>claude-share[hidden]:only-child){display:none}claude-share,claude-comment{display:inline-block}.svt{width:100%;box-sizing:border-box;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:9px;border:2px solid var(--ink);background:#fff;color:var(--ink);resize:vertical;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}',
     title() { t0 = performance.now(); },
-    menu(line) { line(t('svReport'), btn(t('svOpen'), '', () => g.show('report'))); line(t('svSave'), btn(t('svMoveB'), '', () => g.show('move'))); },
+    menu(line) { if (full.can()) line(t('svFull'), btn(t(full.on() ? 'on' : 'off'), full.on() ? 'blue' : '', () => full.set(!full.on()))); line(t('svShare'), around('share', btn(t('svShareB'), ''))); line(t('svReport'), btn(t('svOpen'), '', () => g.show('report'))); line(t('svSave'), btn(t('svMoveB'), '', () => g.show('move'))); },
     pack: () => pack(save), unpack: s => unpack(s, g.SHIPS), report, measure, errors
   };
 };

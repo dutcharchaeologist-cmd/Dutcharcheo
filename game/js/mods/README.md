@@ -61,3 +61,7 @@ While `g.guest` is set the player is on board of somebody else's ship (`crew.js`
 - No blood, suitable for everybody. A made-up thing is called made-up; a line marked as true is checked.
 - When the player is far away a part costs nothing: hide it and return early. No new `PointLight`s (they rebuild every material); use emissive materials.
 - Comments go on their own line or at the very end of a line; most lines are long.
+
+## What the host can do
+
+`js/host.js` knows what the place where the game is shown can do: `full` (the whole screen), `use(name)` (a service of claude.ai, or null), `framed()` (are we on claude.ai, where a page may not save a file or open a share sheet by itself) and `around('share' | 'comment', button)` (a button of ours that opens something of claude.ai; it stays hidden where that is not offered). Always make the game work without them.

@@ -178,6 +178,8 @@ Voeg in `js/data.js` een regel toe aan `FINDS` en in `js/art.js` een tekening aa
 
 De verbinding loopt via claude.ai en werkt alleen voor mensen die zijn ingelogd en persoonlijk zijn uitgenodigd via Delen. Zet je het spel op een eigen website, dan is daar iets anders voor nodig: alleen `crew-net.js` hoeft dan te veranderen. Alles wat van een ander binnenkomt wordt gecontroleerd (`num`, `int`, `arr`, `word`) en komt nooit als HTML op de bladzijde.
 
+Wat de pagina op claude.ai mag, staat bij het spel zelf ingesteld: `room` (samen varen), `downloads` (een foto bewaren) en `ui` (de knoppen Delen en Reactie staan in het spel in plaats van in een balk erboven). In de code regelt `js/host.js` dat. Kan iets ergens niet, dan is de knop er ook niet.
+
 ## Foto maken
 
 `js/mods/photo.js`, in het menu. Het spel staat stil en je draait met de camera om je schip of om jezelf heen. Je kiest het licht en de vorm: staand (1080 x 1920, voor Reels en TikTok), vierkant of liggend. De foto is een JPEG die je kunt bewaren of delen.

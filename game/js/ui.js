@@ -11,7 +11,7 @@ import { each, first } from './mods.js';
 
 export const $ = id => document.getElementById(id);
 export const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-export const btn = (txt, cls, fn) => { const b = el('button', 'btn ' + (cls || ''), txt); b.type = 'button'; b.onclick = () => { sfx.click(); fn(b); }; return b; };
+export const btn = (txt, cls, fn) => { const b = el('button', 'btn ' + (cls || ''), txt); b.type = 'button'; b.onclick = () => { sfx.click(); fn?.(b); }; return b; };
 export const pic = html => { const d = document.createElement('template'); d.innerHTML = html; return d.content.firstElementChild; }; // only used with our own drawings
 let G, open = null, tab = 'up', ask = null;
 
