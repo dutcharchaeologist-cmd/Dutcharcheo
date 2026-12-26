@@ -61,7 +61,7 @@ function folkMat(n, part, coat, look) {
 }
 export async function loadFolk(names, low) { small = low; const L = new GLTFLoader(); await Promise.all(names.filter(n => !lib[n]).map(async n => { const g = await L.parseAsync(await fetchModel('folk/' + n), ''), o = g.scene.getObjectByName(n) || g.scene.children[0]; o.traverse(m => { if (m.isMesh) { m.userData.part = m.material.name.split('.')[0]; m.castShadow = m.receiveShadow = true; } }); folk[n] = 1; lib[n] = o; })); }
 export function person(n, coat, look = 0) { const o = cloneRig(lib[n]), L = LOOKS[n][look % LOOKS[n].length]; o.traverse(m => { if (m.isMesh) m.material = folkMat(n, m.userData.part, m.userData.part === 'coat' ? coat || '#8a8272' : null, L); }); return o; }
-let packed = false; // true once we know that this host gives no .glb
+let packed = document.documentElement.dataset.models === 'json'; // true once we know that this host gives no .glb
 async function fetchModel(f) {
   const r = packed ? null : await fetch(new URL(f + '.glb', base)).catch(() => null); if (r?.ok) return r.arrayBuffer(); const q = await fetch(new URL(f + '.json', base)); if (!q.ok) throw new Error('model ' + f); // a hitch in the connection is no proof
   const j = await q.json(), s = atob(j.gz || j.glb), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); packed = true;
