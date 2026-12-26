@@ -136,9 +136,12 @@ def lidpaint():
     cv2.circle(im, (640, (b0 + b1) // 2), 26, (.10, .07, .05), -1, cv2.LINE_AA); [cv2.circle(im, (640, (b0 + b1) // 2), q, (.72, .52, .22), 2, cv2.LINE_AA) for q in (28, 18, 9)]; C = im
     p0 = 394; pap = np.zeros((H - p0, 128), np.float32)
     def sp(P, w): cv2.polylines(pap, [np.array(P, np.int32) * 1], False, 1, w, cv2.LINE_AA)
-    hh = H - p0
-    for s in (0, 1): f = (lambda q: q) if s == 0 else (lambda q: 128 - q); sp([(f(64 - 50 * math.cos(t) * (1 - t / 9)), 60 + 40 * math.sin(t) * (1 - t / 9)) for t in np.linspace(-1.4, 5, 40)], 5); sp([(f(30 + 14 * math.cos(t)), 34 + 14 * math.sin(t)) for t in np.linspace(0, 5, 20)], 4); sp([(f(20 + 9 * math.cos(t)), 92 + 9 * math.sin(t)) for t in np.linspace(0, 5.4, 20)], 4)
-    cv2.circle(pap, (64, 58), 9, 1, -1, cv2.LINE_AA); cv2.line(pap, (0, 4), (128, 4), 1, 4); cv2.line(pap, (0, hh - 6), (128, hh - 6), 1, 4); [cv2.line(pap, (q, 9), (q + 8, 17), 1, 2, cv2.LINE_AA) for q in range(0, 128, 16)]; pp = np.tile(pap, (1, 8))[..., None]; C[p0:] = hx('#dccfa9') * (1 - pp) + hx('#2a211a') * pp; C[p0:] *= (.9 + .2 * noise(hh, W, 8, 14, 4, False))[..., None]
+    hh = H - p0; leaf = lambda cx, cy, a, l, w: cv2.fillPoly(pap, [np.array([(cx + math.cos(a) * l * t - math.sin(a) * w * math.sin(t * math.pi) * s, cy + math.sin(a) * l * t + math.cos(a) * w * math.sin(t * math.pi) * s) for s, T_ in ((1, np.linspace(0, 1, 9)), (-1, np.linspace(1, 0, 9))) for t in T_], np.int32)], 1, cv2.LINE_AA)
+    for s in (0, 1):  # arabesque as on printed papers: a stem that curls outward, with leaves
+        f = (lambda q: q) if s == 0 else (lambda q: 128 - q); g = lambda a: a if s == 0 else math.pi - a; sp([(f(64 - 30 * math.sin(t * 1.9)), 100 - 78 * t) for t in np.linspace(0, .62, 20)], 4); c = [(f(36 + 20 * math.cos(t) * (1 - t / 8.5) - 4), 40 + 19 * math.sin(t) * (1 - t / 8.5)) for t in np.linspace(.9, 6.2, 36)]; sp(c, 4)
+        for cx, cy, a, l, w in ((46, 84, 3.5, 26, 6), (38, 70, 2.6, 22, 5), (30, 60, 2.3, 20, 5), (18, 32, 4.1, 17, 4), (34, 20, 5.0, 14, 4), (52, 66, -.2, 12, 4), (12, 48, 3.0, 12, 4)): leaf(f(cx), cy, g(a), l, w)
+    for a, l, w in ((-1.571, 40, 7), (-1.05, 26, 5), (-2.09, 26, 5), (1.571, 18, 6)): leaf(64, 84, a, l, w)
+    leaf(64, 40, -1.571, 24, 8); leaf(0, 100, -1.1, 26, 6); leaf(128, 100, -2.04, 26, 6); cv2.line(pap, (0, 4), (128, 4), 1, 4); cv2.line(pap, (0, hh - 6), (128, hh - 6), 1, 4); pp = np.tile(pap, (1, 8))[..., None]; C[p0:] = hx('#dccfa9') * (1 - pp) + hx('#2a211a') * pp; C[p0:] *= (.9 + .2 * noise(hh, W, 8, 14, 4, False))[..., None]
     save('lidpaint', C / 1.1, noise(H, W, 90, 15, 2, False) * .5, np.full((H, W), .82, np.float32), 1.0, None, 84)
 
 def waxwood():

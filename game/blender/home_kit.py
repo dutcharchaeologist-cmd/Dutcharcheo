@@ -7,14 +7,15 @@ def rgb(h): return tuple((lambda c: c / 12.92 if c < .04045 else ((c + .055) / 1
 TINT = {'tinted', 'glazed', 'dyed', 'cabbage'}  # white materials that take their colour from the faces: matt, shiny, woven
 PLAIN.discard('stone'); SOFT.update(dyed=.10, cloth=.3, tinted=.12, glazed=.12, carpet=.25, delft=.2, trim=.12)
 
-FLAT = {'iron', 'steel', 'gold', 'rope', 'leather', 'black', 'lamp', 'pewter', 'silver', 'brass', 'tinted', 'glazed', 'hide', 'ripple', 'ember', 'flame', 'mirror', 'hairs', 'cabbage'}  # materials without a picture
+FLAT = {'iron', 'steel', 'gold', 'rope', 'leather', 'black', 'lamp', 'metal', 'pewter', 'silver', 'brass', 'tinted', 'glazed', 'hide', 'ripple', 'ember', 'flame', 'mirror', 'hairs', 'cabbage'}  # materials without a picture
+METAL = dict(brass=rgb('#c98f38'), gold=rgb('#d9a441'), pewter=rgb('#a19c93'), silver=rgb('#e4e4e0'), steel=rgb('#8d9293'))  # one shiny material, the colour lies in the points
 FINE = {'waxed': 2, 'ebony': 2, 'birch': 1.4}  # furniture has a finer grain than ships
 class H(Kit):
     """Kit with a colour of its own for every face or corner, joined corners, and beams whose rounded edges cost little.
-    hue = colour of the next parts, vc = function (point -> colour) instead, tone = colours for the points of the next part only, lod = fewer sides on round things."""
-    def __init__(s, seed=1, lod=1.0): super().__init__(seed); s.c = []; s.sf = []; s.hue = (1, 1, 1); s.vc = None; s.lod = lod; s.round = False; s.tone = None
+    hue = colour of the next parts, vc = function (point -> colour) instead, tone = colours for the points of the next part only, lod = fewer sides on round things, firm = carving that thin() must leave alone."""
+    def __init__(s, seed=1, lod=1.0): super().__init__(seed); s.c = []; s.sf = []; s.hue = (1, 1, 1); s.vc = None; s.lod = lod; s.round = s.firm = False; s.fm = []; s.tone = None
     def raw(s, verts, faces, mat, var=1.0, uvs=None, M=None, smooth=True, jitter=0.0, grain=None):
-        v0, f0 = len(s.v), len(s.f); super().raw(verts, faces, mat, var, uvs, M, smooth, jitter, grain); seen, to, keep, F = {}, [], [], []
+        metal = METAL.get(mat); mat = 'metal' if metal else mat; v0, f0 = len(s.v), len(s.f); super().raw(verts, faces, mat, var, uvs, M, smooth, jitter, grain); seen, to, keep, F = {}, [], [], []
         for p in s.v[v0:]:
             k = (round(p.x, 5), round(p.y, 5), round(p.z, 5))
             if k not in seen: seen[k] = v0 + len(keep); keep.append(p)
@@ -28,7 +29,7 @@ class H(Kit):
         elif F:
             z = FINE.get(mat, 1); lo = [min(u[i] for f in F for u in f[1]) for i in (0, 1)]; sp = [max(u[i] for f in F for u in f[1]) - lo[i] for i in (0, 1)]
             if z != 1 or min(lo) < 0 or max(lo[0] + sp[0], lo[1] + sp[1]) > 1: k = [min(z, .998 / max(q, 1e-6)) for q in sp]; o = [s.r.random() * max(0, .998 - q * w) for q, w in zip(sp, k)]; s.uv[f0:] = [[tuple((u[i] - lo[i]) * k[i] + o[i] for i in (0, 1)) for u in f[1]] for f in F]
-        s.sf += [s.round] * len(F); tn, s.tone = s.tone, None; tn = tn and dict(zip(to, tn)); s.c += [[tn[i] for i in f[0]] if tn else [s.vc(s.v[i]) for i in f[0]] if s.vc and mat in TINT else s.hue if mat in TINT else (1, 1, 1) for f in F]
+        s.sf += [s.round] * len(F); s.fm += [s.firm] * len(F); tn, s.tone = s.tone, None; tn = tn and dict(zip(to, tn)); s.c += [[tn[i] for i in f[0]] if tn else [s.vc(s.v[i]) for i in f[0]] if s.vc and mat in TINT else metal or (s.hue if mat in TINT else (1, 1, 1)) for f in F]
     def sides(s, n, least=5): return max(least, round(n * s.lod))
     def soft(s, f, *a, **k): s.round = True; f(*a, **k); s.round = False  # round things stay smooth, however few sides they have
     def lathe(s, prof, n, mat, *a, **k): s.soft(super().lathe, prof, s.sides(n), mat, *a, **k)
@@ -36,16 +37,17 @@ class H(Kit):
     def ball(s, r, mat, M=None, seg=12, *a, **k): s.soft(super().ball, r, mat, M, s.sides(seg, 5), *a, **k)
     def torus(s, R, r, mat, M=None, n=20, k=8, var=1.0, arc=math.tau): s.soft(super().tube, [(math.cos(a) * R, 0, math.sin(a) * R) for a in [i / s.sides(n, 6) * arc for i in range(s.sides(n, 6) + 1)]], r, mat, s.sides(k, 3), var=var, M=M, caps=arc < 6.2)
     def thin(s, tris, more=(), hold=('dyed', 'cloth', 'carpet', 'delft', 'fur', 'hairs', 'wallmap', 'lidpaint', 'mirror', 'plaster', 'cabbage', 'wicker', 'hide')):
-        """Leaves out what is seen least (flattest corners first) until about so many triangles are left. Cloth and pictures stay as they are."""
-        hold = (*hold, *more); n = [len(f) - 2 for f in s.f]; sel = [i for i, m in enumerate(s.m) if s.mats[m] not in hold]; a = sum(n[i] for i in sel); fixed = sum(n) - a
+        """Leaves points out of round things, the least visible first, until about so many triangles are left. Boards, carving, cloth and pictures stay as they are."""
+        hold = (*hold, *more); n = [len(f) - 2 for f in s.f]; sel = [i for i, m in enumerate(s.m) if s.sf[i] and not s.fm[i] and s.mats[m] not in hold]; a = sum(n[i] for i in sel); fixed = sum(n) - a
         if sum(n) <= tris or not sel: return
-        used = sorted({v for i in sel for v in s.f[i]}); to = {v: k for k, v in enumerate(used)}; me = bpy.data.meshes.new('thin'); me.from_pydata([tuple(s.v[v]) for v in used], [], [[to[v] for v in s.f[i]] for i in sel]); me.attributes.new('src', 'INT', 'FACE').data.foreach_set('value', sel); me.uv_layers.new(name='UV').data.foreach_set('uv', [c for i in sel for q in s.uv[i] for c in q]); ob = bpy.data.objects.new('thin', me); bpy.context.collection.objects.link(ob); d = ob.modifiers.new('d', 'DECIMATE'); d.ratio = max(.08, (tris - fixed) / a); bpy.context.view_layer.update(); m2 = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); src = [x.value for x in m2.attributes['src'].data]; uv = m2.uv_layers[0].data; P = [Vector(v.co) for v in m2.vertices]
-        rest = [i for i in range(len(s.f)) if s.mats[s.m[i]] in hold]; u2 = sorted({v for i in rest for v in s.f[i]}); t2 = {v: k for k, v in enumerate(u2)}; o = len(u2); F, U, C, src2 = [[t2[v] for v in s.f[i]] for i in rest], [s.uv[i] for i in rest], [s.c[i] for i in rest], rest + src
+        used = sorted({v for i in sel for v in s.f[i]}); to = {v: k for k, v in enumerate(used)}; me = bpy.data.meshes.new('thin'); me.from_pydata([tuple(s.v[v]) for v in used], [], [[to[v] for v in s.f[i]] for i in sel]); me.attributes.new('src', 'INT', 'FACE').data.foreach_set('value', sel); me.uv_layers.new(name='UV').data.foreach_set('uv', [c for i in sel for q in s.uv[i] for c in q]); ob = bpy.data.objects.new('thin', me); bpy.context.collection.objects.link(ob); d = ob.modifiers.new('d', 'DECIMATE'); d.ratio = max(.38, (tris - fixed) / a); bpy.context.view_layer.update(); m2 = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); src = [x.value for x in m2.attributes['src'].data]; uv = m2.uv_layers[0].data; P = [Vector(v.co) for v in m2.vertices]
+        gone = set(sel); rest = [i for i in range(len(s.f)) if i not in gone]; u2 = sorted({v for i in rest for v in s.f[i]}); t2 = {v: k for k, v in enumerate(u2)}; o = len(u2); F, U, C, src2 = [[t2[v] for v in s.f[i]] for i in rest], [s.uv[i] for i in rest], [s.c[i] for i in rest], rest + src
         for p, i in zip(m2.polygons, src): F.append([v + o for v in p.vertices]); U.append([tuple(min(1, max(0, c)) for c in uv[l].uv) for l in p.loop_indices]); c = s.c[i]; C.append(c if not isinstance(c, list) else [c[min(range(len(s.f[i])), key=lambda k: (s.v[s.f[i][k]] - P[v]).length)] for v in p.vertices])
-        s.v = [s.v[v] for v in u2] + P; s.wt = [None] * len(s.v); s.f, s.uv, s.c = F, U, C; s.m, s.k, s.smooth, s.sf = ([L[i] for i in src2] for L in (s.m, s.k, s.smooth, s.sf)); bpy.data.objects.remove(ob); bpy.data.meshes.remove(m2)
+        s.v = [s.v[v] for v in u2] + P; s.wt = [None] * len(s.v); s.f, s.uv, s.c = F, U, C; s.m, s.k, s.smooth, s.sf, s.fm = ([L[i] for i in src2] for L in (s.m, s.k, s.smooth, s.sf, s.fm)); bpy.data.objects.remove(ob); bpy.data.meshes.remove(m2)
     def bx(s, w, h, d, mat, M=None, bev=.006, var=1.0, grain=None, n=1, wob=0, jit=.06, ends=2):
         """Beam or board: grain along the longest side, n pieces long, wob = how uneven. ends: 2 = rounded, 1 = flat, 0 = open (they sit inside something else)."""
-        D = (w, h, d); g = D.index(max(D)) if grain is None else grain; p, q = ((1, 2), (2, 0), (0, 1))[g]; e = min(bev, min(D) * .3); a, b, L = D[p] / 2, D[q] / 2, D[g] / 2; r = s.r
+        D = (w, h, d); g = D.index(max(D)) if grain is None else grain; p, q = ((1, 2), (2, 0), (0, 1))[g]; e = min(bev, min(D) * .3) if min(D) > .022 else 0; a, b, L = D[p] / 2, D[q] / 2, D[g] / 2; r = s.r
+        if not e: n = max(1, n)
         ring = [(a, e - b), (a, b - e), (a - e, b), (e - a, b), (-a, b - e), (-a, e - b), (e - a, -b), (a - e, -b), (a, e - b)]; cap = [(a - e, e - b), (a - e, b - e), (e - a, b - e), (e - a, e - b)]; per = [0]
         for i in range(8): per.append(per[-1] + math.dist(ring[i], ring[i + 1]))
         o1, o2 = r.random() * 5, r.random() * 5; P, U, F = [], [], []
