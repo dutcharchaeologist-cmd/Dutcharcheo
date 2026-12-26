@@ -15,7 +15,7 @@ def norm(h, p=2): a, b = np.percentile(h, p), np.percentile(h, 100 - p); return 
 def sst(x, a, b): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def load(n):
     f = f'{WORK}/{n}.jpg'
-    if not os.path.exists(f): urllib.request.urlretrieve(SRC[n], f)
+    if not os.path.exists(f): b = urllib.request.urlopen(urllib.request.Request(SRC[n], headers={'User-Agent': 'Mozilla/5.0'}), timeout=90).read(); open(f, 'wb').write(b)
     return np.asarray(Image.open(f).convert('RGB'), np.float32) / 255
 def noise(H, W, beta, seed, lo=1, hi=1e9, ax=(1, 1)):
     """Noise that repeats without a seam. ax: stretch in x and y."""
