@@ -41,14 +41,14 @@ def put(K, V, F, mat, scale=.6, var=1., M=None):
     """A mesh with the picture laid on from the side that each face looks at. scale = decimetres per picture."""
     V = np.asarray(V, float); o = len(K.v); mi = K.mat(mat); K.v += [(M @ Vector(p)) if M else Vector(p) for p in V]; K.wt += [None] * len(V)
     for f in F: a, b, c = V[f[0]], V[f[1]], V[f[2]]; q = [(2, 1), (0, 2), (0, 1)][int(np.argmax(np.abs(np.cross(b - a, c - a))))]; K.f.append([i + o for i in f]); K.m.append(mi); K.k.append(var); K.smooth.append(True); K.uv.append([(V[i][q[0]] / scale, V[i][q[1]] / scale) for i in f])
-def done(K, n, dist=.3, paint=None, s=.1, parent=None, **k):
+def done(K, n, dist=.3, paint=None, s=.1, parent=None, dx=0, **k):
     """Build, one colour per point (much smaller file), then the stains: paint(points, normals) gives a colour to multiply with. A dict gives one per material."""
     o = K.build(n, dist=dist, **{'angle': 60, **k}); me = o.data; nl, nv = len(me.loops), len(me.vertices); li = np.empty(nl, np.int32); me.loops.foreach_get('vertex_index', li); at = me.color_attributes.active_color; c = np.empty(nl * 4, np.float32); at.data.foreach_get('color', c); c = c.reshape(-1, 4); cnt = np.maximum(1, np.bincount(li, minlength=nv)); v = np.stack([np.bincount(li, c[:, i], nv) / cnt for i in range(3)], 1)
     P, N = np.empty(nv * 3, np.float32), np.empty(nv * 3, np.float32); me.vertices.foreach_get('co', P); me.vertices.foreach_get('normal', N); g = lambda q: np.stack([q[0::3], q[2::3], -q[1::3]], 1); P, N = g(P), g(N); mi = np.zeros(nv, int); mi[li] = np.repeat(A(K.m), [len(f) for f in K.f])
     for i, m in enumerate(K.mats):
         f = paint.get(m) if isinstance(paint, dict) else paint
         if f and (mi == i).any(): w = mi == i; v[w] *= f(P[w], N[w])
-    c[:, :3] = np.clip(v[li], 0, 1); at.data.foreach_set('color', c.reshape(-1)); uv = np.empty(nl * 2, np.float32); d = me.uv_layers[0].data; d.foreach_get('uv', uv); uv[1::2] = 1 - uv[1::2]; d.foreach_set('uv', uv); me.transform(Matrix.Scale(s, 4)); me.update(); o.location = (0, 0, 0)
+    c[:, :3] = np.clip(v[li], 0, 1); at.data.foreach_set('color', c.reshape(-1)); uv = np.empty(nl * 2, np.float32); d = me.uv_layers[0].data; d.foreach_get('uv', uv); uv[1::2] = 1 - uv[1::2]; d.foreach_set('uv', uv); me.transform(Matrix.Scale(s, 4) @ Matrix.Translation((dx, 0, 0))); me.update(); o.location = (0, 0, 0)
     if parent: o.parent = parent
     else: OUT.append(o)
     return o
@@ -85,7 +85,7 @@ def pipe():
     prof = [(.0855, -.008), (.0895, -.005), (.0885, .006), (.084, .010)]; P = [(math.cos(i / n * math.tau) * (r - (.0042 if i % 2 and j in (1, 2) else 0)), y, -math.sin(i / n * math.tau) * (r - (.0042 if i % 2 and j in (1, 2) else 0))) for j, (r, y) in enumerate(prof) for i in range(n)]; F = [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i] for j in range(3) for i in range(n)]; put(K, A(P), F, 'find_clay', .62, .93, M)
     def paint(p, n):
         q = p - B; t = q @ d; w = np.linalg.norm(q - t[..., None] * d, axis=-1); c = mix((1.08, 1.06, 1.0), (.80, .66, .46), st(vn(p, 5, 1), .05, 1.1) * .8); c = mix(c, (.62, .47, .30), st(vn(p, 17, 2), .55, 1.2) * .55); ins = st(t, .02, .08) * (1 - st(w, np.interp(t, t1, r1) - .001, np.interp(t, t1, r1) + .012)); c = mix(c, (.16, .13, .11), ins * .9); br = 1 - st(p[:, 0], -1.212, -1.185); return mix(c, (.95, .90, .80), br * .6) * (1 - .55 * br * (1 - st(np.linalg.norm(p[:, 1:] - A([.047, 0]), axis=1), .012, .026)))[:, None]
-    done(K, 'find_pipe', .12, paint)
+    done(K, 'find_pipe', .12, paint, dx=.48)
 def tile():
     K = Kit(2); n = 21; L = 1.3; clay = SH['tile']; g = np.linspace(0, 1, n + 1) ; g = np.sort(np.concatenate([[0, .008, .022], np.linspace(.05, .95, n - 5), [.978, .992, 1]])); n = len(g) - 1; T0 = .052; R = np.random.default_rng(3); P, U = [], []
     for j, v in enumerate(g):
@@ -107,7 +107,9 @@ def tile():
 def comb():
     K = Kit(3); polys, h, (H, W) = SH['comb']; s = 1.44 / W; m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [p.astype(np.int32) for p, a in polys if not a], 1); cv2.fillPoly(m, [p.astype(np.int32) for p, a in polys if a], 0); x = lambda V: V[:, 0] / W; top = lambda V: H * (.42 - .30 * np.sin(np.clip(x(V), 0, 1) * math.pi) ** .8); bar = lambda V: st(x(V), .10, .115) * (1 - st(x(V), .925, .94)) * (1 - st(np.abs(V[:, 1] - top(V) - H * .17), H * .135, H * .165))
     z = lambda V: .016 + .038 * bar(V) + .0022 * np.clip(pick(nd.gaussian_filter(h, 2), V), -3, 3) * (.3 + bar(V)); ln = [[(t * W, float(top(A([[t * W, 0]]))[0]) + H * y) for t, y in [(u, .315) for u in np.linspace(.105, .935, 26)] + [(u, .025) for u in np.linspace(.935, .105, 26)]]]; keep = [p for p in dots(m > 0, 25, 2, .35)]
-    uv = lambda V: V / A([W, H]); plate(K, polys, z, lambda V: -z(V), lambda V: np.column_stack([(V[:, 0] - W / 2) * s, (H * .97 - V[:, 1]) * s + .10]), uv, uv, 'find_comb', 'find_comb', keep); o = done(K, 'find_comb', .08); foot(o, .84, .17, .045, (-.3, .3))
+    uv = lambda V: V / A([W, H]); plate(K, polys, z, lambda V: -z(V), lambda V: np.column_stack([(V[:, 0] - W / 2) * s, (H * .97 - V[:, 1]) * s + .10]), uv, uv, 'find_comb', 'find_comb', keep); o = done(K, 'find_comb', .08); Y = A([(v.co.x * 10, v.co.z * 10) for v in o.data.vertices]); K = Kit(99); K.box(1.46, .045, .20, 'find_stand', T(0, .0225, 0), .010, 1, 0)
+    for x in (-.60, .60): y = float(Y[np.abs(Y[:, 0] - x) < .04, 1].min()); K.box(.075, y - .03, .13, 'find_stand', T(x, .035 + (y - .03) / 2, 0), .006, 1, 0); [K.box(.075, .075, .02, 'find_stand', T(x, y + .02, z), .005, 1, 0) for z in (-.052, .052)]
+    done(K, 'find_comb_stand', .3, None, parent=o)
 def bones(K, xs, w, hb, ht, n, extra, lo, hi, res, tris, mat, **k):
     """Long body along x: half width and lower and upper edge at a few places, then an extra function that cuts and carves."""
     cw, cb, ct = (CubicSpline(xs, a) for a in (w, hb, ht)); a, b = xs[0], xs[-1]
@@ -173,11 +175,11 @@ def prints():
         for j in range(nv + 1):
             for i in range(nu + 1):
                 u, v = i / nu, j / nv; e = min(u, v, 1 - u, 1 - v); q = .03 * (f((u * 6, v * 6, 1)) + .5 * f((u * 19, v * 19, 2))) * (1 if e < .001 else .2 if e < .06 else 0); uu, vv = lerp(.035, .965, u) + q, lerp(.05, .95, v) + q * .8; x, z = (uu - .5) * w, (vv - .5) * h; cu = lambda t, k: max(0, t) ** 2 * k; ed = cu(abs(u - .5) * 2 - .72, 1.9 + .9 * f((v * 2, 3, seed))) + cu(abs(v - .5) * 2 - .74, 1.7 + .9 * f((u * 2, 7, seed))); Y = y + (.030 * f((u * 3, v * 3, 5)) + .012 * f((u * 9, v * 9, 6)) + .03) * (.4 + top) + ed * (.35 + .65 * top); c, s = math.cos(rot), math.sin(rot); P.append((x * c - z * s + dx, max(Y, .004), x * s + z * c + dz)); U.append((uu, vv) if top else (1 - uu, 1 - vv))
-        q = lambda i, j: j * (nu + 1) + i; F = [[q(i, j), q(i, j + 1), q(i + 1, j + 1), q(i + 1, j)] for j in range(nv) for i in range(nu)]; K.raw(P, F, mat, 1, U); B = [(x, y - .010, z) for x, y, z in P]; (top or seed == 20) and K.raw(B, [g[::-1] for g in F], mat, .85, [(lerp(.02, .08, u), v) for u, v in U]); rim = [q(i, 0) for i in range(nu)] + [q(nu, j) for j in range(nv)] + [q(i, nv) for i in range(nu, 0, -1)] + [q(0, j) for j in range(nv, 0, -1)]; m = len(rim); K.raw([P[i] for i in rim] + [B[i] for i in rim], [[k, (k + 1) % m, m + (k + 1) % m, m + k] for k in range(m)], mat, .7, [(.03, k / m) for k in range(m)] * 2)
+        q = lambda i, j: j * (nu + 1) + i; F = [[q(i, j), q(i, j + 1), q(i + 1, j + 1), q(i + 1, j)] for j in range(nv) for i in range(nu)]; K.raw(P, F, mat, 1, U); B = [(x, y - .010, z) for x, y, z in P]; (top or seed == 20) and K.raw(B, [g[::-1] for g in F], mat, .85, [(lerp(.02, .08, u), v) for u, v in U]); rim = [q(i, 0) for i in range(nu)] + [q(nu, j) for j in range(nv)] + [q(i, nv) for i in range(nu, 0, -1)] + [q(0, j) for j in range(nv, 0, -1)]; m = len(rim); K.raw([P[i] for i in rim] + [B[i] for i in rim], [[k, (k + 1) % m, m + (k + 1) % m, m + k] for k in range(m)], mat, 1, [(.05 + .03 * (k % 2), .2 + .6 * k / m) for k in range(m)] * 2)
     for k in range(5): sheet(.012 + k * .034, r.uniform(-.09, .09), r.uniform(-.08, .08), r.uniform(-.07, .07), 0, 11, 9, 20 + k)
     sheet(.20, 0, 0, .02, 1, 22, 17, 31)
     def paint(p, n): t = vn(p, 1.3, 2); ring = np.exp(-((t - .35) / .07) ** 2); e = st(np.maximum(np.abs(p[:, 0]) / 1.6, np.abs(p[:, 2]) / 1.22), .72, 1.02); c = mix((1.08, 1.05, 1.0), (.80, .66, .46), st(t, .1, .9) * .55); c = mix(c, (.50, .34, .19), ring * .35); return mix(c, (.52, .37, .22), e * .55 * st(vn(p, 2.5, 4), -.6, .8))
-    done(K, 'find_prints', .4, paint, samples=48)
+    done(K, 'find_prints', .25, paint, samples=64, floor=.42, angle=100)
 def dress():
     K = Kit(12); W0 = 10.0; R = lambda v: float(np.interp(v, [0, .04, .10, .20, .40, .7, 1], [1.24, 1.75, 2.35, 2.80, 3.25, 3.85, 4.40])); nu, nv = 108, 20; n = random.Random(8); amp = [n.uniform(.55, 1.35) for _ in range(40)]
     def skirt(u, v):
