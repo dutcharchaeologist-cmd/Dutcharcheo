@@ -5,7 +5,7 @@ def _wortels(s,grens=.24,rug=True):
     im=np.asarray(Image.open(SKN('young_african_male')+'/young_darkskinned_male_diffuse.png').convert('L')).astype(float)/255;hh,ww=im.shape;m=(BG=='body');fv,ft=BF[m],BFT[m];a,b=tri2(fv,ft);uv=BT[b].mean(1);l=im[np.clip(((1-uv[:,1])*hh).astype(int),0,hh-1),np.clip((uv[:,0]*ww).astype(int),0,ww-1)];oog=s.V[np.unique(BF[BG=='helper-l-eye'])][:,1].mean()
     f=s.m.H/17.2;c=s.V[a].mean(1);kp=s.V[s.bu][s.L.kop>.9];cz=(kp[:,2].min()+kp[:,2].max())/2;zv=kp[:,2].max()
     # haargrens: boven het voorhoofd, voor het oor langs omlaag, en onderaan tot in de nek. wenkbrauwen, ogen en baard doen niet mee
-    lijn=oog+f*np.interp((c[:,2]-cz)/(zv-cz+1e-6),[-1,-.45,-.10,.12,.40,.66,1.],[-.75,-.70,-.35,.02,.42,.70,.86])
+    lijn=oog+f*np.interp((c[:,2]-cz)/(zv-cz+1e-6),[-1,-.45,-.10,.12,.40,.66,1.],[-.75,-.70,-.35,.02,.42,.70,.86])+f*(.030*np.sin(c[:,0]*6.1/f+oog)+.022*np.sin(c[:,0]*13.7/f+2.1*oog))
     k=(WM[a].dot(KOPW).min(1)>.8)&(c[:,1]>lijn);return a[k],oog
 def _rdaf(v,t,maat):
     """0 aan de rand van een stuk, 1 verder naar binnen"""
@@ -100,7 +100,7 @@ def mantel_los(g,naam,mat,onder_,straal,open_=(.10,.55),off=.30,hoog=.12,massa=.
     f=g.k.f;LP=LijfP(g);R,t0=g.P.M['spine01'];nk=R@g.L.J['neck01'][0]+t0;sh=[g.P.punt('upperarm01'+z) for z in('.L','.R')];ys=(sh[0][1]+sh[1][1])/2;zc=(sh[0][2]+sh[1][2])/2;br=abs(sh[0][0]-sh[1][0])/2;yt=ys+.10*f;r0=br+.42*f
     def F(Q):
         d,arm,kop=LP.afst(Q);ch,sh_=math.cos(math.radians(hoek)),math.sin(math.radians(hoek));xr=(Q[:,0]-nk[0])*ch-(Q[:,2]-zc)*sh_;zr=(Q[:,0]-nk[0])*sh_+(Q[:,2]-zc)*ch;k=np.clip((yt-Q[:,1])/(yt-onder_),0,1.1);r=r0+(straal-r0)*k**.8;a=np.arctan2(Q[:,0],Q[:,2]-zc);ko=np.maximum(np.hypot(Q[:,0],(Q[:,2]-zc)*(1.42-.30*k))-r*(1+.035*np.cos(7*a)*k),Q[:,1]-yt);e=smin(d-off*f,ko,.42*f);u=np.clip((nk[1]-Q[:,1])/(nk[1]-onder_),0,1);w=(open_[0]+(open_[1]-open_[0])*u)*f
-        sn=np.maximum.reduce([onder_-Q[:,1]+.10*f*np.sin(a*3+1),(Q[:,1]-(nk[1]+(hoog+kraag)*f))-.30*np.maximum(0,nk[2]-Q[:,2])+.42*np.maximum(0,Q[:,2]-nk[2]),np.where(zr>.05*f,w-np.abs(xr),-1.)]+([np.minimum(-(.60+.34*np.clip((ys-Q[:,1])/(2.4*f),0,1))*f-Q[:,0],Q[:,2]-(zc-.42*f))] if armvrij else []));return smax(e,onder_-.2-Q[:,1],.05),sn
+        sn=np.maximum.reduce([onder_-Q[:,1]+.10*f*np.sin(a*3+1),(Q[:,1]-(nk[1]+(hoog+kraag)*f))-.30*np.maximum(0,nk[2]-Q[:,2])+.42*np.maximum(0,Q[:,2]-nk[2]),np.where(zr>.05*f,w-np.abs(xr),-1.)]+([np.minimum(-(1.04+.46*np.clip((ys-Q[:,1])/(2.4*f),0,1))*f-Q[:,0],Q[:,2]-(zc-.42*f))] if armvrij else []));return smax(e,onder_-.2-Q[:,1],.05),sn
     b=max(straal,r0)+1.0;lo,hi=(-b,onder_-.6,zc-b),(b,nk[1]+1.1*f,zc+b);v,t=kleed(LP,F,lo,hi,h*f**.5);K=g.NKK;B=[([g.o[g.bu]]*K,g.bt,.0045)]+[([fr[-1]]*K,tt,dk) for fr,tt,dk in g.bots[1:]]
     va=np.where(v[:,1]>nk[1]-.42*f,.80,0.)*(np.hypot(v[:,0]-nk[0],v[:,2]-nk[2])<1.15*f)
     sl=hashlib.md5(repr((v.round(2).sum(0).tolist(),len(v),na,massa,buig,[len(q[1]) for q in B],g.o.round(2).sum(0).tolist())).encode()).hexdigest()[:12];p=M0+f'sim/{g.naam}_{naam}_{sl}.npz'
@@ -121,6 +121,25 @@ def mantel_los(g,naam,mat,onder_,straal,open_=(.10,.55),off=.30,hoog=.12,massa=.
     if lu:
         kd['W']=vier(W);kd['ex']=np.stack([np.minimum(rd,3),np.zeros(len(v))],1);kd['L']=[(T1,uv)]+([(t[nv],uv2)] if nv.any() else []);g.bots=g.bots+[([FRk[1]]*g.NKK+list(FRk[2:]),t,.0045)];return r,t
     g.bots=g.bots+[([r]*K,t,.0045)];return r,t
+def schootkleed(g,mat,R=.55,off=.19,na=24,h=.10):
+    """lang gewaad van iemand in kleermakerszit: valt vanaf de taille over schoot, knieen en voeten tot op de grond"""
+    from scipy import ndimage as nd
+    f=g.k.f;L=g.L;o=g.o[g.bu];vl=g.m.y0;h=h*f;rm=g.k.tai+.03;R0,t0=g.P.M['spine04'];hg=lambda v:((v-t0)@R0)[:,1]-rm
+    Q=[o[(L.arm<.3)&(L.kop<.3)]]+[d['v'][d['W'][:,2:].sum(1)<.12] for d in g.D if d['mat'].get('soort')=='stof' and d['naam'] in('broek','hemd','tailleband')];Q=np.concatenate(Q);Q=Q[hg(Q)<.55*f]
+    A=o[(L.arm>.3)&(L.la>.9)];lo=Q.min(0)-1.3*f;hi=Q.max(0)+1.3*f;lo[1]=vl-.6*f;G=[np.arange(lo[k],hi[k]+h,h) for k in range(3)];sh=tuple(len(q) for q in G);X,Y,Z=np.meshgrid(*G,indexing='ij');P=np.stack([X,Y,Z],-1).reshape(-1,3)
+    d=cKDTree(Q).query(P,distance_upper_bound=R*f+h)[0].reshape(sh);vol=d<R*f;vol=np.maximum.accumulate(vol[:,::-1],axis=1)[:,::-1]                      # alles onder de benen hoort erbij: de stof valt recht naar beneden
+    ed=nd.distance_transform_edt(vol)*h;eb=nd.distance_transform_edt(~vol)*h;s=np.where(vol,(R-off)*f-ed,(R-off)*f+eb)
+    # onder de handen door
+    XZ=np.stack([X[:,0].ravel(),Z[:,0].ravel()],1);yh=np.full(len(XZ),99.);[yh.__setitem__(q,min(yh[q],A[i,1])) for i,l in enumerate(cKDTree(XZ).query_ball_point(A[:,[0,2]],.24*f)) for q in l]
+    yb=np.full(len(XZ),-99.);[yb.__setitem__(q,max(yb[q],Q[i,1])) for i,l in enumerate(cKDTree(XZ).query_ball_point(Q[:,[0,2]],.14*f)) for q in l]
+    kap=np.where(yh<90,np.maximum(yh-.12*f,yb+.06*f),99.).reshape(X[:,0].shape);s=np.maximum(s,Y-kap[:,None,:]);s=nd.gaussian_filter(np.clip(s,-1.2*f,1.2*f),1.15)
+    v,t,_,_=measure.marching_cubes(s,0.);v=v*h+lo;t=t[:,::-1];v,t=knip(v,t,np.maximum(vl+.05*f-v[:,1],hg(v)));u,i=np.unique(t,return_inverse=True);v=v[u];t=i.reshape(-1,3);N=normaal(v,t)
+    if N[:,1].mean()<0:t=t[:,::-1]
+    K=g.NKK;B=[([g.o[g.bu]]*K,g.bt,.0045)]+[([fr[-1]]*K,tt,dk) for fr,tt,dk in g.bots[1:]];va=np.where(hg(v)>-.22*f,1.,0.);sl=hashlib.md5(repr((v.round(2).sum(0).tolist(),len(v),na,[len(q[1]) for q in B])).encode()).hexdigest()[:12];p=M0+f'sim/{g.naam}_schoot_{sl}.npz'
+    if os.path.exists(p):r=np.load(p)['r']
+    else:r=simuleer((v,t),B,2,K,na,vast=va,rek=[v]*K,grond=vl+.02,neem=None,massa=.30,buig=.9);np.savez(p,r=r)
+    W_=Gl.Weefsel(t,len(v));r=Gl.glad(r,W_,14,2);r=Gl.buiten(r,cKDTree(g.o[g.bu]),g.o[g.bu],normaal(g.o,g.L.t)[g.bu],.05,W_);N=normaal(r,t);rd=cKDTree(v[W_.rd>0]).query(v)[0];W=np.zeros((len(v),4));W[:,0]=1
+    g.voeg('schoot',mat,r,t,np.stack([v[:,0],v[:,2]-v[:,1]],1),W,np.stack([np.minimum(rd,3),np.zeros(len(v))],1),None,None,N);g.bots=g.bots+[([r]*K,t,.0045)];return r,t
 def riemen(g,kl=(.42,.36,.27),n=5,wie=('.L','.R')):
     """ringen van gedraaide huid om de enkels"""
     f=g.k.f
@@ -160,8 +179,8 @@ def opgestoken(g,kl,speld=True,knot=True,vol=.13):
     if speld:t=np.linspace(0,2*np.pi,10,endpoint=False);x=np.linspace(-.78,.78,8);P=np.stack([np.repeat(x,10)*f,np.tile(np.cos(t),8)*.035*f+oog+.62*f+np.repeat(x,10)*.10*f,np.tile(np.sin(t),8)*.035*f+z0-.26*f],1);T=np.array([q for i in range(7) for j in range(10) for q in([i*10+j,(i+1)*10+j,(i+1)*10+(j+1)%10],[i*10+j,(i+1)*10+(j+1)%10,i*10+(j+1)%10])]);g.hoofdding('speld',STOF((.62,.40,.10),ruw=.3,glans=1.,vuil=0),P,T,P[:,:2])
 def krul2(s,kl,lengte=.30,lagen=11,grens=None,grof=1.):
     """kort kroeshaar in laagjes, alleen boven de haargrens (dus nooit bij neus, wenkbrauwen of kin)"""
-    A,oog=_wortels(s);u,i=np.unique(A,return_inverse=True);t=i.reshape(-1,3);N=normaal(s.V,s.L.t)[u];P=s.V[u];e=np.sort(np.concatenate([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]]),1);q=e[:,0].astype(np.int64)*10**6+e[:,1];uu,cn=np.unique(q,return_counts=True);rp=np.unique(np.concatenate([uu[cn==1]//10**6,uu[cn==1]%10**6]));rd=np.clip(cKDTree(P[rp]).query(P)[0]/.24,0,1)**.5;V=[];T=[];ex=[]
-    for j in range(lagen):h=(j+.4)/lagen;V.append(P+N*(lengte*h*np.maximum(rd,.12))[:,None]);T.append(t+j*len(P));ex.append(np.stack([np.full(len(P),h*3),np.maximum(rd,.05)],1))
+    A,oog=_wortels(s);u,i=np.unique(A,return_inverse=True);t=i.reshape(-1,3);N=normaal(s.V,s.L.t)[u];P=s.V[u];e=np.sort(np.concatenate([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]]),1);q=e[:,0].astype(np.int64)*10**6+e[:,1];uu,cn=np.unique(q,return_counts=True);rp=np.unique(np.concatenate([uu[cn==1]//10**6,uu[cn==1]%10**6]));d_=cKDTree(P[rp]).query(P)[0];rd=np.clip(d_/.30,0,1)**.5;rz=np.clip(d_/.50,0,1);V=[];T=[];ex=[]
+    for j in range(lagen):h=(j+.4)/lagen;V.append(P+N*(lengte*h*np.maximum(rd,.12))[:,None]);T.append(t+j*len(P));ex.append(np.stack([np.full(len(P),h*3),rz],1))
     v=np.concatenate(V);W=np.tile(WM[u],(lagen,1));o=huid(s.P.M,v,W);Nn=huid(s.P.M,v+np.tile(N,(lagen,1))*.1,W)-o;Nn/=np.linalg.norm(Nn,axis=1,keepdims=True);s.voeg('krul',dict(soort='krul',kl=list(kl),grof=grof),o,np.concatenate(T),v[:,:2]*.1,vier(W),np.concatenate(ex),None,None,Nn)
 
 def snor(g,kl):

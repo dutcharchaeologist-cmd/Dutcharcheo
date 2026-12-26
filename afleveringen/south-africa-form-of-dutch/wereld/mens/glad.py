@@ -29,3 +29,10 @@ def buiten(v,T,P,N,marge=.045,W=None,ver=.7):
             h=g
         v+=n*h[:,None]
     return v
+def sluit(v,W,T,P,N,sel,los=.055,ringen=6):
+    """een halszoom rust zacht op de huid: de rand en de ringen daarachter schuiven naar het lichaam toe"""
+    d,i=T.query(v,k=4);w=1/(d+.03)**2;w/=w.sum(1,keepdims=True);n=(N[i]*w[:,:,None]).sum(1);n/=np.linalg.norm(n,axis=1,keepdims=True)+1e-9;s=(((v[:,None]-P[i])*N[i]).sum(-1)*w).sum(1)
+    # afstand tot de rand in ringen, verder dan de vijf die er al zijn
+    R=np.where(W.ring<99,W.ring,6).astype(float);k=np.clip(1-R/ringen,0,1)**1.2*sel;h=np.clip(s-los,0,.45)*k
+    for _ in range(4):h=.5*h+.5*np.asarray(W.A@h).ravel()/W.d
+    return v-n*h[:,None]

@@ -109,6 +109,7 @@ class Figuur:
             s.bots=s.bots+[([q for q in FRk] if lu else [q for q in FRk[:-1]]+[r],t,bots)]
         # nabewerking: gladde zoom, geen kreukels, nergens huid erdoor
         W_=Gl.Weefsel(t,len(v));r=Gl.glad(r,W_,zoom,vlak);No_=normaal(s.o,s.L.t)[s.bu];r=Gl.buiten(r,cKDTree(s.o[s.bu]),s.o[s.bu],No_,marge,W_)
+        if naam=='hemd':nk_=s.L.J['neck01'][0];r=Gl.sluit(r,W_,cKDTree(s.o[s.bu]),s.o[s.bu],No_,(v[:,1]>nk_[1]-1.15)&(np.hypot(v[:,0],v[:,2]-nk_[2])<1.7))
         if not hasattr(s,'KLR'):s.KLR={}
         s.KLR[naam]=(v,t,w,r)
         UV,ex=s.uvs(v,t,uv);n_=normaal(r,t);da=(s.da[s.bu][i]*ww[:,:,None]).sum(1)
@@ -134,7 +135,7 @@ class Figuur:
             out.append(i.reshape(-1,3)+off);off+=len(vi)
             for q,x in zip(R,(r[vi],uv2,W4[vi],ex[vi],da[vi],n_[vi],np.full(len(vi),float(k)))):q.append(x)
         v2,uv2,w2,e2,d2,n2,k2=[np.concatenate(q) for q in R[:7]];return v2,np.concatenate(out),uv2,w2,np.stack([e2,k2],1),None,d2,n2
-    def onder(s,buiten,binnen,ruim=.05,ver=.45):
+    def onder(s,buiten,binnen,ruim=.05,ver=.45,zacht=(.03,.16)):
         """duw de onderste laag stof net onder de bovenste, zodat een hemd nooit door een vest heen steekt"""
         from mathutils.bvhtree import BVHTree
         o=[d for d in s.D if d['naam']==buiten][0];b=BVHTree.FromPolygons(o['v'].tolist(),o['t'].tolist());T=o['v'][o['t']];fn=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]);sg=1. if (fn*o['N'][o['t'][:,0]]).sum(1).mean()>0 else -1.;tot=0
@@ -145,7 +146,7 @@ class Figuur:
                 q,nn,_,di=b.find_nearest(v[i].tolist(),ver)
                 if q is None:continue
                 nn=np.array(nn)*sg;h=v[i]-np.array(q);l=h@nn;tg=np.linalg.norm(h-nn*l)
-                if l>-ruim and tg<.16:v[i]-=(l+ruim)*nn*(1-ss(tg,.03,.16));tot+=1
+                if l>-ruim and tg<zacht[1]:v[i]-=(l+ruim)*nn*(1-ss(tg,*zacht));tot+=1
         print('   onder',buiten,tot,flush=True)
     # ---------- schaduw in de plooien
     def ao(s,n=14,ver=2.2):
