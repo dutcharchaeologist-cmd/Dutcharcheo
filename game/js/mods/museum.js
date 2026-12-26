@@ -20,7 +20,7 @@ const MORE = {
   clog: ['Wood survives for centuries if it stays wet and no air gets to it.', 'Hout blijft eeuwen goed als het nat blijft en er geen lucht bij komt.'],
   badge: ['Pilgrims wore them on hat or cloak. Many turned up in the drowned land of Zeeland.', 'Pelgrims droegen ze op hoed of mantel. Er zijn er veel gevonden in het verdronken land van Zeeland.'],
   jug: ['They came down the Rhine from the German lands by the shipload.', 'Ze kwamen met schepen vol over de Rijn uit het Duitse land.'],
-  lion: ['The name of the dollar comes from the "daalder", and that word again from the Joachimsthaler.', 'Het woord dollar komt van daalder, en dat weer van de Joachimsthaler.'],
+  lion: ['The name of the dollar comes from the "daalder", which in turn comes from the Joachimsthaler.', 'Het woord dollar komt van daalder, en dat weer van de Joachimsthaler.'],
   real: ['Pieces of eight were struck from American silver and accepted all over the world.', 'Spaanse matten werden geslagen van Amerikaans zilver en overal ter wereld aangenomen.'],
   astro: ['With it a mate measured the height of the sun, and from that how far north he was.', 'Hiermee mat een stuurman hoe hoog de zon stond, en daaruit hoe noordelijk hij was.'],
   prints: ['They were meant to be sold in China. The ice of Nova Zembla kept them for almost three centuries.', 'Ze waren bedoeld om te verkopen in China. Het ijs van Nova Zembla bewaarde ze bijna drie eeuwen.'],
@@ -93,7 +93,7 @@ export default g => {
   // ----- one find from close by -----
   function inspect(id) { g.show('look', id); g.sfx.click(); }
   g.panels.look = (b, id) => {
-    const f = info(id), x = el('div', 'big lk'), d = el('div'); if (f) { const q = el('span', 'tag', g.L(g.RARITY[f.r])); q.style.setProperty('--c', g.RARITY[f.r].col); d.append(q, el('h3', '', g.L(f.name)), el('p', 'pay', f.year), el('p', '', g.L(f.fact))); const c = save.dig?.best?.[id]; if (c) d.append(el('p', 'pay', '★'.repeat(c) + '☆'.repeat(5 - c))); } else d.append(el('h3', '', t('muHeron'))); d.append(el('p', '', L2(MORE[id]))); x.append(window3d(g, id, f ? g.pic(ICON[id]) : null), d); b.append(x); const a = el('div', 'acts'); a.append(btn(t('muBack'), 'red', () => g.hide())); b.append(a, el('p', 'note', t('muTurn')));
+    const f = info(id), x = el('div', 'big lk'), d = el('div'); if (f) { const q = el('span', 'tag', g.L(g.RARITY[f.r])); q.style.setProperty('--c', g.RARITY[f.r].col); d.append(q, el('h3', '', g.L(f.name)), el('p', 'pay', f.year), el('p', '', g.L(f.fact))); const c = save.dig?.best?.[id]; if (c) d.append(el('p', 'pay', '★'.repeat(c) + '☆'.repeat(5 - c))); } else d.append(el('h3', '', t('muHeron'))); d.append(el('p', '', L2(MORE[id]))); x.append(window3d(g, id, f ? g.pic(ICON[id]) : null), d); b.append(x); const a = el('div', 'acts'); a.append(btn(t('muBack'), 'red', () => g.hide())); b.append(a, el('p', 'note', t(g.touch ? 'muTurnT' : 'muTurn')));
   };
 
   function enter() {
@@ -102,7 +102,7 @@ export default g => {
   }
   return {
     texts: {
-      look: ['Your find', 'Je vondst'], museum: ['Cabinet of curiosities', 'Rariteitenkamer'], muIn: ['Go into the museum', 'Het museum in'], muLook: ['Look at: {0}', 'Bekijk: {0}'], muWhat: ['Still empty', 'Nog leeg'], muGoal: ['Your finds: {0} of {1}', 'Jouw vondsten: {0} van {1}'], muHeron: ['The golden heron', 'De gouden reiger'], muBack: ['Back', 'Terug'], muTurn: ['Drag to turn it. Scroll to come closer.', 'Sleep om te draaien. Scroll om dichterbij te komen.'],
+      look: ['Your find', 'Je vondst'], museum: ['Museum', 'Museum'], muIn: ['Go into the museum', 'Het museum in'], muLook: ['Look at: {0}', 'Bekijk: {0}'], muWhat: ['Still empty', 'Nog leeg'], muGoal: ['Your finds: {0} of {1}', 'Jouw vondsten: {0} van {1}'], muHeron: ['The golden heron', 'De gouden reiger'], muBack: ['Back', 'Terug'], muTurnT: ['Drag to turn it.', 'Sleep om te draaien.'], muTurn: ['Drag to turn it. Scroll to come closer.', 'Sleep om te draaien. Scroll om dichterbij te komen.'],
       muMoney: ['Collect the entrance fees ({0})', 'Haal het entreegeld op ({0})'], muPaid: ['Entrance fees: {0} guilders', 'Entreegeld: {0} gulden'], muNo_common: ['Not found yet. These lie on nearly every island: dig where the X is.', 'Nog niet gevonden. Deze liggen op bijna elk eiland: graaf bij het kruis.'], muNo_rare: ['Not found yet. This one is rare: keep digging, or take a chest from a fort.', 'Nog niet gevonden. Deze is zeldzaam: blijf graven, of pak een kist uit een fort.'], muNo_legend: ['Not found yet. A legend: few people ever see one.', 'Nog niet gevonden. Een legende: weinig mensen zien er ooit een.'], muNoHeron: ['The place of honour waits for the golden heron. Follow the story.', 'De ereplaats wacht op de gouden reiger. Volg het verhaal.'],
       muHint: ['Your find is in a glass case now. Look in the house with the sign "Rariteiten".', 'Je vondst ligt nu in een vitrine. Kijk in het huis met het bord "Rariteiten".'], muWait: ['One moment, the door opens', 'Eén moment, de deur gaat open'], muLater: ['The museum is closed for a moment. Try again soon.', 'Het museum is even dicht. Probeer het zo weer.']
     },

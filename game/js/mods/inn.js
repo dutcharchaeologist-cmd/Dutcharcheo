@@ -29,7 +29,7 @@ export default g => {
   }
   g.panels.inn = (b, say) => {
     b.append(el('p', 'inq', say ? `"${say}"` : t('inHello'))); const w = el('div', 'items'), row = (i, k, note, label, f, c = '') => { const x = el('div', 'it td'), n = el('i', 'tdi'), d = el('div'); n.append(g.pic(ICON[i])); d.append(el('b', '', t(k)), el('small', '', t(note))); x.append(n, d, btn(label, c, f)); w.append(x); };
-    row('soup', 'inSoup', 'inSoupN', '3', () => { if (!g.spend(3)) return; ate = 6; P.hp = 100; sfx.coin(); g.after(.6, () => sfx.click()); g.keep(); g.show('inn', t('inEaten')); }, save.g >= 3 ? 'red' : ''); row('ear', 'inHear', 'inHearN', t('inHearB'), () => g.show('inn', L2(rumour())), 'blue'); row('disc', 'inPlay', 'inPlayN', t('inPlayB'), () => { g.hide(); play(); }, 'blue'); b.append(w);
+    row('soup', 'inSoup', 'inSoupN', '3', () => { if (!g.spend(3)) return; ate = 6; P.hp = 100; sfx.coin(); g.after(.6, () => sfx.click()); g.keep(); g.show('inn', t('inEaten')); }, save.g >= 3 ? 'red' : ''); row('ear', 'inHear', 'inHearN', t('inHearB'), () => g.show('inn', L2(rumour())), 'blue'); row('disc', 'inPlay', 'inPlayN', t('inPlayB'), () => { g.hide(); play(); }, 'blue'); b.append(w, el('p', 'note', t('inFiction')));
   };
   function play() { game ||= makeShuffle(g, room, D0); game.start(); }
 
@@ -77,7 +77,7 @@ export default g => {
 
   return {
     texts: {
-      ...TEXTS, inn: ['The Gilded Anchor', '\'t Vergulde Anker'], inEnter: ['Go into the inn', 'Ga de herberg in'], inTalk: ['Talk to the innkeeper', 'Praat met de waard'], inHear: ['Listen to the guests', 'Luister naar de gasten'], inPlay: ['Play shuffleboard', 'Speel schuiftafel'], inGoal: ['Have some soup, listen to the guests or play a game', 'Eet een kom soep, luister naar de gasten of speel een spel'],
+      ...TEXTS, inn: ['The Gilded Anchor', '\'t Vergulde Anker'], inFiction: ['This inn and its guests are made up.', 'Deze herberg en de gasten zijn verzonnen.'], inEnter: ['Go into the inn', 'Ga de herberg in'], inTalk: ['Talk to the innkeeper', 'Praat met de waard'], inHear: ['Listen to the guests', 'Luister naar de gasten'], inPlay: ['Play shuffleboard', 'Speel schuiftafel'], inGoal: ['Have some soup, listen to the guests or play a game', 'Eet een kom soep, luister naar de gasten of speel een spel'],
       inHello: ['"Welcome! Sit down, sit down. The soup is hot."', '"Welkom! Ga zitten, ga zitten. De soep is heet."'], inSoup: ['Soup with bread', 'Soep met brood'], inSoupN: ['You are full of strength again', 'Je bent weer helemaal op krachten'], inEaten: ['That does you good. Another bowl?', 'Dat doet je goed. Nog een kom?'], inHearN: ['Somebody always knows something', 'Er is altijd wel iemand die iets weet'], inHearB: ['Listen', 'Luister'], inPlayN: ['Against one of the sailors, for honour and a few guilders', 'Tegen een van de matrozen, om de eer en een paar gulden'], inPlayB: ['Play', 'Speel'],
       inHint: ['Fancy some soup? The inn is the red house on the quay, with the anchor', 'Trek in soep? De herberg is het rode huis aan de kade, met het anker']
     },
