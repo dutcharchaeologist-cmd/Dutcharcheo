@@ -1,7 +1,7 @@
 // plek 10: een huis in Paarl. dezelfde kamer en dezelfde tafel van 1875 tot 1925: acht mannen, de pers, de krant, de oorlog op de kaart, de klas, de wet en de lege keuken
 import * as T from 'three';import {W,H,S,cam,ren,tx,mat,add,doek,font,baan,film,G,ss,s5,cl,mix,rnd} from './kern.js';
 import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,inktwoord,regel,vel,lijst,schrift,lint} from './dingen.js';import {figmat,figuur,RUIS3,leven,loop,pchip,gang,draai,inhand,ECHT,geefstaf,geefkruk} from './figlaad_echt.js';import {praat} from './menslaad3.js';import {LU,koepel,planten,huis,vlag,unie,grond} from './land.js';import {vrij,metsel,kalkdoek,wand,muurgat,draaiwerk,richt,zetop,boek77} from './hulp.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-await Promise.all([font('Fell','fell.woff2'),font('FellI','fell-i.woff2')]);const HX=await laadhout();
+await Promise.all([font('Fell','fell.woff2'),font('FellI','fell-i.woff2'),font('Fraktur','unifraktur.woff2')]);const HX=await laadhout();
 S.environment=new T.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.16;const sk=koepel(110);S.fog=new T.FogExp2(new T.Color(.1,.12,.18),.006);
 const DEEL=(VRAAG.get('deel')||'abcd');let VAK='a';const nodig=()=>[...VAK].some(c=>DEEL.includes(c)),stil=()=>{const g=new T.Group();g.hoofd=new T.Group();g.armR=new T.Group();g.armL=new T.Group();g.leef=()=>{};g.zaad=.3;g.info={greep:{R:[.2,.2,.02],L:[.2,.2,-.02]},piv:{armR:[0,.4,.09],armL:[0,.4,-.09]}};g.pas=.4;return g};
 const kz=-Math.PI/2,fm=figmat(),MF=async(n,x,z,r,s=1,y=0,p=S)=>{const f=nodig()?await figuur('fig/'+n+'.fig',fm).catch(()=>stil()):stil();f.position.set(x,y,z);f.rotation.y=r;f.scale.setScalar(s);p.add(f);return f};
