@@ -67,7 +67,7 @@ def textures(out):
     a = noise(112, 112, 9, 47); c = mix(hx('#1c1f17'), hx('#39392a'), .5 + a * .25); c = mix(c, hx('#a39d82'), sm(1.2, 2.2, a) * .6); put('brine', c, a * .3, .16 + .3 * sm(1.2, 2.2, a), cav=0)
     Y, X = np.mgrid[0:112, 0:112]; d = np.hypot(X - 56, Y - 56) / 50; a = noise(112, 112, 5, 48); H = np.exp(-((d - .84) / .05) ** 2) * 4 + ((np.abs(X - Y) < 6) | (np.abs(X + Y - 112) < 6)) * (d < .62) * 5 + (np.abs(X - 56) < 4) * (np.abs(Y - 56) < 30) * 4; H = nd.gaussian_filter(H * 1.0, 1.4) + a * .4; c = mix(hx('#6b6e72'), hx('#a3a6a8'), .3 + H * .09 + a * .06); put('lead', c, H, .5, 'edge', 'edge', cav=.15)
     # old polished iron: stains, fine scratches, a few pits
-    h, w = 368, 240; a, b, g = noise(h, w, 24, 75), noise(h, w, 2.4, 76, 2), noise(h, w, (30, .8), 77, 2); pit = sm(1.8, 2.7, b); c = mix(hx('#b4b7ba'), hx('#e2e4e5'), .5 + g * .07 + b * .06); c = mix(c, hx('#8f7f6e'), sm(.5, 2.0, a) * .5); c = mix(c, hx('#54463a'), pit * .6); put('patina', c, g * .10 + b * .14 - pit * 1.1, .34 + .24 * sm(-.3, 1.8, a) + .05 * b + .2 * pit, cav=.1)
+    h, w = 368, 240; a, b, g = noise(h, w, 24, 75), noise(h, w, 2.4, 76, 2), noise(h, w, (30, .8), 77, 2); pit = sm(1.8, 2.7, b); c = mix(hx('#b4b7ba'), hx('#e2e4e5'), .5 + g * .07 + b * .06); c = mix(c, hx('#8f7f6e'), sm(.5, 2.0, a) * .5); c = mix(c, hx('#54463a'), pit * .6); put('patina', c, g * .08 + b * .07 - pit * .9, .34 + .24 * sm(-.3, 1.8, a) + .05 * b + .2 * pit, cav=.1)
     # sawn end of a plank: year rings, cracks, saw marks
     m = 240; Y, X = np.mgrid[0:n, 0:n]; f = noise(n, n, 40, 51); d = np.hypot(X - 170, Y - 640) + f * 7; q = (d / 21 + .3 * np.sin(d / 55)) % 1; late = sm(.45, .93, q) * (1 - sm(.93, 1, q)); an = np.arctan2(Y - 640, X - 170); saw = noise(n, n, (1.4, 90), 53, 2); c = mix(hx('#c29a66'), hx('#8b6038'), late * .8); c = c * (1 + saw * .05 + f * .04)[..., None]; H = late * 1.2 + saw * .8
     for i, (a0, l0, l1) in enumerate(((-1.95, 250, 470), (-1.62, 170, 330), (-1.30, 300, 640), (-1.05, 200, 420), (-1.75, 420, 640))): k = np.exp(-((an - a0 - .02 * np.sin(d / 30)) * d / 2.6) ** 2) * sm(l0, l0 + 40, d) * (1 - sm(l1 - 60, l1, d)); c = mix(c, hx('#3a2616'), k * .9); H = H - k * 6
@@ -91,7 +91,7 @@ def textures(out):
             x0 = (k + .5 * (row % 2)) * p + r.uniform(-4, 4); u = ((X - x0) % w) / (1.62 * p); v = (Y - (1 - tc) * h - r.uniform(-1, 1) - 5 * np.sin(u * 3)) / (27 * np.sin(math.pi * np.clip(u, 0, 1) ** .60) ** .85 + 1e-3); z = .30 + .62 * u - .26 * v * v - .20 * np.exp(-(v / .10) ** 2) * (1 - u) + .05 * np.sin((u * 11 - np.abs(v) * 2.2) * math.pi); H = np.where((u < 1) & (np.abs(v) < 1), np.maximum(H, z), H)
             for dt, dx, q in ((.143, .30, 8.5), (.143, .44, 7)):
                 if row < 2: e = 1 - (((X - x0 - dx * p + w / 2) % w - w / 2) ** 2 + (Y - (1 - tc - dt) * h) ** 2) / q ** 2; H = np.maximum(H, np.where(e > 0, .62 + .42 * np.sqrt(np.clip(e, 0, 1)), 0))
-    H = nd.gaussian_filter(np.where(t < .13, .55, H), .8, mode=('nearest', 'wrap')); f = noise(h, w, 7, 91); c = mix(hx('#7d4c2a'), hx('#ffefcb'), sm(.02, .62, H + f * .04)); c = mix(c, hx('#d29a68'), sm(1.4, 2.6, f) * .45); put('carve', c, H * 15 + f * .3, .52 - .12 * H + .05 * f, 'edge', cav=.13, dirt=.6)
+    H = nd.gaussian_filter(np.where(t < .13, .55, H), .8, mode=('nearest', 'wrap')); f = noise(h, w, 7, 91); c = mix(hx('#cf9a5c'), hx('#fff4da'), sm(.02, .62, H + f * .04)); c = mix(c, hx('#dcae7c'), sm(1.4, 2.6, f) * .4); put('carve', c, H * 15 + f * .3, .52 - .12 * H + .05 * f, 'edge', cav=.12, dirt=.42)
     N = np.stack([NX, NY, np.ones((S, S))], 2); N /= np.linalg.norm(N, axis=2, keepdims=True); im = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)); os.makedirs(out + '/hd', exist_ok=True)
     im(C).save(out + '/hd/goods.webp', quality=84, method=6); im(N * .5 + .5).save(out + '/hd/goods_n.webp', quality=84, method=6); im(np.stack([.35 + .65 * A, R, np.zeros((S, S))], 2)).resize((512, 512), Image.LANCZOS).save(out + '/hd/goods_r.webp', quality=78, method=6); im(C).resize((512, 512), Image.LANCZOS).save(out + '/goods.webp', quality=82, method=6)
     print({f: os.path.getsize(f'{out}/{f}') // 1024 for f in ('hd/goods.webp', 'hd/goods_n.webp', 'hd/goods_r.webp', 'goods.webp')}, 'KB')
@@ -201,7 +201,7 @@ class G(Kit):
     def dome(s, r, d, c, mat, n=7, **o):
         """The outer half of a ball at c that looks in direction d."""
         d = Vector(d).normalized(); M = Matrix.Translation(c) @ V(0, 1, 0).rotation_difference(d).to_matrix().to_4x4() @ Matrix.Rotation(s.r.random() * 6, 4, 'Y'); return s.turn([(math.cos(a) * r, math.sin(a) * r) for a in (-.38, .22, .80, math.pi / 2)], n, mat, M, **o)
-    def nail(s, M, r=.007, mat='iron', n=5): return s.turn([(r, 0), (0, r * .6)], n, mat, M, a0=s.r.random() * 6, crisp=True)
+    def nail(s, M, r=.007, mat='iron', n=5): return s.turn([(r, 0), (0, r * .6)], n, mat, M, a0=s.r.random() * 6, crisp=True, R='cast' if mat == 'castiron' else None)
     def local(s, vs, fs, mat, M=None, var=1.0, k=1.0, grain=0, jit=.05, ends=None, R=None, face=None, **o):
         """Flat faces with the picture in the thing's own axes, so that the grain also runs along a slanting plank. ends = part of the picture for sawn ends; R = (part, size): everything from that part. face = axis from which the picture is laid on all faces."""
         vs = [Vector(v) for v in vs]; U, E = [], []; o1, o2 = [q for q in range(3) if q != grain]; lo, hi = [min(v[q] for v in vs) for q in range(3)], [max(v[q] for v in vs) for q in range(3)]; ex = [hi[q] - lo[q] for q in range(3)]
@@ -273,7 +273,7 @@ def staves(K, rad, H, n, M=None, br=.27, k=3.0, mat='oak'):
     hs = [0, br, 1 - br, 1]
     for i in range(n):
         a = i / n * math.tau; w = math.tau / n / 2; cs = [(-w, -.0045), (0, 0), (w, -.0045)]
-        K.sheet(lambda u, v: (lambda c, y: ((rad(y) + c[1]) * math.cos(a + c[0]), y, -(rad(y) + c[1]) * math.sin(a + c[0])))(cs[round(u * 2)], hs[round(v * 3)] * H), 2, 3, mat, out=lambda c: V(c.x, 0, c.z), var=K.r.uniform(.76, 1.12), M=M, k=k)
+        K.sheet(lambda u, v: (lambda c, y: ((rad(y) + c[1]) * math.cos(a + c[0]), y, -(rad(y) + c[1]) * math.sin(a + c[0])))(cs[round(u * 2)], hs[round(v * 3)] * H), 2, 3, mat, out=lambda c: V(c.x, 0, c.z), var=K.r.uniform(1.05, 1.55), M=M, k=k)
 def hoops(K, rad, y0, y1, t0, t1, M=None, n=14, th=.011):
     """A bundle of split willow hoops: in the 17th century casks were bound with wood, not with iron."""
     K.turn([(rad(y0) - .003, y0), (rad(y0) + th, y0 + .003), (rad(y1) + th, y1 - .003), (rad(y1) - .003, y1)], n, 'goods', M, a0=K.r.random() * 6, R='hoop', rep=.70, tv=[t0, t0 + .01, t1 - .01, t1], var=K.r.uniform(.92, 1.1))
@@ -322,10 +322,11 @@ def herring():
             (1.40, -.096, .013, .21, .5, 0), (1.30 + math.pi, -.046, .016, .26, .1, 0), (1.38, .004, .015, .272, 0, 0), (1.33 + math.pi, .053, .016, .255, -.15, 0), (1.42, .098, .013, .205, -.5, 0), (2.50, -.062, .031, .245, .35, .05), (2.35 + math.pi, -.012, .033, .27, -.1, .03), (2.62, .040, .032, .262, .2, .06), (.85, .058, .046, .235, -.3, .10))):
         fish(K, T(math.sin(ang) * o, y + dy, math.cos(ang) * o, r.uniform(-.05, .05), ang, up), L, 'fishA' if i % 3 else 'fishB', b, r.uniform(.95, 1.12))
     done(K, 'good_herring', .22)
-def wheel(K, M, r, h, a0=0, a1=math.tau, n=18, var=1.0, top=True):
+def wheel(K, M, r, h, a0=0, a1=math.tau, n=18, var=1.0, top=True, small=False):
     """A cheese, whole or with a piece cut out."""
     e = min(h * .34, .034); q = lambda s, t: (r - e + math.cos(t) * e, h / 2 + s * (h / 2 - e + math.sin(t) * e)); prof = [(r * .70, 0), q(-1, .95), q(-1, .35), (r + h * .035, h * .5), q(1, .35), q(1, .95)] + ([(r * .55, h), (0, h * .99)] if top else [(r * .74, h)])
-    full = a1 - a0 > 6.2; K.turn(prof, n, 'goods', M, a0=a0, arc=a1 - a0, R='rind', cu=2 if n % 2 == 0 else n, cell=.12, flat=({5, 6, 7}, r * 2.3), var=var)
+    if small: prof = [(r * .80, .002), (r * .99, h * .34), (r * .99, h * .66), (r * .80, h * .985), (0, h)]
+    full = a1 - a0 > 6.2; K.turn(prof, n, 'goods', M, a0=a0, arc=a1 - a0, R='rind', cu=2 if n % 2 == 0 else n, cell=.12, flat=({3} if small else {5, 6, 7}, r * 2.3), var=var)
     if not full:
         for a, s in ((a0, 1), (a1, -1)): pts = [(0, 0)] + prof; P = [V(math.cos(a) * x, y, -math.sin(a) * x) for x, y in pts]; f = list(range(len(pts))); f = f if s > 0 else f[::-1]; K.put(P, [f], [[at('paste', pts[i][0] / (r * 1.06), pts[i][1] / max(h * 1.02, r * .8)) for i in f]], 'goods', 1.12, M)
 def cheese():
@@ -333,7 +334,7 @@ def cheese():
     for i, z in enumerate((-.155, 0, .155)): K.block(.86, .026, .150, 'spar', T(0, .045, z, 0, 0, 0), .003, (1, .88, 1.08)[i], 3, ends='end')
     for x in (-.30, .30): K.block(.07, .032, .44, 'spar', T(x, .016, 0), 0, .8, 3, ends='end')
     y = .058; wheel(K, T(-.17, y, -.02, 0, .4), .180, .105, var=1, top=False); wheel(K, T(-.165, y + .105, -.015, .0, 2.0), .172, .098, var=.95, top=False); wheel(K, T(-.175, y + .203, -.02, .012, 5.45), .165, .095, 0, math.tau * .82, 16, 1.04); wheel(K, T(.115, y, .155, 0, 1.15), .165, .095, 0, math.tau * .13, 4, 1.04)
-    for x, z, yy, r, h, v in ((.145, -.125, 0, .086, .078, .97), (.315, -.045, 0, .090, .080, 1.0), (.205, -.095, .079, .084, .074, 1.05)): wheel(K, T(x, y + yy, z, .02 * (yy > 0), K.r.random() * 6), r, h, n=12, var=v)
+    for x, z, yy, r, h, v in ((.145, -.125, 0, .086, .078, .97), (.315, -.045, 0, .090, .080, 1.0), (.205, -.095, .079, .084, .074, 1.05)): wheel(K, T(x, y + yy, z, .02 * (yy > 0), K.r.random() * 6), r, h, n=14, var=v, small=True)
     done(K, 'good_cheese', .3)
 def scoop(K, M, L=.15, r=.045, mat='spar'):
     """Wooden scoop: a half round tray, open in front (+z), with a handle."""
@@ -342,7 +343,7 @@ def scoop(K, M, L=.15, r=.045, mat='spar'):
     K.pipe([(0, .012, .004), (0, .016, -.05), (0, .02, -.095), (0, .02, -.115)], lambda t: .0095 + .004 * math.sin(t * 5), mat, 6, M, k=5)
 def salt():
     K = G(103); R, h = .215, .50; sack(K, T(), h, R, OPEN, seed=4); bump = lambda x, z: h * .865 + .085 * math.exp(-((x + .1) ** 2 + (z + .15) ** 2) * 2.6) + .010 * math.sin(x * 7 + 1) * math.cos(z * 6) - .035 * (x * x + z * z)
-    heap(K, R * .91, 8, 2, bump, 'salt', var=1.12); scoop(K, T(.070, h * .945, .020, -.20, 2.35, .10), .14, .043); done(K, 'good_salt', .3)
+    heap(K, R * .91, 8, 2, bump, 'salt', var=1.12); scoop(K, T(.070, h * .925, .020, -.20, 2.35, .10), .14, .043); done(K, 'good_salt', .3)
 def spill(K, M, r, h, n, R, seed=0, var=1.0):
     """A little heap on the ground with a ragged edge."""
     q = random.Random(seed); e = [q.uniform(.72, 1.15) for _ in range(n)]; f = lambda i, j: (lambda a, d: V(math.cos(a) * r * d * (e[i % n] if j else 1), h * (1 - d) ** .8 + .001, math.sin(a) * r * d * (e[i % n] if j else 1)))(i / n * math.tau, (.45, 1)[j - 1] if j else 0); P = [V(0, h, 0)] + [f(i, 1) for i in range(n)] + [f(i, 2) for i in range(n)]; uv = lambda p: at(R, clamp(.5 + p.x / .16, 0, 1), clamp(.5 + p.z / .16, 0, 1))
@@ -447,7 +448,7 @@ def bracket(K, L, h, x=0):
     K.pipe([(0, 0, 0), (0, 0, L - .03)], .0110, 'iron', 4, up=(1, 1, 0), soft=False); K.pipe([(0, 0, L - .035), (0, .004, L - .02), (0, .012, L - .006), (0, .032, L)], lambda t: lerp(.0115, .003, t), 'iron', 5)
     a = [(z, y) for z, y in curl(L * .74, .080, .012, .066, 4.7 + 5.2, 4.7, 10)]; b = [(L * .55, .03), (L * .36, h * .42), (L * .17, h * .72)]; c = curl(.085, h - .035, .055, .012, .35, 5.2, 9); K.pipe([(0, y, z) for z, y in a + b + c], lambda t: .0075 + .002 * math.sin(t * math.pi), 'iron', 5)
     K.pipe([(0, y, z) for z, y in [(L * .30, .008)] + curl(L * .30 - .045, .062, .054, .010, -1.4, 3.9, 8)], lambda t: lerp(.007, .005, t), 'iron', 5); K.block(.024, .030, .016, 'iron', T(0, .014, L * .55), 0)
-def ring(K, M, r, t, mat='iron', n=7, m=4, sx=1, sy=1): K.pipe([(math.cos(a) * r * sx, math.sin(a) * r * sy, 0) for a in [i / n * math.tau for i in range(n)]], t, mat, m, M, closed=True)
+def ring(K, M, r, t, mat='iron', n=7, m=4, sx=1, sy=1): K.pipe([(math.cos(a) * r * sx, math.sin(a) * r * sy, 0) for a in [i / n * math.tau for i in range(n)]], t, mat, m, M, closed=True, R='cast' if mat == 'castiron' else None)
 def sign():
     K = G(110); L = .78; bracket(K, L, .34); c = .42; w, h = .52, .46; y0 = -.075
     o = [(-w / 2, -h), (w / 2, -h), (w / 2, -.10), (w / 2 - .02, -.075), (w * .30, -.065), (w * .20, -.025), (w * .10, -.004), (0, 0)]; o += [(-x, y) for x, y in o[2:-1][::-1]]; TR = T(0, y0, c, 0, -math.pi / 2)
@@ -471,17 +472,17 @@ def pistol():
     def skin(t, a, off=0):
         y, z, w, u, d, f, p = SP[min(len(SP) - 1, round(t * 8))]; f = math.radians(f); lx, lz = pw(math.cos(a), p) * (w + off), pw(math.sin(a), p) * ((d if math.sin(a) > 0 else u) + off); return V(lx, y + lz * math.sin(f), z + lz * math.cos(f))
     ts = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12, 13, 14, 14.5, 15, 15.5, 16, 17, 18, 19]; mid = lambda c: V(0, c.y, SP[min(range(len(SP)), key=lambda i: abs(SP[i][0] - c.y))][1])
-    n = 18; N = len(ts) - 1; K.sheet(lambda u, v: skin(ts[round(v * N)], u * math.tau), n, N, 'walnut', out=lambda c: c - mid(c), k=6, grain='v'); K.local([skin(19, i / n * math.tau) for i in range(n)], [list(range(n))[::-1]], 'walnut', None, .6, 7, 1)
+    n = 16; N = len(ts) - 1; K.sheet(lambda u, v: skin(ts[round(v * N)], u * math.tau), n, N, 'walnut', out=lambda c: c - mid(c), k=6, grain='v'); K.local([skin(19, i / n * math.tau) for i in range(n)], [list(range(n))[::-1]], 'walnut', None, .6, 7, 1)
     # brass butt cap with a tongue along both sides, and its button; brass nose at the other end
-    tc = lambda a: 2.55 + 1.55 * abs(math.cos(a)) ** 7 + .25 * abs(math.sin(a)) ** 7; q = 6; K.sheet(lambda u, v: (lambda j, a: skin(tc(a) * (0, .24, .46, .66, .84, 1, 1)[j], a, .0012 if j < q else -.0002))(round(v * q), u * math.tau), 22, q, 'brass', out=lambda c: c - V(0, -.045, .022)); K.turn([(.0056, -.001), (.0056, .0014), (.0034, .0032), (0, .0038)], 10, 'brass', T(0, -.0772, .0390, -math.radians(28) + math.pi))
+    tc = lambda a: 2.55 + 1.55 * abs(math.cos(a)) ** 7 + .25 * abs(math.sin(a)) ** 7; q = 6; K.sheet(lambda u, v: (lambda j, a: skin(tc(a) * (0, .24, .46, .66, .84, 1, 1)[j], a, .0012 if j < q else -.0002))(round(v * q), u * math.tau), 18, q, 'brass', out=lambda c: c - V(0, -.045, .022)); K.turn([(.0056, -.001), (.0056, .0014), (.0034, .0032), (0, .0038)], 10, 'brass', T(0, -.0772, .0390, -math.radians(28) + math.pi))
     K.sheet(lambda u, v: (lambda t, o: skin(t, u * math.tau, o))((18.35, 18.35, 19, 19)[round(v * 3)], (-.0002, .0009, .0009, -.0030)[round(v * 3)]) + V(0, .0012 * (v > .6), 0), n, 3, 'brass', out=lambda c: c - V(0, .405, -.034))
     # barrel: eight-sided, a turned ring, then round to the muzzle
     B = T(0, 0, ax); fl = 1 / math.cos(math.pi / 8); K.turn([(0, .0975), (.0122 * fl, .0975), (.0128 * fl, .0982), (.0108 * fl, .2130), (.0100 * fl, .2134)], 8, 'gunsteel', B, a0=math.pi / 8, crisp=True, **st())
-    K.turn([(.0100, .2125), (.0114, .2140), (.0121, .2158), (.0113, .2176), (.0102, .2186), (.0102, .2206), (.0110, .2216), (.0104, .2232), (.0099, .2250), (.0090, .3300), (.0083, .4240), (.0083, .4262), (.0092, .4272), (.0095, .4300), (.0092, .4330), (.0082, .4350), (.0069, .4352), (.0066, .4300), (.0066, .3900)], 18, 'gunsteel', B, **st()); K.turn([(.0066, .392), (0, .392)], 8, 'gunsteel', B, var=.05, R='patina')
+    K.turn([(.0100, .2125), (.0116, .2142), (.0121, .2160), (.0103, .2184), (.0103, .2206), (.0110, .2218), (.0099, .2244), (.0090, .3300), (.0083, .4240), (.0083, .4262), (.0092, .4272), (.0095, .4300), (.0092, .4330), (.0082, .4350), (.0068, .4350), (.0066, .3900)], 16, 'gunsteel', B, **st()); K.turn([(.0066, .392), (0, .392)], 8, 'gunsteel', B, var=.05, R='patina')
     TG = Matrix(((1, 0, 0, 0), (0, math.cos(.24), -math.sin(.24), .0990), (0, math.sin(.24) * -1, -math.cos(.24), -.0463), (0, 0, 0, 1))); K.slab([(-.0045, 0), (.0045, 0), (.0040, -.022), (.0022, -.030), (-.0022, -.030), (-.0040, -.022)], .0022, 'gunsteel', TG, .0005, R=PA); K.pipe([(0, .4215, ax - .0082), (0, .4285, ax - .0082)], .0022, 'brass', 6, sq=.55); K.turn([(.0030, 0), (.0030, .0007), (.0012, .0014), (0, .0014)], 8, 'gunsteel', T(0, .0800, -.0452, -math.pi / 2 - .24), R='patina', cu=8)
     # ramrod and its pipes
     zr = -.0238; K.turn([(.0036, .200), (.0036, .4110), (.0046, .4160), (.0050, .4270), (.0044, .4305), (0, .4312)], 8, 'walnut', T(0, 0, zr), k=6, var=.75)
-    for y0, l in ((.198, .030), (.290, .014), (.368, .014)): K.turn([(.0042, y0), (.0056, y0 + .0008), (.0060, y0 + .0020), (.0051, y0 + .0034), (.0051, y0 + l - .0034), (.0060, y0 + l - .0020), (.0056, y0 + l - .0008), (.0040, y0 + l)], 10, 'brass', T(0, 0, zr))
+    for y0, l in ((.198, .030), (.290, .014), (.368, .014)): K.turn([(.0042, y0), (.0059, y0 + .0010), (.0051, y0 + .0032), (.0051, y0 + l - .0032), (.0059, y0 + l - .0010), (.0040, y0 + l)], 9, 'brass', T(0, 0, zr))
     # lock plate, with a line cut round its edge
     xs = -.0186; pl = [(.0415, -.0300), (.0490, -.0338), (.0600, -.0372), (.0770, -.0390), (.1000, -.0397), (.1110, -.0412), (.1360, -.0412), (.1470, -.0398), (.1600, -.0383), (.1705, -.0345), (.1730, -.0302), (.1685, -.0258), (.1520, -.0222), (.1300, -.0202), (.1070, -.0187), (.0870, -.0192), (.0680, -.0222), (.0520, -.0262)]; K.slab(pl, .0044, 'gunsteel', SIDE(xs), .0009, .92, R=PA); cc = (.108, -.0302); K.slab([(cc[0] + (a - cc[0]) * .955, cc[1] + (b - cc[1]) * .80) for a, b in pl], .0008, 'gunsteel', SIDE(xs - .0023), .0004, 1.12, R=PA)
     for y, z, r in ((.0610, -.0300, .0030), (.1625, -.0300, .0028), (.1130, -.0245, .0026)): K.turn([(r, 0), (r * .95, .0008), (r * .6, .0014), (0, .0015)], 8, 'gunsteel', T(xs - .0026, y, z, 0, 0, math.pi / 2), var=.9, R='patina', cu=8); K.block(.0003, r * 1.6, .0006, 'gunsteel', T(xs - .0042, y, z, y * 40), 0, .08)
@@ -518,10 +519,10 @@ def grape():
     for i in range(3): a = i / 3 * math.tau + .4; K.dome(r, (math.cos(a) * .6, 1, math.sin(a) * .6), (math.cos(a) * .020, y0 + 2.92 * lay, math.sin(a) * .020), 'castiron', 7, R='cast', cu=7, cv=3, var=K.r.uniform(.8, 1.2))
     K.pipe([(0, .02, 0), (0, y0 + 2.6 * lay, 0)], .020, 'castiron', 6, var=.25, R='cast')
     # canvas, turned down round the foot, and the cord that ties it all
-    pr = [(.0525, .002), (.0540, .018), (.0540, .034), (.0590, .032), (.0630, .040), (.0620, .056), (.0570, .060), (.0535, .050)]; K.sheet(lambda u, v: (lambda a, p: (math.cos(a) * p[0] * (1 + (.05 * math.sin(6 * a + 1) + .03 * math.sin(11 * a)) * max(0, v - .3)), p[1] + .005 * math.sin(5 * a) * (v > .4), math.sin(a) * p[0] * (1 + (.05 * math.sin(6 * a + 1) + .03 * math.sin(11 * a)) * max(0, v - .3))))(u * math.tau, pr[round(v * 7)]), 20, 7, 'goods', 'weave', 5, 1, out=lambda c: V(c.x, 0, c.z) if c.y < .03 else V(0, 0, 0), var=1.12, tv=[0, .2, .4, .46, .56, .76, .82, .95])
+    pr = [(.0525, .002), (.0540, .018), (.0540, .034), (.0590, .032), (.0630, .040), (.0620, .056), (.0570, .060), (.0535, .050)]; K.sheet(lambda u, v: (lambda a, p: (math.cos(a) * p[0] * (1 + (.05 * math.sin(6 * a + 1) + .03 * math.sin(11 * a)) * max(0, v - .3)), p[1] + .005 * math.sin(5 * a) * (v > .4), math.sin(a) * p[0] * (1 + (.05 * math.sin(6 * a + 1) + .03 * math.sin(11 * a)) * max(0, v - .3))))(u * math.tau, pr[round(v * 7)]), 16, 7, 'goods', 'weave', 4, 1, out=lambda c: V(c.x, 0, c.z) if c.y < .03 else V(0, 0, 0), var=1.12, tv=[0, .2, .4, .46, .56, .76, .82, .95])
     [K.pipe([(math.cos(a) * .0548, y + .001 * math.sin(3 * a), math.sin(a) * .0548) for a in [i / 12 * math.tau for i in range(12)]], .0032, 'rope', 4, closed=True) for y in (.0165,)]; top = y0 + 3.62 * lay
     for s in (1, -1):
-        for i in range(6): K.pipe([((math.cos(a) * q), y, math.sin(a) * q) for a, y, q in [((i / 6 + s * j / 5 * .34) * math.tau + .26, y0 + lerp(-.018, 2.9, j / 5) * lay, .0560) for j in range(6)]] + [(math.cos((i / 6 + s * .37) * math.tau) * .026, top - .010, math.sin((i / 6 + s * .37) * math.tau) * .026), (0, top + .002, 0)], .0023, 'rope', 3, caps=False)
+        for i in range(6): K.pipe([((math.cos(a) * q), y, math.sin(a) * q) for a, y, q in [((i / 6 + s * j / 4 * .34) * math.tau + .26, y0 + lerp(-.018, 2.9, j / 4) * lay, .0568) for j in range(5)]] + [(math.cos((i / 6 + s * .37) * math.tau) * .026, top - .010, math.sin((i / 6 + s * .37) * math.tau) * .026), (0, top + .002, 0)], .0023, 'rope', 3, caps=False)
     K.pipe([(math.cos(a) * .010, top + .001 + a * .0008, math.sin(a) * .010) for a in [i * 1.05 for i in range(10)]], .0034, 'rope', 4); K.pipe([(0, top, 0), (.004, top + .02, .003), (.018, top + .034, .010), (.034, top + .026, .02)], .0032, 'rope', 4); done(K, 'arm_grape', .06)
 def shot():
     K = G(154); r = .050; g = 2 * r + .001; y = r + .020; K.block(.38, .02, .38, 'timber', T(0, .01, 0), 0, .8, 3)
@@ -548,7 +549,7 @@ def case_table():
     K.block(2 * lx - .04, .04, .05, 'waxed', T(0, .092, 0), .005, .9, 3); K.block(W - .02, .020, D - .02, 'waxed', T(0, h + .010, 0), .007, .9, 3); y = h + .020; t = .034  # tray: rail all round, linen on the bottom
     for z in (1, -1): K.block(W, .075, t, 'waxed', T(0, y + .0375, z * (D / 2 - t / 2)), .006, 1.02, 3)
     for x in (1, -1): K.block(t, .075, D - 2 * t, 'waxed', T(x * (W / 2 - t / 2), y + .0375, 0), .006, .98, 3, 2)
-    K.block(W - 2 * t + .004, .030, D - 2 * t + .004, 'sail', T(0, .845, 0), 0, 1, 1.4); top = 1.05; g0 = y + .075; b = .009
+    K.block(W - 2 * t + .004, .030, D - 2 * t + .004, 'sail', T(0, .845, 0), 0, 1, 4); top = 1.05; g0 = y + .075; b = .009
     for x in (1, -1):
         for z in (1, -1): K.block(b, top - g0, b, 'brass', T(x * (W / 2 - .014), (top + g0) / 2, z * (D / 2 - .014)), 0)
         K.block(b, b, D - .028 + b, 'brass', T(x * (W / 2 - .014), top - b / 2, 0), 0)
@@ -563,7 +564,7 @@ def case_tall():
         R = T(0, 0, 0, 0, i * math.pi / 2)
         for y, h in ((a + .045, .09), (b - .045, .09)): K.block(2 * q - .13, h, .030, 'waxed', R @ T(0, y, q - .010), .004, .97, 3, 0)
         K.block(2 * q - .21, b - a - .27, .022, 'waxed', R @ T(0, (a + b) / 2, q - .014), .018, 1.02, 3, 1)
-    K.block(W - .04, .020, W - .04, 'waxed', T(0, .935, 0), .008, .95, 3, 0); K.block(W, .040, W, 'waxed', T(0, .965, 0), .008, 1, 3, 0); K.block(W - .030, .012, W - .030, 'waxed', T(0, .990, 0), 0, .9, 3, 0); K.block(W - .075, .016, W - .075, 'sail', T(0, .992, 0), 0, 1, 3)
+    K.block(W - .04, .020, W - .04, 'waxed', T(0, .935, 0), .008, .95, 3, 0); K.block(W, .040, W, 'waxed', T(0, .965, 0), .008, 1, 3, 0); K.block(W - .030, .012, W - .030, 'waxed', T(0, .990, 0), 0, .9, 3, 0); K.block(W - .075, .016, W - .075, 'sail', T(0, .992, 0), 0, 1, 4)
     g, e, top = .985, .008, 1.55; w = W / 2 - .020
     for x in (1, -1):
         for z in (1, -1): K.block(e, top - g, e, 'brass', T(x * w, (top + g) / 2, z * w), 0)
@@ -572,7 +573,7 @@ def case_tall():
     for s in (1, -1): pane(K, 2 * w - e, top - 1.009 - e, .004, T(0, (top + 1.009 - e) / 2, s * w)); pane(K, .004, top - 1.009 - e, 2 * w - e, T(s * w, (top + 1.009 - e) / 2, 0))
     pane(K, 2 * w - e, .004, 2 * w - e, T(0, top - .003, 0)); done(K, 'case_tall_glass', ao=False)
 def case_dress():
-    K = G(174); W = 1.10; K.block(W, .055, W, 'waxed', T(0, .0275, 0), .008, .85, 3, 0); K.block(W - .05, .08, W - .05, 'waxed', T(0, .09, 0), 0, .95, 3, 0); K.block(W, .050, W, 'waxed', T(0, .150, 0), .012, 1.0, 3, 0); K.block(W - .11, .012, W - .11, 'sail', T(0, .174, 0), 0, 1, 2); g, top, e = .175, .18 + 1.75, .010; w = W / 2 - .035
+    K = G(174); W = 1.10; K.block(W, .055, W, 'waxed', T(0, .0275, 0), .008, .85, 3, 0); K.block(W - .05, .08, W - .05, 'waxed', T(0, .09, 0), 0, .95, 3, 0); K.block(W, .050, W, 'waxed', T(0, .150, 0), .012, 1.0, 3, 0); K.block(W - .11, .012, W - .11, 'sail', T(0, .174, 0), 0, 1, 4); g, top, e = .175, .18 + 1.75, .010; w = W / 2 - .035
     for i in range(4): R = T(0, 0, 0, 0, i * math.pi / 2); [K.block(.44, .044, .012, 'waxed', R @ T(x, .090, W / 2 - .022), .005, 1.05, 3, 0) for x in (-.25, .25)]
     for x in (1, -1):
         for z in (1, -1): K.block(e, top - g, e, 'brass', T(x * w, (top + g) / 2, z * w), 0)
@@ -581,7 +582,7 @@ def case_dress():
     for s in (1, -1): pane(K, 2 * w - e, top - a - e, .005, T(0, (top + a - e) / 2, s * w)); pane(K, .005, top - a - e, 2 * w - e, T(s * w, (top + a - e) / 2, 0))
     pane(K, 2 * w - e, .005, 2 * w - e, T(0, top - .004, 0)); done(K, 'case_dress_glass', ao=False)
 def cushion():
-    K = G(176); R = .130; n = 12
+    K = G(176); R = .130; n = 14
     def f(u, v, s):
         x, z = u * 2 - 1, v * 2 - 1; ed = max(abs(x), abs(z)); px, pz = x * (1 - .075 * (1 - z * z) * abs(x) ** 3), z * (1 - .075 * (1 - x * x) * abs(z) ** 3); full = ((1 - x ** 4) * (1 - z ** 4)) ** .42; d = math.hypot(x + .06, z - .04); a = math.atan2(z, x)
         if s < 0: return (px * R, .024 - .024 * min(1, full * 1.6), pz * R)
@@ -594,25 +595,19 @@ def label():
     for x in (1, -1): K.turn([(.0030, 0), (.0028, .0008), (0, .0014)], 8, 'iron', M @ T(x * (w - .007), t, 0), var=1.2); K.block(.0040, .0003, .0007, 'iron', M @ T(x * (w - .007), t + .0013, 0, 0, .6 * x), 0, .15)
     done(K, 'label', .05)
 def frame():
-    """Opening 1.0 x 0.7 m; the moulding is 11.5 cm wide: a bound garland of laurel, with carved leaves on the corners and in the middle of the sides. Rows of the profile: (distance from the opening, height)."""
-    K = G(178); W, H, B, D = 1.0, .7, .115, .055; cy = B + H / 2; pl = lambda n, m: dict(tu=[.004 * i for i in range(n + 1)], tv=[.06] * (m + 1)); per = .74
-    P1, P2, P3 = [(0, 0), (0, .015), (.005, .020), (.011, .015), (.026, .013), (.033, .019)], [(.033, .019), (.044, .034), (.058, .043), (.072, .043), (.086, .034), (.096, .021)], [(.096, .021), (.098, .027), (.104, .029), (.111, .023), (.115, .013), (.115, 0)]
+    """Opening 1.0 x 0.7 m; the moulding is 11.5 cm wide: a garland of laurel, held by carved leaves on the corners and in the middle of the sides. Rows of the profile: (distance from the opening, height)."""
+    K = G(178); W, H, B, D = 1.0, .7, .115, .055; cy = B + H / 2; per = .74
+    P1, P2, P3 = [(0, 0), (0, .015), (.005, .020), (.011, .015), (.026, .013), (.033, .019)], [(.033, .019), (.044, .034), (.058, .043), (.072, .043), (.086, .034), (.096, .021)], [(.096, .021), (.098, .027), (.104, .029), (.111, .023), (.115, .013), (.115, 0)]; PP = P1[1:] + P2[1:] + P3[1:-1]
+    def zp(o): k = next((i for i in range(len(PP) - 1) if PP[i + 1][0] >= o - 1e-9), len(PP) - 2); (a, x), (b, y) = PP[k:k + 2]; return lerp(x, y, clamp((o - a) / max(1e-9, b - a), 0, 1))
+    LO = 5; nu = LO * 2; lob = lambda u: round(u * nu) % 2; O = lambda u: lerp(.021, .1065, u); pl = lambda n, m: dict(tu=[.004 * i for i in range(n + 1)], tv=[.06] * (m + 1))
+    edge = lambda u, L: L * (.66 + .34 * lob(u)) * (1 - .42 * abs(u * 2 - 1) ** 1.5); lift = lambda u, t: (.0004 + .0092 * lob(u)) * (1 - .80 * t ** 3) * (.55 + .45 * min(1, t * 4)) + .0012
     for i, L in enumerate((W, H, W, H)):
         M = T(0, cy, -D / 2) @ Matrix.Rotation(i * math.pi / 2, 4, 'Z'); q = (H if i % 2 == 0 else W) / 2
-        def side(P, nu, tv, tu): m = len(P) - 1; K.sheet(lambda u, v: (lambda o, h: ((u - .5) * (L + 2 * o), -q - o, h))(*P[round(v * m)]), nu, m, 'gilt', 'carve', tu=tu, tv=tv, out=(0, -.3, 1), M=M)
+        def side(P, nn, tv, tu): m = len(P) - 1; K.sheet(lambda u, v: (lambda o, h: ((u - .5) * (L + 2 * o), -q - o, h))(*P[round(v * m)]), nn, m, 'gilt', 'carve', tu=tu, tv=tv, out=(0, -.3, 1), M=M)
         e = (L / 2 + .065) / per; side(P1, 1, [.02, .05, .10, .04, .07, .11], [0, .9]); side(P2, 2, [.17, .32, .49, .67, .84, .985], [e, 0, e]); side(P3, 1, [.03, .06, .10, .07, .04, .02], [0, .9])
-    U, WD, SW = [0, .09, .20, .30, .40, .52, .62, .73, .85, 1], [.34, .80, 1.0, .64, .88, .92, .54, .68, .46, 0], [0, .06, .34, .0, .12, .36, .0, .18, .26, 0]
-    def leaf(M, L, w0, rise):
-        """Acanthus leaf along x: a raised midrib and three pairs of lobes that sweep towards the tip."""
-        def f(u, v): i = round(u * 9); a = v * 2 - 1; s = U[i]; low = i in (0, 3, 6, 9); return (s * L + abs(a) * SW[i] * w0, a * WD[i] * w0, rise * math.sin(math.pi * (.10 + .86 * s)) ** .6 * (1 - (.62 if low else .34) * a * a - (.10 if low else -.04) * (abs(a) == .5)) + (.0045 * (1 - s) if a == 0 else 0))
-        K.sheet(f, 9, 4, 'gilt', 'carve', **pl(9, 4), out=(0, 0, 1), M=M)
-    Z = lambda a: Matrix.Rotation(a, 4, 'Z')
-    for x in (1, -1):
-        for y in (1, -1):
-            C = T(x * (W / 2 + .066), cy + y * (H / 2 + .066), -D / 2 + .030); leaf(C @ Z(0 if x < 0 else math.pi) @ T(-.012, 0, .006), .150, .036, .024); leaf(C @ Z(math.pi / 2 if y < 0 else -math.pi / 2) @ T(-.012, 0, .006), .150, .036, .024); leaf(C @ Z(math.atan2(-y, -x)) @ T(-.058, 0, .013), .118, .038, .030)
-    for a, r in ((0, W / 2), (math.pi, W / 2), (math.pi / 2, H / 2), (-math.pi / 2, H / 2)):
-        M = T(0, cy, -D / 2) @ Z(a) @ T(r + .065, 0, .032); [leaf(M @ Z(s * math.pi / 2) @ T(.004, 0, .004), .130, .036, .022) for s in (1, -1)]; K.turn([(.025, 0), (.022, .013), (.012, .021), (0, .023)], 9, 'gilt', M @ T(0, 0, .010, math.pi / 2, 0, 0, (.8, 1, 1.25)), R='carve', **pl(9, 3))
-    done(K, 'frame', .06, None)
+        for s in (1, -1): K.sheet(lambda u, v: (s * (L / 2 + O(u) - v * edge(u, .125)), -q - O(u), zp(O(u)) + lift(u, v)), nu, 4, 'gilt', 'carve', **pl(nu, 4), out=(0, 0, 1), M=M, soft=True)
+        J = [-1, -.72, -.16, 0, .16, .72, 1]; K.sheet(lambda u, v: (lambda t: (t * edge(u, .092), -q - O(u), zp(O(u)) + (lift(u, abs(t)) if abs(t) > .1 else .0135)))(J[round(v * 6)]), nu, 6, 'gilt', 'carve', **pl(nu, 6), out=(0, 0, 1), M=M, soft=True)
+    done(K, 'frame', .035, None)
 def box_money():
     K = G(179); w = .30; d = .26; y0, y1 = .70, .955; m = 'waxed'; K.block(.44, .05, .10, m, T(0, .025, 0), .008, .85, 3, 0); K.block(.10, .05, .44, m, T(0, .026, 0), .008, .8, 3, 2); K.block(.115, .66, .115, m, T(0, .37, 0), .014, 1, 3, 1)
     for i in range(4): R = T(0, 0, 0, 0, i * math.pi / 2); K.slab([(0, 0), (.13, 0), (.115, .022), (.05, .06), (.022, .13), (0, .15)], .045, m, R @ T(.055, .05, 0), .004, .9, 3, 0); K.slab([(0, 0), (.06, 0), (.045, -.035), (.02, -.08), (0, -.10)][::-1], .05, m, R @ T(.055, y0, 0), .004, .9, 3, 0)
