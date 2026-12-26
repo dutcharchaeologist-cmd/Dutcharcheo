@@ -1,14 +1,22 @@
-"""Horse, dog, cat and pigeon. The bodies are modelled as distances (soft-joined sections, as a sculptor builds up clay), turned into a mesh and thinned out."""
+"""Horse, dog, cat and pigeon. The bodies are modelled as distances (soft-joined sections, as a sculptor builds up clay), measured from photographs, then thinned out and laid flat.
+Their coats are painted by home_fur.py into one picture, `fauna`; for that every animal leaves its shape behind in the cache folder."""
 from home_kit import *
-TINT.update({'fur', 'hairs'})
+import home_kit
+from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import map_coordinates
+TINT.add('hairs'); FLAT.discard('hairs')
+# place of every part in the picture: left, bottom, right, top
+SPOT = dict(horse=(.004, .524, .996, .996), horse_leg_b=(.004, .262, .150, .516), horse_leg_b_in=(.004, .004, .150, .256), horse_leg_f=(.156, .300, .250, .516), horse_leg_f_in=(.256, .300, .350, .516), horse_shin_f=(.156, .152, .216, .294), horse_shin_f_in=(.222, .152, .282, .294), horse_shin_b=(.156, .004, .216, .146), horse_shin_b_in=(.222, .004, .282, .146),
+            dog=(.356, .264, .676, .516), dog_in=(.356, .006, .676, .258), dog_leg=(.288, .152, .318, .294), dog_leg_in=(.320, .152, .350, .294), dog_leg_b=(.288, .004, .318, .146), dog_leg_b_in=(.320, .004, .350, .146), cat=(.682, .212, .996, .516), pigeon=(.682, .064, .860, .206), wing=(.866, .064, .996, .206))
+HAIR = (.684, .004, .994, .058)  # strands for loose locks: root on the left, tip on the right
 def smin(a, b, k): h = np.clip(.5 + .5 * (b - a) / k, 0, 1); return b + (a - b) * h - k * h * (1 - h)
 class Clay:
     """Distances on a grid, metres; below 0 = inside. half = only x >= 0 is computed, the other side is its mirror image."""
     def __init__(s, lo, hi, h, half=True):
         s.h, s.half = h, half; lo = [0 if half else lo[0], *lo[1:]]; s.lo = np.array(lo, float); n = [int(math.ceil((hi[i] - lo[i]) / h)) + 1 for i in range(3)]; s.X, s.Y, s.Z = np.meshgrid(*[(lo[i] + h * np.arange(n[i])).astype(np.float32) for i in range(3)], indexing='ij'); s.F = np.full(n, 9, np.float32)
-    def spine(s, pts, x0=0, n=44, x1=None):
+    def spine(s, pts, x0=0, n=40, x1=None):
         """Body along a line in the plane x = x0 (to x1 at the end). pts = [(y, z, half height above, below, half width)]."""
-        from scipy.interpolate import PchipInterpolator; q = np.array(pts, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))]; t = np.linspace(0, d[-1], n); A = PchipInterpolator(d, q)(t); best = np.full(s.F.shape, 9, np.float32); xs = np.linspace(x0, x0 if x1 is None else x1, n)
+        q = np.array(pts, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(q[:, :2], axis=0).T))]; t = np.linspace(0, d[-1], n); A = PchipInterpolator(d, q)(t); best = np.full(s.F.shape, 9, np.float32); xs = np.linspace(x0, x0 if x1 is None else x1, n)
         for a, b, xa, xb in zip(A, A[1:], xs, xs[1:]):
             e = b[:2] - a[:2]; l = float(e @ e)
             if l < 1e-12: continue
@@ -17,151 +25,181 @@ class Clay:
     def ell(s, c, r, rx=0, ry=0, rz=0):
         """Ellipsoid at c with radii r, turned."""
         R = np.array((Matrix.Rotation(ry, 3, 'Y') @ Matrix.Rotation(rx, 3, 'X') @ Matrix.Rotation(rz, 3, 'Z')).transposed()); d = [s.X - c[0], s.Y - c[1], s.Z - c[2]]; q = [sum(R[i][j] * d[j] for j in range(3)) for i in range(3)]; k0 = np.sqrt(sum((q[i] / r[i]) ** 2 for i in range(3))); k1 = np.sqrt(sum((q[i] / r[i] ** 2) ** 2 for i in range(3))); return np.where(k1 > 1e-6, k0 * (k0 - 1) / np.maximum(k1, 1e-6), -min(r)).astype(np.float32)
+    def tube3(s, q, r0, r1):
+        """Round tube along points in space."""
+        best = np.full(s.F.shape, 9, np.float32); n = len(q)
+        for i in range(n - 1): a, b = np.array(q[i]), np.array(q[i + 1]); e = b - a; k = np.clip(((s.X - a[0]) * e[0] + (s.Y - a[1]) * e[1] + (s.Z - a[2]) * e[2]) / (e @ e), 0, 1); np.minimum(best, np.sqrt((s.X - a[0] - k * e[0]) ** 2 + (s.Y - a[1] - k * e[1]) ** 2 + (s.Z - a[2] - k * e[2]) ** 2) - (r0 + (r1 - r0) * (i + k) / (n - 1)), out=best)
+        return best
     def add(s, f, k=.03): s.F = smin(s.F, f, k); return s
     def cut(s, f, k=.02): s.F = -smin(-s.F, f, k); return s
-    def mesh(s, tris, smooth=2):
-        """Surface with about so many triangles, as (points, triangles)."""
+    def at(s, P): P = np.atleast_2d(np.asarray(P, float)).copy(); P[:, 0] = np.abs(P[:, 0]) if s.half else P[:, 0]; return map_coordinates(s.F, ((P - s.lo) / s.h).T, order=1, mode='nearest')
+    def out(s, p, d=0.0):
+        """The point nearest to p that lies d outside the body."""
+        p = np.array(p, float); h = s.h * .8
+        for _ in range(8): g = np.array([(s.at(p + e)[0] - s.at(p - e)[0]) for e in np.eye(3) * h]) / (2 * h); l = float(g @ g); p = p - g * ((s.at(p)[0] - d) / max(l, 1e-4)) if l > 1e-6 else p
+        return V(*p)
+    def surface(s, tris, smooth=2):
         F, lo = s.F, s.lo.copy()
         if s.half: F = np.concatenate([F[:0:-1], F], 0); lo[0] = -s.h * (s.F.shape[0] - 1)
         S = F < 0; n = np.array(F.shape); c = sum(S[i:n[0] - 1 + i, j:n[1] - 1 + j, k:n[2] - 1 + k].astype(np.uint8) for i in (0, 1) for j in (0, 1) for k in (0, 1)); act = (c > 0) & (c < 8); I = np.argwhere(act); idx = np.full(act.shape, -1); idx[act] = np.arange(len(I)); P = np.zeros((len(I), 3)); W = np.zeros(len(I))
         for ax in range(3):
             for a in (0, 1):
-                for b in (0, 1):
-                    o = np.zeros(3, int); o[(ax + 1) % 3], o[(ax + 2) % 3] = a, b; p0 = I + o; p1 = p0.copy(); p1[:, ax] += 1; f0, f1 = F[tuple(p0.T)], F[tuple(p1.T)]; m = (f0 < 0) != (f1 < 0); t = np.where(m, f0 / np.where(m, f0 - f1, 1), 0); q = o + np.eye(3)[ax] * t[:, None]; P += q * m[:, None]; W += m
+                for b in (0, 1): o = np.zeros(3, int); o[(ax + 1) % 3], o[(ax + 2) % 3] = a, b; p0 = I + o; p1 = p0.copy(); p1[:, ax] += 1; f0, f1 = F[tuple(p0.T)], F[tuple(p1.T)]; m = (f0 < 0) != (f1 < 0); t = np.where(m, f0 / np.where(m, f0 - f1, 1), 0); P += (o + np.eye(3)[ax] * t[:, None]) * m[:, None]; W += m
         P = (P / W[:, None] + I) * s.h + lo; T_ = []
         for ax in range(3):
             u, v = (ax + 1) % 3, (ax + 2) % 3; A = np.moveaxis(S, (ax, u, v), (0, 1, 2)); J = np.moveaxis(idx, (ax, u, v), (0, 1, 2)); E = A[:-1, 1:-1, 1:-1] != A[1:, 1:-1, 1:-1]; i, j, k = np.nonzero(E); j += 1; k += 1; q = np.stack([J[i, j - 1, k - 1], J[i, j, k - 1], J[i, j, k], J[i, j - 1, k]], 1); f = ~A[i, j, k]; q[f] = q[f][:, ::-1]; T_.append(q)
-        Q = np.concatenate(T_); me = bpy.data.meshes.new('clay'); me.from_pydata([tuple(p) for p in P], [], Q.tolist()); ob = bpy.data.objects.new('clay', me); bpy.context.collection.objects.link(ob)
-        if smooth: m = ob.modifiers.new('s', 'SMOOTH'); m.factor = .5; m.iterations = smooth
-        m = ob.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, tris / (2 * len(Q))); m.use_symmetry = s.half; m.symmetry_axis = 'X'; bpy.context.view_layer.update(); e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); m2 = bpy.data.meshes.new_from_object(e); out = [tuple(v.co) for v in m2.vertices], [list(p.vertices) for p in m2.polygons]; bpy.data.objects.remove(ob); bpy.data.meshes.remove(m2); return out
-def lock(K, pts, nrm, w, th=.35, hue='#1a120d', mat='hairs', tip=.12):
+        Q = np.concatenate(T_); me = bpy.data.meshes.new('clay'); me.from_pydata([tuple(p) for p in P], [], Q.tolist()); ob = bpy.data.objects.new('clay', me); bpy.context.collection.objects.link(ob); m = ob.modifiers.new('s', 'SMOOTH'); m.factor = .5; m.iterations = smooth; m = ob.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, tris / (2 * len(Q))); m.use_symmetry = s.half; m.symmetry_axis = 'X'; bpy.context.view_layer.update(); m2 = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(ob); return m2
+def side(me, x0, keep):
+    """One half of a mesh, cut at x = x0: (points, faces)."""
+    b = bmesh.new(); b.from_mesh(me); bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], dist=1e-5, plane_co=(x0, 0, 0), plane_no=(keep, 0, 0), clear_inner=True); bmesh.ops.triangulate(b, faces=b.faces[:]); b.verts.index_update(); P = [tuple(v.co) for v in b.verts]; F = [[v.index for v in f.verts] for f in b.faces]; b.free(); return P, F
+def lay(P, F, box, smart=False):
+    """Lay a piece of skin flat in its box of the picture."""
+    me = bpy.data.meshes.new('u'); me.from_pydata(P, [], F); ob = bpy.data.objects.new('u', me); bpy.context.collection.objects.link(ob); bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+    if smart: bpy.ops.uv.smart_project(angle_limit=1.2, island_margin=.012, area_weight=.3)
+    else: bpy.ops.uv.unwrap(method='ANGLE_BASED', fill_holes=False, margin=.01)
+    bpy.ops.object.mode_set(mode='OBJECT'); U = np.array([tuple(u.uv) for u in me.uv_layers[0].data]); L = [list(p.loop_indices) for p in me.polygons]; bpy.data.objects.remove(ob); w, h = box[2] - box[0], box[3] - box[1]; best = None
+    for a in np.linspace(0, math.pi, 37 if not smart else 1)[:-1] if not smart else [0]: q = U @ np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]); lo, hi = q.min(0), q.max(0); k = min(w / (hi[0] - lo[0]), h / (hi[1] - lo[1])); best = (k, q, lo, hi) if best is None or k > best[0] else best
+    k, q, lo, hi = best; q = (q - (lo + hi) / 2) * k + [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2]; return [[tuple(q[i]) for i in l] for l in L]
+def hide(K, c, name, tris, x0=0, S=1, smart=False):
+    """Skin of the clay: left half and right half share one place in the picture when only half was modelled, otherwise each has its own."""
+    me = c.surface(tris)
+    if smart: P = [tuple(v.co) for v in me.vertices]; b = bmesh.new(); b.from_mesh(me); bmesh.ops.triangulate(b, faces=b.faces[:]); F = [[v.index for v in f.verts] for f in b.faces]; b.free(); parts = [(P, F, lay(P, F, SPOT[name], True))]
+    else:
+        P, F = side(me, x0, 1); U = lay(P, F, SPOT[name]); parts = [(P, F, U)]
+        if c.half and name + '_in' not in SPOT: parts.append(([(-x, y, z) for x, y, z in P], [f[::-1] for f in F], [u[::-1] for u in U]))
+        else: P, F = side(me, x0, -1); parts.append((P, F, lay(P, F, SPOT[name + '_in'])))
+    A, B, W = [], [], []
+    for P, F, U in parts:
+        for f, u in zip(F, U): B.append(list(range(len(A), len(A) + 3))); A += [tuple(q * S for q in P[i]) for i in f]; W += u
+    K.raw(A, B, 'fur', 1, W); K.clay = (c, name, S); bpy.data.meshes.remove(me)
+def finish(K, name, **k):
+    """done(), and leave the skin and the clay behind for the painter."""
+    o = done(K, name, **k); me = o.data
+    if not home_kit.CACHE: return o
+    i = o.material_slots.find('fur'); me.calc_loop_triangles(); L = np.array([t.loops[:] for t in me.loop_triangles if t.material_index == i]); co = np.array([tuple(v.co) for v in me.vertices]); vi = np.array([l.vertex_index for l in me.loops]); nn = np.array([tuple(n.vector) for n in me.corner_normals]); uv = np.array([tuple(u.uv) for u in me.uv_layers[0].data]); G = lambda q: np.stack([q[..., 0], q[..., 2], -q[..., 1]], -1); U = uv[L]; ok = ~(U[..., 1] < HAIR[3] + .003).all(1) | (U[..., 0] < HAIR[0] - .003).any(1); L = L[ok]; c, n, S = K.clay; np.savez_compressed(f'{home_kit.CACHE}/{name}.npz', P=G(co[vi[L]]), N=G(nn[L]), U=uv[L], F=c.F.astype(np.float16), lo=c.lo, h=c.h, half=c.half, S=S); return o
+def lock(K, pts, nrm, w, th=.35, hue='#1a120d', tip=.10, root=.6):
     """Lock of hair along pts, flat side towards nrm, widest in the middle, pointed at the end."""
-    pts = [V(*p) for p in pts]; n = len(pts); P, F = [], []; K.hue = rgb(hue) if isinstance(hue, str) else hue
+    pts = [V(*p) for p in pts]; n = len(pts); P, F, U = [], [], []; K.hue = rgb(hue) if isinstance(hue, str) else hue; v0 = K.r.uniform(HAIR[1] + .001, HAIR[3] - .020)
     for j, p in enumerate(pts):
-        t = (pts[min(j + 1, n - 1)] - pts[max(j - 1, 0)]).normalized(); N = nrm(p) if callable(nrm) else V(*nrm); N = (N - t * N.dot(t)).normalized(); s = t.cross(N); k = j / (n - 1); q = w * (.55 + .75 * math.sin(min(1, k * 1.25 + .1) * PI) ** .8) * (1 if k < .7 else lerp(1, tip, (k - .7) / .3)); P += [p + s * q, p + N * q * th, p - s * q, p - N * q * th * .5]
+        t = (pts[min(j + 1, n - 1)] - pts[max(j - 1, 0)]).normalized(); N = nrm(p) if callable(nrm) else V(*nrm); N = (N - t * N.dot(t)).normalized(); s = t.cross(N); k = j / (n - 1); q = w * (lerp(root, 1.1, ss(k * 2.2)) if k < .45 else lerp(1.1, tip, ((k - .45) / .55) ** 1.5)); P += [p + s * q, p + N * q * th, p - s * q, p - N * q * th * .5]; u = lerp(HAIR[0] + .004, HAIR[2] - .004, k); U += [(u, v0), (u, v0 + .009), (u, v0 + .018), (u, v0 + .009)]
     for j in range(n - 1): F += [[j * 4 + i, j * 4 + 4 + i, j * 4 + 4 + (i + 1) % 4, j * 4 + (i + 1) % 4] for i in range(4)]
-    F += [[n * 4 - 1 - i for i in range(4)]]; K.raw(P, F, mat, K.r.uniform(.8, 1.15))
-def lean(K, out, mat='fur', M=None): K.hue = (1, 1, 1); K.raw(out[0], out[1], mat, 1, [(0, 0)] * len(out[0]), M)
-mixc = lambda a, b, t: np.asarray(a) + (np.asarray(b) - np.asarray(a)) * np.clip(t, 0, 1)[..., None]
-def coat(fn):
-    """Colour of the fur by place, as paint for done()."""
-    def f(P, m): c = np.ones((len(P), 3), np.float32); k = m == 'fur'; c[k] = fn(P[k]); return c
-    return f
+    F += [[n * 4 - 1 - i for i in range(4)]]; K.raw(P, F, 'hairs', K.r.uniform(.85, 1.15), U)
 
-# ---------- horse: 1.55 m at the withers ----------
-SHO, HIP, KNEE, HOCK = (.165, 1.02, .50), (.150, 1.16, -.52), .56, .60  # where the legs turn: shoulder, hip; length of the upper leg in front and behind
-BAY, BAYL, BLK = rgb('#5e331a'), rgb('#8c5930'), rgb('#17100c')
-def ear(K, M, L, w, hue, inner, n=7, m=5, mat='fur'):
+# ---------- horse: 1.55 m at the withers, measured from a draught horse photographed from the side ----------
+SHO, HIP = (.175, .98, .655), (.165, 1.18, -.50); KNEE, HOCK = (0, -.495, -.060), (0, -.645, -.160)  # where the legs turn on the body, and where the lower leg hangs on the upper leg
+HP, HD, HU = np.array([1.71, 1.235]), np.array([-.839, .545]), np.array([.545, .839])  # head: start at the poll, along the face, out of the face
+def hd(d, u, x=0): q = HP + HD * d + HU * u; return (x, float(q[0]), float(q[1]))
+def ear(K, M, L, w, hue, inner, n=6, m=4):
     """Ear: a leaf rolled into a cup, open towards +z of M."""
-    for side, c in ((1, hue), (-1, inner)):
-        K.hue = c if not isinstance(c, str) else rgb(c); K.grid(lambda u, v: (lambda a, r: M @ V(math.sin(a) * r, v * L, -math.cos(a) * r * .8 + .10 * L * v * v + (.0 if side > 0 else .0035)))(lerp(-2.2, 2.2, u), w * (math.sin(min(1, .30 + v * .75) * PI) ** .75 * (1 - v ** 6) + .02)), n, m, mat, None if side > 0 else None, 1, lambda u, v, p: (0, 0)) if side < 0 else K.grid(lambda u, v: (lambda a, r: M @ V(math.sin(a) * r, v * L, -math.cos(a) * r * .8 + .10 * L * v * v))(lerp(2.2, -2.2, u), w * (math.sin(min(1, .30 + v * .75) * PI) ** .75 * (1 - v ** 6) + .02)), n, m, mat, None, 1, lambda u, v, p: (0, 0))
+    f = lambda u, v, d: (lambda a, r: M @ V(math.sin(a) * r, v * L, -math.cos(a) * r * .8 + .10 * L * v * v + d))(lerp(2.2, -2.2, u), w * (math.sin(min(1, .30 + v * .75) * PI) ** .75 * (1 - v ** 6) + .02))
+    K.hue = rgb(hue); K.grid(lambda u, v: f(u, v, 0), n, m, 'tinted'); K.hue = rgb(inner); K.grid(lambda u, v: f(1 - u, v, .10 * w), n, m, 'tinted')
 @model
 def horse():
-    c = Clay((0, .66, -1.08), (.42, 2.02, 1.62), .0125); c.F = c.spine([(1.20, -.86, .10, .13, .08), (1.215, -.78, .205, .22, .17), (1.20, -.62, .33, .27, .255), (1.19, -.46, .362, .29, .285), (1.16, -.25, .35, .31, .285), (1.11, 0, .352, .33, .300), (1.11, .20, .365, .335, .290), (1.14, .38, .40, .335, .245), (1.16, .55, .335, .30, .215), (1.14, .70, .22, .22, .165), (1.12, .79, .11, .13, .09)])
-    c.add(c.spine([(1.24, .46, .24, .26, .150), (1.46, .72, .195, .20, .108), (1.65, .92, .150, .155, .085), (1.79, 1.06, .115, .13, .078)]), .09)
-    c.add(c.spine([(1.79, 1.115, .090, .10, .070), (1.70, 1.195, .098, .155, .098), (1.61, 1.27, .088, .155, .088), (1.51, 1.355, .070, .100, .062), (1.42, 1.43, .060, .072, .054), (1.375, 1.468, .056, .060, .052)]), .05)
-    c.add(c.ell((.16, 1.10, .60), (.085, .17, .13), .25), .07); c.add(c.ell((.075, 1.02, .76), (.085, .12, .085)), .05)  # shoulder and chest
-    c.add(c.ell((.155, 1.24, -.62), (.12, .22, .20)), .08); c.add(c.ell((.10, 1.12, -.80), (.08, .18, .09)), .05); c.add(c.ell((.20, 1.27, .36), (.075, .21, .12), .35), .08)  # rump, shoulder blade
-    c.add(c.ell((.066, 1.635, 1.235), (.028, .075, .065), -.9), .025); c.cut(c.ell((.094, 1.722, 1.232), (.018, .020, .024)), .015); c.add(c.ell((.074, 1.752, 1.225), (.024, .013, .036), .7), .015)  # cheek, eye socket, brow
-    c.cut(c.ell((.050, 1.408, 1.492), (.013, .020, .013), .5), .010); c.cut(c.ell((.03, 1.362, 1.452), (.05, .004, .05), .85), .008)  # nostril, mouth
-    K = H(61); lean(K, c.mesh(4200)); r = K.r
+    c = Clay((0, .72, -.98), (.40, 1.90, 1.70), .0105); c.F = c.spine([(1.06, -.64, .21, .18, .15), (1.15, -.53, .32, .24, .262), (1.20, -.40, .36, .28, .298), (1.19, -.26, .37, .29, .298), (1.16, -.12, .372, .315, .292), (1.125, .03, .375, .335, .305), (1.115, .18, .385, .34, .310), (1.12, .32, .392, .335, .298), (1.15, .44, .405, .345, .268), (1.16, .56, .38, .345, .252), (1.13, .68, .30, .31, .225), (1.08, .77, .19, .22, .175)], n=48)
+    c.add(c.spine([(1.31, .66, .345, .36, .195), (1.434, .845, .292, .30, .130), (1.511, 1.007, .233, .238, .104), (1.585, 1.13, .172, .180, .088), (1.66, 1.205, .115, .125, .080)]), .075)
+    c.add(c.spine([(*hd(d, 0)[1:], a, b, w) for d, a, b, w in ((0, .070, .095, .070), (.10, .092, .130, .098), (.19, .092, .158, .099), (.29, .082, .146, .082), (.38, .073, .096, .061), (.47, .066, .070, .052), (.55, .064, .066, .056), (.602, .048, .054, .048))]), .04)
+    E = c.ell; q = hd(.17, -.070, .068); c.add(E(q, (.034, .098, .080), .55), .022); q = hd(.175, .050, .103); c.cut(E(q, (.018, .024, .024)), .014); q = hd(.150, .066, .082); c.add(E(q, (.024, .016, .040), .57), .014); q = hd(.30, .020, .062); c.add(E(q, (.014, .075, .013), -1.02), .016); q = hd(.27, -.005, .098); c.cut(E(q, (.018, .060, .020), .57), .022)  # cheek, eye, brow, cheek bone and the hollow under it
+    q = hd(.548, .030, .054); c.add(E(q, (.020, .030, .030)), .015); c.cut(E(hd(.556, .034, .066), (.017, .022, .0125), .35), .008); c.cut(E(hd(.590, -.018, .03), (.055, .040, .0042), .57), .008); c.add(E(hd(.565, -.052), (.040, .032, .028)), .02)  # nostril, mouth, chin
+    c.add(E((.185, 1.24, .565), (.095, .30, .125), .50), .07); c.add(E((.185, .985, .60), (.090, .150, .150)), .06); c.cut(c.spine([(1.42, .33, .016, .016, .10), (1.16, .40, .018, .018, .10), (.93, .42, .014, .014, .09)], .335), .055); c.cut(c.spine([(1.46, 1.12, .016, .016, .05), (1.28, .97, .020, .020, .06), (1.10, .86, .016, .016, .07)], .175), .05)  # shoulder blade, upper arm, the line behind it, groove of the neck
+    c.add(E((.095, .965, .855), (.092, .130, .095)), .045); c.cut(c.spine([(1.16, .955, .02, .02, .010), (.86, .90, .02, .02, .010)]), .045)  # chest
+    c.add(E((.215, 1.385, -.245), (.060, .055, .055)), .06); c.cut(E((.315, 1.255, -.165), (.040, .115, .075), -.2), .07); c.add(E((.155, 1.13, -.60), (.135, .230, .205)), .07); c.cut(c.spine([(1.40, -.665, .013, .013, .07), (1.18, -.71, .015, .015, .07), (1.00, -.71, .012, .012, .07)], .285), .05); c.cut(E((0, 1.02, -.86), (.018, .20, .06)), .05)  # hip bone, flank, thigh, the line in the hindquarter
+    for z in (.02, .12, .22): c.cut(c.spine([(1.32, z - .03, .009, .009, .05), (1.02, z + .05, .009, .009, .05)], .345), .06)  # a hint of ribs
+    K = H(61); hide(K, c, 'horse', 2900); r = K.r
     for s in (1, -1):
-        K.hue = rgb('#0d0806'); K.ball(.0205, 'glazed', T(s * .0875, 1.722, 1.232, 0, 0, 0, (.8, 1, 1.05)), 12); ear(K, T(s * .052, 1.868, 1.075, .10, s * .35, -s * .22), .135, .032, BAY, '#2e1c12')
-    crest = [(1.545, .40), (1.60, .56), (1.685, .70), (1.775, .83), (1.862, .945), (1.905, 1.035), (1.895, 1.085)]
-    def along(t): k = min(len(crest) - 2, int(t * (len(crest) - 1))); q = t * (len(crest) - 1) - k; a, b = crest[k], crest[k + 1]; return lerp(a[0], b[0], q), lerp(a[1], b[1], q)
-    for i in range(30):  # mane, falling to the left; and a few locks to the other side
-        t = (i + .5) / 30; y, z = along(t); L = (.20 + .16 * math.sin(t * PI) + r.uniform(-.03, .04)); s = 1 if i % 9 else -1; d = r.uniform(-.05, .05); K_ = [(s * -.012, y + .004, z), (s * .030, y + .024, z + .012), (s * .078, y - .035, z + .030 + d * .2), (s * (.108 + .02 * (1 - t)), y - L * .45, z + .055 + d * .5), (s * (.122 + .03 * (1 - t)), y - L * .8, z + .075 + d), (s * (.120 + .035 * (1 - t)), y - L * 1.05, z + .085 + d * 1.4)]; lock(K, K_, (s, .35, .1), .030, .30, ('#17100c', '#20150f', '#0f0a08')[i % 3])
-    for i in range(6): a = (i - 2.5) * .017; lock(K, [(a * .6, 1.905, 1.075), (a, 1.90, 1.135), (a * 1.3, 1.845, 1.195), (a * 1.5 + .006, 1.77, 1.250), (a * 1.6 + .010, 1.70 - .02 * (i % 3), 1.297)], (0, .6, 1), .019, .35, ('#17100c', '#20150f')[i % 2])
-    for i in range(17):  # tail
-        a = i / 17 * math.tau; q = .034 + .030 * (i % 3) / 2; x, z = math.cos(a) * q, math.sin(a) * q; e = r.uniform(-.05, .05); lock(K, [(x * .3, 1.435, -.905 + z * .3), (x * .8, 1.425, -.975 + z * .6), (x * 1.3, 1.31, -1.03 + z), (x * 1.8, 1.08, -1.045 + z * 1.4), (x * 2.0 + e * .3, .84, -1.03 + z * 1.5), (x * 1.6 + e * .6, .64 + abs(e), -1.01 + z * 1.2 + e * .4), (x * .8 + e, .50 + abs(e), -.995 + e * .6)], (math.cos(a), 0, math.sin(a)), .038, .5, ('#17100c', '#1f140e', '#0e0907')[i % 3])
-    def fn(P):
-        x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; n = noise3(P, 6, 1) * .6 + noise3(P, 17, 2) * .4; k = mixc(BAY, BAYL, np.clip((1.18 - y) / .5, 0, 1) * .55 * (z < .9) + (n - .5) * .7 + .12); k = mixc(k, np.array(BAY) * .55, np.clip((y - 1.38) / .16, 0, 1) * (z < .5) * .55); hd = z > 1.0; k = mixc(k, np.array(BLK) * 1.5, np.clip((z - 1.40) / .06, 0, 1) * hd * .9); st = np.exp(-((x / .026) ** 2 + ((y - 1.755) / .055) ** 2)) * (z > 1.2) * 1.6; return mixc(k, rgb('#cfc6b8'), np.where(st > .5, 1, st * .4))
-    done(K, 'horse', dist=.45, floor=.30, paint=coat(fn))
-def legcoat(top, bottom, shift=0):
-    def fn(P): n = noise3(P, 9, 1) * .6 + noise3(P, 23, 2) * .4; k = mixc(BAY, BAYL, (n - .5) * .7 + .15); return mixc(k, np.array(BLK), (top - P[:, 1] + (n - .5) * .08) / (top - bottom))
-    return coat(fn)
+        x, y, z = hd(.172, .050); K.hue = rgb('#0b0705'); K.ball(.0215, 'glazed', T(s * .0850, y, z, 0, 0, 0, (.78, 1, 1.05)), 11); K.hue = rgb('#20130d')
+        for k, o in ((1, .0), (-1, .0)): K.tube([V(s * (.0850 + .0165 * math.cos(a * .9)), y + k * .0135 * math.cos(a) + .001, z + .0245 * math.sin(a)) for a in [lerp(-1.45, 1.45, i / 6) for i in range(7)]], lambda t: .0022 + .0032 * math.sin(t * PI), 'tinted', 5)  # eyelids
+        x, y, z = hd(-.008, .052); ear(K, T(s * .050, y, z, .16, s * .40, -s * .20), .150, .033, '#4a2817', '#2a1a11')
+    # mane: falls to the left, a lock now and then to the right; every lock lies on the neck
+    top = lambda t: (lambda w: (float(w[0]), float(w[1])))(PchipInterpolator([0, .2, .4, .6, .8, 1], [(1.605, .470), (1.668, .640), (1.708, .820), (1.732, .990), (1.752, 1.130), (1.785, 1.235)])(t)); G = lambda p: (c.out(p, .02) - c.out(p, 0)).normalized()
+    for i in range(38):
+        t = (i + .5) / 38; y, z = top(t); s = -1 if i % 8 == 5 else 1; L = (.25 + .10 * math.sin(t * PI) + r.uniform(-.04, .05)) * (1 if s > 0 else .6); d = r.uniform(-.03, .03); f = [c.out((s * a, y + e, z + g), q) for a, e, g, q in ((.004, .012, 0, .006), (.050, -.012, .012, .016), (.090, -L * .30, .040 + d * .4, .016), (.120, -L * .64, .066 + d, .015), (.130, -L, .080 + d * 1.6, .007))]; lock(K, f, lambda p: G(p), r.uniform(.026, .034), .28, ('#16100c', '#1f1610', '#0f0b09')[i % 3])
+    for i in range(7): a = (i - 3) * .013; lock(K, [c.out(hd(d, .06, a * k), o) for d, k, o in ((-.035, .6, .010), (.045, 1.1, .015), (.13, 1.5, .013), (.205 + .02 * (i % 3), 1.8, .006))], (0, .55, .84), .019, .30, ('#16100c', '#1f1610')[i % 2])  # forelock
+    for i in range(20):  # tail
+        a = i * 2.4; q = math.sqrt((i + .5) / 20); x, z = math.cos(a) * q, math.sin(a) * q; e = r.uniform(-.04, .04); lock(K, [(x * .020, 1.335 + .02 * z, -.800), (x * .034, 1.300, -.872 + z * .018), (x * .052, 1.14, -.905 + z * .040), (x * .070, .90, -.905 + z * .055), (x * .066 + e * .5, .66, -.895 + z * .055), (x * .040 + e, .44 + abs(e) + .05 * (1 - q), -.885 + z * .035)], (x + .001, .1, z - .25), .036, .5, ('#16100c', '#1f1610', '#0f0b09')[i % 3], .12, .7)
+    finish(K, 'horse', dist=.40, floor=.30)
 @model
 def horse_leg_f():
-    c = Clay((-.16, -.66, -.20), (.18, .20, .20), .0085, False); c.F = c.spine([(.04, -.005, .10, .10, .050), (-.08, -.010, .105, .115, .062), (-.20, -.005, .088, .090, .060), (-.34, .003, .062, .060, .050), (-.46, .008, .050, .046, .044), (-.56, .010, .050, .046, .046)], 0, 30); c.add(c.ell((.022, -.14, .045), (.040, .13, .045)), .03); c.add(c.ell((0, -.10, -.09), (.035, .055, .040)), .03); K = H(62); lean(K, c.mesh(620)); done(K, 'horse_leg_f', dist=.4, floor=.4, paint=legcoat(-.30, -.55))
+    c = Clay((-.13, -.55, -.20), (.13, .20, .20), .0072, False); c.F = c.spine([(.06, 0, .115, .115, .060), (-.06, 0, .122, .122, .072), (-.204, -.005, .100, .104, .068), (-.300, -.022, .080, .084, .058), (-.400, -.043, .062, .064, .049), (-.495, -.060, .052, .052, .047)], 0, 30); c.add(c.ell((.026, -.17, .045), (.044, .13, .050)), .03); c.add(c.ell((.010, -.10, -.10), (.040, .060, .040)), .03); c.cut(c.spine([(-.10, -.02, .010, .010, .03), (-.38, -.055, .008, .008, .03)], .085), .03); K = H(62); hide(K, c, 'horse_leg_f', 460); finish(K, 'horse_leg_f', dist=.35, floor=.42)
 @model
 def horse_leg_b():
-    c = Clay((-.16, -.70, -.40), (.18, .22, .24), .0095, False); c.F = c.spine([(.04, .01, .16, .17, .062), (-.10, .025, .175, .175, .082), (-.24, .030, .140, .135, .074), (-.36, -.030, .092, .090, .056), (-.48, -.125, .058, .062, .043), (-.60, -.215, .050, .056, .042)], 0, 34); c.add(c.ell((.02, -.255, .115), (.045, .065, .050)), .04); c.add(c.ell((0, -.555, -.262), (.026, .055, .026), .5), .025); K = H(63); lean(K, c.mesh(720)); done(K, 'horse_leg_b', dist=.4, floor=.4, paint=legcoat(-.36, -.60))
+    c = Clay((-.16, -.71, -.40), (.16, .22, .26), .0085, False); c.F = c.spine([(.05, -.03, .16, .18, .075), (-.11, -.070, .215, .215, .100), (-.21, -.076, .198, .196, .098), (-.307, -.096, .142, .140, .080), (-.404, -.108, .094, .092, .060), (-.500, -.128, .062, .062, .046), (-.575, -.146, .053, .056, .042), (-.645, -.160, .055, .058, .044)], 0, 34); c.add(c.ell((.02, -.22, .085), (.055, .075, .060)), .04); c.add(c.ell((0, -.600, -.222), (.024, .060, .024), .18), .022); c.cut(c.spine([(-.30, -.16, .008, .008, .03), (-.56, -.185, .008, .008, .03)], .075), .025); K = H(63); hide(K, c, 'horse_leg_b', 560); finish(K, 'horse_leg_b', dist=.35, floor=.42)
 def shin(name, seed, back, y1):
     """Lower leg: knee or hock at the origin, ground at y1."""
-    c = Clay((-.09, y1 + .07, -.12), (.09, .08, .15), .0065, False); L = -y1; c.F = c.spine([(.035, 0, .050, .052, .044), (-.035, .002, .050, .050, .046), (-.10, 0, .036, .046, .034), (-.22 * L / .46, 0, .031, .044, .029), (y1 + .175, 0, .034, .045, .031), (y1 + .150, .002, .041, .050, .038), (y1 + .115, .022, .035, .037, .035), (y1 + .080, .044, .044, .046, .046)], 0, 30)
-    if back: c.add(c.ell((0, .02, -.045), (.022, .06, .026), -.2), .02)
-    else: c.add(c.ell((0, 0, .030), (.038, .045, .026)), .02)
-    K = H(seed); lean(K, c.mesh(520)); K.hue = rgb('#3b3029'); A = T(0, y1, 0); n = 14; ring = lambda y, r, zc: [A @ V(math.sin(a) * r, y, zc + math.cos(a) * r * (1.08 if math.cos(a) > 0 else .92)) for a in [i / n * math.tau for i in range(n + 1)]]
-    P = ring(0, .066, .064) + ring(.012, .066, .062) + ring(.050, .056, .052) + ring(.084, .049, .044) + ring(.092, .044, .042); K.raw(P, [[j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i] for j in range(4) for i in range(n)] + [list(range(n))[::-1]], 'glazed')
-    r = K.r
-    for i in range(9): a = PI + (i - 4) * .42; x, z = math.sin(a), math.cos(a); lock(K, [A @ V(x * .036, .185, z * .044), A @ V(x * .058, .150, .004 + z * .066), A @ V(x * .068, .095, .012 + z * .080), A @ V(x * .070 + r.uniform(-.01, .01), .040 + r.uniform(0, .02), .020 + z * .084)], (x, .2, z), .0135, .35, ('#17100c', '#231710', '#0f0a08')[i % 3])
-    done(K, name, dist=.25, floor=.35, paint=coat(lambda P: np.array(BLK) * (1 + (noise3(P, 40, 3)[:, None] - .5) * .8)))
+    c = Clay((-.085, y1 + .06, -.12), (.085, .08, .14), .0055, False); h = y1 + .30; c.F = c.spine([(.035, 0, .052, .054, .046), (-.035, .002, .053, .054, .049), (-.095, .002, .040, .050, .038), (h, 0, .034, .047, .031), (y1 + .190, 0, .037, .049, .034), (y1 + .155, .003, .046, .056, .043), (y1 + .118, .022, .040, .043, .040), (y1 + .080, .044, .050, .052, .052)], 0, 30)
+    if back: c.add(c.ell((0, .025, -.050), (.023, .060, .026), -.2), .02)
+    else: c.add(c.ell((0, 0, .034), (.040, .046, .026)), .02)
+    [c.cut(c.spine([(-.08, -.012, .006, .006, .02), (y1 + .20, -.012, .006, .006, .02)], s * .046), .018) for s in (1, -1)]
+    K = H(seed); hide(K, c, name, 460); A = T(0, y1, 0); n = 13; ring = lambda y, r, zc: [A @ V(math.sin(a) * r, y, zc + math.cos(a) * r * (1.10 if math.cos(a) > 0 else .90)) for a in [i / n * math.tau for i in range(n + 1)]]; P = ring(0, .076, .070) + ring(.014, .076, .068) + ring(.055, .064, .056) + ring(.088, .055, .046) + ring(.096, .048, .044); K.vc = lambda p: tuple(x * (.8 + .5 * noise3(np.array([[p.x * .4, p.y * 5, p.z * .4]]), 30, 3)[0]) for x in rgb('#3d322a')); K.raw(P, [[j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i] for j in range(4) for i in range(n)] + [list(range(n))[::-1]], 'glazed'); K.vc = None; r = K.r
+    for i in range(12): a = PI + (i - 5.5) * .36; x, z = math.sin(a), math.cos(a); u = r.uniform(.9, 1.1); lock(K, [A @ V(x * .038, .235, z * .044), A @ V(x * .058 * u, .175, .002 + z * .070), A @ V(x * .072 * u, .110, .012 + z * .090), A @ V(x * .078 * u, .030 + r.uniform(0, .02), .024 + z * .094)], (x, .2, z), .0165, .35, ('#16100c', '#231811', '#0f0b09')[i % 3])  # long hair over the hoof
+    finish(K, name, dist=.22, floor=.38)
 @model
-def horse_shin_f(): shin('horse_shin_f', 64, False, -.46)
+def horse_shin_f(): shin('horse_shin_f', 64, False, -.485)
 @model
-def horse_shin_b(): shin('horse_shin_b', 65, True, -.56)
+def horse_shin_b(): shin('horse_shin_b', 65, True, -.535)
 
-# ---------- dog: 40 cm at the shoulder ----------
-RED, WHT = rgb('#a04e1c'), rgb('#ece5d8')
+# ---------- dog: kooikerhondje, 40 cm at the shoulder, measured from a photograph ----------
+RED, WHT = rgb('#a5521f'), rgb('#efe8dc'); tone = lambda K, c, a=.82, b=1.06: (lambda k: tuple(x * k for x in c))(K.r.uniform(a, b))
 @model
 def dog():
-    c = Clay((0, .14, -.30), (.14, .60, .46), .0052); c.F = c.spine([(.325, -.225, .050, .062, .045), (.318, -.16, .080, .088, .074), (.305, -.05, .083, .088, .074), (.300, .06, .092, .108, .084), (.305, .15, .095, .112, .078), (.315, .215, .062, .090, .058)])
-    c.add(c.spine([(.34, .15, .070, .085, .062), (.415, .215, .060, .062, .054), (.468, .250, .052, .052, .050)]), .035); c.add(c.ell((0, .502, .268), (.052, .049, .062)), .025); c.add(c.spine([(.492, .305, .036, .032, .034), (.478, .360, .024, .023, .025), (.474, .384, .019, .018, .020)]), .018)
-    c.add(c.ell((.052, .275, -.175), (.036, .080, .065)), .03); c.add(c.ell((.055, .265, .145), (.030, .080, .050)), .03); c.cut(c.ell((.0285, .512, .318), (.010, .0095, .009)), .006); c.cut(c.ell((.012, .461, .385), (.020, .0022, .032), .2), .003)
-    K = H(66); lean(K, c.mesh(2100)); r = K.r; K.hue = rgb('#120c0a'); K.ball(.0125, 'glazed', T(0, .4835, .4015, 0, 0, 0, (1.05, .85, .8)), 9)
+    c = Clay((0, .15, -.31), (.13, .47, .46), .0044); c.F = c.spine([(.295, -.235, .048, .040, .042), (.305, -.200, .070, .075, .062), (.315, -.145, .080, .082, .073), (.322, -.080, .082, .078, .071), (.318, 0, .084, .084, .074), (.302, .070, .092, .098, .082), (.295, .130, .094, .101, .082), (.300, .180, .082, .092, .071), (.305, .210, .055, .066, .050)])
+    c.add(c.spine([(.345, .165, .058, .078, .060), (.378, .225, .050, .060, .051), (.402, .275, .045, .048, .046)]), .03); c.add(c.ell((0, .425, .318), (.049, .042, .056), .15), .022); c.add(c.spine([(.416, .350, .031, .032, .031), (.394, .390, .0225, .0240, .0235), (.383, .417, .0165, .0180, .0190)]), .016)
+    c.add(c.ell((.050, .275, -.185), (.036, .078, .066)), .03); c.add(c.ell((.050, .265, .130), (.032, .075, .048)), .03); c.cut(c.ell((.0300, .4325, .3585), (.0110, .0100, .0100)), .006); c.add(c.ell((.0275, .4435, .3575), (.0120, .0055, .0130), .2), .006); c.cut(c.ell((.010, .3700, .4150), (.022, .0020, .034), .62), .003)
+    K = H(66); hide(K, c, 'dog', 1500); r = K.r; K.hue = rgb('#120c0a'); K.ball(.0125, 'glazed', T(0, .3885, .4355, .4, 0, 0, (1.08, .88, .85)), 9)
     for s in (1, -1):
-        K.hue = rgb('#1d0f08'); K.ball(.0092, 'glazed', T(s * .0275, .512, .3165), 9)
-        for i in range(9): a = (i - 4) / 4; lock(K, [(s * .040, .530 - .004 * abs(a), .258 + a * .020), (s * .062, .522, .256 + a * .026), (s * .071, .485, .254 + a * .034), (s * .070, .445, .256 + a * .038), (s * (.064 + r.uniform(-.004, .004)), .405 + .022 * abs(a) + r.uniform(-.012, .012), .260 + a * .036)], (s, .1, 0), .0135, .4, tuple(x * r.uniform(.8, 1.1) for x in RED)); lock(K, [(s * .069, .450, .257 + a * .036), (s * .070, .420, .258 + a * .036), (s * .062, .385 + .022 * abs(a) + r.uniform(-.01, .01), .262 + a * .034)], (s, .1, 0), .0115, .4, '#1a100b')
-    for i in range(24): a = r.uniform(-1.2, 1.2); y = r.uniform(.24, .40); z = .235 + (.02 if y < .34 else -.0) - .030 * abs(a) - max(0, y - .33) * .25; lock(K, [(math.sin(a) * .050, y, z - .01), (math.sin(a) * .062, y - .025, z + .016), (math.sin(a) * .060, y - .065, z + .006), (math.sin(a) * .050, y - .095, z - .012)], (math.sin(a), .2, 1), .012, .4, tuple(x * r.uniform(.85, 1.05) for x in WHT))
-    for i in range(22):  # plume of a tail, carried high
-        t = i / 21; a = i * 2.4; bx = [(.372, -.245), (.420, -.300), (.485, -.325), (.545, -.312)]; k = min(2, int(t * 3)); q = t * 3 - k; y, z = lerp(bx[k][0], bx[k + 1][0], q), lerp(bx[k][1], bx[k + 1][1], q); d = V(math.cos(a) * .5, -.35 + .8 * t, -math.sin(abs(a)) * .55 - .5).normalized(); L = .10 + .04 * math.sin(t * PI); lock(K, [V(0, y, z), V(0, y, z) + d * L * .4, V(0, y - .012, z) + d * L * .75, V(0, y - .034, z) + d * L], (math.cos(a), .5, math.sin(a)), .017, .45, tuple(x * r.uniform(.85, 1.05) for x in WHT))
+        K.hue = rgb('#1f1007'); K.ball(.0092, 'glazed', T(s * .0268, .4325, .3578), 9); K.hue = rgb('#2a170d'); [K.tube([V(s * (.0262 + .0085 * math.cos(a)), .4325 + k * .0068 * math.cos(a), .3578 + .0118 * math.sin(a)) for a in [lerp(-1.5, 1.5, i / 5) for i in range(6)]], lambda t: .0008 + .0013 * math.sin(t * PI), 'tinted', 4) for k in (1, -1)]
+        for i in range(11): a = (i - 5) / 5; lock(K, [(s * .036, .448 - .006 * abs(a), .312 + a * .020), (s * .058, .440, .309 + a * .026), (s * .068, .402, .306 + a * .034), (s * .069, .355, .305 + a * .038), (s * (.063 + r.uniform(-.004, .004)), .312 + .024 * abs(a) + r.uniform(-.012, .012), .307 + a * .034)], (s, .1, 0), .0140, .4, tone(K, RED, .75, 1.05))
+        for i in range(7): a = (i - 3) / 3; lock(K, [(s * .067, .362, .306 + a * .032), (s * .069, .325, .306 + a * .034), (s * .061, .285 + .024 * abs(a) + r.uniform(-.01, .01), .309 + a * .032)], (s, .1, 0), .0120, .45, '#1a100b')
+    hair = lambda p, d, L, w, hue, lift=.35: (lambda q, g: lock(K, [q - g * .004, q + (V(*d).normalized() + g * lift).normalized() * L * .40, q + (V(*d).normalized() + g * lift * .6 + V(0, -.12, 0)).normalized() * L * .75, q + (V(*d).normalized() + g * lift * .3 + V(0, -.30, 0)).normalized() * L], tuple(g), w, .42, hue))(c.out(p, 0), (c.out(p, .01) - c.out(p, 0)).normalized())
+    for i in range(20): a = r.uniform(-1, 1); y = r.uniform(.225, .345); hair((a * .045, y, .23), (a * .2, -1, .05), r.uniform(.055, .075), .0125, tone(K, WHT))  # bib
+    for i in range(14): z = lerp(.10, -.11, (i % 7) / 6); s = 1 if i < 7 else -1; hair((s * .030, .20, z), (s * .15, -1, -.45), r.uniform(.035, .050), .0115, tone(K, WHT))  # belly
     for s in (1, -1):
-        for i in range(9): y = .30 - .013 * i; lock(K, [(s * .040, y, -.232), (s * .048, y - .015, -.258), (s * .046, y - .045, -.270 + .004 * i), (s * .042, y - .070, -.262 + .006 * i)], (s * .5, 0, -1), .012, .4, tuple(x * r.uniform(.85, 1.05) for x in WHT))
-    def fn(P):
-        x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; n = noise3(P, 13, 3) * .7 + noise3(P, 40, 4) * .3; side = P[:, 0]; w = np.zeros(len(P)); blob = lambda c, r: np.sum(((np.stack([side, y, z], 1) - c) / r) ** 2, 1); w = np.maximum(w, 1.6 - blob((.03, .37, -.10), (.13, .085, .115)) + (n - .5) * 1.6); w = np.maximum(w, 1.4 - blob((-.05, .36, .08), (.085, .075, .075)) + (n - .5) * 1.6); w = np.maximum(w, 1.5 - blob((.02, .36, -.215), (.08, .07, .05)) + (n - .5)); hd = (z > .20) & (y > .455); w = np.where(hd, np.clip((x - .013 - .010 * np.clip((z - .30) / .06, 0, 1) - .012 * (z > .345)) * 90 + (n - .5) * 1.2, 0, 1), w); k = mixc(np.array(WHT) * (.92 + .16 * n[:, None]), np.array(RED) * (.75 + .5 * n[:, None]), np.clip(w * 3 - .8, 0, 1)); return k
-    done(K, 'dog', dist=.14, floor=.42, paint=coat(fn))
+        for i in range(9): hair((s * .048, .305 - .014 * i, -.255), (s * .15, -1, -.35), .055, .0120, tone(K, WHT))  # trousers
+    bx = [(.335, -.250), (.352, -.305), (.392, -.352), (.445, -.372), (.492, -.360)]
+    for i in range(34):  # plume
+        t = (i + .3) / 34; a = i * 2.4; q = t * 4; k = min(3, int(q)); q -= k; y, z = lerp(bx[k][0], bx[k + 1][0], q), lerp(bx[k][1], bx[k + 1][1], q); e = V(0, bx[k + 1][0] - bx[k][0], bx[k + 1][1] - bx[k][1]).normalized(); d = (e * .9 + V(math.cos(a) * .55, -.30 + .15 * math.sin(a), -.35)).normalized(); L = .070 + .050 * math.sin(t * PI) + .015 * t; b = V(0, y, z); lock(K, [b, b + d * L * .38, b + d * L * .74 + V(0, -.010, 0), b + d * L + V(0, -.028, 0)], (math.cos(a), .5, math.sin(a)), .0165, .5, tone(K, WHT, .86, 1.04))
+    finish(K, 'dog', dist=.12, floor=.46)
+def dogleg(name, seed, pts, paw, hair):
+    c = Clay((-.045, -.236, -.085), (.045, .05, .075), .0030, False); c.F = c.spine(pts, 0, 28); c.add(c.ell((0, -.2185, paw), (.0190, .0140, .0275)), .010); [c.cut(c.ell((q, -.2185, paw + .024), (.0015, .012, .014)), .003) for q in (-.0068, .0068)]; K = H(seed); hide(K, c, name, 300); r = K.r; K.hue = rgb('#1c1411'); [K.ball(.0040, 'glazed', T(q, -.2245, paw + .0255, 0, 0, 0, (.7, .8, 1.4)), 5) for q in (-.011, 0, .011)]
+    for y, z in hair: lock(K, [(0, y, z), (.002, y - .010, z - .016), (0, y - .034, z - .020), (0, y - .052, z - .010)], (.3 * r.uniform(-1, 1), 0, -1), .0105, .45, tone(K, WHT))
+    finish(K, name, dist=.07, floor=.48)
 @model
-def dog_leg():
-    c = Clay((-.05, -.262, -.06), (.05, .05, .075), .0036, False); c.F = c.spine([(.022, 0, .036, .040, .022), (-.03, -.002, .036, .040, .025), (-.085, -.004, .023, .025, .018), (-.14, -.002, .0165, .018, .0145), (-.19, 0, .0145, .0155, .0130), (-.222, .002, .0165, .0165, .0150)], 0, 26); c.add(c.ell((0, -.247, .013), (.0185, .0135, .027)), .012); [c.cut(c.ell((q, -.247, .036), (.0016, .012, .014)), .003) for q in (-.0065, .0065)]
-    K = H(67); lean(K, c.mesh(420)); r = K.r; K.hue = rgb('#1c1411'); [K.ball(.0042, 'glazed', T(q, -.254, .0385, 0, 0, 0, (.7, .8, 1.4)), 5) for q in (-.011, 0, .011)]
-    for i in range(6): y = -.03 - .020 * i; lock(K, [(0, y, -.024 + .002 * i), (.002, y - .010, -.042 + .003 * i), (0, y - .032, -.047 + .004 * i), (0, y - .048, -.038 + .004 * i)], (0, 0, -1), .010, .45, tuple(x * r.uniform(.85, 1.05) for x in WHT))
-    done(K, 'dog_leg', dist=.08, floor=.45, paint=coat(lambda P: np.array(WHT) * (.86 + .26 * noise3(P, 45, 5)[:, None])))
+def dog_leg(): dogleg('dog_leg', 67, [(.022, 0, .034, .036, .022), (-.02, -.002, .034, .036, .025), (-.065, -.005, .0225, .0240, .0185), (-.115, -.004, .0170, .0180, .0150), (-.165, -.002, .0150, .0155, .0135), (-.196, 0, .0170, .0165, .0155)], .012, [(-.030 - .021 * i, -.022 + .002 * i) for i in range(6)])
+@model
+def dog_leg_b():
+    """Hind leg with a hock; origin at the top as well."""
+    dogleg('dog_leg_b', 71, [(.018, .010, .046, .046, .026), (-.030, .008, .042, .042, .026), (-.072, -.012, .024, .026, .0185), (-.104, -.034, .0165, .0175, .0140), (-.128, -.042, .0160, .0180, .0135), (-.165, -.030, .0140, .0145, .0125), (-.196, -.018, .0165, .0160, .0150)], -.004, [(-.045, -.026), (-.066, -.038)])
 @model
 def cat():
-    S = 1.12; c = Clay((-.14, -.004, -.17), (.14, .335, .145), .0036, False); c.F = c.spine([(.052, -.055, .078, .080, .074), (.095, -.045, .082, .082, .077), (.145, -.020, .070, .074, .066), (.190, .004, .056, .062, .054), (.225, .024, .043, .049, .043)])
-    for s in (1, -1): c.add(c.ell((s * .060, .062, -.012), (.034, .062, .074), .15), .022); c.add(c.spine([(.013, .010, .013, .012, .016), (.013, .060, .013, .011, .017), (.012, .086, .011, .010, .017)], s * .058), .010); c.add(c.spine([(.160, .040, .024, .026, .021), (.100, .062, .018, .019, .0165), (.045, .070, .0145, .0155, .0135), (.018, .072, .0135, .0145, .0135)], s * .0245), .012); c.add(c.ell((s * .0245, .0125, .083), (.0165, .0125, .022)), .008)
-    c.add(c.ell((0, .272, .046), (.046, .040, .044)), .016); [c.add(c.ell((s * .0105, .2585, .085), (.0135, .0105, .0125)), .007) for s in (1, -1)]; c.add(c.ell((0, .249, .082), (.010, .007, .010)), .006); c.add(c.ell((0, .272, .084), (.0085, .014, .010)), .010); [c.cut(c.ell((s * .0205, .279, .0835), (.0095, .0085, .008)), .004) for s in (1, -1)]; [c.add(c.ell((s * .027, .262, .062), (.020, .017, .020)), .010) for s in (1, -1)]
-    n = 26; tl = [(-.02, .018, -.125), (-.075, .016, -.110), (-.108, .015, -.055), (-.112, .014, .010), (-.090, .014, .065), (-.045, .015, .108), (.000, .016, .122)]; from scipy.interpolate import CubicSpline; q = CubicSpline(np.linspace(0, 1, len(tl)), tl)(np.linspace(0, 1, n)); best = np.full(c.F.shape, 9, np.float32)
-    for i in range(n - 1): a, b = q[i], q[i + 1]; e = b - a; k = np.clip(((c.X - a[0]) * e[0] + (c.Y - a[1]) * e[1] + (c.Z - a[2]) * e[2]) / (e @ e), 0, 1); np.minimum(best, np.sqrt((c.X - a[0] - k * e[0]) ** 2 + (c.Y - a[1] - k * e[1]) ** 2 + (c.Z - a[2] - k * e[2]) ** 2) - lerp(.0165, .0125, i / n), out=best)
-    c.add(best, .010); K = H(68); p, f = c.mesh(3000); lean(K, ([tuple(x * S for x in v) for v in p], f))
-    for s in (1, -1): ear(K, T(s * .0275 * S, .300 * S, .034 * S, -.05, s * .25, -s * .26, S), .040, .0185, rgb('#6b5138'), '#c79a86', 7, 4); K.hue = rgb('#b7a23c'); K.ball(.0088 * S, 'glazed', T(s * .0203 * S, .2790 * S, .0800 * S), 10); K.hue = (.004, .004, .003); K.ball(.0062 * S, 'glazed', T(s * .0212 * S, .2790 * S, .0842 * S, 0, s * .2, 0, (.42, 1.05, .8)), 8)
-    K.hue = rgb('#b06a5c'); K.poly([(-.0052, .003), (.0052, .003), (0, -.0045)], .004, 'glazed', T(0, .2655 * S, .0975 * S, -.3), .0008); K.hue = rgb('#efeae0'); r = K.r
-    for s in (1, -1):
-        for i in range(5): K.tube([V(s * .014 * S, (.2585 + .003 * (i - 2)) * S, .094 * S), V(s * .045 * S, (.262 + .007 * (i - 2)) * S, .097 * S), V(s * .078 * S, (.256 + .012 * (i - 2)) * S, .083 * S)], .00035, 'glazed', 3, .0001, caps=False)
-    def fn(P):
-        P = P / S; x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; n = noise3(P, 40, 6) * .6 + noise3(P, 110, 7) * .4; base = mixc(rgb('#7a6247'), rgb('#a48a68'), n); band = np.sin((y * 150 + z * 70 + 1.6 * np.sin(x * 60 + z * 25) + (n - .5) * 5)); st = np.clip(band * 1.8 - .35, 0, 1) * (y > .03); hd = y > .235; st = np.where(hd, np.clip(np.sin(x * 420 + (n - .5) * 3) * 1.6 - .2, 0, 1) * (z < .075) * (y > .272) + np.clip(np.sin((z + y * .6) * 330) * 1.5 - .5, 0, 1) * (x > .034) * (y < .272), st); k = mixc(base, rgb('#2a1e15'), st * .85); wh = np.clip((z - .080) * 140 * (y > .235) * (y < .268) + 1.2 * (y > .235) * (y < .249) * (z > .06), 0, 1); k = mixc(k, rgb('#e6dccb'), wh); k = mixc(k, rgb('#d9ccb6'), np.clip((z - .062 - .4 * np.abs(y - .17)) * 60, 0, 1) * (y > .11) * (y < .235) * .75); return mixc(k, rgb('#cbb999'), np.clip((.028 - y) * 90, 0, 1) * (z > .06) * .7)
-    done(K, 'cat', dist=.10, floor=.42, paint=coat(fn), ground=0)
+    S = 1.14; c = Clay((-.14, -.004, -.17), (.14, .34, .145), .0033, False); c.F = c.spine([(.050, -.058, .076, .078, .073), (.095, -.050, .080, .080, .076), (.145, -.026, .069, .073, .066), (.190, .000, .055, .062, .054), (.225, .022, .043, .049, .043)]); from scipy.interpolate import CubicSpline
+    for s in (1, -1): c.add(c.ell((s * .060, .062, -.016), (.034, .064, .074), .15), .020); c.add(c.spine([(.013, .010, .013, .012, .016), (.013, .060, .013, .011, .017), (.012, .086, .011, .010, .017)], s * .060), .010); c.add(c.spine([(.165, .036, .026, .028, .022), (.100, .060, .0185, .0195, .0170), (.045, .069, .0148, .0158, .0138), (.018, .072, .0136, .0146, .0136)], s * .0250), .012); c.add(c.ell((s * .0250, .0125, .084), (.0168, .0126, .0225)), .008)
+    c.add(c.ell((0, .272, .046), (.0465, .0405, .0445)), .016); [c.add(c.ell((s * .0105, .2580, .0855), (.0138, .0108, .0125)), .007) for s in (1, -1)]; c.add(c.ell((0, .2475, .081), (.0110, .0075, .0100)), .006); c.add(c.ell((0, .2720, .0855), (.0082, .0150, .0095), -.25), .010); [c.cut(c.ell((s * .0208, .2790, .0838), (.0100, .0088, .0082)), .004) for s in (1, -1)]; [c.add(c.ell((s * .0285, .2600, .0600), (.0200, .0170, .0200)), .010) for s in (1, -1)]; [c.cut(c.ell((s * .009, .2500, .0945), (.0085, .0010, .0060), 0, 0, s * .35), .002) for s in (1, -1)]
+    tl = [(-.02, .018, -.128), (-.078, .017, -.112), (-.112, .016, -.055), (-.115, .015, .012), (-.092, .015, .068), (-.046, .016, .110), (.002, .017, .124)]; c.add(c.tube3(CubicSpline(np.linspace(0, 1, 7), tl)(np.linspace(0, 1, 26)), .0168, .0130), .008); K = H(68); hide(K, c, 'cat', 1750, 0, S, True); r = K.r
+    for s in (1, -1): ear(K, T(s * .0285 * S, .300 * S, .036 * S, -.05, s * .25, -s * .24, S), .041, .0190, '#5d4731', '#b98a77', 6, 3); K.hue = rgb('#a8a040'); K.ball(.0090 * S, 'glazed', T(s * .0204 * S, .2790 * S, .0800 * S), 9); K.hue = (.004, .004, .003); K.lathe([(.0052 * S, 0), (.003 * S, .0010 * S), (0, .0013 * S)], 8, 'glazed', T(s * .0221 * S, .2792 * S, .0882 * S, PI / 2, s * .20, 0) @ T(0, 0, 0, 0, 0, 0, (.42, 1, 1.05)))
+    K.hue = rgb('#b06a5c'); K.poly([(-.0050, .003), (.0050, .003), (0, -.0045)], .004, 'glazed', T(0, .2650 * S, .0962 * S, -.3), 0); K.hue = rgb('#efeae0')
+    for s in (1, -1): [K.tube([V(s * .014 * S, (.2575 + .003 * (i - 1.5)) * S, .0955 * S), V(s * .045 * S, (.262 + .008 * (i - 1.5)) * S, .098 * S), V(s * .080 * S, (.255 + .014 * (i - 1.5)) * S, .083 * S)], .00035, 'glazed', 3, .0001, caps=False) for i in range(4)]
+    finish(K, 'cat', dist=.09, floor=.46, ground=0)
+
+# ---------- pigeon: measured from a photograph, 24 cm high ----------
 @model
 def pigeon():
-    c = Clay((0, .03, -.24), (.09, .27, .16), .0032); c.F = c.spine([(.118, -.115, .016, .016, .026), (.126, -.075, .030, .032, .038), (.135, -.030, .042, .046, .050), (.143, .015, .048, .052, .054), (.156, .055, .044, .048, .048), (.182, .080, .031, .033, .031), (.210, .092, .0205, .0215, .0205), (.232, .098, .0175, .0165, .0165)]); c.add(c.ell((0, .236, .102), (.0165, .0170, .0195)), .008)
-    c.add(c.spine([(.158, .045, .024, .026, .010), (.146, -.02, .028, .034, .012), (.130, -.09, .018, .028, .010), (.114, -.165, .008, .012, .006)], .049, 30, .020), .006); K = H(69); lean(K, c.mesh(1050)); r = K.r
-    for i in range(7): a = (i - 3) / 3; K.hue = rgb('#77838f' if abs(a) < .9 else '#c9cfd4'); K.raw([V(x, y, z) for x, y, z in ((a * .012 - .007, .116 + .001 * i % 2, -.10), (a * .012 + .007, .116, -.10), (a * .026 + .0095, .100, -.205), (a * .026 - .0095, .100, -.205))] + [V(x, y, z) for x, y, z in ((a * .026 + .0098, .0985, -.217), (a * .026 - .0098, .0985, -.217))], [[0, 1, 2, 3]], 'fur') if False else None
-    for i in range(7): a = (i - 3) / 3; q = .1165 + .0012 * (3 - abs(i - 3)); P = [(a * .010 - .008, q, -.09), (a * .010 + .008, q, -.09), (a * .024 + .0105, q - .015, -.190), (a * .024 - .0105, q - .015, -.190), (a * .026 + .0100, q - .018, -.214), (a * .026 - .0100, q - .018, -.214)]; F = [[0, 1, 2, 3], [3, 2, 4, 5]]; K.hue = rgb('#8b97a3'); K.raw(P[:4], [[0, 3, 2, 1]], 'fur'); K.raw([(x, y - .0015, z) for x, y, z in P[:4]], [[0, 1, 2, 3]], 'fur'); K.hue = rgb('#23272c'); K.raw(P[2:], [[0, 1, 3, 2][::1]], 'fur') if False else K.raw([P[3], P[2], P[4], P[5]], [[0, 3, 2, 1]], 'fur'); K.raw([(x, y - .0015, z) for x, y, z in (P[3], P[2], P[4], P[5])], [[0, 1, 2, 3]], 'fur')
-    K.hue = rgb('#2b2a2c'); K.lathe([(.0052, 0), (.0040, .008), (.0024, .017), (.0008, .022), (0, .023)], 8, 'glazed', T(0, .2325, .1165, PI / 2 + .28)); K.hue = rgb('#e4e2de'); [K.ball(.0036, 'tinted', T(s * .0022, .2365, .1205, 0, 0, 0, (.9, .8, 1.3)), 6) for s in (1, -1)]
-    for s in (1, -1): K.hue = rgb('#d0641c'); K.ball(.0042, 'glazed', T(s * .0142, .2400, .1070), 8); K.hue = (.004, .003, .003); K.ball(.0025, 'glazed', T(s * .0168, .2400, .1076), 6)
+    q = .80; c = Clay((0, .035, -.215), (.075, .255, .125), .0027); sp = lambda L: [tuple(v * q for v in p) for p in L]
+    c.F = c.spine(sp([(.066, -.180, .012, .014, .026), (.096, -.110, .032, .034, .042), (.124, -.045, .056, .063, .060), (.140, .012, .062, .071, .066), (.160, .056, .058, .068, .059), (.197, .080, .043, .048, .043), (.236, .096, .031, .033, .031), (.264, .106, .027, .027, .026)])); c.add(c.ell((0, .278 * q, .116 * q), (.0245 * q, .0235 * q, .0300 * q)), .008)
+    c.add(c.spine(sp([(.178, .050, .030, .034, .014), (.150, -.020, .040, .044, .016), (.112, -.095, .030, .036, .013), (.082, -.165, .013, .018, .008), (.068, -.215, .007, .010, .006)]), .056 * q, 30, .016 * q), .005); K = H(69); hide(K, c, 'pigeon', 700); r = K.r
+    for i in range(7):  # tail feathers
+        a = (i - 3) / 3; y = (.064 + .0015 * (3 - abs(i - 3))) * q; w = .0125 * q; P = [(a * .010 * q - w * .8, y, -.150 * q), (a * .010 * q + w * .8, y, -.150 * q), (a * .021 * q + w, y - .026 * q, -.225 * q), (a * .022 * q + w * .9, y - .032 * q, -.247 * q), (a * .022 * q - w * .9, y - .032 * q, -.247 * q), (a * .021 * q - w, y - .026 * q, -.225 * q)]; g = rgb('#7d848c'); K.hue = tone(K, g, .9, 1.1); K.raw(P, [[0, 5, 2, 1]], 'tinted'); K.raw([(x, y_ - .0012, z) for x, y_, z in P], [[0, 1, 2, 5]], 'tinted'); K.hue = rgb('#26282c'); K.raw(P, [[5, 4, 3, 2]], 'tinted'); K.raw([(x, y_ - .0012, z) for x, y_, z in P], [[2, 3, 4, 5]], 'tinted')
+    K.hue = rgb('#39332f'); K.lathe([(.0062, 0), (.0050, .008), (.0032, .018), (.0011, .025), (0, .026)], 7, 'glazed', T(0, .2205, .1125, PI / 2 + .42)); K.hue = rgb('#dcd8d2'); [K.ball(.0040, 'tinted', T(s * .0024, .2245, .1165, .4, 0, 0, (.9, .75, 1.35)), 6) for s in (1, -1)]
     for s in (1, -1):
-        K.hue = rgb('#a2423c'); K.tube([V(s * .020, .098, -.004), V(s * .021, .060, -.012), V(s * .022, .030, .000), V(s * .022, .008, .006)], lambda t: .0062 - .0034 * min(1, t * 2), 'tinted', 7)
-        for a, L in ((-.45, .032), (0, .036), (.45, .032), (PI, .020)): x, z = s * .022 + math.sin(a) * L, .006 + math.cos(a) * L; K.tube([V(s * .022, .008, .006), V(lerp(s * .022, x, .55), .0065, lerp(.006, z, .55)), V(x, .0030, z)], .0027, 'tinted', 5, .0014); K.hue = rgb('#2b2a2c'); K.rod(V(x, .003, z), V(x + math.sin(a) * .006, .0015, z + math.cos(a) * .006), .0012, 'tinted', .0003, 4); K.hue = rgb('#a2423c')
-    def fn(P):
-        x, y, z = np.abs(P[:, 0]), P[:, 1], P[:, 2]; n = noise3(P, 90, 8); k = np.array(rgb('#8b97a3')) * (.88 + .24 * n[:, None]); nk = np.clip((y - .165) / .02, 0, 1) * np.clip((.222 - y) / .02, 0, 1) * (z > .02); sheen = np.sin(y * 210 + z * 90) * .5 + .5; k = mixc(k, mixc(rgb('#2f5d4a'), rgb('#6a4470'), sheen), nk * .9); k = mixc(k, rgb('#4d5763'), np.clip((y - .213) / .012, 0, 1) * (z > .05)); wing = x > .038 + np.clip((-.03 - z) * .10, 0, .02) * -1; s = z - (y - .13) * .9; bar = (np.abs(s + .062) < .0085) | (np.abs(s + .092) < .0080); return mixc(k, rgb('#1f2226'), (bar & (x > .030) & (y > .092) & (y < .160)) * 1.0 + (z < -.125) * (x > .012) * .8)
-    done(K, 'pigeon', dist=.05, floor=.45, paint=coat(fn), ground=0)
+        K.hue = rgb('#c4551c'); K.ball(.0050, 'glazed', T(s * .0160, .2275, .0955), 8); K.hue = (.004, .003, .003); K.lathe([(.0028, 0), (0, .0009)], 7, 'glazed', T(s * .0207, .2275, .0958, 0, 0, -s * PI / 2)); K.hue = rgb('#b9b2ab'); K.torus(.0052, .0011, 'tinted', T(s * .0183, .2275, .0956, 0, 0, PI / 2), 9, 3)
+        K.hue = rgb('#7d848c'); K.tube([V(s * .021, .068, .006), V(s * .021, .048, -.002), V(s * .021, .034, -.006)], lambda t: .0115 - .0065 * t, 'tinted', 7); K.hue = rgb('#a83a34'); K.tube([V(s * .021, .040, -.005), V(s * .021, .020, -.002), V(s * .021, .006, .004)], .0032, 'tinted', 6)
+        for a, L in ((-.45, .029), (0, .034), (.45, .029), (PI, .018)): x, z = s * .021 + math.sin(a) * L, .004 + math.cos(a) * L; K.hue = rgb('#a83a34'); K.tube([V(s * .021, .0065, .004), V(lerp(s * .021, x, .55), .0060, lerp(.004, z, .55)), V(x, .0030, z)], .0027, 'tinted', 5, .0014); K.hue = rgb('#2b2a2c'); K.rod(V(x, .003, z), V(x + math.sin(a) * .006, .0012, z + math.cos(a) * .006), .0012, 'tinted', .0003, 3)
+    finish(K, 'pigeon', dist=.05, floor=.48, ground=0)
 @model
 def pigeon_wing():
-    """Spread wing to +x, front edge to +z; the other side is the same with scale.x = -1."""
-    K = H(70); top, und = rgb('#8b97a3'), rgb('#dfe3e6'); dk = rgb('#4a5158'); r = K.r
-    def feather(x, z, a, L, w, c, y): ca, sa = math.cos(a), math.sin(a); f = lambda t, s: (x + sa * t * L + ca * s * w, y + .004 * math.sin(t * PI) - .006 * t * t, z - ca * t * L + sa * s * w); P = [f(0, -.5), f(0, .5), f(.7, .62), f(.94, .40), f(1, 0), f(.94, -.40), f(.7, -.62)]; K.hue = c; K.raw(P, [[0, 1, 2, 3, 4, 5, 6][::1]], 'fur', r.uniform(.9, 1.08)); K.hue = tuple(q * .85 for q in und); K.raw([(p[0], p[1] - .0012, p[2]) for p in P], [[6, 5, 4, 3, 2, 1, 0]], 'fur')
+    """Spread wing to +x, front edge to +z; the other side is the same with scale.x = -1. Drawn as one cut-out shape of single feathers."""
+    K = H(70); top, und, dk = rgb('#8d949b'), rgb('#dfe3e6'), rgb('#3a3d42'); r = K.r
+    def feather(x, z, a, L, w, c, y): ca, sa = math.cos(a), math.sin(a); f = lambda t, s: (x + sa * t * L + ca * s * w, y + .004 * math.sin(t * PI) - .006 * t * t, z - ca * t * L + sa * s * w); P = [f(0, -.5), f(0, .5), f(.7, .62), f(.94, .40), f(1, 0), f(.94, -.40), f(.7, -.62)]; K.hue = c; K.raw(P, [[0, 1, 2, 3, 4, 5, 6]], 'tinted', r.uniform(.9, 1.08)); K.hue = tuple(q * .85 for q in und); K.raw([(p[0], p[1] - .0012, p[2]) for p in P], [[6, 5, 4, 3, 2, 1, 0]], 'tinted')
     for i in range(10): t = i / 9; feather(.165 + .095 * t, .012 - .010 * t * t, lerp(.10, 1.28, t ** .9), lerp(.105, .150, math.sin(t * 2.4)), .024, tuple(lerp(p, q, .75) for p, q in zip(top, dk)), .0015 * i)
-    for i in range(10): t = i / 9; feather(.012 + .150 * t, .004 + .010 * t, lerp(-.12, .08, t), lerp(.085, .105, t), .024, top if i < 9 else top, -.002 + .0010 * i)
-    for j, (dz, L, c) in enumerate(((0, .062, rgb('#22252a')), (.004, .050, top), (.010, .034, rgb('#22252a')), (.014, .024, top))):
-        for i in range(9): t = i / 8; feather(.012 + .160 * t, .012 + .012 * math.sin(t * 2.2) + dz * .3, lerp(-.10, .20, t), L, .023, c, .004 + .0016 * j)
-    K.hue = top; K.tube([V(0, .002, .010), V(.06, .006, .030), V(.13, .006, .034), V(.20, .004, .024), V(.262, .001, .004)], lambda t: .0115 - .008 * t, 'fur', 7, sq=.7); done(K, 'pigeon_wing', dist=.05, floor=.5)
+    for i in range(9): t = i / 8; feather(.012 + .150 * t, .004 + .010 * t, lerp(-.12, .08, t), lerp(.085, .105, t), .026, top, -.002 + .0010 * i)
+    for j, (dz, L, k) in enumerate(((0, .062, dk), (.004, .050, top), (.010, .034, dk), (.014, .024, top))):
+        for i in range(8): t = i / 7; feather(.012 + .160 * t, .012 + .012 * math.sin(t * 2.2) + dz * .3, lerp(-.10, .20, t), L, .026, k, .004 + .0016 * j)
+    K.hue = top; K.tube([V(0, .002, .010), V(.06, .006, .030), V(.13, .006, .034), V(.20, .004, .024), V(.262, .001, .004)], lambda t: .0115 - .008 * t, 'tinted', 6, sq=.7); done(K, 'pigeon_wing', dist=.05, floor=.5)
