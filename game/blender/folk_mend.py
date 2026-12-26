@@ -100,6 +100,17 @@ def follow(B, top=1.06, low=.93):
         m = np.nonzero(m & (p['X'][:, 1] < top))[0]; d, j = T.query(p['X'][m], k=12); w = 1 / (d + .01) ** 2; w /= w.sum(1, keepdims=True); f = ss(top, low, p['X'][m, 1])[:, None]; p['W'][m] = p['W'][m] * (1 - f) + (W0[j] * w[..., None]).sum(1) * f; n += len(m)
     return n
 
+def dense(X, N, F, n=5):
+    """Many points on the triangles F, with their normals."""
+    g = [(a / n, b / n) for a in range(n + 1) for b in range(n + 1 - a)]; f = lambda Q: np.concatenate([Q[F[:, 0]] * (1 - a - b) + Q[F[:, 1]] * a + Q[F[:, 2]] * b for a, b in g]); return f(X), f(N)
+
+def tuck(B, deep=.025):
+    """The breeches that lie hidden under the coat tail go a little inwards, so they do not come through when he kneels or sits. Fades out above the hem."""
+    p0 = B.parts[0]; th = B.bone('thighL', 'thighR'); b = max((c for c in np.unique(p0['c']) if .4 < p0['W'][p0['c'] == c][:, th].sum(1).mean() < .75), key=lambda c: (p0['c'] == c).sum()); i, c = coat_of(B); p = B.parts[i]; t, _ = trunk(p, B, c); k = (p['c'] == c) & t[p['k']] & (p['X'][:, 1] < 1.04)
+    c0, n0 = dense(p['X'], p['N'], p['I'][k[p['I']].all(1)]); q = np.nonzero(p0['c'] == b)[0]; X = p0['X'][q]; d, j = cKDTree(c0).query(X); n = n0[j] / np.linalg.norm(n0[j], axis=1, keepdims=True); h = ((X - c0[j]) * n).sum(1)
+    way = lambda P: ((np.degrees(np.arctan2(P[:, 0], P[:, 2] - np.median(c0[:, 2]))) + 180) // 12).astype(int) % 30; a = way(c0); hem = np.array([c0[a == s, 1].min() if (a == s).any() else .9 for s in range(30)])[way(X)]
+    w = ss(.0, .045, X[:, 1] - hem) * ss(.09, .06, d) * ss(.006, .0, h); p0['X'][q] = X - n * (deep * w)[:, None]; return int((w > .5).sum())
+
 # ---------- skirts ----------
 def turn(a): c, d = np.cos(a), np.sin(a); return np.array([[c, -d, 0], [d, c, 0], [0, 0, 1]])
 def wider(B, deg):
@@ -434,4 +445,6 @@ if __name__ == '__main__':
         if n == 'scholar': off_cuffs(B, .055)
         if n not in WOMEN: print('  points that follow the breeches', follow(B))
     c, h = paint(n, B, OUT, X, R, zc); print(n, 'points that hung on the arms', k, 'new cloth', c, 'and skin', h, 'pixels')
-    if not again: B.store(); note['mended'] = 1; g.save()
+    if not again:
+        if n in ('sailor1', 'sailor2', 'guide', 'captain'): print('  points of the breeches tucked in under the coat', tuck(B))
+        B.store(); note['mended'] = 1; g.save()
