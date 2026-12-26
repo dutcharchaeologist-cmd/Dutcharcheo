@@ -1,6 +1,6 @@
 // A house on the canal, as Vermeer painted such rooms: light from the left, a map on the wall and a woman with a letter.
 // Cornelia has letters for people on the islands. Bring one, take the answer back to her.
-import { loadHome, putIn } from './home-models.js';
+import { loadHome, oldChart, putIn } from './home-models.js';
 
 const W = 7.6, D = 6.6, H = 3.35, DOOR = { a: -49.6, b: 11.4 };
 /** Her letters: where to, what she says, what they answer, and what she pays. */
@@ -28,17 +28,10 @@ export default g => {
   };
 
   // ----- the room -----
-  /** The map on the wall shows the sea of this game, drawn like an old chart. */
-  function chart() {
-    const c = document.createElement('canvas'), w = c.width = 1024, h = c.height = 730, x = c.getContext('2d'); x.fillStyle = '#e6d3a3'; x.fillRect(0, 0, w, h); for (let i = 0; i < 500; i++) { x.fillStyle = `rgba(110,74,30,${Math.random() * .05})`; const r = 4 + Math.random() * 40; x.beginPath(); x.ellipse(Math.random() * w, Math.random() * h, r, r * .7, 0, 0, 7); x.fill(); }
-    const I = g.ISLANDS.filter(i => !i.far), f = (X, Z) => [w * .5 + (X - 60) * .47, h * .53 + (Z - 110) * .47]; for (const i of I) { const p = []; for (let a = 0; a < 90; a++) { const q = a / 90 * 6.283; let r = 1, X, Z; for (let n = 0; n < 4; n++) { const u = Math.cos(q) * i.rx * r, v = Math.sin(q) * i.rz * r; X = i.x + u * i.c - v * i.s; Z = i.z + u * i.s + v * i.c; r /= Math.max(.05, g.edge(i, X, Z)); } p.push(f(X, Z)); } x.beginPath(); p.forEach(q => x.lineTo(...q)); x.closePath(); x.fillStyle = i.main ? '#b9b27a' : '#cdb06e'; x.fill(); x.lineWidth = 9; x.strokeStyle = 'rgba(66,120,130,.35)'; x.stroke(); x.lineWidth = 2.4; x.strokeStyle = '#3a2510'; x.stroke(); x.fillStyle = '#3a2510'; x.font = '700 25px Georgia,serif'; x.textAlign = 'center'; if (!i.main) x.fillText(i.name, ...f(i.x, i.z + i.rz + 62)); }
-    x.strokeStyle = 'rgba(90,50,20,.25)'; x.lineWidth = 1; for (let i = 0; i < 32; i++) { const a = i / 32 * 6.283; x.beginPath(); x.moveTo(w * .80, h * .76); x.lineTo(w * .80 + Math.cos(a) * 1400, h * .76 + Math.sin(a) * 1400); x.stroke(); } x.fillStyle = '#7a2a18'; x.font = '700 38px Georgia,serif'; x.textAlign = 'center'; x.fillText('ZVYDER ZEE ende de WADDEN', w / 2, 58); x.strokeStyle = '#5a3a16'; x.lineWidth = 10; x.strokeRect(12, 12, w - 24, h - 24); x.lineWidth = 2; x.strokeRect(26, 26, w - 52, h - 52);
-    const T = new THREE.CanvasTexture(c); T.colorSpace = THREE.SRGBColorSpace; T.flipY = false; T.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: T, roughness: .92, vertexColors: true });
-  }
   function build() {
     const r = room = new g.Room(g, { id: 'house', w: W, d: D, h: H, door: 2.35, floor: 'marble', wall: 'plaster', panel: 'timber', dado: 0, beams: 1.25, bright: 1.05, sun: [-.80, .50, -.10], lamp: [-.2, 2.7, -.3], windows: [{ side: 'W', at: -1.75, y: 1.0, w: 1.35, h: 1.85 }, { side: 'W', at: .35, y: 1.0, w: 1.35, h: 1.85 }] }), put = (...a) => putIn(g, r.group, ...a), hw = W / 2, hd = D / 2;
     put('box_bed', 2.30, 0, -hd + .62); r.block(2.30, -hd + .62, 2.2, 1.2); put('kast', hw - .40, 0, .72, -Math.PI / 2); r.block(hw - .40, .72, .8, 1.7); put('virginal', hw - .46, 0, -1.10, -Math.PI / 2); r.block(hw - .46, -1.10, .7, 1.4); put('mirror', hw - .02, 1.62, -1.10, -Math.PI / 2);
-    put('table_carpet', -2.05, 0, -1.55, .04); r.block(-2.05, -1.55, 1.6, 1.15); put('chair_spanish', -.62, 0, -1.35, -Math.PI / 2 - .25); r.block(-.62, -1.35, .4, .4); put('chair_spanish', -hw + .34, 0, 1.75, Math.PI / 2 + .1); r.block(-hw + .34, 1.75, .4, .4); const map = g.has('map_wall') && g.model('map_wall', { wallmap: chart() }); if (map) { map.position.set(-1.55, 1.42, -hd + .02); r.group.add(map); }
+    put('table_carpet', -2.05, 0, -1.55, .04); r.block(-2.05, -1.55, 1.6, 1.15); put('chair_spanish', -.62, 0, -1.35, -Math.PI / 2 - .25); r.block(-.62, -1.35, .4, .4); put('chair_spanish', -hw + .34, 0, 1.75, Math.PI / 2 + .1); r.block(-hw + .34, 1.75, .4, .4); const map = g.has('map_wall') && g.model('map_wall', { wallmap: oldChart(g) }); if (map) { map.position.set(-1.55, 1.42, -hd + .02); r.group.add(map); }
     put('curtain_green', -hw + .10, .72, -.70, Math.PI / 2); put('cradle', .35, 0, -2.45, -.35); r.block(.35, -2.45, .7, .5); put('foot_warmer', -hw + .75, 0, 1.45, .8); put('broom', hw - .12, .02, 2.35, -1.2); put('basket_bread', .72, 0, 2.85, .3, .8);
     for (const [n, x0, z0, dx, dz, ry] of [[7, -hw + .52, -hd + .005, 1.04, 0, 0], [6, -hw + .005, -hd + .52, 0, 1.04, Math.PI / 2], [6, hw - .005, -hd + .52, 0, 1.04, -Math.PI / 2]]) for (let i = 0; i < n; i++) put('skirt_tiles', x0 + dx * i, 0, z0 + dz * i, ry);
     lady = new g.Human('woman2', { seed: .52, look: 2, scale: 1.0 }); lady.g.position.set(-1.55, 0, -.42); lady.g.rotation.y = lady.ry = -Math.PI / 2 - .10; r.group.add(lady.g); if (g.has('letter')) { letter = g.model('letter'); letter.scale.setScalar(1.35); lady.g.add(letter); } if (g.quality) { maid = new g.Human('woman1', { seed: .34, look: 1, scale: .98 }); maid.g.position.set(1.7, 0, -.95); maid.g.rotation.y = 1.2; r.group.add(maid.g); }
