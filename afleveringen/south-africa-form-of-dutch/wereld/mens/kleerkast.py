@@ -6,7 +6,7 @@ class Kast:
         b=L.P;k=np.abs(b[:,1]-s.tai)<.25;k&=L.arm<.3;s.rx=np.abs(b[k,0]).max();s.z0=b[k,2].min();s.z1=b[k,2].max()
     def doos(s,y0,y1,b=6.4):b=max(b*s.f,np.abs(s.L.P[:,0]).max()+.7);return (-b,y0,-3.6*s.f-.6),(b,y1,3.6*s.f+.6)
     def halslijn(s,Q,laag=.10,voor=.42):return (Q[:,1]-(s.nek[1]+laag*s.f))+voor*np.maximum(0,Q[:,2]-s.nek[2])-.10*np.maximum(0,s.nek[2]-Q[:,2]-.3)
-    def boven(s,zoom,off=.20,mouw=1.92,mouww=0.,riem=None,riemoff=.10,rok=None,open_=None,laag=.10,voor=.42,arms=.30,los=0.,schuin=0.,schouders=0.):
+    def boven(s,zoom,off=.20,mouw=1.92,mouww=0.,riem=None,riemoff=.10,rok=None,open_=None,laag=.10,voor=.42,arms=.30,los=0.,schuin=0.,schouders=0.,pols=0.):
         """shirt, gewaad of jas. zoom: hoogte van de onderrand, rok: straal aan de onderrand, open_: functie (Q)->breedte van de opening voor"""
         g=s;f_=s.f
         def f(Q):
@@ -14,11 +14,12 @@ class Kast:
             if los:o=o+los*ss(Q[:,1],s.tai+2.2*f_,s.tai+.3*f_)*(arm<.5)
             if riem is not None:o=o-(o-riemoff)*np.exp(-((Q[:,1]-riem)/(.42*f_))**2)*(arm<.5)
             o=o+(arm>.4)*(mouww*np.clip((la-.35)/1.5,0,1)**1.25+.05)
+            if pols:o=o-(o-.075)*ss(la,1.38,1.76)*(arm>.4)*pols                       # mouw loopt smal toe naar de pols
             e=d-o
             if rok is not None:
                 yt=(riem if riem is not None else s.tai);k=np.clip((yt-Q[:,1])/(yt-zoom),0,1.15);r0=s.rx+(riemoff if riem is not None else off);r=r0+(rok-r0)*k**.75;zc=(s.z0+s.z1)/2*(1-k)+s.hm[2]*k;pl=1+.045*np.cos(9*np.arctan2(Q[:,0],Q[:,2]-zc))*k;ho=np.hypot(Q[:,0],(Q[:,2]-zc)*(1.28-.22*k));rk=np.maximum((ho-r*pl)*.92,Q[:,1]-(yt+.25*f_));e=np.where(arm>.6,e,smin(e,rk,.35*f_))
             sn=np.maximum.reduce([zoom-Q[:,1]+schuin*np.sin(Q[:,0]*2),(la-mouw)*2.2,s.halslijn(Q,laag,voor)-schouders*f_*ss(np.abs(Q[:,0]),.40*f_,.78*f_)])
-            if mouw<.1:sn=np.maximum(sn,np.where(arm>arms,1.,-1.))
+            if mouw<.1:sn=np.maximum(sn,(arm-arms)*3.)
             if open_ is not None:
                 w=open_(Q);sn=np.maximum(sn,np.where(Q[:,2]>s.nek[2]-.1*0-.2,w-np.abs(Q[:,0]),-1.))
             e=smax(e,np.maximum(zoom-.14-Q[:,1],np.where(la>.8,(la-mouw-.10)*2.2,-1)),.05);return e,sn
@@ -110,7 +111,7 @@ def kleed_mh(g,naam,tint=(1,1,1),br=2048,verz=1.,schoon=None):
         if schoon:schoon(im)
         im.save(p,quality=92)
     if nor and not os.path.exists(TEX+naam+'_n.jpg'):Image.open(d+'/'+nor[0]).convert('RGB').resize((br,br),Image.LANCZOS).save(TEX+naam+'_n.jpg',quality=93)
-    c=g.ding(d,dict(soort='kleed',map='mens/'+naam+'.jpg',nor='mens/'+naam+'_n.jpg' if nor else None,kl=list(tint),verz=verz),'kleed',weg={'shoes04':[(.825,1.01,-.01,.272)],'shoes03':[(.22,.54,-.01,.21),(.55,.87,-.01,.21)]}.get(naam));dv=np.array(c['del_'],int);dv=dv[dv<len(g.V)];g.dek[dv]=True
+    c=g.ding(d,dict(soort='kleed',map='mens/'+naam+'.jpg',nor='mens/'+naam+'_n.jpg' if nor else None,kl=list(tint),verz=verz),'kleed',weg={'shoes04':[(.825,1.01,-.01,.272)],'shoes03':[(.22,.54,-.01,.21),(.55,.87,-.01,.21)]}.get(naam),dicht={'shoes04':(2.,[.16,.34]),'shoes03':(2.,[.30,.40])}.get(naam));dv=np.array(c['del_'],int);dv=dv[dv<len(g.V)];dv=dv[g.V[dv][:,1]<g.k.enk+.10*g.k.f] if naam.startswith('shoes') else dv;g.dek[dv]=True
 def hoofdding(g,naam,mat,v,T,uv,ex=None):
     R,t=g.P.M['head'];o=v@R.T+t;c=v.mean(0);N0=normaal(v,T)
     if (N0*(v-c)).sum(1).mean()<0:T=T[:,::-1]

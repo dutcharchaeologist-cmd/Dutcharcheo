@@ -73,8 +73,8 @@ class Mens:
         u=(p-e)/np.linalg.norm(p-e);Q=Rh@Rf.T;tw=twist(Q,u);P.R['lowerarm02'+z]=rot(u,tw*.55)@Rf;P.R['lowerarm01'+z]=rot(u,tw*.12)@Rf;P.R['wrist'+z]=Rh;P.reken();return p
     def vingers(s,zij,soort='open',k=1.):
         z='.L' if zij>0 else '.R';J=s.J;d0,n0=s.hd0[z];lat=np.cross(d0,n0)           # buigen om deze as: vingers naar de handpalm
-        T=dict(open=(8,12,8,12,2),los=(24,38,22,16,10),vuist=(62,78,50,34,30),wijs=(70,82,50,30,26),schrijf=(38,52,28,26,20),plat=(2,4,3,6,0),boek=(24,34,20,28,10))[soort]
-        dicht=dict(open=.45,los=.40,vuist=.15,wijs=.3,schrijf=.3,plat=.22,boek=.35)[soort]
+        T=dict(open=(8,12,8,12,2),los=(24,38,22,16,10),vuist=(62,78,50,34,30),wijs=(70,82,50,30,26),schrijf=(38,52,28,26,20),plat=(2,4,3,6,0),over=(18,24,14,20,8),boek=(24,34,20,28,10))[soort]
+        dicht=dict(open=.45,los=.40,vuist=.15,wijs=.3,schrijf=.3,plat=.22,over=.12,boek=.35)[soort]
         def spreid(f):
             v=J[f'finger{f}-2'+z][0]-J[f'finger{f}-1'+z][0];v=v-n0*(v@n0);return -math.degrees(math.atan2(np.cross(d0,v)@n0,d0@v))*(1-dicht)
         for f in range(2,6):

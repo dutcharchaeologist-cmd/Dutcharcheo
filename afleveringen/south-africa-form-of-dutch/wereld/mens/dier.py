@@ -164,15 +164,15 @@ def vervorm(M,v,W):
 # ---------- bouwen en wegschrijven
 UIT='/tmp/claude-0/s/482401277063/scratchpad/kaap/mens/afv/'
 def ss(x,a,b):x=np.clip((x-a)/(b-a),0,1);return x*x*(3-2*x)
-def schrijf(naam,D,S,piv,maat):
+def schrijf(naam,D,S,piv,maat,rustpiv):
     """D: onderdelen met A[F,n,3], N[F,n,3] in meters"""
     B=[];off=0
     def bij(a):
         nonlocal off
         b=a.tobytes();b+=b'\0'*((-len(b))%4);B.append(b);o=off;off+=len(b);return o
-    q=M2E*maat;P=[(np.array(x)*q).tolist() for x in piv];nul=[0.,0.,0.];L=dict(F=NF,S=S*q,piv=[dict(hoofd=x,armR=nul,armL=nul) for x in P],hand=[dict(R=nul,L=nul)]*NF,greep=[dict(R=nul,L=nul)]*NF,oog=[nul]*NF);kop=dict(piv=L['piv'][0],hand=L['hand'][0],greep=L['greep'][0],oog=nul,dier=1,lus=L,delen=[])
+    q=M2E*maat;P=[(np.array(x)*q).tolist() for x in piv];nul=[0.,0.,0.];L=dict(F=NF,S=S*q,piv=[dict(hoofd=x,armR=nul,armL=nul) for x in P],hand=[dict(R=nul,L=nul)]*NF,greep=[dict(R=nul,L=nul)]*NF,oog=[nul]*NF,sta=dict(piv=dict(hoofd=(np.array(rustpiv)*q).tolist(),armR=nul,armL=nul),hand=dict(R=nul,L=nul),greep=dict(R=nul,L=nul)));kop=dict(piv=L['piv'][0],hand=L['hand'][0],greep=L['greep'][0],oog=nul,dier=1,lus=L,delen=[])
     for d in D:
-        A=d['A']*q;N=d['N'];n=A.shape[1];e=dict(naam=d['naam'],mat=d['mat'],n=n,m=len(d['t'])*3);lo,hi=A.min((0,1)),A.max((0,1));sc=np.maximum((hi-lo)/65000,1e-9);e['lo']=(lo+sc*32500).tolist();e['ls']=sc.tolist();e['lp']=bij(np.round((A-lo)/sc-32500).astype('<i2'));e['ln']=bij((np.clip(N,-1,1)*127).astype('i1'));e['pos']=bij((d['rust']*q).astype('<f4'));e['nor']=bij((np.clip(np.c_[N[0],np.zeros(n)],-1,1)*127).astype('i1'));e['uv']=bij(d['uv'].astype('<f4'));e['idx']=bij(d['t'].astype('<u4'));w=np.zeros((n,4));w[:,1]=np.round(d['wk']*255);w[:,0]=255-w[:,1];e['gew']=bij(w.astype('u1'));e['ex']=bij((np.clip(d['ex'],0,1)*255).astype('u1'));kop['delen'].append(e)
+        A=d['A']*q;N=d['N'];n=A.shape[1];e=dict(naam=d['naam'],mat=d['mat'],n=n,m=len(d['t'])*3);lo,hi=A.min((0,1)),A.max((0,1));sc=np.maximum((hi-lo)/65000,1e-9);e['lo']=(lo+sc*32500).tolist();e['ls']=sc.tolist();e['lp']=bij(np.round((A-lo)/sc-32500).astype('<i2'));e['ln']=bij((np.clip(N,-1,1)*127).astype('i1'));e['pos']=bij((d['rust']*q).astype('<f4'));e['nor']=bij((np.clip(np.c_[N[0],np.zeros(n)],-1,1)*127).astype('i1'));e['uv']=bij(d['uv'].astype('<f4'));e['idx']=bij(d['t'].astype('<u4'));w=np.zeros((n,4));w[:,1]=np.round(d['wk']*255);w[:,0]=255-w[:,1];e['gew']=bij(w.astype('u1'));e['ex']=bij((np.clip(d['ex'],0,1)*255).astype('u1'));e['sp']=bij((d['stil']*q).astype('<f4'));e['sn']=bij((np.clip(d['stiln'],-1,1)*127).astype('i1'));kop['delen'].append(e)
     j=json.dumps(kop).encode();j+=b' '*((-len(j)-4)%4)
     with open(UIT+naam+'.mens','wb') as h:h.write(np.array([len(j)],'<i4').tobytes());h.write(j);[h.write(b) for b in B]
     print(naam,sum(d['A'].shape[1] for d in D),'punten',sum(len(d['t']) for d in D),'driehoeken',round(os.path.getsize(UIT+naam+'.mens')/1e6,1),'MB',flush=True)
@@ -182,7 +182,7 @@ def lusdeel(naam,mat,v,t,N,W,ex,uv,MM,rust=None):
         o=np.zeros_like(N)
         for i,b in enumerate(BOT):o+=W[:,i:i+1]*(N@M[b][0].T)
         n.append(o/np.maximum(np.linalg.norm(o,axis=1,keepdims=True),1e-9))
-    wk=np.clip(W[:,BOT.index('hals')]*.62+W[:,BOT.index('kop')],0,1);return dict(naam=naam,mat=mat,A=A,N=np.stack(n),t=t,uv=uv,ex=ex,wk=wk,rust=v if rust is None else rust)
+    wk=np.clip(W[:,BOT.index('hals')]*.62+W[:,BOT.index('kop')],0,1);return dict(stil=v,stiln=N,naam=naam,mat=mat,A=A,N=np.stack(n),t=t,uv=uv,ex=ex,wk=wk,rust=v if rust is None else rust)
 HOORN={'lier':[(0,0,0),(-.02,-.005,.16),(.02,.05,.33),(.07,.19,.46),(.09,.36,.50)],'wijd':[(0,0,0),(-.05,-.03,.18),(-.07,-.02,.38),(-.02,.07,.58),(.05,.20,.70)],'laag':[(0,0,0),(-.03,-.04,.15),(.04,-.06,.31),(.16,.0,.42),(.25,.12,.44)],'kort':[(0,0,0),(.0,.01,.10),(.05,.05,.19),(.10,.12,.23)]}
 def rund(naam,kl,k2,patroon=(0,7.,.5),hoorn='lier',hoornkl=(.50,.42,.30),koe=True,bult=.6,kwab=1.,buik=1.,maat=1.,kop=(1.185,1.455,-47),S=1.24,zaad=1.,snuit=(.045,.032,.028),fijn=22000,kalf=False,hs=1.):
     t0=time.time();v,q=rund_vorm(.0072,koe=koe,bult=bult,kopstand=kop,kwab=kwab,buik=buik);V,T=v.net();J=dict(RJ,snuit=tuple(q(.40,-.08)),kop=tuple(q(-.02,-.09)));MM=[gang(J,i/NF,S,knik=4.) for i in range(NF)]
@@ -200,7 +200,7 @@ def rund(naam,kl,k2,patroon=(0,7.,.5),hoorn='lier',hoornkl=(.50,.42,.30),koe=Tru
     for z in(1,-1):
         ov,ot,on,ou=bol(q(.176,-.058,.0905*z),.0238,22,14);D.append(lusdeel('oog',dict(soort='glim',kl=[.022,.012,.008]),ov,ot,on,kopw(len(ov)),np.tile([.9,0,0,0],(len(ov),1)),ou,MM))
         if hoorn:b=q(.002,-.028,.070*z);P=[b+np.array(x)*np.array([1,1,z])*hs for x in HOORN[hoorn]];hv,ht,hn,hu=buis(P,[.040,.036,.029,.019,.006] if hoorn!='kort' else [.036,.030,.020,.006],ring=.035);D.append(lusdeel('hoorn',dict(soort='hoorn',kl=list(hoornkl)),hv,ht,hn,kopw(len(hv)),np.tile([1.,0,0,0],(len(hv),1)),hu,MM))
-    piv=[M['romp'][0]@np.array(J['hals'])+M['romp'][1] for M in MM];schrijf(naam,D,S,piv,maat);print('  ',round(time.time()-t0,1),'s',flush=True)
+    piv=[M['romp'][0]@np.array(J['hals'])+M['romp'][1] for M in MM];schrijf(naam,D,S,piv,maat,J['hals']);print('  ',round(time.time()-t0,1),'s',flush=True)
 ROOD=(.215,.075,.030);BRUIN=(.120,.052,.026);ZWART=(.022,.017,.015);WIT=(.60,.54,.44);VAAL=(.40,.27,.145)
 VEE={'rund1':lambda n:rund(n,ROOD,WIT,(1,6.2,.60),'lier',zaad=3.1),'rund2':lambda n:rund(n,ZWART,WIT,(1,7.4,.56),'wijd',zaad=11.7,koe=False,bult=1.,kwab=1.15,maat=1.05),'rund3':lambda n:rund(n,VAAL,WIT,(0,6.,.5),'laag',zaad=21.3,kop=(1.215,1.30,-54)),'rund4':lambda n:rund(n,BRUIN,WIT,(2,6.6,.5),'wijd',zaad=33.9,maat=.98),'rund5':lambda n:rund(n,ROOD,WIT,(0,6.,.5),'wijd',zaad=41.2,koe=False,bult=1.05,kwab=1.1,maat=1.04),
 'kalf':lambda n:rund(n,(.27,.115,.050),WIT,(1,6.,.63),None,zaad=52.4,bult=0.,kwab=.45,buik=.86,maat=.60,S=1.30,fijn=16000)}
@@ -230,7 +230,7 @@ def schaap(naam,kl,k2,patroon=(0,7.,.5),ram=False,zaad=1.,maat=1.,snuit=(.13,.07
     for z in(1,-1):
         ov,ot,on,ou=bol(q(.080,-.030,.0425*z),.0122,18,12);D.append(lusdeel('oog',dict(soort='glim',kl=[.050,.030,.014]),ov,ot,on,kopw(len(ov)),np.tile([.9,0,0,0],(len(ov),1)),ou,MM))
         if ram:b=q(.012,-.010,.028*z);hv,ht,hn,hu=buis([b+np.array(x)*np.array([1,1,z]) for x in RAM],[.017,.0165,.014,.010,.006,.003],ring=.07);D.append(lusdeel('hoorn',dict(soort='hoorn',kl=[.36,.29,.20]),hv,ht,hn,kopw(len(hv)),np.tile([1.,0,0,0],(len(hv),1)),hu,MM))
-    schrijf(naam,D,S,[M['romp'][0]@np.array(J['hals'])+M['romp'][1] for M in MM],maat);print('  ',round(time.time()-t0,1),'s',flush=True)
+    schrijf(naam,D,S,[M['romp'][0]@np.array(J['hals'])+M['romp'][1] for M in MM],maat,J['hals']);print('  ',round(time.time()-t0,1),'s',flush=True)
 CREME=(.52,.44,.33);VOS=(.245,.110,.050)
 VEE.update({'rund2':lambda n:rund(n,ZWART,WIT,(2,7.4,.56),'wijd',zaad=11.7,koe=False,bult=1.,kwab=1.15,maat=1.05),
 'schaap1':lambda n:schaap(n,CREME,VOS,(1,8.5,.60),zaad=4.4),'schaap2':lambda n:schaap(n,VOS,CREME,(1,8.,.58),zaad=17.9,maat=.97),'schaap3':lambda n:schaap(n,CREME,ZWART,(1,6.8,.60),ram=True,zaad=29.3,maat=1.06),'schaap4':lambda n:schaap(n,(.075,.045,.030),CREME,(0,8.,.5),zaad=7.7,maat=.98)})

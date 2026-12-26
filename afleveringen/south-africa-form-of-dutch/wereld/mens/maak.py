@@ -1,5 +1,5 @@
 # bouwt een compleet mens: lichaam, ogen, wenkbrauwen, baard, haar, kleding met echte plooien -> <naam>.mens
-import sys,os,json,time,hashlib;sys.path.insert(0,'/tmp/claude-0/s/482401277063/scratchpad/kaap/mens');from stof import *;from houding import *
+import sys,os,json,time,hashlib;sys.path.insert(0,'/tmp/claude-0/s/482401277063/scratchpad/kaap/mens');from stof import *;from houding import *;import glad as Gl
 from PIL import Image
 M0='/tmp/claude-0/s/482401277063/scratchpad/kaap/mens/';U=M0+'uit/';TEX='/tmp/claude-0/s/482401277063/scratchpad/kaap/film/tex/mens/';os.makedirs(TEX,exist_ok=True);os.makedirs(M0+'af',exist_ok=True);os.makedirs(M0+'sim',exist_ok=True)
 KOPW=np.zeros(len(BONES));KOPW[NRB['neck01']]=.22;KOPW[NRB['neck02']]=.55;KOPW[NRB['neck03']]=.9;KOPW[NRB['head']]=1
@@ -55,7 +55,7 @@ class Figuur:
     def paar(s,naam,mat,a,b,P,UV,W,dk=None,da=None,dm=None):
         q=a.astype(np.int64)*1000003+b;u,i=np.unique(q.ravel(),return_inverse=True);vi=(u//1000003).astype(int);ti=(u%1000003).astype(int);t=i.reshape(-1,3);N=normaal(P,a)[vi];s.voeg(naam,mat,P[vi],t,UV[ti],vier(W[vi]),None,None if dk is None else dk[vi],None if da is None else da[vi],N,dm=None if dm is None else dm[vi])
     def hulp(s,groep,mat,naam):m=np.isin(BG,groep);a,b=tri2(BF[m],BFT[m]);s.paar(naam,mat,a,b,s.o,BT,WM,s.dk)
-    def ding(s,map_,mat,naam,f=None,schaal=None,alfa=None,weg=None):
+    def ding(s,map_,mat,naam,f=None,schaal=None,alfa=None,weg=None,dicht=None):
         """voorwerp uit de MakeHuman-kast dat op het lichaam past"""
         c=[q for q in os.listdir(map_) if q.endswith('.mhclo')][0];c=mhclo(map_+'/'+c);V,VT,fv,ft=leesobj(map_+'/'+c['obj']);P,W=pas(c,s.V);Pk,_=pas(c,s.Vk);Pm,_=pas(c,s.Vm)
         if f is not None:P2=f(P);Pk=Pk+P2-P;Pm=Pm+P2-P;P=P2
@@ -65,18 +65,29 @@ class Figuur:
             uv=VT[ft].mean(1);k=np.ones(len(ft),bool)
             for u0,u1,v0,v1 in weg:k&=~((uv[:,0]>u0)&(uv[:,0]<u1)&(1-uv[:,1]>v0)&(1-uv[:,1]<v1))
             fv,ft=fv[k],ft[k]
-        a,b=tri2(fv,ft);o=huid(s.P.M,P,W);dk=huid(s.P.M,Pk,W)-o;s.paar(naam,mat,a,b,o,VT,W,dk,None,huid(s.P.M,Pm,W)-o);return c
+        a,b=tri2(fv,ft)
+        if dicht:                                                     # kleine gaten in het voorwerp dichten (wreef van de schoen)
+            e=np.concatenate([a[:,[0,1]],a[:,[1,2]],a[:,[2,0]]]).astype(np.int64);k=np.sort(e,1);kk=k[:,0]*10**6+k[:,1];u_,ix,cn=np.unique(kk,return_index=True,return_counts=True);r=e[ix[cn==1]];nx={int(q[0]):int(q[1]) for q in r};L_=[]
+            while nx:
+                s0=next(iter(nx));l=[s0];q=nx.pop(s0)
+                while q!=s0 and q in nx:l.append(q);q=nx.pop(q)
+                L_.append(l)
+            for l in L_:
+                om=np.linalg.norm(P[l]-P[np.roll(l,-1)],axis=1).sum()
+                if len(l)>3 and om<dicht[0]:
+                    c_=len(P);nr=normaal(P,a)[l].mean(0);P,Pk,Pm=[np.vstack([X,X[l].mean(0)+nr*.03]) for X in(P,Pk,Pm)];W=np.vstack([W,W[l].mean(0)]);ui=len(VT);VT=np.vstack([VT,[dicht[1]]]);na_=np.array([[l[(i+1)%len(l)],l[i],c_] for i in range(len(l))]);a=np.vstack([a,na_]);b=np.vstack([b,np.full((len(l),3),ui)]);s.wreef=getattr(s,'wreef',[])+[(P[c_],nr,W[c_])]
+        o=huid(s.P.M,P,W);dk=huid(s.P.M,Pk,W)-o;s.paar(naam,mat,a,b,o,VT,W,dk,None,huid(s.P.M,Pm,W)-o);return c
     def krul(s,kl,lengte=.30,lagen=11,grens=.17,grof=1.):
         """kort kroeshaar in laagjes op de haargrens van de huidkaart"""
         im=np.asarray(Image.open(SKN('young_african_male')+'/young_darkskinned_male_diffuse.png').convert('L')).astype(float)/255;hh,ww=im.shape;m=(BG=='body');fv,ft=BF[m],BFT[m];a,b=tri2(fv,ft);uv=BT[b].mean(1);l=im[np.clip(((1-uv[:,1])*hh).astype(int),0,hh-1),np.clip((uv[:,0]*ww).astype(int),0,ww-1)];k=(l<grens)&(WM[a].dot(KOPW).min(1)>.8)&(s.V[a][:,:,1].min(1)>s.V[np.unique(BF[BG=='helper-l-eye'])][:,1].mean()-.62*s.m.H/17.2);a=a[k];u,i=np.unique(a,return_inverse=True);t=i.reshape(-1,3);N=normaal(s.V,s.L.t)[u];P=s.V[u];e=np.sort(np.concatenate([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]]),1);q=e[:,0]*10**6+e[:,1];uu,cn=np.unique(q,return_counts=True);rp=np.unique(np.concatenate([uu[cn==1]//10**6,uu[cn==1]%10**6]));rd=np.clip(cKDTree(P[rp]).query(P)[0]/.20,0,1)**.45;V=[];T=[];ex=[]
         for j in range(lagen):h=(j+.4)/lagen;V.append(P+N*(lengte*h*rd)[:,None]);T.append(t+j*len(P));ex.append(np.stack([np.full(len(P),h*3),rd],1))
         v=np.concatenate(V);W=np.tile(WM[u],(lagen,1));o=huid(s.P.M,v,W);Nn=huid(s.P.M,v+np.tile(N,(lagen,1))*.1,W)-o;Nn/=np.linalg.norm(Nn,axis=1,keepdims=True);s.voeg('krul',dict(soort='krul',kl=list(kl),grof=grof),o,np.concatenate(T),v[:,:2]*.1,vier(W),np.concatenate(ex),None,None,Nn)
     # ---------- kleding
-    def draag(s,naam,mat,f,lo,hi,h=.16,vast=None,uv='lijf',buiten=True,meng=None,bots=.0045,na=26,dekken=True,sim=True,**kw):
+    def draag(s,naam,mat,f,lo,hi,h=.16,vast=None,uv='lijf',buiten=True,meng=None,bots=.0045,na=26,dekken=True,sim=True,zoom=14,vlak=3,marge=.045,dekm=.14,**kw):
         t0=time.time();v,t=kleed(s.L,f,lo,hi,h);w,i,ww=s.gew(v);
         if meng is not None:w=meng(v,w)
         if dekken:
-            sn=f(s.V+0)[1];d_=np.zeros(len(s.V),bool);d_[s.bu]=(f(s.V[s.bu]+s.L.N*.25)[1]<-.30);s.dek|=d_
+            sn=f(s.V+0)[1];d_=np.zeros(len(s.V),bool);d_[s.bu]=(f(s.V[s.bu]+s.L.N*.25)[1]<-dekm);s.dek|=d_
         RK=[huid(M,v,w) for M in s.KEYS];lu=getattr(s,'lus',None);va=vast(v) if vast is not None else None
         if sim:
             sl=hashlib.md5(repr((v.round(2).sum(0).tolist(),len(v),RK[-1].round(2).sum(0).tolist(),kw,na,h,None if va is None else round(float(va.sum()),2),len(s.bots),[len(b[1]) for b in s.bots])).encode()).hexdigest()[:12];p=M0+f'sim/{s.naam}_{naam}_{sl}.npz'
@@ -93,6 +104,10 @@ class Figuur:
         if buiten:
             # volgende laag botst ook op deze stof: gebruik de tussenstanden
             s.bots=s.bots+[([q for q in FRk] if lu else [q for q in FRk[:-1]]+[r],t,bots)]
+        # nabewerking: gladde zoom, geen kreukels, nergens huid erdoor
+        W_=Gl.Weefsel(t,len(v));r=Gl.glad(r,W_,zoom,vlak);No_=normaal(s.o,s.L.t)[s.bu];r=Gl.buiten(r,cKDTree(s.o[s.bu]),s.o[s.bu],No_,marge,W_)
+        if not hasattr(s,'KLR'):s.KLR={}
+        s.KLR[naam]=(v,t,w,r)
         UV,ex=s.uvs(v,t,uv);n_=normaal(r,t);da=(s.da[s.bu][i]*ww[:,:,None]).sum(1)
         # losse hoekpunten op de naad tussen mouw en lijf
         s.voeg(naam,mat,*s.naad(r,t,UV,ex,vier(w),da,n_));s.kl_=(v,t,w,r);return r,t
@@ -164,7 +179,7 @@ class Figuur:
         j=json.dumps(kop).encode();j+=b' '*((-len(j)-4)%4);pad=pad or M0+os.environ.get('MENSUIT','af')+f'/{s.naam}.mens'
         with open(pad,'wb') as h:h.write(np.array([len(j)],'<i4').tobytes());h.write(j);[h.write(b) for b in B]
         print(s.naam,sum(len(d['v']) for d in s.D),'punten',sum(len(d['t']) for d in s.D),'driehoeken',round(os.path.getsize(pad)/1e6,1),'MB',flush=True)
-def schrijf_lus(G,S,pad=None):
+def schrijf_lus(G,S,pad=None,sta=None):
     """zestien fasen van dezelfde figuur in een bestand: per onderdeel de punten (16 bits) en normalen (8 bits) van elke fase"""
     s=G[0];K=s.m.K;q=s.lang/K;y0=s.m.y0;f=lambda v:np.stack([v[:,2],v[:,1]-y0,-v[:,0]],1)*q;g=lambda n:np.stack([n[:,2],n[:,1],-n[:,0]],1);B=[];off=0
     def bij(a):
@@ -181,7 +196,12 @@ def schrijf_lus(G,S,pad=None):
         e['ex']=bij(x.astype('u1'))
         for k in('dk','dm'):
             if d[k] is not None and np.abs(d[k]).max()>1e-3:e[k]=bij((g(d[k])*q).astype('<f4'))
+        if sta is not None:                                          # staande houding om naartoe te bewegen; alleen als het weefsel punt voor punt gelijk is
+            z=sta.D[i] if i<len(sta.D) else None
+            if z is not None and z['naam']==d['naam'] and len(z['v'])==n and len(z['t'])==len(d['t']):e['sp']=bij(f(z['v']).astype('<f4'));e['sn']=bij((np.clip(g(z['N']),-1,1)*127).astype('i1'))
+            else:print('   geen staande vorm voor',d['naam'],flush=True)
         kop['delen'].append(e)
+    if sta is not None:L['sta']=dict(piv=dict(hoofd=pt(sta,'neck01'),armR=pt(sta,'upperarm01.R'),armL=pt(sta,'upperarm01.L')),hand={a:pt(sta,'wrist.'+a) for a in 'RL'},greep={a:pt(sta,'finger3-1.'+a) for a in 'RL'})
     j=json.dumps(kop).encode();j+=b' '*((-len(j)-4)%4);pad=pad or M0+os.environ.get('MENSUIT','af')+f'/{s.naam}.mens'
     with open(pad,'wb') as h:h.write(np.array([len(j)],'<i4').tobytes());h.write(j);[h.write(b) for b in B]
     print(s.naam,sum(len(d['v']) for d in s.D),'punten',sum(len(d['t']) for d in s.D),'driehoeken',round(os.path.getsize(pad)/1e6,1),'MB','lus',flush=True)
