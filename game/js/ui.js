@@ -31,11 +31,11 @@ export function texts() {
   purse(); if (open) show(open);
 }
 export function purse() { const c = $('coins'); c.replaceChildren(pic(UI.coin), document.createTextNode(num(save.g))); $('rank').textContent = L(rankOf(save.xp)); }
-let tt; export function toast(k, warn, ...a) { const e = $('toast'); e.textContent = t(k, ...a); e.className = 'on' + (warn ? ' warn' : ''); clearTimeout(tt); tt = setTimeout(() => e.className = '', 3400); }
+let tt; export function toast(k, warn, ...a) { const e = $('toast'); e.textContent = t(k, ...a); e.className = 'on' + (warn ? ' warn' : ''); clearTimeout(tt); tt = setTimeout(() => e.className = '', 3400); toast.heard?.(k, warn, a); }
 
 export function hide() { const was = open; if (!open) return; open = null; ask = null; $('panel').hidden = true; document.body.classList.remove('shopping'); if (was === 'shop') G.applyLook(); G.closed(was); }
 export function show(k, arg) {
-  const first = open !== k; open = k; const b = $('pbody'); $('panel').hidden = false; $('panel').className = k === 'shop' ? 'side' : panels[k].cls || ''; document.body.classList.toggle('shopping', k === 'shop'); $('ptitle').textContent = t({ found: 'fFound', sunk: 'sunk' }[k] || k); $('pclose').hidden = k === 'sunk'; $('pclose').setAttribute('aria-label', t('close')); const y = b.scrollTop; b.replaceChildren(); panels[k](b, arg); b.scrollTop = first ? 0 : y; if (first) { G.opened(k); $('sheet').focus({ preventScroll: true }); }
+  if (G?.refuse?.(k)) return; const first = open !== k; open = k; const b = $('pbody'); $('panel').hidden = false; $('panel').className = k === 'shop' ? 'side' : panels[k].cls || ''; document.body.classList.toggle('shopping', k === 'shop'); $('ptitle').textContent = t({ found: 'fFound', sunk: 'sunk' }[k] || k); $('pclose').hidden = k === 'sunk'; $('pclose').setAttribute('aria-label', t('close')); const y = b.scrollTop; b.replaceChildren(); panels[k](b, arg); b.scrollTop = first ? 0 : y; if (first) { G.opened(k); $('sheet').focus({ preventScroll: true }); }
 }
 
 /** Extra tabs in the shipyard: { id, label = text key, draw(b) }. */
