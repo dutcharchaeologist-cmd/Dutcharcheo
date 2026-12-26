@@ -53,12 +53,12 @@ export default g => {
   // ----- the pistol -----
   const FI = .62, READY = [.17, -.17, -.44, -(Math.PI / 2 - FI), .03, .02], gun = { load: 0, kick: 0, cock: null }; let made = false;
   function make() {
-    made = true; const wrap = new THREE.Group(), inn = g.model('arm_pistol'); inn.rotation.set(-FI, Math.PI, 0); const turn = new THREE.Group(); turn.add(inn); wrap.add(turn); gun.turn = turn; if (g.has('arm_cock')) { gun.cock = g.model('arm_cock'); inn.add(gun.cock); }
+    made = true; const wrap = new THREE.Group(), inn = g.model('arm_pistol'); inn.rotation.set(-FI, Math.PI, 0); const turn = new THREE.Group(); turn.add(inn); wrap.add(turn); gun.turn = turn; if (g.has('arm_cock')) { gun.cock = g.model('arm_cock'); gun.cock.position.set(-.0236, .0880, -.0320); inn.add(gun.cock); }
     g.addItem({ id: 'pistol', key: '3', icon: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11h20l4-2v5H16l-2 3-5 1-4 9H1l3-12z" fill="#b57f4b" stroke="#1a1714" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h19" stroke="#c3cbd0" stroke-width="3.4"/><path d="M12 10V6l3 2" stroke="#1a1714" stroke-width="2" fill="none"/></svg>', thing: wrap, grip: 0, at: hold, fire, draw: () => sfx.ready?.() });
   }
   /** Where the hand is: ready, kicked up by the shot, or low and tilted while loading. */
   function hold(dt) {
-    gun.kick = Math.max(0, gun.kick - dt * 3.4); const u = gun.load > 0 ? 1 - gun.load / 4 : 1, w = u < 1 ? ss(clamp(u / .16, 0, 1)) * (1 - ss(clamp((u - .84) / .16, 0, 1))) : 0, k = gun.kick * gun.kick, ram = w > .8 ? Math.sin(u * 46) * .012 : 0, TL = g.TOOLS; void TL; const o = READY.slice(); o[0] = lerp(o[0], .02, w); o[1] = lerp(o[1] + k * .05, -.23 + ram, w); o[2] = lerp(o[2] + k * .12, -.40, w); o[3] = lerp(o[3] + k * .75, -.35, w); o[5] = lerp(o[5], .55, w); if (gun.cock) gun.cock.rotation.x = gun.load > .7 ? .75 : 0; return o;
+    gun.kick = Math.max(0, gun.kick - dt * 3.4); const u = gun.load > 0 ? 1 - gun.load / 4 : 1, w = u < 1 ? ss(clamp(u / .16, 0, 1)) * (1 - ss(clamp((u - .84) / .16, 0, 1))) : 0, k = gun.kick * gun.kick, ram = w > .8 ? Math.sin(u * 46) * .012 : 0, TL = g.TOOLS; void TL; const o = READY.slice(); o[0] = lerp(o[0], .02, w); o[1] = lerp(o[1] + k * .05, -.23 + ram, w); o[2] = lerp(o[2] + k * .12, -.40, w); o[3] = lerp(o[3] + k * .75, -.35, w); o[5] = lerp(o[5], .55, w); if (gun.cock) gun.cock.rotation.x = gun.load > .7 ? .73 : 0; return o;
   }
   function fire() {
     if (gun.load > 0 || g.carry || P.swim || g.inside || g.blocking) { if (gun.load > 0) sfx.click(); return; } gun.load = 4; gun.kick = 1; const c = g.cam, d = new THREE.Vector3(), o = new THREE.Vector3(); c.getWorldDirection(d); c.getWorldPosition(o); const m = o.clone().addScaledVector(d, .75); m.y -= .10; fx.smoke(m, d, g.quality ? 9 : 5, .55); fx.add(m.x, m.y, m.z, d.x * 2, d.y * 2, d.z * 2, .09, .5, .7, [1, .78, .35], .95, 0, 2); sfx.pistol(); g.shake(.16); g.after(.02, () => hit(o, d));

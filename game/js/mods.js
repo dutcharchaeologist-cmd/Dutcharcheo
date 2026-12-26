@@ -3,7 +3,7 @@
 import { addTexts } from './i18n.js';
 
 /** The parts that are on, in the order in which they may answer first. */
-export const LIST = ['trade', 'voices', 'service'];
+export const LIST = ['dig', 'museum', 'arms', 'trade', 'inn', 'dutchman', 'voices', 'service'];
 export const mods = [], broken = [];
 const strikes = {};
 const trip = (m, h, e) => { const k = m.id + '.' + h, n = strikes[k] = (strikes[k] || 0) + 1; if (n === 1) { broken.push(k + ': ' + (e?.message || e)); console.error('part ' + k, e); } if (n > 2) m[h] = null; };

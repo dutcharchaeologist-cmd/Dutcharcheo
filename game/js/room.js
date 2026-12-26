@@ -80,7 +80,7 @@ export class Room {
   light(scene, sea, lamp) {
     const n = Math.max(env.night, env.storm * .6), day = 1 - n, L = Math.hypot(...this.sun); sea.sun.position.set(this.ox + this.sun[0] / L * 40, this.oy + this.sun[1] / L * 40, this.oz + this.sun[2] / L * 40); sea.sun.target.position.set(this.ox, this.oy, this.oz); sea.sun.color.set('#fff0d6'); sea.sun.intensity = 9 * day * day + .12;
     scene.environmentIntensity = (.62 * day + .10) * this.bright; sea.hemi.color.set('#e8e2d4'); sea.hemi.groundColor.set('#8a6f52'); sea.hemi.intensity = (.62 * day + .22) * this.bright + env.flash; scene.fog.density = 0; const p = own.pane; if (p) { p.emissiveIntensity = .10 + day * 1.05 + env.flash * 2; p.emissive.set(n > .5 ? '#6f8fc0' : '#ffffff'); }
-    lamp.color.set(this.warm); lamp.position.set(this.ox + this.lamp[0], this.oy + this.lamp[1], this.oz + this.lamp[2]); lamp.intensity = 7 + n * 26;
+    lamp.color.set(this.warm); lamp.position.set(this.ox + this.lamp[0], this.oy + this.lamp[1], this.oz + this.lamp[2]); lamp.intensity = (7 + n * 26) * (this.g.quality ? 1 : .55);
   }
   update(dt) { this.tick?.(dt); }
 }
