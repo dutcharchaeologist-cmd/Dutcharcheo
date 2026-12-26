@@ -1,4 +1,27 @@
-# Why South Africa Speaks a Kind of Dutch
+# How Dutch Became Afrikaans
+
+**Stand op 26 december 2026.** Script versie 2 en de titel zijn goedgekeurd, de voice-over is ingesproken (13 minuten en 11 seconden met rustmomenten). De opening van 66 seconden is klaar. Hieronder staat de indeling waarmee de film nu wordt gebouwd. Het oudere plan staat eronder ter naslag.
+
+| Plek | Tijd | Wat je ziet | Bouwbestand |
+|---|---|---|---|
+| 1 Het boek en de klas | 0:00 – 0:55 | Het woord water, de klas op een VOC-zeekaart, het woord Afrikaans, het bord, tien mensen van nu | klas.js |
+| 2 De Tafelbaai | 0:55 – 1:05 | Avond van 6 april 1652, het anker valt | zee.js |
+| 3 De scheepshut | 1:05 – 1:21 | Door het raam naar het dagboek, de ton van de Compagnie | hut.js |
+| 4 De kaart van 1656 | 1:21 – 1:53 | Tuin en fort groeien uit het papier, portret en staf, herders met vee | fortland.js |
+| 5 Het huis van de commandeur | 1:53 – 2:18 | Krotoa, eerst tien, daarna tolk | kamer.js |
+| 6 Steiger, school, plein | 2:18 – 3:16 | 170 mensen aan land, de school, 630 poppen voor 63.000 mensen | plein.js |
+| 7 De muur van het slavenhuis | 3:16 – 4:17 | 1685, een plant die wortel schiet, schaduwen van kinderen, blokken met woorden | plein.js |
+| 8 De keuken en de tafel | 4:17 – 5:57 | Engels bestuur, de verkoop van 1825, de trek | keuken.js |
+| 9 De school van Tuan Guru | 5:57 – 7:31 | Robbeneiland, schriften, de brief aan de sultan, het boek | moskee.js |
+| 10 Paarl | 7:31 – 9:25 | Acht mannen, de oorlog, het bord om de nek, de wet van 1925 | paarl.js |
+| 11 De staat | 9:25 – 10:58 | 1948, het klaslokaal, 16 juni 1976 zonder geweld in beeld, 575 lichtjes | staat.js |
+| 12 Van wie is de taal? | 10:58 – 13:11 | De tien mensen, het woordenboek, Krotoa, de staf, terug naar het woord | slot.js |
+
+Vaste regels: een doorlopende camerabeweging, landschap en schepen mogen echt lijken, mensen zijn altijd van hout, letters van inkt of hout, elk hoofdstuk een eigen licht, nagebouwde scenes krijgen dat bijschrift.
+
+---
+
+# Eerder plan (24 en 25 december)
 
 Plan, versie 2 (25 december 2026). Nog niet goedgekeurd. Vervolg op de Indonesië-film.
 In deze versie zijn de lessen uit de beoordeling van de Indonesië-film verwerkt (zie onderaan wat er per les is veranderd).
