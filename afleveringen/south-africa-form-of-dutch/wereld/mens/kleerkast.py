@@ -28,10 +28,11 @@ class Kast:
         def f(Q):
             d,arm,la,kop=s.L.afst(Q);k=np.clip((s.kr-Q[:,1])/(s.kr-s.enk),0,1);o=off+wijd*np.sin(np.pi*np.clip(k*.85+.08,0,1))**.8;x=np.abs(Q[:,0]);e=d-o;mid=(.05-x)*(Q[:,1]<s.kr-1.0*s.f);e=np.where(Q[:,1]<s.kr-.9*s.f,smax(e,.07-x,.10),e);sn=np.maximum.reduce([zoom-Q[:,1],Q[:,1]-yt,np.where(arm>.3,1.,-1.)]);return smax(e,np.maximum(zoom-.14-Q[:,1],Q[:,1]-yt-.14),.05),sn
         lo,hi=s.doos(zoom-.5,yt+.7,2.9);return f,lo,hi
-    def nekvast(s,riem=None,br=.35,ster=.92,schouder=.55):
+    def nekvast(s,riem=None,br=.35,ster=.92,schouder=.55,manchet=0.):
         def w(v):
             a=ss(v[:,1],s.nek[1]-.55*s.f,s.nek[1]-.05*s.f)*(np.abs(v[:,0])<1.25*s.f)*schouder
             if riem is not None:a=np.maximum(a,ster*np.exp(-((v[:,1]-riem)/br)**2)*(np.abs(v[:,0])<2.4*s.f))
+            if manchet:_,am,la,_k=s.L.afst(v);a=np.maximum(a,manchet*(am>.5)*ss(la,1.66,1.80))
             return np.where(a>.08,a,0)
         return w
     def vtop(s,riem,b0=.06,b1=.62):return lambda Q:np.where(Q[:,1]>riem,(b0+(b1-b0)*np.clip((Q[:,1]-riem)/(s.nek[1]-riem),0,1.2))*s.f,-1.)
@@ -92,7 +93,7 @@ def doekje(g,mat,seed=1,punt=.9):
         s=(np.roll(s,1)+s*2+np.roll(s,-1))/4;P[:,j]=c+d*(s*(1+.010*np.sin(9*th+ph*5)+.012*np.sin(4*th-ph*9+seed)))[:,None];U[:,j]=np.stack([th*1.0,np.full(n,ph*1.1)],1)
     v=P.reshape(-1,3);ix=lambda i,j:(i%n)*m+j;T=np.array([t for i in range(n) for j in range(m-1) for t in ([ix(i,j),ix(i+1,j),ix(i+1,j+1)],[ix(i,j),ix(i+1,j+1),ix(i,j+1)])]);sn=(oog[1]+.46*f-.0*v[:,1])-v[:,1];voor=ss(v[:,2],c[2]-.05*f,c[2]+.55*f);lijn=(oog[1]-.95*f)*(1-voor)+(oog[1]+.44*f)*voor;sn=lijn-v[:,1];v,T=knip(v,T,sn);U=np.stack([np.arctan2(v[:,0]-c[0],v[:,2]-c[2])*1.0,v[:,1]],1);g.hoofdding('doek',mat,v,T,U)
     # knoop met twee punten
-    for s_,l in((-1,punt),(1,punt*.8)):
+    for s_,l in(((-1,punt),(1,punt*.8)) if punt else ()):
         nn,mm=26,10;t=np.linspace(0,1,nn);W=np.zeros((nn,mm,3))
         for j in range(mm):u=j/(mm-1)-.5;w=(.16+.34*np.sin(np.pi*np.clip(t*.8+.1,0,1)))*f;W[:,j]=np.stack([s_*(.05+.34*t)*f+u*w,oog[1]-.72*f-t*l*f+.03*np.sin(t*9),z0-.06*f-.16*f*np.sin(t*2.4)+.05*f*np.sin(u*12)],1)
         iy=lambda i,j:i*mm+j;Tq=np.array([q for i in range(nn-1) for j in range(mm-1) for q in ([iy(i,j),iy(i+1,j),iy(i+1,j+1)],[iy(i,j),iy(i+1,j+1),iy(i,j+1)])]);g.hoofdding('punt',mat,W.reshape(-1,3),Tq,np.stack([np.repeat(t*l,mm),np.tile(np.linspace(0,.4,mm),nn)],1))
