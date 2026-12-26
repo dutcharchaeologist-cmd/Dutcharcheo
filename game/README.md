@@ -178,6 +178,14 @@ Voeg in `js/data.js` een regel toe aan `FINDS` en in `js/art.js` een tekening aa
 
 De verbinding loopt via claude.ai en werkt alleen voor mensen die zijn ingelogd en persoonlijk zijn uitgenodigd via Delen. Zet je het spel op een eigen website, dan is daar iets anders voor nodig: alleen `crew-net.js` hoeft dan te veranderen. Alles wat van een ander binnenkomt wordt gecontroleerd (`num`, `int`, `arr`, `word`) en komt nooit als HTML op de bladzijde.
 
+## Foto maken
+
+`js/mods/photo.js`, in het menu. Het spel staat stil en je draait met de camera om je schip of om jezelf heen. Je kiest het licht en de vorm: staand (1080 x 1920, voor Reels en TikTok), vierkant of liggend. De foto is een JPEG die je kunt bewaren of delen.
+
+## De stadsgids
+
+`js/mods/guide.js`: het lijstje "Wat is er te doen?" met een pijl naar elke deur. Komt er iets nieuws bij, zet het dan in `TOWN` en verhoog `EDITION`; wie al eerder speelde, krijgt de gids dan één keer vanzelf te zien.
+
 ## Handel en een sterker schip
 
 `js/mods/trade.js`. Elke plaats maakt iets goedkoop en vraagt om iets anders (`PLACES`). Prijzen schommelen langzaam en bewegen mee als je veel koopt of verkoopt. Prijzen, goederen en feiten staan in `GOODS`, de verbeteringen aan het schip in `UPS`. Alles gaat met verdiende guldens. Zinkt je schip, dan ben je de lading kwijt.
