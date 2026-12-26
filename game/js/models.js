@@ -16,6 +16,8 @@ const M = {
   bark: ['#8d7a64', 'wood', .95, 0, 1.4], steel: ['#74797a', null, .5, .25], blade: ['#c4ccd0', null, .34, .55], skin: ['#e2ab86', null, .62], cloth: ['#f3ecdc', 'cloth', .9, 0, .5], coat: ['#2d5a8a', 'cloth', .88, 0, .6], hat: ['#2a2421', 'cloth', .9, 0, .5], hair: ['#6b4327', null, .85], breech: ['#54483a', 'cloth', .9, 0, .5], leather: ['#5e3b25', null, .6], wool: ['#f1eadc', 'cloth', .98, 0, 1], feather: ['#b83224', 'cloth', .85, 0, .4], blackwool: ['#2c2724', null, .95],
   brick: ['#ffffff', 'brick', .9, 0, 1], brick2: ['#dcc0a6', 'brick', .9, 0, 1], brick3: ['#fff6e2', 'brickY', .9, 0, 1], plaster: ['#f6ead0', 'plaster', .92, 0, .7], stone: ['#cfc6b2', 'plaster', .85, 0, 1], tiles: ['#b8623f', 'tiles', .72, 0, 1.2], tiles2: ['#5b6a76', 'tiles', .5, .1, 1.2], thatch: ['#b39a70', 'thatch', .98, 0, 1.2], trim: ['#e3d9c3', 'wood', .6, 0, .3], shut: ['#9c2a20', 'wood', .55, 0, .4], door: ['#2f5d46', 'wood', .5, 0, .5], clap: ['#2f5d53', 'wood', .7, 0, .8], moss: ['#76854a', null, .95], sail: ['#efe3c6', 'cloth', .92, 0, 1], signface: ['#ffffff', null, .8]
 };
+/** A material for a part of the game: defMat('ice', '#dfeef5', null, .2) = name, colour, texture (assets/tex) or null, roughness, metalness, strength of the relief. Call it before the model is loaded. */
+export const defMat = (n, ...o) => { M[n] ||= o; };
 const shared = {}; export const wetU = { value: 0 }, swayU = { value: 0 };
 // Large patches of lighter and darker colour, dirt at the foot of walls, a green tide line and extra fine grain up close: no wall repeats itself
 const WEAR = `float h3(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }

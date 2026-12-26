@@ -10,7 +10,7 @@ import { makeWorld, groundH, terrainH, isle, edge, nearestIsle, digSpot, onJetty
 import { Paint, tickFlags } from './ships.js';
 import { Forts, Raid } from './fort.js';
 import { FORTS } from './terrain.js';
-import { load, loadFolk, FOLK, has, model, mat } from './models.js';
+import { defMat, load, loadFolk, FOLK, has, model, mat } from './models.js';
 import { flagTex, loadArt } from './art.js';
 import { Human, Self, steerer, landFloor, deckFloor, inHand, ELBOW } from './people.js';
 import { makeLife } from './life.js';
@@ -381,7 +381,7 @@ function input() {
 /** Everything a part of the game (js/mods/) may use. The getters always give the present value. */
 const g = {
   THREE, V3, clamp, lerp, rand, pick, wrap, $, el, btn, pic, panels, shopTabs, findBig, findSmall, t, L, lang, num, addTexts, save, keep: () => keep(), env, sfx, snd, P, view, orbit, aim, keys, stick, quality, touch, isT, mods: {}, tell, tune, broken, G,
-  toast: (...a) => toast(...a), show: (...a) => show(...a), hide: () => hide(), isOpen, purse: () => purse(), rankOf, gainXP: n => gainXP(n), Room, goIn, goOut, model, mat, has, load: l => load(l, null, !quality), Human, Vessel, Foe, Paint, inHand, landFloor, deckFloor, steerer, bob, seaHeight, groundH, terrainH, isle, edge, nearestIsle, digSpot, onJetty, jettyPoint, JETTY, NPCS, solids, SHIPS, FINDS, RARITY, ISLANDS, WRECKS, ZONES, COSMETICS, SETS, FOES,
+  toast: (...a) => toast(...a), show: (...a) => show(...a), hide: () => hide(), isOpen, purse: () => purse(), rankOf, gainXP: n => gainXP(n), Room, goIn, goOut, model, mat, defMat, has, load: l => load(l, null, !quality), Human, Vessel, Foe, Paint, inHand, landFloor, deckFloor, steerer, bob, seaHeight, groundH, terrainH, isle, edge, nearestIsle, digSpot, onJetty, jettyPoint, JETTY, NPCS, solids, SHIPS, FINDS, RARITY, ISLANDS, WRECKS, ZONES, COSMETICS, SETS, FOES,
   get scene() { return scene; }, get cam() { return cam; }, get R() { return R; }, get gfx() { return gfx; }, get sea() { return sea; }, get world() { return world; }, get fx() { return fx; }, get debris() { return debris; }, get forts() { return forts; }, get story() { return story; }, get storm() { return storm; }, get life() { return life; }, get self() { return self; }, get hand() { return hand; }, get captain() { return captain; },
   get me() { return me; }, get foes() { return foes; }, get shots() { return shots; }, get crates() { return crates; }, get marks() { return marks; }, get hold() { return hold; }, get stand() { return stand; }, get fight() { return fight; }, get raid() { return raid(); }, get item() { return item; }, get act() { return act; }, get inside() { return inside; }, get rowing() { return rowing; }, get sloop() { return sloop; }, get blocking() { return blocking; },
   get mode() { return mode; }, set mode(m) { mode = m; }, get carry() { return carry; }, set carry(v) { carry = v; }, get shot() { return shot; }, set shot(n) { shot = n; }, get guest() { return guest; }, set guest(v) { guest = v; }, get voyage() { return G.voyage; }, get gun() { return gun; },
