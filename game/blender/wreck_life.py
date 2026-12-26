@@ -13,7 +13,7 @@ def strip(K, X, tone, mat='wkweed', U=None): K.skin(X, mat, U, tone=tone)
 
 @model
 def eel():
-    """0.70 m, eleven rings along z (z = -0.35 .. 0.35), origin in the middle of the body: bend it along z."""
+    """0.70 m, thirteen rings along z (z = -0.35 .. 0.35), origin in the middle of the body: bend it along z."""
     K = W(71); z = [.35, .342, .325, .30, .265, .20, .12, .03, -.06, -.15, -.235, -.31, -.35]; h = [.004, .0095, .014, .0175, .020, .0225, .024, .024, .0225, .019, .014, .008, .002]; w = [.005, .0095, .0125, .0145, .0165, .019, .020, .0195, .0175, .0135, .0085, .004, .001]; cy = [-.003, -.002, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; n = 10; a = np.linspace(0, TAU, n + 1); back, belly = A(rgb('#4c4a2c')), A(rgb('#cdc39d')); T_ = []
     for zz in z: v = .5 - .5 * np.cos(a) ; k = noise3(np.stack([np.cos(a) * .02, np.sin(a) * .02, np.full(n + 1, zz)], -1), 60, 3)[:, None]; T_.append(mix(back, belly, st(v, .55, .82)) * (.8 + .4 * k))
     fish(K, [(zz, c, hh, hh * .95, ww) for zz, c, hh, ww in zip(z, cy, h, w)], n, tone=T_)
