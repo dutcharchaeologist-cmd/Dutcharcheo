@@ -137,7 +137,7 @@ export class Crew {
   /** you = {x, z} of the player on this deck: sailors step aside */
   update(dt, v, focus, cam, you = null) {
     if (this.late && has('sailor1')) { Object.assign(this, new Crew(...this.late)); this.late = null; } if (!this.men.length) return;
-    const far = Math.hypot(v.x - cam.x, v.z - cam.z), vis = far < 260; for (const h of this.men) h.g.visible = vis; if (this.cap) this.cap.g.visible = vis; if (!vis || this.busy) return; // busy = boarding.js moves them
+    const far = Math.hypot(v.x - cam.x, v.z - cam.z), vis = far < 260; for (const h of this.men) h.g.visible = vis && !h.out; if (this.cap) this.cap.g.visible = vis; if (!vis || this.busy) return; // busy = boarding.js moves them
     if (this.tamed && !v.sinking) { this.guard?.update(dt, 'helm'); return; } this.acc = (this.acc || 0) + dt; if (far > 90 && this.acc < .09) return; dt = Math.min(.1, this.acc); this.acc = 0;
     const kick = Math.max(...this.m.cannons.map(c => c.kick)); if (kick > .9) this.boom = .55; this.boom = Math.max(0, (this.boom || 0) - dt); const roll = -v.roll * .75, pit = -v.pitch * .75;
     let hot = 0; if (focus && !v.sinking) { const [lx, lz] = v.toLocal(focus.x, focus.z); if (Math.hypot(lx, lz) < 230 && focus.alert) hot = lx > 0 ? 1 : -1; }

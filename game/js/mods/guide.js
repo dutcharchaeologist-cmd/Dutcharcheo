@@ -13,7 +13,7 @@ export default g => {
     const ashore = g.mode === 'land' && !g.inside && !g.guest && g.nearestIsle(P.x, P.z).i.main; b.append(el('p', '', t('gdIntro'))); const w = el('div', 'items');
     const row = (k, more, ...x) => { const i = el('div', 'it nvi'), d = el('div'); d.append(el('b', '', t('gd' + k)), el('small', '', t('gd' + k + 'T'))); if (more) d.append(el('small', 'gdn', more)); i.append(d, ...x); w.append(i); };
     for (const [k, at, far] of TOWN) { const o = at(); if (o) row(k, far?.(), ashore ? btn(t('gdWay'), '', () => lead(k, o)) : ''); }
-    if (M.dive) row('Dive', t('gdOf', Object.keys(M.dive.D.plan || {}).length, 3), btn(t('gdLook'), '', () => g.show('cabinet'))); if (M.crew) row('Crew', '', btn(t('gdLook'), '', () => g.show('crew'))); b.append(w); if (!ashore) b.append(el('p', 'note', t('gdSea')));
+    if (M.dive) row('Dive', t('gdOf', Object.keys(M.dive.D.ask || {}).length, 3), btn(t('gdLook'), '', () => g.show('cabinet'))); if (M.crew) row('Crew', '', btn(t('gdLook'), '', () => g.show('crew'))); b.append(w); if (!ashore) b.append(el('p', 'note', t('gdSea')));
   };
   return {
     texts: {

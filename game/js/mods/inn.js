@@ -82,7 +82,7 @@ export default g => {
       inHint: ['Fancy some soup? The inn is the red house on the quay, with the anchor', 'Trek in soep? De herberg is het rode huis aan de kade, met het anker']
     },
     css: '#panel .inq{font-style:italic;font-size:1.08em;border-left:4px solid var(--gold);padding:2px 0 2px 14px;margin:4px 0 14px}' + CSS,
-    on(ev) { if (ev === 'loaded') { loadHome(g); g.after(1, outside); } if (ev === 'outside') { g.snd.bed('tavern', 0); g.snd.bed('fire', 0); game?.stop(); } if (ev === 'ashore') g.after(2, outside); },
+    on(ev, id) { if (ev === 'inside' && id !== 'inn') g.snd.bed('tavern', 0); if (ev === 'loaded') { loadHome(g); g.after(1, outside); } if (ev === 'outside') { g.snd.bed('tavern', 0); g.snd.bed('fire', 0); game?.stop(); } if (ev === 'ashore') g.after(2, outside); },
     update(dt) { if (g.inside) return; const d = g.mode === 'land' ? Math.hypot(P.x - OUT.x, P.z - OUT.z) : 99; near = d < 2.1; if (d < 30) { g.snd.bed('tavern', .11 * clamp(1.15 - d / 22, 0, 1)); outside(); } else if (mug !== 0) { mug = 0; g.snd.bed('tavern', 0); } if (d < 30) mug = 1; if (sign) sign.visible = Math.hypot(g.cam.position.x - OUT.x, g.cam.position.z - OUT.z) < 220; if (P.hp < 55 && d < 60 && !D0.hint && !g.raid) { D0.hint = 1; g.toast('inHint'); g.keep(); } },
     act(mode) { return mode === 'land' && near && !g.carry ? { k: 'inEnter', f: enter } : null; },
     always: dt => game?.always(dt), cam: (dt, c) => game?.cam(dt, c), key: k => game?.key(k) || null,

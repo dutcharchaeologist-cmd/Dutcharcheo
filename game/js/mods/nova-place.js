@@ -55,7 +55,7 @@ export function groundMaterial(THREE, high) {
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U, { uSA: groundU.uSA, uSB: groundU.uSB }); s.vertexShader = 'attribute vec4 k; varying vec4 vK; varying vec3 vW; varying vec2 vG;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvK=k; vW=(modelMatrix*vec4(transformed,1.)).xyz; vG=transformed.xz;');
     s.fragmentShader = 'precision highp sampler2DArray; uniform sampler2DArray uSA,uSB; varying vec4 vK; varying vec3 vW; varying vec2 vG; vec3 gN; float gR,sK;\n' + COMMON + s.fragmentShader.replace('#include <map_fragment>', `
-      vec2 p=vG; vec3 wN=normalize(cross(dFdx(vW),dFdy(vW))); float slope=1.-abs(wN.y), sea=1.-vK.x;
+      vec2 p=vG; vec3 vL=vec3(vG.x,vW.y,vG.y), wN=cross(dFdx(vL),dFdy(vL)); wN/=max(length(wN),1e-9); float slope=1.-abs(wN.y), sea=1.-vK.x;
       vec4 a=texture2D(tN,p*.0045), b=texture2D(tN,p*.021+.37), c=texture2D(tN,p*.13+.1);
       vec2 q=vec2(dot(p,uWd),dot(p,vec2(-uWd.y,uWd.x))); vec4 s1=texture2D(tS,q*vec2(.052,.115)), s2=texture2D(tS,p*.31), s3=texture2D(tS,p*1.7);
       // how deep the snow is here: less on slopes, on tops and where the wind sweeps

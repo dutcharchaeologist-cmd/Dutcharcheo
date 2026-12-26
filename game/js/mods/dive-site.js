@@ -65,7 +65,7 @@ export function makeSite(g, o) {
   function bend(m, t) { m.traverse(q => { if (!q.isMesh) return; if (!q.userData.rest) { q.geometry = q.geometry.clone(); const p = q.geometry.attributes.position, f = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) f.set([p.getX(i), p.getY(i), p.getZ(i)], i * 3); q.geometry.setAttribute('position', new THREE.BufferAttribute(f.slice(), 3)); q.userData.rest = f; } const p = q.geometry.attributes.position, r = q.userData.rest; let lo = 1e9, hi = -1e9; for (let i = 2; i < r.length; i += 3) { lo = Math.min(lo, r[i]); hi = Math.max(hi, r[i]); } const L = hi - lo || 1; for (let i = 0; i < p.count; i++) { const k = (hi - r[i * 3 + 2]) / L; p.setX(i, r[i * 3] + Math.sin(k * 7.5 - t * 5.5) * L * .055 * (.25 + k)); } p.needsUpdate = true; }); }
 
   const site = {
-    id: 'dive', group, ox, oy, oz, span: 24, floor: 'sand', deep, U, put, dip, aqua, puff, floorAt: floor, live, start: [0, 0], yaw: Math.PI, spots: [], solids: [],
+    id: 'dive', open: true, group, ox, oy, oz, span: 24, floor: 'sand', deep, U, put, dip, aqua, puff, floorAt: floor, live, start: [0, 0], yaw: Math.PI, spots: [], solids: [],
     at: (x, z) => [ox + x, oz + z], ground: () => oy + deep - 1.7, fit: (x, z) => [x, z],
     /** Daylight that comes down through the water. At night the moon does: dark, but you can still see what you draw. */
     light(scene, sea, lamp) {

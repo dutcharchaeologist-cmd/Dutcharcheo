@@ -31,7 +31,18 @@ export function texts() {
   purse(); if (open) show(open);
 }
 export function purse() { const c = $('coins'); c.replaceChildren(pic(UI.coin), document.createTextNode(num(save.g))); $('rank').textContent = L(rankOf(save.xp)); }
-let tt; export function toast(k, warn, ...a) { const e = $('toast'); e.textContent = t(k, ...a); e.className = 'on' + (warn ? ' warn' : ''); clearTimeout(tt); tt = setTimeout(() => e.className = '', 3400); toast.heard?.(k, warn, a); }
+// Messages: long enough to read, one after the other, below whatever stands at the top of the screen. A warning goes first.
+const line = []; let shownT = null, toastT = 0; const pit = () => open && $('panel').className === 'pit';
+function under(e) { // the first free place from the top
+  if (open) return '14px'; const W = innerWidth, half = Math.min(e.offsetWidth, W * .88) / 2 + 8, l = W / 2 - half, r = W / 2 + half; let y = 0; if (!$('hud').hidden) for (const q of [$('top'), $('goal'), $('ship'), $('guns'), $('life'), ...$('slotR').children, $('tools')]) { const b = q.getBoundingClientRect(); if (b.height && b.width && b.top < innerHeight * .46 && b.right > l && b.left < r) y = Math.max(y, b.bottom); } return Math.max(y + 9, 60) + 'px';
+}
+function nextToast() { const e = $('toast'), t0 = performance.now(); while (line.length && !line[0].warn && t0 - line[0].at > 9000) line.shift(); if (pit()) { e.className = ''; shownT = null; if (line.length) { clearTimeout(toastT); toastT = setTimeout(nextToast, 600); } return; } const q = shownT = line.shift() || null; if (!q) { e.className = ''; return; } e.textContent = q.s; e.className = 'on' + (q.warn ? ' warn' : ''); e.style.top = under(e); q.from = t0; clearTimeout(toastT); toastT = setTimeout(nextToast, q.ms * (line.length > 1 ? .7 : 1)); }
+/** Something new begins: what was waiting to be said is no longer about here. */
+toast.fresh = () => { line.length = 0; shownT = null; clearTimeout(toastT); $('toast').className = ''; };
+export function toast(k, warn, ...a) {
+  toast.heard?.(k, warn, a); const s = t(k, ...a), q = { s, warn: !!warn, at: performance.now(), ms: Math.min(9500, Math.max(3200, 1500 + 70 * s.length)) }; if (shownT?.s === s || line.some(o => o.s === s)) return;
+  if (warn) { const c = shownT; line.unshift(q); if (c && !c.warn && q.at - c.from < c.ms * .55) line.splice(1, 0, c); clearTimeout(toastT); nextToast(); return; } line.push(q); if (line.length > 3) { const i = line.findIndex(o => !o.warn); line.splice(i < 0 ? 0 : i, 1); } if (!shownT) nextToast();
+}
 
 export function hide() { const was = open; if (!open) return; open = null; ask = null; $('panel').hidden = true; document.body.classList.remove('shopping'); if (was === 'shop') G.applyLook(); G.closed(was); }
 export function show(k, arg) {
@@ -46,6 +57,7 @@ export const panels = {
   help(b) {
     const o = el('ol', 'how'); for (let i = 1; i < 6; i++) o.append(el('li', '', t('h' + i))); b.append(o, el('p', 'fact', t('hStorm')), el('p', 'fact red', t('hBoard')));
     if (!G.touch) { const k = el('div', 'keys'); for (const [keys, x] of [[['W', 'A', 'S', 'D'], 'kMove'], [[t('mouse')], 'kLook'], [['E'], 'kAct'], [[t('click')], 'kHit'], [[lang() === 'nl' ? 'Spatie' : 'Space'], 'kJump'], [[t('right'), 'F'], 'kBlock'], [['1', '2'], 'kItem'], [['W', 'S'], 'kSail'], [['T'], 'kAuto'], [['M'], 'kMap'], [['L'], 'kLog']]) { const d = el('div'); keys.forEach(q => d.append(el('kbd', '', q))); d.append(el('span', '', t(x))); k.append(d); } b.append(k); }
+    else { const k = el('div', 'keys'); for (const [i, x] of [['stick', 'kStick'], [UI.up, 'kMore'], [UI.down, 'kLess'], [UI.fire, 'kFire'], [UI.jump, 'kJump'], [UI.sword, 'kCut'], [UI.shield, 'kBlock'], ['AUTO', 'kAuto'], [UI.map, 'kMap'], [UI.book, 'kLog']]) { const d = el('div'), q = el('kbd', i === 'stick' ? 'kst' : i === 'AUTO' ? '' : 'kic'); if (i === 'AUTO') q.textContent = i; else if (i !== 'stick') q.append(pic(i)); d.append(q, el('span', '', t(x))); k.append(d); } b.append(k, el('p', 'note', t('kDrag'))); }
     const a = el('div', 'acts'); a.append(btn(t(G.started ? 'resume' : 'play'), 'red', () => { hide(); if (!G.started) G.start(); })); b.append(a);
   },
   menu(b) {
@@ -53,7 +65,7 @@ export const panels = {
     line(t('mSound'), btn(t(save.sound ? 'on' : 'off'), save.sound ? 'blue' : '', () => { save.sound = !save.sound; mute(!save.sound); store(); show('menu'); }));
     line(t('mLang'), ...['en', 'nl'].map(k => btn(k === 'en' ? 'English' : 'Nederlands', lang() === k ? 'blue' : '', () => { save.lang = k; store(); texts(); }))); line(t('mGfx'), ...[['auto', 'gAuto'], ['low', 'gLow'], ['high', 'gHigh']].map(([k, x]) => btn(t(x), (save.gfx || 'auto') === k ? 'blue' : '', () => { if ((save.gfx || 'auto') === k) return; save.gfx = k; save.weak = false; store(); location.reload(); }))); each('menu', line); b.append(l, el('p', 'note', t('mGfxNote')));
     const a = el('div', 'acts'); a.append(btn(t('help'), '', () => show('help')), btn(t('cabinet'), '', () => show('cabinet')), btn(t('shop'), '', () => show('shop'))); if (G.started) a.append(btn(t('mRescue'), '', () => { hide(); G.rescue(); }), btn(t('mShip'), '', () => { hide(); G.toTitle(); })); b.append(a, el('p', 'note', t('mSave')));
-    const w = el('div', 'acts'); w.append(btn(t(ask === 'wipe' ? 'mSure' : 'mReset'), ask === 'wipe' ? 'red' : '', () => { if (ask !== 'wipe') { ask = 'wipe'; show('menu'); return; } wipe(); location.reload(); })); b.append(w);
+    const w = el('div', 'acts'); w.append(btn(t(ask === 'wipe' ? 'mSure' : 'mReset'), ask === 'wipe' ? 'red' : '', () => { if (ask !== 'wipe') { ask = 'wipe'; show('menu'); return; } G.freeze(); wipe(); location.reload(); })); b.append(w);
   },
   story(b, was) {
     const S = G.story, n = S.S?.n ?? -1, c = S.ch, box = (title, cls = '') => { const x = el('div', 'box ' + cls); x.append(el('h3', '', title)); b.append(x); return x; };
@@ -108,7 +120,7 @@ function chart(w, h, focus) {
   for (const i of ISLANDS) { for (const [k, a] of [[1.5, .10], [1.25, .18]]) { path(g, outline(i, k), f); g.fillStyle = `rgba(70,120,130,${a})`; g.fill(); } path(g, outline(i), f); g.fillStyle = i.main ? '#cdc48d' : '#d9c58c'; g.fill(); g.strokeStyle = '#4a3216'; g.lineWidth = big ? 1.6 : 2; g.stroke(); g.fillStyle = '#3a2510'; g.font = `400 ${big ? 17 : 15}px "Alfa Slab One",Georgia,serif`; g.textAlign = 'center'; if (i.main) { const [x, y] = f(-960, 560); g.textAlign = 'right'; g.fillText(i.name, x - 8, y - 14); g.fillStyle = '#a3271a'; for (let k = 0; k < 9; k++) g.fillRect(x - 6 - (k % 3) * 9, y - 6 + (k / 3 | 0) * 10, 7, 7); g.fillStyle = '#3a2510'; if (big) { g.save(); g.globalAlpha = .75; g.font = '400 24px "Alfa Slab One",Georgia,serif'; g.textAlign = 'left'; const [u, v] = f(-1000, 930); g.fillText('HOLLAND', Math.max(24, u - 60), v); g.restore(); } g.textAlign = 'center'; continue; } const [x, y] = f(i.x, i.z + Math.max(i.rz, i.rx * Math.abs(i.s) + i.rz * Math.abs(i.c)) + (big ? 44 : 24)); g.fillText(i.name, x, y + 8); }
   if (big) { const R = 52; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 - 1.5708, r = i % 4 === 0 ? R : i % 2 ? R * .45 : R * .7, d = .2; for (const s of [1, -1]) { g.fillStyle = s > 0 ? '#1f3f5c' : '#c23b22'; g.beginPath(); g.moveTo(...O); g.lineTo(O[0] + Math.cos(a + s * d) * R * .28, O[1] + Math.sin(a + s * d) * R * .28); g.lineTo(O[0] + Math.cos(a) * r, O[1] + Math.sin(a) * r); g.fill(); } } g.fillStyle = '#3a2510'; g.fillText('N', O[0], O[1] - R - 9);
     for (const d of G.voyage?.digs || []) if (!d.done) xMark(g, ...f(isle(d.isle).x, isle(d.isle).z), 9); for (const z of ZONES) if (G.story?.zone(z).free) for (const id of z.isles) { const i = isle(id), [x, y] = f(i.x, i.z); g.fillStyle = '#4a3216'; g.fillRect(x - 1, y - 24, 2.4, 24); ['#c8372a', '#f4efe2', '#2d5fa8'].forEach((c, k) => { g.fillStyle = c; g.fillRect(x + 1.4, y - 24 + k * 4.4, 18, 4.4); }); }
-    each('chart', g, f, B.s); const st = G.story?.spot; if (st) { const [x, y] = f(st.x, st.z); g.strokeStyle = '#1a1714'; if (st.r) { g.setLineDash([7, 6]); g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, st.r * B.s, 0, 7); g.stroke(); g.setLineDash([]); } g.fillStyle = '#f0b83a'; g.lineWidth = 2.2; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * .6283 - 1.5708, r = i % 2 ? 6 : 14; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); g.fill(); g.stroke(); }
+    each('chart', g, f, w / 560); const st = G.story?.spot; if (st) { const [x, y] = f(st.x, st.z); g.strokeStyle = '#1a1714'; if (st.r) { g.setLineDash([7, 6]); g.lineWidth = 2.5; g.beginPath(); g.arc(x, y, st.r * B.s, 0, 7); g.stroke(); g.setLineDash([]); } g.fillStyle = '#f0b83a'; g.lineWidth = 2.2; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i * .6283 - 1.5708, r = i % 2 ? 6 : 14; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); g.fill(); g.stroke(); }
     if (G.voyage?.foe && !G.voyage.foe.done) { const [x, y] = f(...G.voyage.foe.at); g.strokeStyle = '#1a1714'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 15, 0, 7); g.stroke(); xMark(g, x, y, 6); }
     const s = G.me; if (s) { const [x, y] = f(s.x, s.z); g.save(); g.translate(x, y); g.rotate(Math.PI - s.yaw); g.fillStyle = '#d9361f'; g.strokeStyle = '#1a1714'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(0, -15); g.quadraticCurveTo(9, -4, 6, 11); g.lineTo(-6, 11); g.quadraticCurveTo(-9, -4, 0, -15); g.fill(); g.stroke(); g.restore(); g.fillStyle = '#1a1714'; g.font = '800 14px Figtree,sans-serif'; g.fillText(t('ship'), x, y - 21); }
     g.strokeStyle = '#4a3216'; g.lineWidth = 3; g.strokeRect(9, 9, w - 18, h - 18); g.lineWidth = 1; g.strokeRect(15, 15, w - 30, h - 30); }
@@ -145,7 +157,7 @@ let shownKn = 0;
 function dial(s) {
   $('windarrow').setAttribute('transform', `rotate(${s.wind + 180})`); $('nogo').setAttribute('transform', `rotate(${s.wind + 180})`); $('trail').style.opacity = Math.min(1, s.kn / 5); shownKn += (s.kn - shownKn) * .35; const f = n => sec(n).slice(0, -2);
   $('knots').textContent = f(Math.max(0, shownKn)); $('windkn').textContent = Math.round(s.windKn); $('sailpc').textContent = Math.round(s.sail * 100) + '%'; const a = $('auto'); a.setAttribute('aria-pressed', s.auto); $('ship').hidden = !s.sea; $('rowwater').hidden = !(s.water > .005 || s.leaks);
-  $('bar').hidden = !s.item; if (s.item) for (const b of $('bar').children) b.setAttribute('aria-pressed', b.dataset.item === s.item); $('pjump').hidden = $('pcut').hidden = !s.item; $('pblock').hidden = !s.fight; $('life').hidden = !(s.fight || s.hp < 99.5); $('lifebar').style.width = Math.max(0, s.hp) + '%'; $('life').className = s.hp < 35 ? 'low' : '';
+  $('bar').hidden = !s.item; if (s.item) for (const b of $('bar').children) b.setAttribute('aria-pressed', b.dataset.item === s.item); $('pjump').hidden = !s.jump; $('pcut').hidden = !s.item; $('pblock').hidden = !s.fight; $('life').hidden = !(s.fight || s.hp < 99.5); $('lifebar').style.width = Math.max(0, s.hp) + '%'; $('life').className = s.hp < 35 ? 'low' : '';
 }
 const cc = $('compass').getContext('2d');
 export function hud(s) {
@@ -155,5 +167,5 @@ export function hud(s) {
   cc.fillStyle = '#f0b83a'; cc.fillRect(w / 2 - 2, 6, 4, 14);
   $('goal').textContent = s.goal + (s.dist ? ` (${s.dist}\u00a0m)` : ''); dial(s);
   $('waterbar').style.width = s.water * 100 + '%'; $('rowwater').className = s.water > .35 || s.leaks ? 'bad' : ''; $('shot').textContent = s.shot; $('hold').textContent = s.hold; $('rowhold').hidden = !s.hold; $('cross').className = s.aim ? 'aim' : ''; $('cross').hidden = s.helm;
-  $('act2').hidden = !s.act2; if (s.act2) $('act2').lastElementChild.textContent = s.act2; const a = $('act'); a.hidden = !s.act; if (s.act) { $('acttxt').textContent = s.act; $('actbar').style.width = (s.prog || 0) * 100 + '%'; } $('pup').hidden = $('pdown').hidden = !s.helm; $('pfire').hidden = !(s.helm || s.aim); guns(s.guns, s.helm);
+  $('act2').hidden = !s.act2; if (s.act2) $('act2').lastElementChild.textContent = s.act2; const a = $('act'); a.hidden = !s.act; if (s.act) { $('acttxt').textContent = s.act; $('actbar').style.width = (s.prog || 0) * 100 + '%'; } $('pup').hidden = $('pdown').hidden = !(s.helm || s.deep); $('pfire').hidden = !(s.helm || s.aim); guns(s.guns, s.helm);
 }

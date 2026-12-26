@@ -55,7 +55,7 @@ export function makeStorm(scene, quality) {
       const want = left > 0 ? 1 : 0; env.storm = Math.min(1, Math.max(0, env.storm + Math.sign(want - env.storm) * Math.min(Math.abs(want - env.storm), dt / RAMP)));
       const s = env.storm, k = Math.max(0, (s - .25) / .75); rain.visible = k > .01 && !indoors;
       if (rain.visible) { U.uT.value = env.t % 1000; U.uC.value.copy(cam.position); U.uW.value.set(Math.sin(env.windA) * .42, Math.cos(env.windA) * .42); U.uA.value = k * .42; U.uCol.value.setScalar(.16 + .55 * (1 - env.night) + env.flash * .5); }
-      if (s > .7 && (strike -= dt) < 0) { strike = 5 + Math.random() * 9; const R = 420 + Math.random() * 900; draw(cam, R); flash = 1; shown = .55; setTimeout(() => sfx.thunder(R), R / .34); }
+      if (s > .7 && !indoors && (strike -= dt) < 0) { strike = 5 + Math.random() * 9; const R = 420 + Math.random() * 900; draw(cam, R); flash = 1; shown = .55; setTimeout(() => sfx.thunder(R), R / .34); }
       flash = Math.max(0, flash - dt * 2.6); shown -= dt; age += dt; bolt.visible = shown > 0 && !indoors; BU.uAge.value = age; let glow = 0; for (const p of pulses) if (age > p) glow = Math.max(glow, Math.exp(-(age - p) * (still ? 5 : 16))); BU.uFade.value = glow; // two or three strokes through the same channel
       env.flash = still ? 0 : flash * flash * .85; // one soft flash per strike; none for people who prefer less motion
       return news;

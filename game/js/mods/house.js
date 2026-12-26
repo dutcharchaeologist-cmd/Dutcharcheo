@@ -65,7 +65,7 @@ export default g => {
     goal(at, sail) {
       const J = S.job; if (!J || g.voyage || g.carry) return null; const n = g.nearestIsle(g.me.x, g.me.z);
       if (J.on === 1) { const s = spotOf(mail()[0]), i = g.isle(mail()[0]); if (!s) return null; if (g.mode === 'land') return g.edge(i, P.x, P.z) < 2.2 ? at('hoG1b', s) : null; return n.i === i && n.d < 115 ? at('oLand', s, i.name) : sail(s, 'hoG1', i.name); }
-      if (g.mode === 'land' && g.edge(g.isle('amsterdam'), P.x, P.z) < 1.9) return at('hoG2', OUT); if (g.mode === 'land') return null; return n.i.id === 'amsterdam' && n.d < 60 ? at('hoG2', OUT) : sail(OUT, 'hoHome');
+      if (g.inTown()) return at('hoG2', OUT); if (g.mode === 'land') return null; return n.i.id === 'amsterdam' && n.d < 60 ? at('hoG2', OUT) : sail(OUT, 'hoHome');
     },
     marks: () => S.job?.on === 2 ? [{ x: OUT.x, z: OUT.z, c: '#ffd98a' }] : target ? [{ x: target.x, z: target.z, c: '#ffd98a' }] : [],
     chart(c, f, k) { const s = S.job?.on === 1 && spotOf(mail()[0]); if (!s) return; const [x, y] = f(s.x, s.z); c.fillStyle = '#e0a03c'; c.strokeStyle = '#1a1714'; c.lineWidth = 2; c.beginPath(); c.rect(x - 7 * k, y - 5 * k, 14 * k, 10 * k); c.fill(); c.stroke(); },

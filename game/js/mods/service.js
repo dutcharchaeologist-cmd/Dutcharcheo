@@ -33,7 +33,7 @@ export default g => {
   };
   g.panels.move = b => {
     b.append(el('p', '', t('svMove'))); const x = el('div', 'box'); x.append(el('h3', '', t('svOut')), el('p', '', t('svOutT'))); const o = area('', true); o.hidden = true; const m = btn(t('svMake'), 'red', async () => { if (o.hidden) { o.value = await pack(save); o.hidden = false; m.textContent = t('svCopy'); } else copy(o, m); }); x.append(o, m); b.append(x);
-    const y = el('div', 'box'), i = area(''), msg = el('p', 'pay'); i.placeholder = 'KAPER1...'; seen = null; const k = btn(t('svRead'), 'red', async () => { if (seen) { for (const q in save) delete save[q]; Object.assign(save, seen); g.keep(); location.reload(); return; } try { const s = await unpack(i.value, g.SHIPS); seen = s; msg.textContent = t('svFound', num(s.g), Object.keys(s.finds).length, g.L(g.SHIPS[s.ship].name)); k.textContent = t('svYes'); } catch { msg.textContent = t('svBad'); } }); i.oninput = () => { seen = null; msg.textContent = ''; k.textContent = t('svRead'); };
+    const y = el('div', 'box'), i = area(''), msg = el('p', 'pay'); i.placeholder = 'KAPER1...'; seen = null; const k = btn(t('svRead'), 'red', async () => { if (seen) { for (const q in save) delete save[q]; Object.assign(save, seen); g.store(); g.G.freeze(); location.reload(); return; } try { const s = await unpack(i.value, g.SHIPS); seen = s; msg.textContent = t('svFound', num(s.g), Object.keys(s.finds).length, g.L(g.SHIPS[s.ship].name)); k.textContent = t('svYes'); } catch { msg.textContent = t('svBad'); } }); i.oninput = () => { seen = null; msg.textContent = ''; k.textContent = t('svRead'); };
     y.append(el('h3', '', t('svIn')), el('p', '', t('svInT')), i, msg, k); b.append(y);
   };
   return {
