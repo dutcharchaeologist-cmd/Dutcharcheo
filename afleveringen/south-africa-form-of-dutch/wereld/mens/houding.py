@@ -74,11 +74,14 @@ class Mens:
     def vingers(s,zij,soort='open',k=1.):
         z='.L' if zij>0 else '.R';J=s.J;d0,n0=s.hd0[z];lat=np.cross(d0,n0)           # buigen om deze as: vingers naar de handpalm
         T=dict(open=(8,12,8,12,2),los=(24,38,22,16,10),vuist=(62,78,50,34,30),wijs=(70,82,50,30,26),schrijf=(38,52,28,26,20),plat=(2,4,3,6,0),boek=(24,34,20,28,10))[soort]
+        dicht=dict(open=.45,los=.40,vuist=.15,wijs=.3,schrijf=.3,plat=.22,boek=.35)[soort]
+        def spreid(f):
+            v=J[f'finger{f}-2'+z][0]-J[f'finger{f}-1'+z][0];v=v-n0*(v@n0);return -math.degrees(math.atan2(np.cross(d0,v)@n0,d0@v))*(1-dicht)
         for f in range(2,6):
             q=T[0]*k*(1+.07*(f-2)),T[1]*k*(1+.05*(f-2)),T[2]*k
             if soort=='wijs' and f==2:q=(4,8,5)
             if soort=='schrijf' and f==2:q=(26,38,16)
-            for i,g in enumerate(q):s.P.C[f'finger{f}-{i+1}'+z]=[(lat,-g if zij*0+1 else g)]+([(n0,(3.5-f)*(1.3 if soort in('open','plat') else .5 if soort=='los' else .3)*zij)] if i==0 else [])
+            for i,g in enumerate(q):s.P.C[f'finger{f}-{i+1}'+z]=[(lat,-g if zij*0+1 else g)]+([(n0,spreid(f))] if i==0 else [])
         # duim naar binnen
         du=J['finger1-3'+z][0]-J['finger1-1'+z][0];du/=np.linalg.norm(du);a1=np.cross(du,n0);a1/=np.linalg.norm(a1)
         s.P.C['finger1-1'+z]=[(d0,-T[3]*.8*zij),(a1,T[4]*.3)];s.P.C['finger1-2'+z]=[(np.cross(du,np.cross(d0,n0)*0+n0),-T[4]*.6)];s.P.C['finger1-3'+z]=[(np.cross(du,n0),-T[4]*.8)];s.P.reken()

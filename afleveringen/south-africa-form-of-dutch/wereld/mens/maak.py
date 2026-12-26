@@ -22,6 +22,11 @@ def leesobj(p):
     V,VT,FV,FT,G=mh._obj(p);q=lambda a:np.array([x if len(x)==4 else x[:4] if len(x)>4 else x+[x[-1]]*(4-len(x)) for x in a]);return V,VT,q(FV),q(FT)
 def tri2(fv,ft):
     a=np.concatenate([fv[:,[0,1,2]],fv[:,[0,2,3]]]);b=np.concatenate([ft[:,[0,1,2]],ft[:,[0,2,3]]]);m=(a[:,0]!=a[:,1])&(a[:,1]!=a[:,2])&(a[:,0]!=a[:,2]);return a[m],b[m]
+NF=16
+def rond(FRk,fase,n0=10):
+    """laatste hele pas uit de stofberekening, netjes rondlopend gemaakt"""
+    C=FRk[-(NF+1):];n=len(FRk)-1-n0;j=(fase-(n-NF))%NF;return C[j]-(C[NF]-C[0])*(j/NF-.5)
+KLAD={}
 class Figuur:
     def __init__(s,naam,V,lang=1.):
         s.naam=naam;s.V=V;s.m=Mens(V);s.lang=lang;s.D=[];s.L=None
@@ -37,7 +42,9 @@ class Figuur:
         for r,w in zip(('african','asian','caucasian'),s.ras):i,x=doel(f'expression/units/{r}/mouth-open');np.add.at(Vm,i,x*w/sum(s.ras)*.62)
         s.dm=huid(s.P.M,Vm,WM)-s.o;s.Vm=Vm
         Va=s.V.copy();[np.add.at(Va,doel(q)[0],doel(q)[1]*w) for q,w in(('torso/torso-scale-depth-incr',.10),('torso/torso-scale-horiz-incr',.035))];s.da=huid(s.P.M,Va,WM)-s.o;s.da-=0
-        s.NKK=11;s.FR=[huid(tussen(s.P,i/(s.NKK-1)),s.V,WM) for i in range(s.NKK)];s.bu=np.unique(s.L.t);inv=np.full(len(s.V),-1);inv[s.bu]=np.arange(len(s.bu));s.bt=inv[s.L.t];s.dek=np.zeros(len(s.V),bool);s.bots=[([f[s.bu] for f in s.FR],s.bt,.004)];return s
+        s.NKK=11;lu=getattr(s,'lus',None);s.KEYS=[tussen(lu['P0'] if lu else s.P,i/(s.NKK-1)) for i in range(s.NKK)]+(lu['M'] if lu else []);s.TIJD=[1+4*i for i in range(s.NKK)]+([1+4*(s.NKK-1)+2*(j+1) for j in range(len(lu['M']))] if lu else []);s.FR=lu['FR'] if lu and 'FR' in lu else [huid(M,s.V,WM) for M in s.KEYS]
+        if lu:lu['FR']=s.FR
+        s.bu=np.unique(s.L.t);inv=np.full(len(s.V),-1);inv[s.bu]=np.arange(len(s.bu));s.bt=inv[s.L.t];s.dek=np.zeros(len(s.V),bool);s.bots=[([f[s.bu] for f in s.FR],s.bt,.004)];return s
     def gew(s,v,k=4):
         d,i=s.L.T.query(v,k=k);w=1/(d+.05);w/=w.sum(1,keepdims=True);return (s.L.W[i]*w[:,:,None]).sum(1),i,w
     def voeg(s,naam,mat,v,t,uv,W4,ex=None,dk=None,da=None,N=None,rust=None,dm=None):
@@ -48,12 +55,16 @@ class Figuur:
     def paar(s,naam,mat,a,b,P,UV,W,dk=None,da=None,dm=None):
         q=a.astype(np.int64)*1000003+b;u,i=np.unique(q.ravel(),return_inverse=True);vi=(u//1000003).astype(int);ti=(u%1000003).astype(int);t=i.reshape(-1,3);N=normaal(P,a)[vi];s.voeg(naam,mat,P[vi],t,UV[ti],vier(W[vi]),None,None if dk is None else dk[vi],None if da is None else da[vi],N,dm=None if dm is None else dm[vi])
     def hulp(s,groep,mat,naam):m=np.isin(BG,groep);a,b=tri2(BF[m],BFT[m]);s.paar(naam,mat,a,b,s.o,BT,WM,s.dk)
-    def ding(s,map_,mat,naam,f=None,schaal=None,alfa=None):
+    def ding(s,map_,mat,naam,f=None,schaal=None,alfa=None,weg=None):
         """voorwerp uit de MakeHuman-kast dat op het lichaam past"""
         c=[q for q in os.listdir(map_) if q.endswith('.mhclo')][0];c=mhclo(map_+'/'+c);V,VT,fv,ft=leesobj(map_+'/'+c['obj']);P,W=pas(c,s.V);Pk,_=pas(c,s.Vk);Pm,_=pas(c,s.Vm)
         if f is not None:P2=f(P);Pk=Pk+P2-P;Pm=Pm+P2-P;P=P2
         if alfa is not None:                                         # alleen de vlakken houden die in de verfkaart dekkend zijn
             im=np.asarray(Image.open(alfa).convert('RGBA'))[...,3];hh,ww=im.shape;uv=VT[ft].mean(1);k=im[np.clip(((1-uv[:,1])*hh).astype(int),0,hh-1),np.clip((uv[:,0]*ww).astype(int),0,ww-1)]>127;fv,ft=fv[k],ft[k]
+        if weg:                                                      # stukken weglaten die op de verfkaart binnen deze vakken liggen
+            uv=VT[ft].mean(1);k=np.ones(len(ft),bool)
+            for u0,u1,v0,v1 in weg:k&=~((uv[:,0]>u0)&(uv[:,0]<u1)&(1-uv[:,1]>v0)&(1-uv[:,1]<v1))
+            fv,ft=fv[k],ft[k]
         a,b=tri2(fv,ft);o=huid(s.P.M,P,W);dk=huid(s.P.M,Pk,W)-o;s.paar(naam,mat,a,b,o,VT,W,dk,None,huid(s.P.M,Pm,W)-o);return c
     def krul(s,kl,lengte=.30,lagen=11,grens=.17,grof=1.):
         """kort kroeshaar in laagjes op de haargrens van de huidkaart"""
@@ -66,17 +77,22 @@ class Figuur:
         if meng is not None:w=meng(v,w)
         if dekken:
             sn=f(s.V+0)[1];d_=np.zeros(len(s.V),bool);d_[s.bu]=(f(s.V[s.bu]+s.L.N*.25)[1]<-.30);s.dek|=d_
-        RK=[huid(tussen(s.P,j/(s.NKK-1)),v,w) for j in range(s.NKK)];va=vast(v) if vast is not None else None
+        RK=[huid(M,v,w) for M in s.KEYS];lu=getattr(s,'lus',None);va=vast(v) if vast is not None else None
         if sim:
             sl=hashlib.md5(repr((v.round(2).sum(0).tolist(),len(v),RK[-1].round(2).sum(0).tolist(),kw,na,h,None if va is None else round(float(va.sum()),2),len(s.bots),[len(b[1]) for b in s.bots])).encode()).hexdigest()[:12];p=M0+f'sim/{s.naam}_{naam}_{sl}.npz'
-            if os.path.exists(p):z=np.load(p);r=z['r'];FRk=list(z['f'])
+            if lu:
+                p=p.replace('.npz','_L.npz')
+                if os.path.exists(p):FRk=list(np.load(p)['f'].astype(float))
+                else:FRk=simuleer((v,t),s.bots,s.TIJD,len(s.TIJD),0,vast=va,rek=RK,grond=s.m.y0+.02 if s.grond else None,neem=s.TIJD,**kw);np.savez(p,f=np.array(FRk,np.float32))
+                r=rond(FRk,lu['fase'])
+            elif os.path.exists(p):z=np.load(p);r=z['r'];FRk=list(z['f'])
             else:
                 L_=simuleer((v,t),s.bots,4,s.NKK,na,vast=va,rek=RK,grond=s.m.y0+.02 if s.grond else None,neem=4,**kw);r=L_[-1];FRk=L_[:s.NKK]
                 np.savez(p,r=r,f=np.array(FRk))
-        else:r=RK[-1];FRk=RK
+        else:r=RK[-1] if not lu else huid(s.P.M,v,w);FRk=RK
         if buiten:
             # volgende laag botst ook op deze stof: gebruik de tussenstanden
-            s.bots=s.bots+[([q for q in FRk[:-1]]+[r],t,bots)]
+            s.bots=s.bots+[([q for q in FRk] if lu else [q for q in FRk[:-1]]+[r],t,bots)]
         UV,ex=s.uvs(v,t,uv);n_=normaal(r,t);da=(s.da[s.bu][i]*ww[:,:,None]).sum(1)
         # losse hoekpunten op de naad tussen mouw en lijf
         s.voeg(naam,mat,*s.naad(r,t,UV,ex,vier(w),da,n_));s.kl_=(v,t,w,r);return r,t
@@ -148,6 +164,27 @@ class Figuur:
         j=json.dumps(kop).encode();j+=b' '*((-len(j)-4)%4);pad=pad or M0+os.environ.get('MENSUIT','af')+f'/{s.naam}.mens'
         with open(pad,'wb') as h:h.write(np.array([len(j)],'<i4').tobytes());h.write(j);[h.write(b) for b in B]
         print(s.naam,sum(len(d['v']) for d in s.D),'punten',sum(len(d['t']) for d in s.D),'driehoeken',round(os.path.getsize(pad)/1e6,1),'MB',flush=True)
+def schrijf_lus(G,S,pad=None):
+    """zestien fasen van dezelfde figuur in een bestand: per onderdeel de punten (16 bits) en normalen (8 bits) van elke fase"""
+    s=G[0];K=s.m.K;q=s.lang/K;y0=s.m.y0;f=lambda v:np.stack([v[:,2],v[:,1]-y0,-v[:,0]],1)*q;g=lambda n:np.stack([n[:,2],n[:,1],-n[:,0]],1);B=[];off=0
+    def bij(a):
+        nonlocal off
+        b=a.tobytes();b+=b'\0'*((-len(b))%4);B.append(b);o=off;off+=len(b);return o
+    pt=lambda z,b:f(z.P.punt(b)[None])[0].tolist()
+    L=dict(F=len(G),S=S*s.lang,piv=[dict(hoofd=pt(z,'neck01'),armR=pt(z,'upperarm01.R'),armL=pt(z,'upperarm01.L')) for z in G],hand=[{a:pt(z,'wrist.'+a) for a in 'RL'} for z in G],greep=[{a:pt(z,'finger3-1.'+a) for a in 'RL'} for z in G],oog=[f((z.P.punt('eye.L')+z.P.punt('eye.R'))[None]/2)[0].tolist() for z in G])
+    kop=dict(piv=L['piv'][0],hand=L['hand'][0],greep=L['greep'][0],oog=L['oog'][0],lus=L,delen=[])
+    for i,d in enumerate(s.D):
+        n=len(d['v']);e=dict(naam=d['naam'],mat=d['mat'],n=n,m=len(d['t'])*3);A=np.stack([f(z.D[i]['v']) for z in G]);N=np.stack([g(z.D[i]['N']) for z in G]);assert A.shape==(len(G),n,3),(d['naam'],A.shape)
+        lo,hi=A.min((0,1)),A.max((0,1));sc=np.maximum((hi-lo)/65000,1e-9);e['lo']=(lo+sc*32500).tolist();e['ls']=sc.tolist();e['lp']=bij(np.round((A-lo)/sc-32500).astype('<i2'));e['ln']=bij((np.clip(N,-1,1)*127).astype('i1'))
+        e['pos']=bij(A[0].astype('<f4'));e['nor']=bij((np.clip(np.c_[N[0],np.zeros(n)],-1,1)*127).astype('i1'));e['uv']=bij(d['uv'].astype('<f4'));e['idx']=bij(d['t'].astype('<u4'));w=np.round(d['W']*255).astype(int);w[:,0]+=255-w.sum(1);e['gew']=bij(np.clip(w,0,255).astype('u1'));x=np.zeros((n,4));x[:,0]=np.clip(d.get('ao',np.ones(n)),0,1)*255
+        if d['ex'] is not None:x[:,1]=np.clip(d['ex'][:,0]/3,0,1)*255;x[:,2]=d['ex'][:,1]*255
+        e['ex']=bij(x.astype('u1'))
+        for k in('dk','dm'):
+            if d[k] is not None and np.abs(d[k]).max()>1e-3:e[k]=bij((g(d[k])*q).astype('<f4'))
+        kop['delen'].append(e)
+    j=json.dumps(kop).encode();j+=b' '*((-len(j)-4)%4);pad=pad or M0+os.environ.get('MENSUIT','af')+f'/{s.naam}.mens'
+    with open(pad,'wb') as h:h.write(np.array([len(j)],'<i4').tobytes());h.write(j);[h.write(b) for b in B]
+    print(s.naam,sum(len(d['v']) for d in s.D),'punten',sum(len(d['t']) for d in s.D),'driehoeken',round(os.path.getsize(pad)/1e6,1),'MB','lus',flush=True)
 def huidtex(naam,meng,tint=(1,1,1),gamma=1.,verz=.78):
     """meng: [(map, aandeel)..] huiden met dezelfde indeling door elkaar"""
     p=TEX+naam+'.jpg'

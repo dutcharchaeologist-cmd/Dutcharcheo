@@ -1,6 +1,6 @@
 // plek 8: de keuken, de vlag buiten, de veiling van 1825, haar woorden op papier, de trek naar het noorden, de krant van 1857
 import * as T from 'three';import {W,H,S,cam,ren,tx,mat,add,doek,font,baan,film,G,ss,s5,cl,mix,rnd} from './kern.js';
-import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,blokvlak,regel,vel} from './dingen.js';import {figmat,figuur,RUIS3,leven} from './figlaad_echt.js';import {LU,koepel,planten,huis,vlag,unie,grond,ossenwagen,juk} from './land.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,blokvlak,regel,vel} from './dingen.js';import {figmat,figuur,RUIS3,leven,loop,geefstaf} from './figlaad_echt.js';import {LU,koepel,planten,huis,vlag,unie,grond,ossenwagen,juk} from './land.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 await Promise.all([font('Fell','fell.woff2'),font('FellI','fell-i.woff2')]);const HX=await laadhout();
 S.environment=new T.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.16;const sk=koepel(110);S.fog=new T.FogExp2(new T.Color(.60,.61,.60),.010);
 const kz=-Math.PI/2,fm=figmat(),MF=async(n,x,z,r,s=1,y=0,p=S)=>{const f=await figuur('fig/'+n+'.fig',fm);f.position.set(x,y,z);f.rotation.y=r;f.scale.setScalar(s);p.add(f);return f};

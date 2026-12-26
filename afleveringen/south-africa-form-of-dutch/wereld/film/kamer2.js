@@ -1,6 +1,6 @@
 // plek 4: het huis van de commandeur. Krotoa, tien of elf jaar, en zes jaar later als tolk
 import * as T from 'three';import {W,H,S,cam,ren,tx,mat,add,doek,font,baan,film,G,ss,s5,cl,mix,rnd} from './kern.js';
-import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,lijst,inktwoord} from './dingen.js';import {figmat,figuur,leven} from './figlaad_echt.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,lijst,inktwoord} from './dingen.js';import {figmat,figuur,leven,loop,geefstaf} from './figlaad_echt.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 await Promise.all([font('Fell','fell.woff2'),font('FellI','fell-i.woff2'),laadhout()]);
 S.environment=new T.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.13;S.background=new T.Color(.002,.002,.002);
 const BR_=4.4,D0=-1.7,D1=2.3,HG=1.95;                      // breedte, achterwand, voorwand, hoogte

@@ -12,6 +12,11 @@ def lokken(s,kl,lengte=2.7,n=640,dik=.058,golf=.06,scheiding=0.,seed=1,hoed=Fals
     if hoed:A=A[V[A][:,:,1].mean(1)<oog+.66*f]
     # donkere ondergrond op de hoofdhuid, zodat er geen huid tussen de lokken door schijnt
     uq,iv=np.unique(A,return_inverse=True);tk=iv.reshape(-1,3);nk=normaal(V,s.L.t)[uq];vk=V[uq]+nk*.022*f;Wk=WM[uq];ok=huid(s.P.M,vk,Wk);s.voeg('haarkap',dict(soort='lok',kl=[q*.62 for q in kl]),ok,tk,np.stack([V[uq][:,0]*1.0,V[uq][:,1]*1.0],1),vier(Wk),np.stack([np.full(len(uq),3.),np.zeros(len(uq))],1),None,None,normaal(ok,tk))
+    def zet(v,T,N,uv):
+        R,t_=s.P.M['head'];o=v@R.T+t_;No=N@R.T;F=np.cross(o[T[:,1]]-o[T[:,0]],o[T[:,2]]-o[T[:,0]])
+        if (F*No[T[:,0]]).sum(1).mean()<0:T=T[:,::-1]
+        W=np.zeros((len(v),4));W[:,1]=1;s.voeg('lokken',dict(soort='lok',kl=list(kl)),o,T,uv,W,np.stack([np.full(len(v),3.),np.zeros(len(v))],1),None,None,No)
+    if (s.naam,'lok') in KLAD:return zet(*KLAD[(s.naam,'lok')])
     P=V[A];ar=np.linalg.norm(np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]),axis=1);t=rng.choice(len(A),n,p=ar/ar.sum());w=rng.dirichlet((1,1,1),n);R0=(P[t]*w[:,:,None]).sum(1)
     b=s.bu;TT=cKDTree(V[b]);NN=s.L.N;kp=V[b][s.L.kop>.9];cx,cz=0.,(kp[:,2].min()+kp[:,2].max())/2;top=kp[:,1].max();zv=kp[:,2].max();bz=np.abs(kp[np.abs(kp[:,1]-oog)<.3*f][:,0]).max()
     VV=[];TT_=[];UV=[];off=0;N_=[];q_=5;ns=14 if not krulf else 30
@@ -29,9 +34,7 @@ def lokken(s,kl,lengte=2.7,n=640,dik=.058,golf=.06,scheiding=0.,seed=1,hoed=Fals
         r=dik*f*rng.uniform(.7,1.25)*(.55+.60*np.sin(np.pi*np.clip(u*.86+.10,0,1)))*(1-.55*u**3);an=np.linspace(0,2*np.pi,q_,endpoint=False);X=(pad[:,None]+bn[:,None]*(np.cos(an)[None,:,None]*r[:,None,None]*1.55)+nn[:,None]*(np.sin(an)[None,:,None]*r[:,None,None]*.62)).reshape(-1,3);No=(bn[:,None]*np.cos(an)[None,:,None]*.62+nn[:,None]*np.sin(an)[None,:,None]*1.55).reshape(-1,3);No/=np.linalg.norm(No,axis=1,keepdims=True)
         ix=lambda a,b:a*q_+(b%q_);T=[t_ for a in range(len(pad)-1) for c in range(q_) for t_ in ([ix(a,c),ix(a+1,c),ix(a+1,c+1)],[ix(a,c),ix(a+1,c+1),ix(a,c+1)])]
         VV.append(X);N_.append(No);TT_.append(np.array(T)+off);UV.append(np.stack([np.tile(np.cos(an)*.5+.5,len(pad))+i*3.1,np.repeat(u*L,q_)],1));off+=len(X)
-    v=np.concatenate(VV);T=np.concatenate(TT_);N=np.concatenate(N_);uv=np.concatenate(UV);R,t_=s.P.M['head'];o=v@R.T+t_;No=N@R.T;F=np.cross(o[T[:,1]]-o[T[:,0]],o[T[:,2]]-o[T[:,0]])
-    if (F*No[T[:,0]]).sum(1).mean()<0:T=T[:,::-1]
-    W=np.zeros((len(v),4));W[:,1]=1;s.voeg('lokken',dict(soort='lok',kl=list(kl)),o,T,uv,W,np.stack([np.full(len(v),3.),np.zeros(len(v))],1),None,None,No)
+    v=np.concatenate(VV);T=np.concatenate(TT_);N=np.concatenate(N_);uv=np.concatenate(UV);KLAD[(s.naam,'lok')]=(v,T,N,uv);zet(v,T,N,uv)
 Figuur.lokken=lokken
 def mutsje(g,mat,seed=1):
     """wit linnen mutsje: sluit om het haar en de oren, met een smalle omgeslagen rand"""
@@ -86,6 +89,9 @@ class LijfP:
         d,i=s.T.query(Q,k=5);w=1/(d+1e-3)**2;w/=w.sum(1,keepdims=True);v=((Q[:,None]-s.P[i])*s.N[i]).sum(-1);sg=(v*w).sum(1);d0=d[:,0];return np.where(d0>.35,np.sign(sg)*d0,sg),(s.arm[i]*w).sum(1),(s.kop[i]*w).sum(1)
 def mantel_los(g,naam,mat,onder_,straal,open_=(.10,.55),off=.30,hoog=.12,massa=.6,buig=3.,na=26,h=.17,kraag=0.):
     """mantel van huid of stof die van de schouders valt. onder_: hoogte van de zoom (dm), straal: wijdte onderaan (dm), open_: halve opening bij de hals en bij de zoom"""
+    lu=getattr(g,'lus',None);kd=KLAD.get((g.naam,naam))
+    if lu and kd and lu['fase']>0:                                   # volgende fase van dezelfde pas
+        r=rond(kd['f'],lu['fase'],1);N=normaal(r,kd['t']);[g.voeg(naam,mat,r,T1,uv,kd['W'],kd['ex'],None,None,N) for T1,uv in kd['L']];g.bots=g.bots+[g.bots[0]];return r,kd['t']
     f=g.k.f;LP=LijfP(g);R,t0=g.P.M['spine01'];nk=R@g.L.J['neck01'][0]+t0;sh=[g.P.punt('upperarm01'+z) for z in('.L','.R')];ys=(sh[0][1]+sh[1][1])/2;zc=(sh[0][2]+sh[1][2])/2;br=abs(sh[0][0]-sh[1][0])/2;yt=ys+.10*f;r0=br+.42*f
     def F(Q):
         d,arm,kop=LP.afst(Q);k=np.clip((yt-Q[:,1])/(yt-onder_),0,1.1);r=r0+(straal-r0)*k**.8;a=np.arctan2(Q[:,0],Q[:,2]-zc);ko=np.maximum(np.hypot(Q[:,0],(Q[:,2]-zc)*(1.42-.30*k))-r*(1+.035*np.cos(7*a)*k),Q[:,1]-yt);e=smin(d-off*f,ko,.42*f);u=np.clip((nk[1]-Q[:,1])/(nk[1]-onder_),0,1);w=(open_[0]+(open_[1]-open_[0])*u)*f
@@ -93,13 +99,20 @@ def mantel_los(g,naam,mat,onder_,straal,open_=(.10,.55),off=.30,hoog=.12,massa=.
     b=max(straal,r0)+1.0;lo,hi=(-b,onder_-.6,zc-b),(b,nk[1]+1.1*f,zc+b);v,t=kleed(LP,F,lo,hi,h*f**.5);K=g.NKK;B=[([g.o[g.bu]]*K,g.bt,.0045)]+[([fr[-1]]*K,tt,dk) for fr,tt,dk in g.bots[1:]]
     va=np.where(v[:,1]>nk[1]-.42*f,.80,0.)*(np.hypot(v[:,0]-nk[0],v[:,2]-nk[2])<1.15*f)
     sl=hashlib.md5(repr((v.round(2).sum(0).tolist(),len(v),na,massa,buig,[len(q[1]) for q in B],g.o.round(2).sum(0).tolist())).encode()).hexdigest()[:12];p=M0+f'sim/{g.naam}_{naam}_{sl}.npz'
-    if os.path.exists(p):r=np.load(p)['r']
+    if lu:
+        p=p.replace('.npz','_L.npz');n0=g.NKK-1;Ta=[1,1+na]+[1+na+2*(j+1) for j in range(len(g.KEYS)-g.NKK)];ln=lambda fr:[fr[n0],fr[n0]]+list(fr[n0+1:]);R0,tt0=g.KEYS[n0]['spine01'];vr=(v-tt0)@R0;rk=[vr@M['spine01'][0].T+M['spine01'][1] for M in ln(g.KEYS)]
+        if os.path.exists(p):FRk=list(np.load(p)['f'].astype(float))
+        else:FRk=simuleer((v,t),[(ln(fr),tt,dk) for fr,tt,dk in g.bots],Ta,len(Ta),0,vast=va,rek=rk,grond=g.m.y0+.02 if g.grond else None,neem=Ta,massa=massa,buig=buig);np.savez(p,f=np.array(FRk,np.float32))
+        r=rond(FRk,0,1);KLAD[(g.naam,naam)]=kd=dict(f=FRk,t=t,L=[])
+    elif os.path.exists(p):r=np.load(p)['r']
     else:r=simuleer((v,t),B,2,K,na,vast=va,rek=[v]*K,grond=g.m.y0+.02 if g.grond else None,neem=None,massa=massa,buig=buig);np.savez(p,r=r)
     N=normaal(r,t);d,i=LP.T.query(r,k=4);w=1/(d+.08);w/=w.sum(1,keepdims=True);W=(LP.W[i]*w[:,:,None]).sum(1)
     e=np.sort(np.concatenate([t[:,[0,1]],t[:,[1,2]],t[:,[2,0]]]),1);q=e[:,0].astype(np.int64)*10**7+e[:,1];uu,cn=np.unique(q,return_counts=True);rp=np.unique(np.concatenate([uu[cn==1]//10**7,uu[cn==1]%10**7])).astype(int);rd=cKDTree(v[rp]).query(v)[0];a=np.arctan2(v[:,0],v[:,2]-zc+1e-6)
     nv=np.abs(a[t].max(1)-a[t].min(1))>3.;T1=t[~nv];uv=np.stack([a*1.75,v[:,1]],1);g.voeg(naam,mat,r,T1,uv,vier(W),np.stack([np.minimum(rd,3),np.zeros(len(v))],1),None,None,N)
     if nv.any():                                                   # naad achter: dezelfde punten, andere maat voor het patroon
         uv2=uv.copy();m=a<0;uv2[m,0]+=2*np.pi*1.75;g.voeg(naam,mat,r,t[nv],uv2,vier(W),np.stack([np.minimum(rd,3),np.zeros(len(v))],1),None,None,N)
+    if lu:
+        kd['W']=vier(W);kd['ex']=np.stack([np.minimum(rd,3),np.zeros(len(v))],1);kd['L']=[(T1,uv)]+([(t[nv],uv2)] if nv.any() else []);g.bots=g.bots+[([FRk[1]]*g.NKK+list(FRk[2:]),t,.0045)];return r,t
     g.bots=g.bots+[([r]*K,t,.0045)];return r,t
 def riemen(g,kl=(.42,.36,.27),n=5,wie=('.L','.R')):
     """ringen van gedraaide huid om de enkels"""

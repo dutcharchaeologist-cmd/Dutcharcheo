@@ -65,13 +65,13 @@ def schoon():
     for m in list(bpy.data.meshes):bpy.data.meshes.remove(m)
 def obj(naam,v,t):
     me=bpy.data.meshes.new(naam);me.from_pydata(v.tolist(),[],t.tolist());me.update();o=bpy.data.objects.new(naam,me);bpy.context.scene.collection.objects.link(o);return o
-def vormen(o,FR,stap):
-    """beweging als vormsleutels: FR = lijst van puntenlijsten, elke 'stap' beelden de volgende"""
+def vormen(o,FR,tijd):
+    """beweging als vormsleutels: FR = lijst van puntenlijsten, tijd = beeldnummer van elke lijst"""
     o.shape_key_add(name='b');n=len(FR)
     for i,v in enumerate(FR):
         k=o.shape_key_add(name=f'k{i}');k.data.foreach_set('co',v.astype(np.float32).ravel());k.slider_max=1
         for q,w in((i-1,0),(i,1),(i+1,0)):
-            if 0<=q<n:k.value=w;k.keyframe_insert('value',frame=1+q*stap)
+            if 0<=q<n:k.value=w;k.keyframe_insert('value',frame=tijd[q])
     act=o.data.shape_keys.animation_data.action
     try:fcs=act.fcurves
     except AttributeError:fcs=[f for l in act.layers for s_ in l.strips for cb in s_.channelbags for f in cb.fcurves]
@@ -81,14 +81,14 @@ def bots(o,dik=.004,wrijf=20):
     o.modifiers.new('c','COLLISION');c=o.collision;c.thickness_outer=dik;c.thickness_inner=.02;c.cloth_friction=wrijf;c.damping=.6
 def simuleer(kl,botsers,stap,nk,na=26,massa=.22,stijf=18,buig=.35,kw=6,vast=None,grond=None,demp=2.,zelf=True,rek=None,neem=None,schrik=0.):
     """kl=(v,t) in dm (rust). botsers: [(frames,t,dik)]. vast: gewicht 0..1 per punt voor meebewegen met frames 'rek' (lijst per sleutel)"""
-    t0=time.time();schoon();sc=bpy.context.scene;sc.gravity=(0,0,-9.81);sc.render.fps=24;ns=(nk-1)*stap+1;n_=ns+na;sc.frame_start=1;sc.frame_end=n_
+    t0=time.time();schoon();sc=bpy.context.scene;sc.gravity=(0,0,-9.81);sc.render.fps=24;tijd=[1+i*stap for i in range(nk)] if np.isscalar(stap) else list(stap);ns=tijd[-1];n_=ns+na;sc.frame_start=1;sc.frame_end=n_
     for i,(FR,t,dik) in enumerate(botsers):
-        o=obj(f'b{i}',BL(FR[0]),t);vormen(o,[BL(q) for q in FR],stap);bots(o,dik)
+        o=obj(f'b{i}',BL(FR[0]),t);vormen(o,[BL(q) for q in FR],tijd);bots(o,dik)
     if grond is not None:
         g=obj('grond',np.array([[-3,-3,grond*.1],[3,-3,grond*.1],[3,3,grond*.1],[-3,3,grond*.1]],float),np.array([[0,1,2],[0,2,3]]));bots(g,.003,40)
     v,t=kl;o=obj('stof',BL(v),t)
     if vast is not None and vast.max()>0:
-        vormen(o,[BL(q) for q in rek],stap);vg=o.vertex_groups.new(name='vast')
+        vormen(o,[BL(q) for q in rek],tijd);vg=o.vertex_groups.new(name='vast')
         for w in np.unique(np.round(vast,2)):
             if w>0:vg.add(np.where(np.round(vast,2)==w)[0].tolist(),float(w),'REPLACE')
     m=o.modifiers.new('stof','CLOTH');s=m.settings;s.quality=kw;s.mass=massa;s.tension_stiffness=stijf;s.compression_stiffness=stijf;s.shear_stiffness=stijf*.35;s.bending_model='ANGULAR';s.bending_stiffness=buig;s.tension_damping=6;s.compression_damping=6;s.shear_damping=6;s.bending_damping=.6;s.air_damping=demp;s.shrink_min=schrik
@@ -97,6 +97,6 @@ def simuleer(kl,botsers,stap,nk,na=26,massa=.22,stijf=18,buig=.35,kw=6,vast=None
     uit=[];dg=bpy.context.evaluated_depsgraph_get()
     for f in range(1,n_+1):
         sc.frame_set(f)
-        if (neem and (f-1)%neem==0) or f==n_:
+        if (f in neem if isinstance(neem,(set,list)) else bool(neem) and (f-1)%neem==0) or (f==n_ and not isinstance(neem,(set,list))):
             e=o.evaluated_get(bpy.context.evaluated_depsgraph_get());me=e.to_mesh();q=np.empty(len(me.vertices)*3,np.float32);me.vertices.foreach_get('co',q);uit.append(TB(q.reshape(-1,3).astype(float)));e.to_mesh_clear()
     print('   stof',len(v),'punten',round(time.time()-t0,1),'s',flush=True);return uit if neem else uit[-1]

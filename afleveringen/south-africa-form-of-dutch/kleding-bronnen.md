@@ -546,3 +546,16 @@ Bronnen:
 - In 1866 Faik Bey noted that the women did not cover their hair and dressed like the English. The thesis links later head covering to Effendi's teaching. [Gencoglu thesis, pp. 87 and 146](https://open.uct.ac.za/bitstream/handle/11427/6857/thesis_hum_2014_gencoglu_h.pdf)
 - A fisherman's wife: neat dress, glossy black hair, great gold earrings. [Lucie Duff Gordon, Letters from the Cape (1861-62)](https://www.gutenberg.org/cache/epub/886/pg886.txt)
 
+
+## Vee van de Khoi en trekossen (middel)
+
+Gebouwd in `wereld/mens/dier.py`. Modellen zijn reconstructies, geen kopie van een bekend dier.
+
+- Runderen: langhoornig vee van het Sanga-type met een kleine bult en halskwab. Het latere Afrikaner-rund stamt af van het vee van de Khoi ([Wikipedia](https://en.wikipedia.org/wiki/Afrikaner_cattle), [southafrica.co.za](https://southafrica.co.za/origin-afrikaner-cattle-sa.html)). Het dagboek beschrijft dat de koeien 's nachts in een halve maan stonden, met de hoorns naar de deur, tegen een luipaard, en noemt een witte os ([Dagverhaal](https://archive.org/details/dagverhaalvanjan01rieb)).
+- Kleuren (rood, roodbont, vaal, zwart met wit) zijn onze keuze. Bij de Khoi-kudden van 1652 vonden we geen beschrijving van de kleur.
+- Schapen: meerkleurig, met een vetstaart, hangende oren en lange dunne poten ([Slow Food, Ark of Taste](https://www.fondazioneslowfood.com/en/?p=31846)). Die beschrijving gaat over de Kaapse vetstaartschapen en hun nazaten, niet over een tekst uit 1652.
+- Schofthoogte ongeveer 1,35 m (rund) en 0,70 m (schaap): onze schatting.
+
+## Beweging
+
+Mensen en dieren lopen in zestien fasen. De fase volgt uit de afgelegde weg, zodat een voet die op de grond staat niet schuift (`wereld/mens/lopen.py`, `wereld/mens/dier.py`).

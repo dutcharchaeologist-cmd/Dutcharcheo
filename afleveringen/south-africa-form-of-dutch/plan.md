@@ -199,3 +199,11 @@ Het sterkste moment krijgt een eigen korte video van ongeveer 40 seconden: het b
 7. Script in het Engels, daarna de stem, daarna de opening als proef.
 
 Bronnen: `bronnen.csv`. Beelden: `beelden.csv`.
+
+## Stand 26 december, avond: levende kudde
+
+- Mensen en dieren lopen nu echt (zestien fasen, stof en mantels berekend, staande voet schuift niet). Bouwcode: `wereld/mens/lopen.py`, `wereld/mens/dier.py`.
+- Vee op ware grootte: rood, roodbont, vaal en zwart langhoornvee, kalveren, vetstaartschapen. De houten dieren vervallen.
+- Kudde-scene (95,7 tot 102,7 s) opnieuw geregisseerd: wandeltempo, zon van opzij, echte begroeiing, schilderij weg voordat de camera erdoorheen zou vliegen.
+- Nog aan te sluiten op lopende figuren: Krotoa die binnenkomt, stoet van 1658, Van Reede en secretaris op de muur, spelende kinderen, ossenwagen en trek.
+- Pas verder renderen na het akkoord van de maker op versie 3 van de opening.

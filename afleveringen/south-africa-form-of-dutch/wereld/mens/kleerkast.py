@@ -110,7 +110,7 @@ def kleed_mh(g,naam,tint=(1,1,1),br=2048,verz=1.,schoon=None):
         if schoon:schoon(im)
         im.save(p,quality=92)
     if nor and not os.path.exists(TEX+naam+'_n.jpg'):Image.open(d+'/'+nor[0]).convert('RGB').resize((br,br),Image.LANCZOS).save(TEX+naam+'_n.jpg',quality=93)
-    c=g.ding(d,dict(soort='kleed',map='mens/'+naam+'.jpg',nor='mens/'+naam+'_n.jpg' if nor else None,kl=list(tint),verz=verz),'kleed');dv=np.array(c['del_'],int);dv=dv[dv<len(g.V)];g.dek[dv]=True
+    c=g.ding(d,dict(soort='kleed',map='mens/'+naam+'.jpg',nor='mens/'+naam+'_n.jpg' if nor else None,kl=list(tint),verz=verz),'kleed',weg={'shoes04':[(.825,1.01,-.01,.272)],'shoes03':[(.22,.54,-.01,.21),(.55,.87,-.01,.21)]}.get(naam));dv=np.array(c['del_'],int);dv=dv[dv<len(g.V)];g.dek[dv]=True
 def hoofdding(g,naam,mat,v,T,uv,ex=None):
     R,t=g.P.M['head'];o=v@R.T+t;c=v.mean(0);N0=normaal(v,T)
     if (N0*(v-c)).sum(1).mean()<0:T=T[:,::-1]
