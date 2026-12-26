@@ -61,8 +61,9 @@ const FIST = {}; for (const [S, k] of [['R', 1], ['L', -1]]) { const c = V(.0203
 export function inHand(h, thing, S = 'R', y = 0) { FIST[S].m.decompose(thing.position, thing.quaternion, thing.scale); thing.position.addScaledVector(V(0, 1, 0).applyQuaternion(thing.quaternion), -y * (thing.userData.k || 1)); thing.scale.setScalar(thing.userData.k || 1); h.b['hand' + S].add(thing); return thing; }
 export class Human {
   constructor(name, o = {}) {
-    this.g = new THREE.Group(); this.body = person(name, o.coat); this.g.add(this.body); this.b = {}; this.rest = {}; this.body.traverse(q => { if (q.isBone) { this.b[q.name] = q; this.rest[q.name] = q.position.clone(); } q.layers.set(1); if (q.isSkinnedMesh) q.frustumCulled = false; });
-    this.g.scale.setScalar(o.scale || 1); this.H = (this.rest.head.y + this.rest.chest.y + this.rest.spine.y + this.rest.hips.y) * 1.13; this.s = o.seed ?? Math.random(); this.ph = this.s * 6; this.pace = 0; this.act = o.act || 'idle'; this.t = this.s * 50; this.lookK = 0; this.tools = {}; this.skip = 0; this.jolt = 0;
+    this.g = new THREE.Group(); this.s = o.seed ?? Math.random(); this.look = o.look ?? Math.floor(this.s * 97); this.body = person(name, o.coat, this.look); this.g.add(this.body); // look = which face, see LOOKS in models.js
+    this.b = {}; this.rest = {}; this.body.traverse(q => { if (q.isBone) { this.b[q.name] = q; this.rest[q.name] = q.position.clone(); } q.layers.set(1); if (q.isSkinnedMesh) q.frustumCulled = false; });
+    this.g.scale.setScalar(o.scale || 1); this.H = (this.rest.head.y + this.rest.chest.y + this.rest.spine.y + this.rest.hips.y) * 1.13; this.ph = this.s * 6; this.pace = 0; this.act = o.act || 'idle'; this.t = this.s * 50; this.lookK = 0; this.tools = {}; this.skip = 0; this.jolt = 0;
     this.up = { L: this.rest.foreL.clone(), R: this.rest.foreR.clone() }; this.lo = { L: this.rest.handL.clone(), R: this.rest.handR.clone() };
   }
   /** Inverse kinematics for the legs: each foot is put on the floor below it (slopes, steps, a rolling deck), the knee follows. floor(x, z) = height there, seen from this person. */
@@ -113,7 +114,7 @@ export class Crew {
   constructor(m, foe, many, cap = foe ? '#5a1f1c' : null) {
     this.m = m; this.foe = foe; this.men = []; const n = { jacht: 2, snauw: many ? 4 : 2, spiegel: many ? 7 : 4 }[m.type]; if (!has('sailor1')) { this.late = [m, foe, many, cap]; return; }
     for (let i = 0; i < n; i++) { const h = new Human(i % 2 ? 'sailor2' : 'sailor1', { coat: (foe ? FOE : COATS)[i % (foe ? 5 : 7)], seed: (i * .618 + .13) % 1, scale: .97 + (i * 7 % 5) * .015 }); h.i = i; const [x, z] = this.spot(i, n); h.g.position.set(x, this.y(x, z), z); h.wait = 2 + i * 2.3; h.job = null; m.body.add(h.g); h.floor = deckFloor(h, m); this.men.push(h); }
-    if (cap) { const h = this.cap = new Human('captain', { coat: cap }); h.g.position.set(0, m.helm.y, m.helm.z - .1); m.body.add(h.g); }
+    if (cap) { const h = this.cap = new Human('captain', { coat: cap, look: foe ? 1 : 0 }); h.g.position.set(0, m.helm.y, m.helm.z - .1); m.body.add(h.g); }
   }
   y(x, z) { return this.m.H.walk(x, z); }
   /** Your men sail her home: one of them takes the wheel. */
@@ -152,7 +153,7 @@ export class Crew {
 export const ELBOW = [1, -.9, -.35]; // which way your own elbows point
 export class Self {
   constructor(scene) {
-    const h = this.h = new Human('captain', { coat: '#7a2a1e', seed: .4 }); this.scene = scene; h.exact = true; h.g.visible = false; scene.add(h.g);
+    const h = this.h = new Human('captain', { coat: '#7a2a1e', seed: .4, look: 0 }); this.scene = scene; h.exact = true; h.g.visible = false; scene.add(h.g);
     h.body.traverse(m => { if (!m.isMesh) return; const src = m.material, part = m.userData.part, mt = m.material = src.clone(); if (part === 'strand' || part === 'eye') { mt.colorWrite = mt.depthWrite = false; return; } m.geometry.computeBoundingBox(); }); let lo = 1e9, hi = -1e9; h.body.traverse(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); lo = Math.min(lo, m.geometry.boundingBox.min.y); hi = Math.max(hi, m.geometry.boundingBox.max.y); } });
     // wide cuffs right in front of your eyes would hide your own hands: pull them in around the wrist
     h.body.traverse(m => { const part = m.userData.part; if (!m.isSkinnedMesh || (part !== 'folk' && part !== 'coat')) return; const g = m.geometry = m.geometry.clone(), P = g.attributes.position, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, N = new Float32Array(P.count * 3), B = m.skeleton.bones, I = m.skeleton.boneInverses, q = V(0, 0, 0), d = V(0, 0, 0), bk = { L: null, R: null }, wide = part === 'folk' ? .002 : -.003;

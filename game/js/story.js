@@ -70,7 +70,7 @@ export class Story {
   enter() {
     this.clear(); const c = this.ch; if (!c) return; const S = this.S;
     if (c.type === 'dig') { S.spot ||= digSpot(isle(c.isle)); this.mark = this.xmark({ isle: c.isle, x: S.spot.x, z: S.spot.z, done: false, story: true }); }
-    if (c.type === 'talk') { S.spot ||= digSpot(isle(c.isle)); const h = this.man = new Human('guide', { seed: .8 }); h.g.position.set(S.spot.x, groundH(S.spot.x, S.spot.z), S.spot.z); this.scene.add(h.g); }
+    if (c.type === 'talk') { S.spot ||= digSpot(isle(c.isle)); const h = this.man = new Human('guide', { seed: .8, look: 0 }); h.g.position.set(S.spot.x, groundH(S.spot.x, S.spot.z), S.spot.z); this.scene.add(h.g); }
     if (c.type === 'fort') { if (!S.armed) { S.armed = true; this.forts.arm(c.isle); } }
     if (c.type === 'search') for (let i = 0; i < 7; i++) { const m = model('wrakhout'), a = i * 2.4, r = 5 + i * 2.6; m.scale.setScalar(.8 + (i % 3) * .22); this.scene.add(m); this.bits.push({ m, x: WRECK.x + Math.cos(a) * r, z: WRECK.z + Math.sin(a) * r, y: 0, r: a }); }
   }

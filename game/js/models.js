@@ -36,21 +36,31 @@ export function mat(n, colour) {
 // Some hosts do not hand out .glb files to every visitor. Then the same model is read from a .json copy (see blender/to_json.mjs).
 // ----- people: one picture per person, plus hair -----
 const folk = {}; export const FOLK = ['sailor1', 'sailor2', 'captain', 'guide', 'scholar', 'wright', 'woman1', 'woman2'];
+/** Other faces for the same people: [layer over their picture (blender/folk_faces.py), colour of the loose hair]. The first is the person as made. */
+export const LOOKS = { sailor1: [0, ['b', '#c9c4ba'], ['c', '#14100d']], sailor2: [0, ['b', '#a08454'], ['c', '#120f0d']], captain: [0, ['b', '#17120f']], guide: [0, ['b', '#5a3a22']], scholar: [0, ['b', '#33241a']], wright: [0, ['b', '#8a6f48']], woman1: [0, ['b', '#2a1c14'], ['c', '#100c0a']], woman2: [0, ['b', '#d8d4cd'], ['c', '#a5592c']] };
+const faces = {}, hairs = {};
+/** The picture of a person with another face laid over it. Until it is there, the person keeps the first face. */
+function face(n, k, m) {
+  const S = small ? 512 : 1024, at = f => new THREE.ImageLoader().loadAsync(new URL(f, base).href);
+  (faces[n + k] ||= Promise.all([at(`tex/${small ? '' : 'hd/'}folk/${n}.webp`), at(`tex/folk/${n}-${k}.webp`)]).then(l => { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); for (const i of l) g.drawImage(i, 0, 0, S, S); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.flipY = false; t.anisotropy = small ? 2 : 12; t.colorSpace = THREE.SRGBColorSpace; return t; })).then(t => { m.map = t; }, () => {});
+}
+/** The mean colour painted on the loose hair of a person, to turn it into another colour. */
+function hairOf(n) { if (hairs[n]) return hairs[n]; const s = new THREE.Color(0, 0, 0); let c = 0; lib[n].traverse(o => { if (o.isMesh && o.userData.part === 'strand') { const a = o.geometry.attributes.color; for (let i = 0; i < a.count; i += 7) { s.r += a.getX(i); s.g += a.getY(i); s.b += a.getZ(i); c++; } } }); return hairs[n] = s.multiplyScalar(1 / Math.max(1, c)); }
 const DETAIL = `#include <map_fragment>
 vec3 wv=texture2D(tD,vMapUv*11.).rgb; diffuseColor.rgb*=mix(1.,wv.g*1.35,.55);`;
 const SKIN = `#include <lights_fragment_end>
 #if NUM_DIR_LIGHTS > 0
 float nl=dot(normal,directionalLights[0].direction); reflectedLight.directDiffuse+=directionalLights[0].color*diffuseColor.rgb*RECIPROCAL_PI*vec3(.34,.10,.05)*smoothstep(-.4,.2,nl)*(1.-smoothstep(.05,.6,nl));
 #endif`; // a little light goes through skin, which gives the red edge of a shadow
-function folkMat(n, part, coat) {
-  const k = 'folk' + n + part + (coat || ''); if (shared[k]) return shared[k]; const m = new S({ roughness: { skin: .56, eye: .07, strand: .62 }[part] || .9, vertexColors: part === 'strand' }); if (part !== 'skin' && part !== 'eye') m.side = THREE.DoubleSide;
-  if (part === 'strand') { m.map = tex('folk/strand'); m.alphaTest = small ? .4 : .3; m.alphaToCoverage = !small; m.color.set('#ffffff').multiplyScalar(1.5); return shared[k] = m; }
-  m.map = tex('folk/' + n); if (!small && part !== 'eye') { m.normalMap = tex('folk/' + n + '_n'); m.normalScale.set(1.25, -1.25); } m.color.set(coat || '#ffffff'); if (coat) m.color.lerp(new THREE.Color('#6b6458'), .26).multiplyScalar(.98);
+function folkMat(n, part, coat, look) {
+  const k = 'folk' + n + part + (coat || '') + (look && part !== 'coat' ? look[0] : ''); if (shared[k]) return shared[k]; const m = new S({ roughness: { skin: .56, eye: .07, strand: .62 }[part] || .9, vertexColors: part === 'strand' }); if (part !== 'skin' && part !== 'eye') m.side = THREE.DoubleSide;
+  if (part === 'strand') { m.map = tex('folk/strand'); m.alphaTest = small ? .4 : .3; m.alphaToCoverage = !small; m.color.set('#ffffff').multiplyScalar(1.5); if (look) { const a = hairOf(n), b = new THREE.Color(look[1]); m.color.setRGB(...['r', 'g', 'b'].map(q => Math.min(9, b[q] * 1.5 / Math.max(.004, a[q])))); } return shared[k] = m; }
+  m.map = tex('folk/' + n); if (look && part !== 'coat') face(n, look[0], m); if (!small && part !== 'eye') { m.normalMap = tex('folk/' + n + '_n'); m.normalScale.set(1.25, -1.25); } m.color.set(coat || '#ffffff'); if (coat) m.color.lerp(new THREE.Color('#6b6458'), .26).multiplyScalar(.98);
   if (part === 'skin') m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', SKIN); }; else if (part !== 'eye' && !small) { m.onBeforeCompile = s => { s.uniforms.tD = { value: tex('cloth') }; s.fragmentShader = 'uniform sampler2D tD;\n' + s.fragmentShader.replace('#include <map_fragment>', DETAIL); }; }
   return shared[k] = m;
 }
 export async function loadFolk(names, low) { small = low; const L = new GLTFLoader(); await Promise.all(names.filter(n => !lib[n]).map(async n => { const g = await L.parseAsync(await fetchModel('folk/' + n), ''), o = g.scene.getObjectByName(n) || g.scene.children[0]; o.traverse(m => { if (m.isMesh) { m.userData.part = m.material.name.split('.')[0]; m.castShadow = m.receiveShadow = true; } }); folk[n] = 1; lib[n] = o; })); }
-export function person(n, coat) { const o = cloneRig(lib[n]); o.traverse(m => { if (m.isMesh) m.material = folkMat(n, m.userData.part, m.userData.part === 'coat' ? coat || '#8a8272' : null); }); return o; }
+export function person(n, coat, look = 0) { const o = cloneRig(lib[n]), L = LOOKS[n][look % LOOKS[n].length]; o.traverse(m => { if (m.isMesh) m.material = folkMat(n, m.userData.part, m.userData.part === 'coat' ? coat || '#8a8272' : null, L); }); return o; }
 async function fetchModel(f) {
   const r = await fetch(new URL(f + '.glb', base)).catch(() => null); if (r?.ok) return r.arrayBuffer();
   const j = await (await fetch(new URL(f + '.json', base))).json(), s = atob(j.glb), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer;

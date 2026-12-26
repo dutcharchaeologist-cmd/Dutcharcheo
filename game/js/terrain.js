@@ -39,7 +39,9 @@ const flatD = (f, x, z) => { if (!f.half) return Math.hypot(x - f.x, z - f.z) - 
 export function isleH(i, x, z) { let y = isleRaw(i, x, z); if (i.port) return city(x, z, y); if (y <= 0) return y; const dry = y; if (relief && !i.main) y += pick(relief[ISLANDS.indexOf(i)].h, i, x, z); for (const f of i.flats) { const d = flatD(f, x, z); if (d < 26) y = lerp(dry, y, ss(4, 26, d)); if (d < 14) y = lerp(f.y, y, ss(0, 14, d)); } return y; }
 /** The bottom away from the islands: deep, but shallower where a wreck lies. */
 export function seabed(x, z) { let h = DEEP; for (const w of WRECKS) { const d = Math.hypot(x - w.x, z - w.z); if (d < w.r * 2.6) h = Math.max(h, lerp(w.y + (noise(x * .13, z * .13) - .5) * .7, DEEP, ss(w.r, w.r * 2.6, d))); } return h; }
-export function terrainH(x, z) { let h = seabed(x, z); for (const i of ISLANDS) if (Math.abs(x - i.x) < i.reach && Math.abs(z - i.z) < i.reach) h = Math.max(h, isleH(i, x, z)); return h; }
+/** Land that a part of the game lays down for as long as it is needed, such as the ice of Nova Zembla: { x, z, r = half the size, h(x, z) = height }. It is drawn by that part; here it only counts for walking, sailing and the camera. */
+export const extra = [];
+export function terrainH(x, z) { let h = seabed(x, z); for (const i of ISLANDS) if (Math.abs(x - i.x) < i.reach && Math.abs(z - i.z) < i.reach) h = Math.max(h, isleH(i, x, z)); for (const e of extra) if (Math.abs(x - e.x) < e.r && Math.abs(z - e.z) < e.r) h = Math.max(h, e.h(x, z)); return h; }
 export function nearestIsle(x, z) { let b = ISLANDS[0], m = 1e9; for (const i of ISLANDS) { const d = edge(i, x, z), q = (d - 1) * Math.min(i.rx, i.rz); if (q < m) { m = q; b = i; } } return { i: b, d: m }; }
 
 // ---------- the port of Amsterdam: jetty towards the east ----------

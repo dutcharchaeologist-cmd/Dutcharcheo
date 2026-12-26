@@ -10,6 +10,8 @@ for (const n of ['cannon1', 'cannon2', 'cannon3', 'sword-hit', 'sword-clash', 's
   surf = loop(420, .16); windG = loop(900, .03, 'bandpass'); rainG = loop(3200, 0, 'highpass'); A.resume?.().catch?.(() => {});
 }
 function loop(f, g, type = 'lowpass') { const s = A.createBufferSource(); s.buffer = noiseB; s.loop = true; const b = A.createBiquadFilter(); b.type = type; b.frequency.value = f; const v = A.createGain(); v.gain.value = g; s.connect(b); b.connect(v); v.connect(out); s.start(0, Math.random() * 2); return { b, v }; }
+/** For parts that make their own sounds: the audio context, the master volume and three seconds of soft noise. null = no sound yet. */
+export const bus = () => A && { A, out, noise: noiseB };
 export function mute(on) { if (out) out.gain.setTargetAtTime(on ? 0 : .8, A.currentTime, .05); }
 let flock = null;
 /** Sea, wind, rain and the gulls near the coast. day = 0 at night. */

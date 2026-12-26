@@ -41,7 +41,7 @@ class Raid extends Boarding {
   constructor(ctx, f) {
     super(ctx, null); this.fort = f; this.K = LEVEL[f.lvl]; this.phase = 'quiet'; this.looted = false; this.max = this.K.once; this.mates = []; this.t = 0; const g = f.group;
     this.foe = { type: 'fort', fort: f, roll: 0, pitch: 0, m: { body: g }, H: { walk: (x, z) => groundH(x, z), RW: 1, ramps: [] }, toWorld: (x, y, z, o = V(0, 0, 0)) => o.set(x, y, z) }; this.men = []; const S = f.S;
-    for (let i = 0; i < this.K.men; i++) { const h = new Human(i % 2 ? 'sailor2' : 'sailor1', { coat: COAT[i % 5], seed: (i * .37 + f.lvl * .21) % 1, scale: .98 + (i % 3) * .02 }); this.enlist(h, SAILOR); } this.boss = this.enlist(new Human('captain', { coat: '#6e1f1a', seed: .6, scale: 1.05 }), { ...CAPTAIN, hp: 5 + f.lvl * 2 }); this.boss.boss = true; this.reset();
+    for (let i = 0; i < this.K.men; i++) { const h = new Human(i % 2 ? 'sailor2' : 'sailor1', { coat: COAT[i % 5], seed: (i * .37 + f.lvl * .21) % 1, scale: .98 + (i % 3) * .02 }); this.enlist(h, SAILOR); } this.boss = this.enlist(new Human('captain', { coat: '#6e1f1a', seed: .6, scale: 1.05, look: 1 }), { ...CAPTAIN, hp: 5 + f.lvl * 2 }); this.boss.boss = true; this.reset();
   }
   enlist(h, k) { h.floor = landFloor(h, groundH); this.fort.group.add(h.g); const m = this.fighter(h, 1, k); arm(h); this.men.push(m); return m; }
   /** Every man that falls gives you your breath back. */

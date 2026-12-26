@@ -13,6 +13,7 @@ for i, t in enumerate(uv):
     if (hi <= lo).any() or (hi - lo).max() > 900: continue
     X, Y = np.meshgrid(np.arange(lo[0], hi[0]) + .5, np.arange(lo[1], hi[1]) + .5); v = ((X - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (Y - a[1])) / d; w = ((b[0] - a[0]) * (Y - a[1]) - (X - a[0]) * (b[1] - a[1])) / d; u = 1 - v - w; m = np.minimum(np.minimum(u, v), w); old = T[lo[1]:hi[1], lo[0]:hi[0]]; e = .6 / max(1, np.sqrt(abs(d))); k = (m >= -1e-4) | ((m > -e * 2) & (old < 0)); old[k] = i; B[lo[1]:hi[1], lo[0]:hi[0]][k] = np.stack([u, v, w], -1)[k]
 on = T >= 0; ti = T[on]; bc = np.clip(B[on], 0, 1); bc /= bc.sum(1, keepdims=True); pos = (P[ti] * bc[..., None]).sum(1); nor = (N[ti] * bc[..., None]).sum(1); nor /= np.linalg.norm(nor, axis=1, keepdims=True) + 1e-9; mat = M[ti]; skin = np.isin(mat, [names.index(q) for q in ('skin', 'eye') if q in names]); eyes = mat == names.index('eye'); coat = mat == (names.index('coat') if 'coat' in names else -9)
+if len(sys.argv) > 7: np.savez_compressed(sys.argv[7], on=on, skin=skin | eyes, coat=coat, z=pos[:, 2].astype(np.float32))  # what every pixel of the atlas is, for folk_faces.py
 org = cv2.resize(rd(f'{OUT}/hd/folk/{n}.webp') if len(sys.argv) < 6 else rd(sys.argv[5]), (S, S), interpolation=cv2.INTER_CUBIC)[on]; acc = np.zeros((len(pos), 3), np.float32); W = np.zeros(len(pos), np.float32); shade = []
 hairy = names.index('strand') if 'strand' in names else -1; vis = M != hairy
 for pic in ('body', 'head'):
