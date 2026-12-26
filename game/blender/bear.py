@@ -7,6 +7,7 @@ Usage: python bear.py <out.glb> [--fast] [--only bear|fox]
 How they move: ../js/mods/bear-moves.js"""
 import sys, os, math, json, struct; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
+from mathutils.bvhtree import BVHTree
 from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import map_coordinates
 from scipy.spatial import cKDTree
@@ -131,12 +132,13 @@ class Head:
     def __call__(s, d, u, x=0): q = s.o + s.D * d + s.U * u; return np.array([x, q[0], q[1]])
     def back(s, P): h = P[..., 1:] - s.o; return h @ s.D, h @ s.U
     def dir(s, d, u, x=0): q = s.D * d + s.U * u; return np.array([x, q[0], q[1]])
-def mouth(b, H, d1, u1, d0, u0, near, xw):
+def mouth(b, H, d1, u1, d0, u0, near, xw, roof=0):
     """Cuts the lips open from the corner (d0, u0) to the front (d1, u1). Gives points, faces, per point -1 = under lip, 1 = upper lip, 0 = not at the mouth, and the two edges."""
     m = unit(np.array([d1 - d0, u1 - u0])); nrm = H.dir(-m[1], m[0]); co = H(d0, u0)
+    zone = lambda q: [f for f in b.faces if all((lambda z: z[0] > d0 - .045 and abs(v.co.x) < xw and v.co.x * q > -1e-5)(H.back(np.array(v.co))) for v in f.verts)]; whole = lambda fs: list({*fs, *(e for f in fs for e in f.edges), *(v for f in fs for v in f.verts)}); bmesh.ops.bisect_plane(b, geom=whole(zone(0)), dist=near * .12, plane_co=(0, 0, 0), plane_no=(1, 0, 0))
     for off in (-near, near, 0):
-        fs = [f for f in b.faces if all((lambda q: q[0] > d0 - .045 and abs(v.co.x) < xw)(H.back(np.array(v.co))) for v in f.verts)]; g = {*fs, *(e for f in fs for e in f.edges), *(v for f in fs for v in f.verts)}; bmesh.ops.bisect_plane(b, geom=list(g), dist=near * .12, plane_co=tuple(co + nrm * off), plane_no=tuple(nrm))
-    bmesh.ops.triangulate(b, faces=[f for f in b.faces if len(f.verts) > 3]); sd = lambda v: float((np.array(v.co) - co) @ nrm); on = lambda v: abs(sd(v)) < near * .13; E = [e for e in b.edges if all(on(v) and H.back(np.array(v.co))[0] > d0 and abs(v.co.x) < xw for v in e.verts)]; bmesh.ops.split_edges(b, edges=E); b.verts.index_update(); side_ = np.zeros(len(b.verts), int); rims = {}
+        for q in (1, -1): bmesh.ops.bisect_plane(b, geom=whole(zone(q)), dist=near * .12, plane_co=tuple(co + nrm * off), plane_no=tuple(unit(nrm + np.array([roof * q, 0, 0]))))
+    bmesh.ops.triangulate(b, faces=[f for f in b.faces if len(f.verts) > 3]); sd = lambda v: float((np.array(v.co) - co) @ nrm + roof * abs(v.co.x)) / math.hypot(1, roof); on = lambda v: abs(sd(v)) < near * .13; E = [e for e in b.edges if all(on(v) and H.back(np.array(v.co))[0] > d0 and abs(v.co.x) < xw for v in e.verts)]; bmesh.ops.split_edges(b, edges=E); b.verts.index_update(); side_ = np.zeros(len(b.verts), int); rims = {}
     for e in b.edges:
         if e.is_boundary: s = 1 if sd(max(e.link_faces[0].verts, key=lambda v: abs(sd(v)))) > 0 else -1; rims.setdefault(s, []).append((e.verts[0].index, e.verts[1].index))
     for s, L in rims.items():
@@ -152,7 +154,7 @@ def mouth(b, H, d1, u1, d0, u0, near, xw):
             if not nx: break
             way.append(nx[0])
         loops[s] = way
-    return P, F, side_, loops, (lambda Q: (np.atleast_2d(Q) - co) @ nrm)
+    return P, F, side_, loops, (lambda Q: ((np.atleast_2d(Q) - co) @ nrm + roof * np.abs(np.atleast_2d(Q)[:, 0])) / math.hypot(1, roof))
 def inside(K, P, way, s, jw, col, depth, W):
     """Closes the mouth behind the lips: palate (s = 1) or the floor under the tongue (s = -1)."""
     Q = P[way]; n = len(way); c = Q.mean(0); L = Q * .80 + c * .20 + np.array([0, s * depth, -depth]); A = np.concatenate([Q, L]); F = [q for i in range(n - 1) for q in ([i, i + 1, n + i + 1], [i, n + i + 1, n + i])]; k = n // 2
@@ -170,7 +172,7 @@ def bear_form(h):
     c.add(c.spine([(.985, .44, .345, .36, .236), (1.012, .57, .290, .30, .212), (1.037, .69, .232, .245, .192), (1.057, .79, .184, .200, .176), (1.070, .86, .150, .162, .160)]), .07, 'trunk')
     c.add(c.spine([(*H(d, 0)[1:], a, b, w) for d, a, b, w in ((0, .088, .112, .138), (.055, .103, .124, .155), (.11, .105, .124, .160), (.165, .097, .116, .145), (.215, .084, .104, .117), (.265, .069, .089, .089), (.315, .060, .078, .076), (.36, .054, .068, .070), (.395, .047, .056, .061), (.410, .038, .038, .049))]), .075)
     c.add(E(H(.115, -.050, .096), (.062, .066, .085), .385), .05)  # cheek
-    c.add(E(H(.240, .064, .046), (.026, .016, .040), .385), .022); c.cut(E(H(.272, .042, .076), (.020, .016, .024), .385), .016)  # brow and socket
+    c.add(E(H(.240, .064, .046), (.026, .016, .040), .385), .022); c.cut(E(H(.270, .056, .069), (.015, .010, .018), .385), .014)  # brow and socket
     M = H(.080, .086, .144); c.add(E(M, (.042, .050, .021), .32, .30, -.50), .018); c.cut(E(M + H.dir(.021, .008, .006), (.026, .033, .016), .32, .30, -.50), .010)  # ear, a cup
     c.add(E((0, 1.045, -1.150), (.040, .085, .036), .15), .03, 'trunk')  # tail
     fl = [(1.14, .06, .250, .24, .53), (1.02, .045, .300, .165, .600), (.87, .036, .316, .118, .602), (.74, .040, .314, .102, .562), (.63, .048, .308, .102, .518), (.52, .055, .302, .126, .484), (.42, .062, .297, .152, .462), (.32, .066, .294, .172, .452), (.22, .068, .293, .184, .448), (.13, .067, .299, .186, .464), (.05, .066, .304, .190, .49), (0, .074, .298, .195, .49)]
@@ -209,26 +211,27 @@ def b_jaw(P, sd, side_, H=BH, d0=.262, back=.085, w=.05):
     """Part of the head that goes along with the lower jaw."""
     d, u = H.back(P); s = sd(P); f = np.where(side_ > 0, 0, np.where(side_ < 0, 1, np.where(s < 0, 1, 0))).astype(float); f = np.where((side_ == 0) & (np.abs(s) < .003), .5, f); b = st(.012, -w, s); return np.where(d > d0, f, b * st(back - .03, d0, d) + 0 * f) * (d > back - .03)
 def bear(h, tris=5600):
-    c = bear_form(h); P, Q = c.mesh(); W = b_weights(P, c); b = thin(P, Q, tris, BH(.30, .0), .16, .42, 2.5); p, F, sd_, loops, sd = mouth(b, BH, .420, -.018, .262, -.068, .0055, .12); D = cKDTree(P); near = lambda q: (lambda e, i: (W[i] * (1 / (e + 1e-4))[..., None]).sum(1) / (1 / (e + 1e-4)).sum(1)[:, None])(*D.query(q, k=4)); bi = list(BB); hi, ji = bi.index('head'), bi.index('jaw')
+    c = bear_form(h); P, Q = c.mesh(); W = b_weights(P, c); b = thin(P, Q, tris, BH(.30, .0), .16, .42, 2.5); p, F, sd_, loops, sd = mouth(b, BH, .420, -.014, .262, -.040, .0055, .12, .34); D = cKDTree(P); near = lambda q: (lambda e, i: (W[i] * (1 / (e + 1e-4))[..., None]).sum(1) / (1 / (e + 1e-4)).sum(1)[:, None])(*D.query(q, k=4)); bi = list(BB); hi, ji = bi.index('head'), bi.index('jaw')
     def weigh(q, s=None): w = near(q); j = b_jaw(q, sd, np.zeros(len(q)) if s is None else s) * w[:, hi]; w[:, ji] += j; w[:, hi] -= j; return w
     K = Coat(BB); N = c.grad(p); ao = c.shade(p, N, (.03, .08, .18, .32)); w = weigh(p, sd_); C = b_colour(p, N, ao); dd, uu = BH.back(p); lip = (dd > .24) * (np.abs(p[:, 0]) < .12); C = mix(C, rgb('#141010'), lip * st(.0065, .0010, np.abs(sd(p))) * .95 * st(.392, .418, dd) + lip * .35 * st(.0045, .0005, np.abs(sd(p))) * st(.31, .38, dd)); pads = nose(K, c, BH, .41, .038, .047, -.004, .040, 10, 8); C = mix(C, rgb('#171210'), st(.012, .005, cKDTree(pads).query(p)[0])); cen = p[F].mean(1); fn = unit(np.cross(p[F[:, 1]] - p[F[:, 0]], p[F[:, 2]] - p[F[:, 0]])); ft, f1, f2 = c.at(cen, c.part['trunk']), c.at(cen, c.part['legF']), c.at(cen, c.part['legB']); L = np.where((f1 < ft) & (cen[:, 1] < .82), 1, np.where((f2 < ft) & (cen[:, 1] < .80), 3, 0)); L = np.where(L > 0, L + (cen[:, 0] < 0), 0)
     ang = np.where(L > 0, np.arctan2(cen[:, 2] - np.where(L < 3, .33 - .06 * st(.3, .8, cen[:, 1]), -.70 - .03 * st(.2, .8, cen[:, 1])), np.sign(cen[:, 0]) * -(np.abs(cen[:, 0]) - .18)), 0); cross = lambda a, b: np.where(L[a] > 0, np.abs(ang[a] - ang[b]) > PI, (cen[a, 0] * cen[b, 0] < 0) & (fn[a, 1] < -.1)); U = lay(p, F, b_flow(cen), b_size(cen), L, cross); K.put(p, F, 'bearfur', U, C, N, w)
     for s in (1, -1): inside(K, p, loops[s], s, None, rgb('#4a2a28') if s < 0 else rgb('#2c1a19'), .012, w[loops[s]])
-    v = np.linspace(-.001, -.0185, 4); g = np.concatenate([c.onto([BH(.50, u, q * .0024) for q in (1, -1)], BH.dir(1, .05), off=.0012) for u in v]); K.put(g, [z for i in range(3) for z in ([2 * i, 2 * i + 1, 2 * i + 3], [2 * i, 2 * i + 3, 2 * i + 2])] + [z[::-1] for i in range(3) for z in ([2 * i, 2 * i + 1, 2 * i + 3], [2 * i, 2 * i + 3, 2 * i + 2])], 'bearskin', None, rgb('#1b1514'), None, 'head')
+    v = np.linspace(-.001, -.0135, 4); g = np.concatenate([c.onto([BH(.50, u, q * .0024) for q in (1, -1)], BH.dir(1, .05), off=.0012) for u in v]); K.put(g, [z for i in range(3) for z in ([2 * i, 2 * i + 1, 2 * i + 3], [2 * i, 2 * i + 3, 2 * i + 2])] + [z[::-1] for i in range(3) for z in ([2 * i, 2 * i + 1, 2 * i + 3], [2 * i, 2 * i + 3, 2 * i + 2])], 'bearskin', None, rgb('#1b1514'), None, 'head')
     # tongue and teeth, eyes with their rims, nose, claws
     for q in (1, -1): cone(K, BH(.398, -.014, q * .034), BH(.393, -.045, q * .035), .0065, rgb('#cfc3a4'), 'head'); cone(K, BH(.376, -.036, q * .031), BH(.382, -.006, q * .034), .0060, rgb('#cfc3a4'), 'jaw')
+    skin_ = BVHTree.FromPolygons([V(*x) for x in p], F.tolist())
     for q in (1, -1):
-        e = c.onto([BH(.268, .046, .0545) + unit(BH.dir(.35, .62, .70)) * .08], unit(BH.dir(.35, .62, .70)))[0] * [q, 1, 1]; nn = unit(BH.dir(.52, .40, .75 * q)); ball(K, e - nn * .0066, .0094, rgb('#140c07'), 'head', 9, 6); patch(K, c, e, nn, .027, .0165, b_colour)
+        nn = unit(BH.dir(.50, .42, .76 * q)); h = skin_.ray_cast(V(*(BH(.268, .046, .0565 * q) + nn * .06)), V(*-nn), .15)[0]; e = np.array(h); ball(K, e - nn * .0054, .0094, rgb('#140c07'), 'head', 9, 6); patch(K, c, skin_, e, nn, .027, .0165, b_colour)
     b_claws(K, c)
     def want(q, n):  # how close the tufts stand
         d, u = BH.back(q); y = q[:, 1]; s = np.full(len(q), .057); s = np.where(y < .16, .047, s); s = np.where(d > 0, .041, s); s = np.where((d > .200) | (np.hypot(d - .270, u - .044) < .045) | ((y < .03) & (n[:, 1] < -.4)) | (y < .012), 0, s); return s * HAIR
     r, f = scatter(p, F, want); x, y, z = r.T; Nr = c.grad(r); d, u = BH.back(r); belly = st(-.10, -.55, Nr[:, 1]) * st(.44, .50, y) * (np.abs(z + .12) < .52); backF = st(.0, -.7, Nr[:, 2]) * (z > .02) * (z < .42) * st(.12, .24, y) * st(.86, .66, y); backB = st(-.05, -.7, Nr[:, 2]) * (z < -.6) * st(.12, .26, y) * st(1.15, .85, y); neck = st(.42, .60, z) * st(.02, -.05, d); hd = st(-.02, .05, d); foot = st(.18, .10, y)
     L = .085 + .055 * belly + .060 * backF + .040 * backB + .020 * neck; L = L * (1 - hd) + .046 * hd; L = L * (1 - foot) + .058 * foot; Wd = np.clip(L * .70, .032, .075); lift = .26 + .30 * belly + .30 * backF + .16 * backB + .05 * neck; droop = .30 * belly + .34 * backF + .22 * backB + .10; ao = c.shade(r, Nr, (.03, .08, .18, .32)); print('tufts', len(r)); tufts(K, c, r, b_flow(r), L, Wd, lift, droop, b_colour(r, Nr, ao), weigh(r)); return K.build('bear', BB)
-def patch(K, c, e, nn, rx, ry, colour, n=10, wt='head', mid=(0, .40, .64, 1)):
+def patch(K, c, skin_, e, nn, rx, ry, colour, n=10, wt='head', mid=(0, .40, .64, 1)):
     """Dark skin round the eye, running out into the colour of the coat."""
     a = unit(np.cross(nn, [0, 1, 0])); v = np.cross(nn, a); q = np.sign(e[0]); P = [e]; k = [0]
     for r in mid[1:]: P += [e + a * math.cos(t) * rx * r + v * math.sin(t) * ry * r for t in [i / n * 2 * PI for i in range(n)]]; k += [r] * n
-    P, k = np.array(P), np.array(k); off = np.interp(k, [0, .40, .7, 1], [.0004, .0012, .0012, -.0022]) * rx / .027; P = np.concatenate([c.onto([p + nn * .01], nn, off=o) for p, o in zip(P, off)]); N = c.grad(P); m = len(mid) - 1; F = [[0, 1 + i, 1 + (i + 1) % n] for i in range(n)] + [z for r in range(m - 1) for i in range(n) for z in ([1 + r * n + i, 1 + (r + 1) * n + i, 1 + (r + 1) * n + (i + 1) % n], [1 + r * n + i, 1 + (r + 1) * n + (i + 1) % n, 1 + r * n + (i + 1) % n])]; F = np.array(F); F = F if np.cross(P[1] - P[0], P[2] - P[0]) @ nn > 0 else F[:, ::-1]
+    P, k = np.array(P), np.array(k); off = np.interp(k, [0, .40, .7, 1], [.0010, .0018, .0016, -.0010]) * rx / .027; hit = lambda p: (lambda h: np.array(h[0]) if h[0] is not None else p)(skin_.ray_cast(V(*(p + nn * .05)), V(*-nn), .12)); P = np.array([hit(p) + nn * o for p, o in zip(P, off)]); N = c.grad(P); m = len(mid) - 1; F = [[0, 1 + i, 1 + (i + 1) % n] for i in range(n)] + [z for r in range(m - 1) for i in range(n) for z in ([1 + r * n + i, 1 + (r + 1) * n + i, 1 + (r + 1) * n + (i + 1) % n], [1 + r * n + i, 1 + (r + 1) * n + (i + 1) % n, 1 + r * n + (i + 1) % n])]; F = np.array(F); F = F if np.cross(P[1] - P[0], P[2] - P[0]) @ nn > 0 else F[:, ::-1]
     C = mix(np.tile(rgb('#120d0a'), (len(P), 1)), rgb('#4b3f33'), st(.42, .75, k) * .8); C = mix(C, colour(P, N, np.full(len(P), .9)), st(.66, 1.0, k)); K.put(P, F, 'bearfur', np.stack([(P - e) @ a, (P - e) @ v], 1) * 3.5 + .37, C, N, wt)
 def nose(K, c, H, d, w, top, low, out, n=8, m=7, wt='head', big=1):
     """Bare black nose with nostrils, laid over the tip of the snout."""
@@ -246,7 +249,7 @@ def fox_form(h):
     c = Form(.15, -.01, .42, -.60, .36, h); c.scale = .25; E = c.ell; H = FH
     c.add(c.spine([(.196, -.210, .066, .064, .058), (.196, -.165, .104, .100, .092), (.192, -.09, .120, .108, .106), (.187, .0, .121, .108, .107), (.190, .07, .120, .110, .101), (.202, .118, .098, .106, .082), (.214, .146, .068, .082, .060)]), .01, 'trunk')
     c.add(c.spine([(.226, .100, .074, .080, .068), (.250, .135, .058, .066, .058), (.270, .165, .046, .052, .052)]), .02, 'trunk'); c.add(c.spine([(*H(d, 0)[1:], a, b, w) for d, a, b, w in ((0, .042, .050, .055), (.028, .049, .052, .066), (.056, .043, .045, .060), (.080, .029, .034, .041), (.100, .0205, .0240, .0265), (.116, .0165, .0175, .0195), (.121, .012, .011, .0145))]), .016)
-    M = H(.018, .051, .043); c.add(E(M, (.0245, .0275, .0125), .10, .34, -.36), .014); c.cut(E(M + H.dir(.0125, .004, .003), (.0150, .0185, .0065), .10, .34, -.36), .005)
+    M = H(.018, .051, .043); c.add(E(M, (.0235, .0225, .0125), .10, .34, -.36), .014); c.add(E(M + H.dir(-.002, .017, .007), (.0125, .0185, .0085), .10, .34, -.30), .012); c.cut(E(M + H.dir(.0125, .004, .003), (.0150, .0185, .0065), .10, .34, -.36), .005)
     c.add(c.spine([(.205, -.225, .030, .030, .030), (.200, -.265, .040, .042, .040), (.178, -.335, .050, .052, .050), (.142, -.415, .052, .054, .052), (.110, -.485, .042, .044, .043), (.096, -.525, .022, .022, .022)]), .02, 'tail')
     c.add(c.post([(.20, .012, .076, .075, .160), (.15, .014, .076, .080, .158), (.115, .020, .070, .074, .140), (.08, .026, .066, .078, .128), (.045, .028, .064, .086, .124), (.02, .026, .066, .088, .134), (0, .028, .064, .090, .134)]), .025, 'legF'); c.add(c.post([(.21, .010, .082, -.225, -.10), (.17, .010, .090, -.240, -.095), (.13, .014, .084, -.238, -.11), (.095, .022, .074, -.228, -.145), (.06, .028, .068, -.216, -.166), (.03, .028, .068, -.214, -.160), (0, .030, .066, -.21, -.158)]), .028, 'legB'); c.add(E((.046, .012, .122), (.021, .015, .030)), .01, 'legF'); c.add(E((.048, .012, -.172), (.020, .015, .034)), .01, 'legB'); c.floor(0, .006); return c
 def f_flow(P):
@@ -264,7 +267,8 @@ def f_weights(P, c):
 def fox(h, tris=1500):
     c = fox_form(h); P, Q = c.mesh(); W = f_weights(P, c); b = thin(P, Q, tris, FH(.065, .01), .062, .13, 2.0); b.verts.index_update(); p = np.array([tuple(v.co) for v in b.verts]); F = np.array([[v.index for v in f.verts] for f in b.faces]); D = cKDTree(P); near = lambda q: (lambda e, i: (W[i] * (1 / (e + 1e-5))[..., None]).sum(1) / (1 / (e + 1e-5)).sum(1)[:, None])(*D.query(q, k=4)); K = Coat(FB); N = c.grad(p); R = (.008, .02, .045, .08); C = f_colour(p, N, c.shade(p, N, R)); cen = p[F].mean(1); fn = unit(np.cross(p[F[:, 1]] - p[F[:, 0]], p[F[:, 2]] - p[F[:, 0]])); ft = c.at(cen, c.part['trunk']); L = np.where((c.at(cen, c.part['legF']) < ft) & (cen[:, 1] < .12), 1, np.where((c.at(cen, c.part['legB']) < ft) & (cen[:, 1] < .12), 3, np.where((c.at(cen, c.part['tail']) < ft) & (cen[:, 2] < -.22), 5, 0))); L = np.where((L > 0) & (L < 5), L + (cen[:, 0] < 0), L)
     ang = np.where((L > 0) & (L < 5), np.arctan2(cen[:, 2] - np.where(L < 3, .108, -.185), np.sign(cen[:, 0]) * -(np.abs(cen[:, 0]) - .047)), 0); cross = lambda a, b: np.where((L[a] > 0) & (L[a] < 5), np.abs(ang[a] - ang[b]) > PI, (cen[a, 0] * cen[b, 0] < 0) & (fn[a, 1] < -.1)); d, u = FH.back(cen); U = lay(p, F, f_flow(cen), .19 - .09 * st(.0, .07, d), L, cross); K.put(p, F, 'bearfur', U, C, N, near(p))
-    for q in (1, -1): e = c.onto([FH(.070, .0205, .0290) + FH.dir(.01, .03, .03)], unit(FH.dir(.35, .45, .80)))[0] * [q, 1, 1]; nn = unit(FH.dir(.45, .3, .8 * q)); ball(K, e - nn * .0036, .0062, rgb('#140b05'), 'head', 8, 5)
+    skin_ = BVHTree.FromPolygons([V(*x) for x in p], F.tolist())
+    for q in (1, -1): nn = unit(FH.dir(.52, .34, .74 * q)); e = np.array(skin_.ray_cast(V(*(FH(.072, .0195, .0270 * q) + nn * .03)), V(*-nn), .08)[0]); ball(K, e - nn * .0027, .0049, rgb('#2a1608'), 'head', 8, 5); patch(K, c, skin_, e, nn, .0150, .0098, f_colour, 9)
     nose(K, c, FH, .117, .0112, .0125, -.0050, .01, 6, 5, big=2.6)
     def want(q, n): d, u = FH.back(q); s = np.where(q[:, 1] < .05, .0165, .0184); s = np.where(d > .0, .0130, s); return np.where((d > .056) | (q[:, 1] < .006), 0, s) * HAIR
     r, f = scatter(p, F, want); x, y, z = r.T; Nr = c.grad(r); d, u = FH.back(r); tail = st(-.24, -.29, z); belly = st(-.1, -.6, Nr[:, 1]) * (y > .06) * (1 - tail); hd = st(-.01, .02, d); foot = st(.10, .06, y) * (1 - tail); L = .038 + .014 * belly + .016 * tail; L = L * (1 - hd) + .021 * hd; L = L * (1 - foot) + .018 * foot; ear = st(.036, .026, np.linalg.norm(np.stack([np.abs(x), y, z], 1) - FH(.016, .056, .044), axis=1)); L = L * (1 - .52 * ear); print('tufts', len(r)); tufts(K, c, r, f_flow(r), L, np.clip(L * .56, .011, .026), .26 + .15 * tail + .2 * belly, .12 + .15 * belly, f_colour(r, Nr, c.shade(r, Nr, R)), near(r), sink=.003, long=9); o = K.build('fox', FB)
