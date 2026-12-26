@@ -48,12 +48,12 @@ def inn_shelf():
     for y, d in ((.20, .19), (.60, .17)): K.bx(W, .026, d, 'waxed', T(0, y, d / 2), .005, .78, n=4); K.bx(W - .04, .016, .012, 'waxed', T(0, y + .06, d - .02), .003, .7)
     for s in (1, -1): K.poly([(0, .04), (.05, 0), (.10, .03), (.19, .16), (.195, .24), (.12, .34), (.13, .46), (.175, .56), (.175, .64), (.10, .74), (.09, .84), (.03, .92), (0, .92)], .026, 'waxed', T(s * (W / 2 - .013), 0, 0, 0, -PI / 2), .004, .72, 1)
     K.bx(W - .05, .07, .02, 'waxed', T(0, .115, .012), .004, .66); K.bx(W - .05, .09, .02, 'waxed', T(0, .85, .012), .004, .66); K.mould(W, .02, [(0, .90), (.02, .93), (.03, .95), (0, .952)], 'waxed', T(0, 0, .02), .7)
-    for i, r in enumerate((.135, .125, .14, .13, .12)): plate(K, T(-.56 + i * .275, .612 + r, .055, PI / 2 - .20), r, 15)
+    K.firm = True; [plate(K, T(-.56 + i * .275, .612 + r, .055, PI / 2 - .20), r, 16) for i, r in enumerate((.135, .125, .14, .13, .12))]; K.firm = False
     for i, (x, k) in enumerate(((-.60, 0), (-.40, 1), (-.20, 0), (.02, 2), (.22, 1), (.42, 0), (.60, 1))):
         if k == 0: jug(K, T(x, .213, .09, 0, 1 + i, 0, .98), 11, ('#75492a', '#8b8276', '#5f3d26')[i % 3])
         elif k == 1: tankard(K, T(x, .213, .09, 0, 2.2 + i), 10)
         else: K.hue = rgb('#93431f'); K.lathe([(0, .002), (.04, 0), (.05, .012), (.082, .06), (.086, .075), (.078, .072), (.045, .02), (0, .016)], 13, 'glazed', T(x, .213, .09))
-    for i in range(6): x = -.55 + i * .22; K.tube([V(x, .115, .02), V(x, .112, .045), V(x, .092, .052), V(x, .085, .04)], .003, 'iron', 5); K.r.random() < .75 and tankard(K, T(x, .038, .042, 0, PI / 2 + .15, 0, .82), 9, False)
+    for i in range(6): x = -.55 + i * .22; K.tube([V(x, .115, .02), V(x, .112, .070), V(x, .096, .086), V(x, .088, .076)], .003, 'iron', 5); K.r.random() < .75 and tankard(K, T(x, .030, .088, 0, PI / 2 + .15, 0, .82), 9, False)
     done(K, 'inn_shelf', tris=1800, dist=.4, paint=worn(9, .3, 5))
 def tilewall(K, M, nx, ny, s=.13, seed=1, plain=.0):
     """Tiles of 13 cm. The picture `delft` holds 4 x 2 tiles in its upper two thirds."""
@@ -71,7 +71,7 @@ def hearth():
         K.bx(.10, .20, .52, 'waxed', T(s * 1.03, 1.57, .0), .006, .6, 2)
     K.bx(W, .20, .10, 'waxed', T(0, 1.57, .275), .007, .72, n=4); K.mould(2.10, .60, [(0, 1.665), (.015, 1.672), (.018, 1.70), (.04, 1.725), (.05, 1.75)], 'waxed', T(0, 0, 0), .66); K.bx(W, .032, .70, 'waxed', T(0, 1.766, 0), .007, .85, n=4)
     # frill: a gathered strip on the edge of the mantel, with a braid
-    folds(K, -1.08, 1.08, 1.535, 1.745, .338, .0085, 25, '#6e2420', nu=100, nv=3, seed=6, thick=.004, back=False); K.hue = rgb('#c79a4a'); K.bx(2.17, .012, .008, 'dyed', T(0, 1.742, .349), .002)
+    folds(K, -1.08, 1.08, 1.535, 1.745, .338, .0085, 25, '#6e2420', nu=76, nv=3, seed=6, thick=.004, back=False); K.hue = rgb('#c79a4a'); K.bx(2.17, .012, .008, 'dyed', T(0, 1.742, .349), .002)
     # hood
     a, b, f0, f1 = 1.02, .84, .13, .02; g = lambda p, q, r, s: K.grid(lambda u, v: V(*p).lerp(V(*q), u).lerp(V(*s).lerp(V(*r), u), v), 4, 3, 'plaster', None, .95, lambda u, v, w: ((w.x + w.z) / 2, w.y / 2)); g((-a, 1.78, f0), (a, 1.78, f0), (b, 2.6, f1), (-b, 2.6, f1))
     for s in (1, -1): (lambda l: g(*(l if s > 0 else [l[1], l[0], l[3], l[2]])))([(s * a, 1.78, f0), (s * a, 1.78, -.35), (s * b, 2.6, -.35), (s * b, 2.6, f1)])
@@ -84,14 +84,16 @@ def hearth():
     # pot on a ratchet hanger, beside the flames
     x = .665; K.rod(V(-.90, 1.60, -.02), V(.90, 1.60, -.02), .012, 'iron', n=6); K.bx(.028, .50, .008, 'iron', T(x, 1.34, -.02), .002); K.tube([V(x, 1.62, -.02), V(x + .02, 1.60, -.02), V(x, 1.585, -.02)], .006, 'iron', 5); K.rod(V(x + .022, 1.32, -.02), V(x + .022, .985, -.02), .006, 'iron', n=6); K.tube([V(x + .022, .985, -.02), V(x + .012, .955, -.02), V(x - .012, .955, -.02), V(x - .016, .975, -.02)], .006, 'iron', 6)
     K.lathe([(0, .56), (.075, .566), (.115, .60), (.130, .66), (.122, .72), (.104, .755), (.118, .775), (.114, .780), (.10, .768)], 15, 'iron', T(x, 0, -.02), .75); K.lathe([(.106, .772), (.07, .795), (.014, .805), (.016, .82), (0, .826)], 13, 'iron', T(x, 0, -.02), .9); K.tube([V(x + math.cos(a) * .118, .765 + math.sin(a) * .19, -.02) for a in [i / 10 * PI for i in range(11)]], .0055, 'iron', 6); [K.rod(V(x + math.cos(a) * .085, .585, -.02 + math.sin(a) * .085), V(x + math.cos(a) * .10, .515, -.02 + math.sin(a) * .10), .010, 'iron', .008, 6) for a in (.5, 2.6, 4.7)]
-    for i, (x, r) in enumerate(((-.80, .125), (-.32, .14), (.32, .14), (.80, .125))): plate(K, T(x, 1.783 + r * .985, .175, PI / 2 - .20), r, 15, 'pewter')
-    jug(K, T(-.56, 1.782, .235, 0, .4, 0, 1.0), 11); jug(K, T(0, 1.782, .225, 0, 2, 0, 1.15), 12, '#8d8478'); jug(K, T(.56, 1.782, .235, 0, 3, 0, 1.0), 11, '#6d4527')
+    for i, (x, r) in enumerate(((-.80, .125), (-.32, .14), (.32, .14), (.80, .125))): K.firm = True; plate(K, T(x, 1.783 + r * .985, .175, PI / 2 - .20), r, 15, 'pewter'); K.firm = False
+    jug(K, T(-.56, 1.782, .235, 0, .4, 0, 1.0), 9); jug(K, T(0, 1.782, .225, 0, 2, 0, 1.15), 12, '#8d8478'); jug(K, T(.56, 1.782, .235, 0, 3, 0, 1.0), 9, '#6d4527')
     def soot(P, m): d = np.hypot(P[:, 0] / .62, np.maximum(0, P[:, 1] - .35) / 1.5); k = np.clip(1.15 - d, 0, 1) * (P[:, 2] < .02) * (P[:, 1] < 1.79) * (np.abs(P[:, 0]) < .9) * np.isin(m, ('brick', 'delft', 'stone')); return np.repeat((1 - .80 * k ** .8 * np.where(m == 'delft', .55, 1))[:, None], 3, 1)
     done(K, 'hearth', tris=3000, dist=.7, ground=0, paint=soot)
 def embers(K, M, a, b, h, seed):
-    """Low heap of glowing coals with ash and black lumps."""
-    r = random.Random(seed); K.grid(lambda u, v: (lambda x, z: M @ V(x * a, h * max(0, 1 - x * x - z * z) ** .6 * (.75 + .5 * r.random()), -z * b))(u * 2 - 1, v * 2 - 1), 9, 7, 'ember', None, 1.1)
-    for i in range(16): t, q = r.uniform(0, 6.28), math.sqrt(r.random()); x, z = math.cos(t) * q * a * .95, math.sin(t) * q * b * .95; s = r.uniform(.012, .026); K.hue = rgb(('#2a2522', '#8d857b', '#3a2f29')[i % 3]); K.bx(s * 1.5, s, s, 'ember' if i % 4 == 0 else 'tinted', M @ T(x, h * max(0, 1 - q * q) ** .6 + s * .2, z, r.uniform(-.5, .5), r.uniform(0, 3), r.uniform(-.5, .5)), s * .3)
+    """Low heap of glowing coals with an uneven edge, ash and black lumps on and around it."""
+    r = random.Random(seed); n, m = 15, 4; e = [r.uniform(.78, 1.10) for _ in range(n)]; z = [[r.uniform(.75, 1.25) for _ in range(n)] for _ in range(m + 1)]
+    pt = lambda k, j: M @ V(math.cos(k / n * math.tau) * a * e[k % n] * (1 - j / m), h * (1 - (1 - j / m) ** 2) ** .7 * (z[j][k % n] if j < m else 1), -math.sin(k / n * math.tau) * b * e[k % n] * (1 - j / m))
+    K.raw([pt(k, j) for j in range(m + 1) for k in range(n + 1)], [[j * (n + 1) + k, j * (n + 1) + k + 1, (j + 1) * (n + 1) + k + 1, (j + 1) * (n + 1) + k] for j in range(m) for k in range(n)], 'ember', 1.1)
+    for i in range(26): t, q = r.uniform(0, 6.28), math.sqrt(r.random()) * 1.08; x, w = math.cos(t) * q * a, math.sin(t) * q * b; s = r.uniform(.012, .030); K.hue = rgb(('#241f1d', '#8d857b', '#322825', '#5a524b')[i % 4]); K.bx(s * 1.5, s, s * 1.1, 'ember' if i % 6 == 0 else 'tinted', M @ T(x, h * max(0, 1 - q * q) ** .7 + s * .15, w, r.uniform(-.5, .5), r.uniform(0, 3), r.uniform(-.5, .5)), s * .3)
 @model
 def logs():
     K = H(7); K.hue = rgb('#8a8278')
@@ -146,15 +148,15 @@ def chandelier():
 @model
 def shuffle():
     K = H(15); L, W, y = 4.2, .70, .82
-    for i in range(3): K.bx(L, .036, .215, 'birch', T(0, y - .018, (i - 1) * .2153), .0012, (.97, 1.0, .95)[i], n=10, jit=.02)
-    for s in (1, -1): K.bx(L, .082, .027, 'waxed', T(0, y - .001, s * (W / 2 - .0135)), .006, .42, n=8)
+    for i in range(3): K.bx(L, .036, .215, 'birch', T(0, y - .018, (i - 1) * .2153), .0012, (.97, 1.0, .95)[i], n=2, jit=.02)
+    for s in (1, -1): K.bx(L, .082, .027, 'waxed', T(0, y - .001, s * (W / 2 - .0135)), .006, .42, n=3)
     for i, x in enumerate((.14, .28, .42, .56, .80)): K.hue = rgb('#3a2417'); K.raw([(2.1 - x + a, y + .0004, b * .322) for a, b in ((-.0025, 1), (.0025, 1), (.0025, -1), (-.0025, -1))], [[0, 1, 2, 3]], 'tinted')
     for i in range(4):  # scores 4, 3, 2, 1 as notches
         for j in range(4 - i): K.raw([(2.1 - (.14 * i) - .07 + a, y + .0004, (j - (3 - i) / 2) * .03 + b) for a, b in ((-.02, .003), (.02, .003), (.02, -.003), (-.02, -.003))], [[0, 1, 2, 3]], 'tinted')
     for s in (1, -1): K.bx(L - .08, .09, .024, 'waxed', T(0, y - .085, s * .285), .004, .55, n=4)
     for i in range(5):
         x = -1.86 + i * .93; K.bx(.07, .075, .62, 'waxed', T(x, y - .073, 0), .006, .5)
-        for s in (1, -1): K.bx(.075, .10, .075, 'waxed', T(x, .05, s * .24), .006, .5, 1); K.lathe([(.024, .10), (.036, .115), (.022, .15), (.034, .28), (.040, .40), (.030, .54), (.020, .64), (.033, .665), (.026, .71)], 9, 'waxed', T(x, 0, s * .24), .58)
+        for s in (1, -1): K.bx(.075, .10, .075, 'waxed', T(x, .05, s * .24), .006, .5, 1); K.lathe([(.024, .10), (.036, .115), (.022, .15), (.034, .28), (.040, .40), (.030, .54), (.020, .64), (.033, .665), (.026, .71)], 7, 'waxed', T(x, 0, s * .24), .58)
         K.bx(.045, .05, .42, 'waxed', T(x, .06, 0), .005, .5)
     K.bx(3.72, .05, .045, 'waxed', T(0, .065, 0), .005, .5, n=4); done(K, 'shuffle', tris=1300, ground=0, dist=.5)
 def disc(name, mat, seed):

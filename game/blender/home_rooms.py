@@ -24,20 +24,20 @@ def vase(K, M, prof, n=18, rep=1, var=1.0):
     K.soft(K.raw, P, [[j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i] for j in range(len(prof) - 1) for i in range(n)], 'delft', var, U, M)
 JAR = [(.054, 0), (.054, .02), (.078, .07), (.104, .135), (.108, .175), (.092, .22), (.056, .252), (.055, .27)]
 LID = [(.068, .266), (.058, .295), (.030, .315), (.012, .322), (.018, .343), (0, .356)]
-def lidded(K, M, n=14): vase(K, M, JAR, n); vase(K, M, LID, n)
-def beaker(K, M, n=13): vase(K, M, [(.054, 0), (.042, .05), (.040, .11), (.050, .125), (.050, .15), (.040, .165), (.046, .22), (.074, .282), (.064, .28), (.038, .22)], n)
+def lidded(K, M, n=12): vase(K, M, JAR, n); vase(K, M, LID, n)
+def beaker(K, M, n=11): vase(K, M, [(.054, 0), (.042, .05), (.040, .11), (.050, .125), (.050, .15), (.040, .165), (.046, .22), (.074, .282), (.064, .28), (.038, .22)], n)
 
 @model
 def box_bed():
     K = H(31); z = .565; F = .042; oak = lambda *a, **k: K.bx(*a, **k)
-    for x in (-1.06, 1.06): K.bx(.08, 2.30, F, 'waxed', T(x, 1.15, z), .005, .72, 1, 4)
-    for x in (-.60, .60): K.bx(.08, 1.50, F, 'waxed', T(x, 1.30, z), .005, .74, 1, 3)
-    for y, h in ((.055, .11), (.60, .08), (2.0, .08), (2.27, .06)): K.bx(2.04, h, F, 'waxed', T(0, y, z), .005, .72, 0, 5)
+    for x in (-1.06, 1.06): K.bx(.08, 2.30, F, 'waxed', T(x, 1.15, z), .005, .72, 1)
+    for x in (-.60, .60): K.bx(.08, 1.50, F, 'waxed', T(x, 1.30, z), .005, .74, 1)
+    for y, h in ((.055, .11), (.60, .08), (2.0, .08), (2.27, .06)): K.bx(2.04, h, F, 'waxed', T(0, y, z), .005, .72, 0, 2)
     for x in (-.60, 0, .60): K.bx(.07, .46, F, 'waxed', T(x, .335, z), .005, .7, 1); K.bx(.07, .20, F, 'waxed', T(x, 2.14, z), .005, .7, 1)
     for s in (1, -1): K.bx(.38, .06, F, 'waxed', T(s * .83, 1.31, z), .005, .72, 0); K.field(.38, .64, T(s * .83, .96, z), 'waxed', .05, .017, .64); K.field(.38, .62, T(s * .83, 1.65, z), 'waxed', .05, .017, .66)
     for x, w in ((-.83, .39), (-.30, .53), (.30, .53), (.83, .39)): K.field(w, .46, T(x, .335, z), 'waxed', .05, .017, .64); K.field(w, .20, T(x, 2.14, z), 'waxed', .035, .014, .66)
     K.mould(2.10, 1.16, [(0, 2.29), (.012, 2.30), (.016, 2.325), (.04, 2.35), (.05, 2.375), (.05, 2.40)], 'waxed', T(0, 0, -.01), .66); K.bx(2.18, .02, 1.17, 'waxed', T(0, 2.392, -.01), .003, .5); K.mould(2.13, 1.13, [(.02, 0), (.02, .07), (.008, .095), (0, .10)], 'waxed', None, .58)
-    for s in (1, -1): K.bx(.024, 2.36, 1.13, 'waxed', T(s * 1.086, 1.19, -.03), .003, .62, 1, 3)
+    for s in (1, -1): K.bx(.024, 2.36, 1.13, 'waxed', T(s * 1.086, 1.19, -.03), .003, .62, 1)
     for i in range(5): K.bx(.425, 1.44, .02, 'waxed', T(-.85 + i * .425, 1.32, -.585), .003, K.r.uniform(.45, .6), 1)
     K.bx(2.15, .02, 1.1, 'waxed', T(0, 2.03, -.02), .003, .5); K.bx(2.15, .03, 1.1, 'waxed', T(0, .585, -.02), .003, .5)
     # doors, turned back against the front
@@ -53,14 +53,14 @@ def box_bed():
     wr = lambda x, q: .010 * math.sin(x * 9 + 2.1 * math.sin(q * 5)) + .007 * math.sin(q * 14 + x * 4) + .005 * math.sin(x * 23 + q * 8)
     def blanket(u, v, x0=-.30, x1=1.03, up=0):
         x = lerp(x0, x1, u); s = lerp(0, 1.34, v); top = 1.02; q = s - top; ang = clamp(q / .10, 0, 1) * PI / 2; zz = -.55 + min(s, top) + .064 * math.sin(ang); yy = .835 + up + wr(x, s) * (1 if q < 0 else .4) - .064 * (1 - math.cos(ang)) - max(0, q - .10); return V(x + .012 * math.sin(s * 7 + u * 9), yy, zz + (0 if q < .1 else .010 * math.sin(x * 16 + s * 3)))
-    K.hue = rgb('#7a2a20'); K.sheet(lambda u, v: blanket(1 - u, v), 22, 15, 'dyed', None, .012, 1, False); K.hue = rgb('#f3ecdd'); K.sheet(lambda u, v: blanket(1 - u, v, -.46, -.20, .014), 5, 15, 'dyed', None, .014, 1, False); K.hue = rgb('#d8cdb6'); K.sheet(lambda u, v: blanket(lerp(1.0, .955, 1 - u), v, -.46, -.20, .002) if False else blanket(.0 + .02 * u, v, -.202, -.199, lerp(.014, -.004, u)), 1, 15, 'dyed', None, .01, 1, False)
+    K.hue = rgb('#7a2a20'); K.sheet(lambda u, v: blanket(1 - u, v), 18, 13, 'dyed', None, .012, 1, False); K.hue = rgb('#f3ecdd'); K.sheet(lambda u, v: blanket(1 - u, v, -.46, -.20, .014), 5, 15, 'dyed', None, .014, 1, False); K.hue = rgb('#d8cdb6'); K.sheet(lambda u, v: blanket(lerp(1.0, .955, 1 - u), v, -.46, -.20, .002) if False else blanket(.0 + .02 * u, v, -.202, -.199, lerp(.014, -.004, u)), 1, 15, 'dyed', None, .01, 1, False)
     K.lathe([(0, -.45), (.06, -.445), (.092, -.42), (.098, -.2), (.095, .1), (.097, .35), (.075, .44), (0, .45)], 11, 'dyed', T(-.86, .885, -.05, PI / 2), .95)
     pillow(K, T(-.70, .985, -.27, 0, .06, .62), .46, .56, .20); pillow(K, T(-.69, .985, .22, 0, -.09, .56), .46, .54, .20)
     K.rod(V(-.60, 1.935, z - .06), V(.60, 1.935, z - .06), .009, 'iron', n=6); wide = lambda t: (1 - .30 * ss(t / .55) + .16 * ss((t - .55) / .45), 0)
-    for s in (1, -1): folds(K, min(s * .585, s * .30), max(s * .585, s * .30), .885, 1.945, z - .06, .026, 4.6, '#35523a', nu=28, nv=8, seed=3 + s, gather=wide, back=False)
+    for s in (1, -1): folds(K, min(s * .585, s * .30), max(s * .585, s * .30), .885, 1.945, z - .06, .026, 4.6, '#35523a', nu=24, nv=6, seed=3 + s, gather=wide, back=False)
     done(K, 'box_bed', tris=3000, ground=0, dist=.9, paint=worn(9, .24, 31))
 
-def scroll(K, w, h, M, mat, var, nu=44, nv=8, d=.014):
+def scroll(K, w, h, M, mat, var, nu=36, nv=7, d=.014):
     """Carved band: a waving stem with a curl and three leaves in every bend."""
     n = max(2, round(w / h / 1.5)); L = w / n; S = []
     for i in range(n * 2 + 1): S += [((i / 2) * L - w / 2 + t * L / 2, math.sin((i + t) * PI) * h * .20 * (1 if i % 2 == 0 else 1), h * .060) for t in np.linspace(0, 1, 7)]
@@ -73,15 +73,15 @@ def scroll(K, w, h, M, mat, var, nu=44, nv=8, d=.014):
     K.firm = True; K.soft(K.grid, f, nu, nv, mat, M.to_3x3() @ V(0, 0, 1), var, lambda u, v, p: (u * w / 2, v * h / 2)); K.firm = False
 @model
 def kast():
-    K = H(32); W, D, z0 = 1.57, .655, -.045; f = z0 + D / 2; M0 = T(0, 0, z0)
-    for x, z in ((-.70, .235), (0, .235), (.70, .235), (-.70, -.29), (.70, -.29)): K.lathe([(.035, 0), (.072, .010), (.098, .055), (.101, .088), (.088, .135), (.055, .162), (.045, .175), (.062, .192)], 15, 'ebony', T(x, 0, z))
-    K.bx(W, 1.80, D, 'waxed', T(0, 1.10, z0), .004, .62, 1, 5)
+    K = H(32); W, D, z0 = 1.57, .625, -.0625; f = z0 + D / 2; M0 = T(0, 0, z0)
+    for x, z in ((-.70, .205), (0, .205), (.70, .205), (-.70, -.27), (.70, -.27)): K.lathe([(.035, 0), (.072, .010), (.098, .055), (.101, .088), (.088, .135), (.055, .162), (.045, .175), (.062, .192)], 12 if z > 0 else 7, 'ebony', T(x, 0, z))
+    K.bx(W, 1.80, D, 'waxed', T(0, 1.10, z0), .004, .62, 1, 2)
     K.mould(W, D, [(0, .19), (.05, .192), (.055, .215), (.045, .235), (.022, .255), (.020, .265)], 'waxed', M0, .66); K.mould(W, D, [(.012, .262), (.012, .405)], 'waxed', M0, .74); K.mould(W, D, [(.012, .402), (.030, .412), (.05, .432), (.046, .452), (.025, .462), (0, .468)], 'ebony', M0, 1.1)
     for s in (1, -1):
         frame(K, .70, .115, [(0, 0), (0, .008), (.010, .012), (.016, .004)], T(s * .385, .334, f + .012), 'ebony'); K.field(.668, .083, T(s * .385, .334, f + .014), 'waxed', .018, .012, .82); [K.lathe([(.005, 0), (.006, .010), (.014, .018), (.012, .028), (0, .031)], 9, 'brass', T(s * .385 + q, .334, f + .026, PI / 2)) for q in (-.17, .17)]
         # door: frame with two cushions edged in ebony
         A = T(s * .385, 1.115, f + .012); w, h = .615, 1.27
-        for x in (-1, 1): K.bx(.066, h, .028, 'waxed', A @ T(x * (w - .066) / 2, 0, 0), .004, .84, 1, 3)
+        for x in (-1, 1): K.bx(.066, h, .028, 'waxed', A @ T(x * (w - .066) / 2, 0, 0), .004, .84, 1)
         for y in (-h / 2 + .034, 0, h / 2 - .034): K.bx(w - .132, .068, .028, 'waxed', A @ T(0, y, 0), .004, .82, 0)
         for y in (-.315, .315):
             B = A @ T(0, y, .006); frame(K, .487, .567, [(0, 0), (.002, .016), (.010, .022), (.020, .015), (.030, .024), (.040, .020), (.046, .008)], B, 'ebony', 1.15); K.field(.40, .48, B @ T(0, 0, .006), 'waxed', .075, .040, .92); frame(K, .20, .27, [(0, 0), (.001, .007), (.008, .011), (.016, .006)], B @ T(0, 0, .046), 'ebony', 1.15); K.field(.17, .24, B @ T(0, 0, .046), 'ebony', .02, .008, 1.3)
@@ -93,11 +93,11 @@ def kast():
         K.bx(.105, .036, .06, 'waxed', T(x, 1.729, z - .022), .004, .8, 0)
     K.mould(W, D, [(0, 1.745), (.035, 1.750), (.05, 1.765), (.05, 1.785), (.025, 1.800), (.014, 1.806)], 'ebony', M0, 1.1); K.mould(W, D, [(.012, 1.80), (.012, 1.975)], 'waxed', M0, .74)
     for s in (1, -1): scroll(K, .60, .125, T(s * .372, 1.888, f + .013) @ T(0, 0, 0, 0, 0, 0, (s, 1, 1)), 'waxed', .92)
-    for x in (-.735, 0, .735): K.bx(.12, .165, .05, 'waxed', T(x, 1.888, f + .030), .005, .78, 1); lion(K, T(x, 1.895, f + .060), 1.55, 'waxed', .98, 300)
+    for x in (-.735, 0, .735): K.bx(.12, .165, .05, 'waxed', T(x, 1.888, f + .030), .005, .78, 1); lion(K, T(x, 1.895, f + .060), 1.55, 'waxed', .98, 250)
     K.mould(W, D, [(.012, 1.970), (.028, 1.976), (.030, 1.995), (.022, 2.004), (.034, 2.030), (.055, 2.065), (.060, 2.095), (.060, 2.125), (.0645, 2.13), (.0645, 2.172), (.052, 2.2)], 'waxed', M0, .74); K.bx(W + .10, .012, D + .05, 'waxed', T(0, 2.194, z0 + .025), .002, .7)
     K.bx(.022, .045, .004, 'brass', T(.055, 1.12, f + .031), .002); K.torus(.012, .003, 'brass', T(.055, 1.105, f + .038, PI / 2), 9, 4)
-    lidded(K, T(0, 2.2, .06, 0, 0, 0, 1.12)); [(beaker(K, T(s * .36, 2.2, .07, 0, s)), lidded(K, T(s * .66, 2.2, .06, 0, s * 2, 0, .88))) for s in (1, -1)]
-    done(K, 'kast', tris=5200, ground=0, dist=.45, paint=worn(9, .22, 32))
+    lidded(K, T(0, 2.2, .03, 0, 0, 0, 1.12)); [(beaker(K, T(s * .36, 2.2, .04, 0, s)), lidded(K, T(s * .66, 2.2, .03, 0, s * 2, 0, .88))) for s in (1, -1)]
+    done(K, 'kast', tris=5000, ground=0, dist=.45, paint=worn(9, .22, 32))
 
 @model
 def table_carpet():
@@ -113,7 +113,7 @@ def table_carpet():
         k = ins & (m == up); q[k] = y + .004; k = ins & (m == sx) & (m < up); x[k] = np.sign(x[k]) * a; k = ins & (m == sz) & (m < up) & (m < sx); z[k] = np.sign(z[k]) * b
     X = drape(A, w / nu, d / nv, hit, 300, 7, .55); pick = lambda n, half, full, a, b: np.unique(np.r_[np.linspace(0, (full - 2 * half) / 2 / full * n, a), np.linspace((full - 2 * half) / 2 / full * n, n - (full - 2 * half) / 2 / full * n, b), np.linspace(n - (full - 2 * half) / 2 / full * n, n, a)].round(3))
     from scipy.ndimage import map_coordinates; ci, ri = pick(nu, hx, w, 7, 22), pick(nv, hz, d, 7, 6); g = np.meshgrid(ri, ci, indexing='ij'); Y = np.stack([map_coordinates(X[..., c], g, order=1) for c in range(3)], 2); n1, n2 = len(ci) - 1, len(ri) - 1
-    K.cloth(Y, 'carpet', lambda a, b: (ci[round(a * n1)] / nu, ri[round(b * n2)] / nv), .007)
+    K.cloth(Y, 'carpet', lambda a, b: (ci[round(a * n1)] / nu, ri[round(b * n2)] / nv), .007, 1, lambda p: p[1] < y - .02)
     # silver ewer, dish with fruit
     M = T(-.34, y + .006, -.05, 0, .5); K.lathe([(0, .003), (.044, 0), (.046, .006), (.030, .014), (.013, .024), (.016, .034), (.012, .044), (.028, .058), (.050, .090), (.054, .125), (.044, .160), (.026, .190), (.024, .215), (.034, .245), (.036, .250), (.030, .246), (.018, .212)], 20, 'silver', M); K.tube([M @ V(*p) for p in ((.031, .240, 0), (.066, .252, 0), (.090, .220, 0), (.084, .165, 0), (.056, .120, 0))], .0052, 'silver', 7, caps=False); K.poly([(0, 0), (.026, .016), (.030, .022), (0, .020)], .020, 'silver', M @ T(-.030, .228, 0, 0, PI), .004); K.lathe([(.035, .249), (.030, .262), (.012, .272), (.008, .284), (0, .288)], 16, 'silver', M)
     M = T(.20, y + .006, .04); vase(K, M, [(.055, 0), (.060, .006), (.056, .014), (.10, .034), (.155, .052), (.160, .056), (.152, .055), (.10, .040), (.05, .022), (0, .020)], 22, 2); fruit(K, M)
@@ -126,7 +126,7 @@ def fruit(K, M):
     r = random.Random(8)
     for x, y, z, q, c in ((-.045, .066, .035, .036, '#a63a1e'), (.030, .068, .055, .034, '#b8772a'), (.070, .064, -.005, .035, '#96301c'), (-.020, .068, -.045, .036, '#b9892f'), (.010, .112, .008, .034, '#a8491f')): K.hue = rgb(c); K.lathe([(0, -.92 * q), (.45 * q, -.88 * q), (.88 * q, -.45 * q), (q, .05 * q), (.86 * q, .55 * q), (.45 * q, .84 * q), (.14 * q, .80 * q), (0, .68 * q)], 11, 'glazed', M @ T(x, y, z, r.uniform(-.5, .5), r.uniform(0, 6), r.uniform(-.5, .5))); K.rod(M @ V(x, y + q * .65, z), M @ V(x + .004, y + q * 1.15, z), .0014, 'dark', n=4)
     lemon(K, M @ T(-.085, .066, -.015, 0, 1.2, .3)); K.hue = rgb('#3b2140')
-    for i in range(24): t = i / 24; a = r.uniform(0, 6.28); q = .026 * (1 - t * .6); K.ball(.0095, 'glazed', M @ T(.085 + t * .085 + math.cos(a) * q * .5, .083 - t * t * .055 + math.sin(a) * q * .7, .050 + math.sin(a * 1.7) * q), 6)
+    for i in range(18): t = i / 18; a = r.uniform(0, 6.28); q = .026 * (1 - t * .6); K.ball(.0105, 'glazed', M @ T(.085 + t * .085 + math.cos(a) * q * .5, .083 - t * t * .055 + math.sin(a) * q * .7, .050 + math.sin(a * 1.7) * q), 5)
     for a, x, z in ((.3, .06, .09), (2.2, -.05, .095), (4.0, -.10, .03)): K.hue = rgb('#4a5f2c'); K.grid(lambda u, v: M @ T(x, .076, z, 0, a) @ V((u - .5) * .040 * math.sin(max(.02, v) * PI) ** .7, .010 * math.sin(v * 3) + .006 * abs(u - .5), v * .07), 2, 4, 'tinted', V(0, 1, 0))
 
 @model
@@ -137,7 +137,7 @@ def chair_spanish():
         K.lathe([(.014, 0), (.022, .008), (.023, .024), (.016, .038)], 9, 'waxed', T(s * x, 0, zf), .6); K.bx(.042, .10, .042, 'waxed', T(s * x, .088, zf), .004, .6, 1); lath(T(s * x, .138, zf), .17); K.bx(.042, .15, .042, 'waxed', T(s * x, .383, zf), .004, .6, 1)
         K.bx(.042, .46, .042, 'waxed', T(s * x, .23, zb), .004, .58, 1); P = [(zb, .45), (zb - .012, .62), (zb - .040, .84), (zb - .070, 1.02)]
         for (z0, y0), (z1, y1) in zip(P, P[1:]): K.bx(.040, math.hypot(z1 - z0, y1 - y0) + .004, .038, 'waxed', T(s * x, (y0 + y1) / 2, (z0 + z1) / 2, math.atan2(z1 - z0, y1 - y0)), .004, .6, 1)
-        K.bx(.046, .018, .046, 'waxed', T(s * x, 1.026, zb - .071), .004, .6, 0); K.ball(.020, 'waxed', T(s * x, 1.044, zb - .070, 0, 0, 0, (1, .9, 1)), 8, .6); lion(K, T(s * x, 1.075, zb - .064), 1.0, 'waxed', .80, 230)
+        K.bx(.046, .018, .046, 'waxed', T(s * x, 1.026, zb - .071), .004, .6, 0); K.ball(.020, 'waxed', T(s * x, 1.044, zb - .070, 0, 0, 0, (1, .9, 1)), 8, .6); lion(K, T(s * x, 1.075, zb - .064), 1.0, 'waxed', .80, 190)
         for y in (.09, .27): K.bx(.022, .030, .35, 'waxed', T(s * x, y, 0), .004, .6)
     K.bx(.385, .055, .020, 'waxed', T(0, .27, zf), .004, .62); scroll(K, .36, .046, T(0, .27, zf + .0095), 'waxed', .78, nu=26, nv=5, d=.007); K.bx(.385, .032, .020, 'waxed', T(0, .18, zb), .004, .58); K.bx(.385, .03, .022, 'waxed', T(0, .09, zf - .08), .004, .6)
     for z in (zf, zb): K.bx(.385, .055, .026, 'waxed', T(0, .43, z), .004, .58)
@@ -148,10 +148,10 @@ def chair_spanish():
     def back(u, v): a, b = u * 2 - 1, v * 2 - 1; y = .80 + b * .175; return V(a * .198, y, zb - .012 - .17 * (y - .62) / .4 * .33 + .020 + .010 * (1 - a ** 4) * (1 - b ** 4))
     K.grid(back, 8, 8, 'hide', None, 1.05, lambda u, v, p: (u * .2, v * .18)); K.grid(lambda u, v: back(1 - u, v) - V(0, 0, .026), 3, 5, 'hide', None, .8, lambda u, v, p: (u * .2, v * .18))
     for y in (.622, .978): K.bx(.385, .034, .024, 'waxed', T(0, y, zb - .012 - .14 * (y - .62) / .4 * .4), .004, .6)
-    nail = lambda p, M=None: K.lathe([(.0058, 0), (.0042, .0030), (0, .0042)], 6, 'brass', p)
+    nail = lambda p: K.lathe([(.0060, 0), (0, .0042)], 5, 'brass', p)
     for i in range(13): a = -.224 + i * .0373; nail(T(a, .428, .2255, PI / 2)); [nail(T(s * .2415, .428, a * .93, 0, 0, -s * PI / 2)) for s in (1, -1)]
     for i in range(12): t = i / 11; p = back(0, 0); [nail(Matrix.Translation(back(a, b) + V(0, 0, .0004)) @ Matrix.Rotation(PI / 2 - .13, 4, 'X')) for a, b in ((lerp(.03, .97, t), .035), (lerp(.03, .97, t), .965), (.03, lerp(.035, .965, t)), (.97, lerp(.035, .965, t)))]
-    done(K, 'chair_spanish', tris=2100, ground=0, dist=.35, paint=worn(9, .24, 34))
+    done(K, 'chair_spanish', tris=1700, ground=0, dist=.35, paint=worn(9, .24, 34))
 
 @model
 def virginal():
@@ -201,7 +201,7 @@ def skirt_tiles():
     done(K, 'skirt_tiles', dist=.05)
 @model
 def curtain_green():
-    K = H(39); folds(K, -.29, .29, 0, 2.055, 0, .044, 5.4, '#33503a', nu=42, nv=5, seed=9, thick=.007); K.rod(V(-.31, 2.085, 0), V(.31, 2.085, 0), .0075, 'iron', n=7)
+    K = H(39); folds(K, -.29, .29, 0, 2.055, 0, .050, 5.4, '#2c4632', nu=42, nv=5, seed=9, thick=.007); K.rod(V(-.31, 2.085, 0), V(.31, 2.085, 0), .0075, 'iron', n=7)
     for i in range(7): K.torus(.0145, .0022, 'brass', T(-.27 + i * .09, 2.0745, 0, PI / 2, 0, 0) @ T(0, 0, 0, 0, 0, PI / 2 - .2), 10, 4)
     done(K, 'curtain_green', tris=820, dist=.12)
 @model

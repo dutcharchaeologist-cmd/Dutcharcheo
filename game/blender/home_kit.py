@@ -44,8 +44,9 @@ class H(Kit):
         gone = set(sel); rest = [i for i in range(len(s.f)) if i not in gone]; u2 = sorted({v for i in rest for v in s.f[i]}); t2 = {v: k for k, v in enumerate(u2)}; o = len(u2); F, U, C, src2 = [[t2[v] for v in s.f[i]] for i in rest], [s.uv[i] for i in rest], [s.c[i] for i in rest], rest + src
         for p, i in zip(m2.polygons, src): F.append([v + o for v in p.vertices]); U.append([tuple(min(1, max(0, c)) for c in uv[l].uv) for l in p.loop_indices]); c = s.c[i]; C.append(c if not isinstance(c, list) else [c[min(range(len(s.f[i])), key=lambda k: (s.v[s.f[i][k]] - P[v]).length)] for v in p.vertices])
         s.v = [s.v[v] for v in u2] + P; s.wt = [None] * len(s.v); s.f, s.uv, s.c = F, U, C; s.m, s.k, s.smooth, s.sf, s.fm = ([L[i] for i in src2] for L in (s.m, s.k, s.smooth, s.sf, s.fm)); bpy.data.objects.remove(ob); bpy.data.meshes.remove(m2)
-    def bx(s, w, h, d, mat, M=None, bev=.006, var=1.0, grain=None, n=1, wob=0, jit=.06, ends=2):
-        """Beam or board: grain along the longest side, n pieces long, wob = how uneven. ends: 2 = rounded, 1 = flat, 0 = open (they sit inside something else)."""
+    def bx(s, w, h, d, mat, M=None, bev=.006, var=1.0, grain=None, n=1, wob=0, jit=.06, ends=None):
+        """Beam or board: grain along the longest side, n pieces long, wob = how uneven. ends: 2 = rounded (long planks), 1 = flat, 0 = open (they sit inside something else)."""
+        ends = (2 if n > 2 else 1) if ends is None else ends
         D = (w, h, d); g = D.index(max(D)) if grain is None else grain; p, q = ((1, 2), (2, 0), (0, 1))[g]; e = min(bev, min(D) * .3) if min(D) > .022 else 0; a, b, L = D[p] / 2, D[q] / 2, D[g] / 2; r = s.r
         if not e: n = max(1, n)
         ring = [(a, e - b), (a, b - e), (a - e, b), (e - a, b), (-a, b - e), (-a, e - b), (e - a, -b), (a - e, -b), (a, e - b)]; cap = [(a - e, e - b), (a - e, b - e), (e - a, b - e), (e - a, e - b)]; per = [0]
@@ -86,14 +87,15 @@ class H(Kit):
         """Flat round board, lying down, with the grain along x."""
         s.poly([(math.cos(i / n * math.tau) * r, math.sin(i / n * math.tau) * (rz or r)) for i in range(n)], th, mat, (M or T()) @ T(0, 0, 0, -PI / 2), bev, var, 0 if M is None else None)
     def sheet(s, fn, nu, nv, mat, uv=None, thick=.004, var=1.0, back=True):
-        """Cloth: a front, and a back that lies thick behind it. fn(u, v) -> point; front = the side that u x v points to."""
+        """Cloth: a front, and a back that lies thick behind it (or only where back(point) says so). fn(u, v) -> point; front = the side that u x v points to."""
         A = np.array([[fn(i / nu, j / nv) for i in range(nu + 1)] for j in range(nv + 1)], float); s.cloth(A, mat, uv, thick, var, back)
     def cloth(s, A, mat, uv=None, thick=.004, var=1.0, back=True):
         nv, nu = A.shape[0] - 1, A.shape[1] - 1; du = np.gradient(A, axis=1); dv = np.gradient(A, axis=0); N = np.cross(du, dv); N /= np.maximum(1e-9, np.linalg.norm(N, axis=2, keepdims=True))
         if uv is None: lu = np.concatenate([np.zeros((nv + 1, 1)), np.cumsum(np.linalg.norm(np.diff(A, axis=1), axis=2), 1)], 1).mean(0); lv = np.concatenate([np.zeros((1, nu + 1)), np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=2), 0)], 0).mean(1); o = s.r.random() * 3; uv = lambda u, v: (lu[round(u * nu)] / 2 + o, lv[round(v * nv)] / 2 + o)
         U = [uv(i / nu, j / nv) for j in range(nv + 1) for i in range(nu + 1)]; F = [[j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i] for j in range(nv) for i in range(nu)]
         s.raw([V(*p) for p in A.reshape(-1, 3)], F, mat, var, U)
-        if back: s.raw([V(*p) for p in (A - N * thick).reshape(-1, 3)], [f[::-1] for f in F], mat, var * .9, U)
+        Q = (A - N * thick).reshape(-1, 3); F = [f[::-1] for f in F if not callable(back) or back(Q[f].mean(0))]
+        if back and F: s.raw([V(*p) for p in Q], F, mat, var * .9, U)
 
 CACHE = None
 def done(K, name, angle=50, paint=None, tris=0, hold=(), **k):

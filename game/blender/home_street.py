@@ -7,12 +7,12 @@ def wlathe(K, prof, n, M=None, mat='wicker', var=1.0, tile=.17):
     for (r, y), l in zip(prof, L):
         for i in range(n + 1): a = i / n * math.tau; P.append((math.cos(a) * r, y, -math.sin(a) * r)); U.append((i / n * rep, l / tile))
     K.raw(P, [[j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i] for j in range(len(prof) - 1) for i in range(n)], mat, var, U, M)
-def braid(K, R, y, r, n=30, M=None, hue='#b08a55'):
+def braid(K, R, y, r, n=24, M=None, hue='#b08a55'):
     """Twisted rim of a basket."""
     K.hue = rgb(hue)
-    for q in (0, PI): K.tube([(lambda a, b: V(math.cos(a) * (R + math.cos(b) * r * .62), y + math.sin(b) * r * .62, math.sin(a) * (R + math.cos(b) * r * .62)))(i / n * math.tau, i / n * math.tau * round(R * 60) + q) for i in range(n + 1)], r * .62, 'tinted', 5, M=M, caps=False)
+    for q in (0, PI): K.tube([(lambda a, b: V(math.cos(a) * (R + math.cos(b) * r * .62), y + math.sin(b) * r * .62, math.sin(a) * (R + math.cos(b) * r * .62)))(i / n * math.tau, i / n * math.tau * round(R * 34) + q) for i in range(n + 1)], r * .62, 'tinted', 4, M=M, caps=False)
 def basket(K, R, h, M=None, n=20):
-    wlathe(K, [(0, .012), (R * .74, .008), (R * .80, .004), (R * .86, h * .25), (R * .95, h * .65), (R, h)], n, M); wlathe(K, [(R - .012, h), (R * .93, h * .6), (R * .84, h * .25), (R * .76, .018), (0, .016)], n, M, var=.7); braid(K, R - .004, h, .012, 34, M); braid(K, R * .80, .010, .010, 26, M)
+    wlathe(K, [(0, .012), (R * .74, .008), (R * .80, .004), (R * .86, h * .25), (R * .95, h * .65), (R, h)], n, M); wlathe(K, [(R - .012, h), (R * .93, h * .6), (R * .84, h * .25), (R * .76, .018), (0, .016)], n, M, var=.7); braid(K, R - .004, h, .012, 30, M); braid(K, R * .80, .010, .010, 18, M)
 def handles(K, R, h, M=T()):
     K.hue = rgb('#a57f4b')
     for s in (1, -1): K.tube([M @ V(s * (R + .012 * math.sin(a)), h - .01 + .055 * math.sin(a), -math.cos(a) * .055) for a in [i / 8 * PI for i in range(9)]], .0075, 'tinted', 6, caps=False)
@@ -36,7 +36,7 @@ def sledge():
     # rope over the load, tight along the casks
     yt = y + math.sqrt((2 * R) ** 2 - .293 ** 2); q = R + .015; tn = (.858 * q, .513 * q); half = [(G + .20, -.395), (y - .10, -.66 + q * .97), (y + tn[1], -.66 + tn[0]), (yt + tn[1], -.952 + tn[0]), (yt + q * .87, -.952 + q * .48), (yt + q, -.952)]; path = half + [(yt + q, -1.245)] + [(a, -2.49 - b) for a, b in half[::-1]]
     for s in (.19, -.17): K.tube([V(s + .010 * math.sin(i * 1.7), a, b) for i, (a, b) in enumerate(path)], .0105, 'rope', 6); K.torus(.020, .010, 'rope', T(s, G + .235, -.385, 0, 0, PI / 2), 9, 5); K.tube([V(s, G + .235, -.375), V(s + .02, G + .14, -.36), V(s + .035, G + .07, -.375)], .009, 'rope', 5)
-    done(K, 'sledge', tris=1900, ground=G, dist=.6, paint=worn(9, .3, 51))
+    done(K, 'sledge', tris=1700, ground=G, dist=.6, paint=worn(9, .3, 51))
 @model
 def hoop():
     K = H(52); n = 40; R = .4
@@ -53,7 +53,7 @@ def fish(K, M, L, back, belly, seed, flat=.52):
 def basket_fish():
     K = H(53); R, h = .27, .24; basket(K, R, h); handles(K, R, h); r = K.r; K.hue = rgb('#7d8a86'); K.lathe([(R - .02, h * .72), (.12, h * .80), (0, h * .82)], 12, 'glazed')
     for i in range(10): a = i * 2.4 + r.uniform(-.2, .2); q = (.13 if i < 7 else .05) * r.uniform(.6, 1); L = r.uniform(.31, .37); fish(K, T(math.cos(a) * q, h * .86 + (.020 if i > 6 else 0) + .008 * (i % 3), math.sin(a) * q, r.uniform(-.15, .15), r.uniform(0, 6.28), r.uniform(-.10, .20)), L, ('#22404f', '#34494e', '#1f3643')[i % 3], ('#aeb8b8', '#bcbdb2')[i % 2], i)
-    done(K, 'basket_fish', tris=2100, hold=('glazed',), ground=0, dist=.25)
+    done(K, 'basket_fish', tris=1900, hold=('glazed',), ground=0, dist=.25)
 def roll(K, M, s, hue):
     """Small round loaf with a cross cut into it."""
     c, dk, f = rgb(hue), tuple(x * .55 for x in rgb(hue)), rgb('#dcc08e'); I = M.inverted(); cr = lambda a, b: max(0, 1 - 4.2 * abs(math.sin(a * 2)) * math.cos(b)) if b > .42 else 0
@@ -63,7 +63,7 @@ def roll(K, M, s, hue):
 def basket_bread():
     from home_inn import loaf
     K = H(54); R, h = .26, .20; basket(K, R, h); r = K.r; K.hue = rgb('#e8dfca'); K.sheet(lambda u, v: (lambda a, q: V(math.cos(-a) * q, h * .60 + (.45 * h * max(0, (q / R - .55) / .45) if q < R * .98 else h * .45 - (q - R * .98) * 1.2) + .008 * math.sin(a * 9 + q * 20), -math.sin(-a) * q * 1.0))(u * math.tau, lerp(.02, R * 1.14, v)), 26, 6, 'dyed', None, .004, 1, False)
-    for tube in (0,): K.hue = rgb('#a57f4b'); [K.tube([V(math.cos(a) * (R - .01), h - .01 + math.sin(a) * .24, d + .008 * math.sin(a * 9 + p)) for a in [i / 16 * PI for i in range(17)]], .0065, 'tinted', 6, caps=False) for d, p in ((-.008, 0), (.008, 3.1))]
+    for tube in (0,): K.hue = rgb('#a57f4b'); [K.tube([V(math.cos(a) * (R - .01), h - .01 + math.sin(a) * .24, d + .008 * math.sin(a * 9 + p)) for a in [i / 14 * PI for i in range(15)]], .0065, 'tinted', 4, caps=False) for d, p in ((-.008, 0), (.008, 3.1))]
     for i in range(6): a = i / 6 * math.tau + .3; roll(K, T(math.cos(a) * .135, h * .80, math.sin(a) * .135, r.uniform(-.15, .15), r.uniform(0, 6), r.uniform(-.15, .15)), r.uniform(.066, .076), ('#9a5c28', '#a96a30', '#84491f')[i % 3])
     roll(K, T(0, h * .85, 0), .072, '#8f5324'); roll(K, T(.055, h * 1.22, .02, .1, 1), .070, '#a5662d'); roll(K, T(-.060, h * 1.20, -.045, -.1, 2), .068, '#95592a'); loaf(K, T(-.02, h * 1.12, .075, .25, 1.45, .10), .115, .055, .066, 1); done(K, 'basket_bread', tris=1500, hold=('tinted',), ground=0, dist=.25)
 @model
@@ -119,15 +119,16 @@ def lantern_hand():
     for i in range(n): a = (i + .5) / n * math.tau; K.rod(V(math.cos(a) * .070, y0, math.sin(a) * .070), V(math.cos(a) * .070, y1, math.sin(a) * .070), .0040, m, n=5, var=1.1); K.hue = (.02, .015, .01); [K.lathe([(.005, 0), (.004, .0008), (0, .0008)], 6, 'tinted', T(math.cos(a + k * .5) * .046, .258, math.sin(a + k * .5) * .046, 0, 0, 0) @ T(0, 0, 0, 0, 0, 0)) for k in (0, 1)]
     K.lathe([(R, y0), (R + .0008, (y0 + y1) / 2), (R, y1)], 18, 'lamp'); K.torus(.0705, .0026, m, T(0, .118, 0), 18, 4, 1.1); K.torus(.030, .0032, m, T(0, .336, 0, PI / 2), 16, 6, 1.1); done(K, 'lantern_hand', tris=620, dist=.12)
 def cabbage(K, M, r, seed):
-    """Savoy cabbage: crinkled head with pale ribs, a few loose leaves around it."""
-    R = random.Random(seed); I = M.inverted(); a0 = R.random() * 6; lo, hi, rib = rgb('#3b5a33'), rgb('#6c8f4d'), rgb('#a8bf85'); n, m = 13, 7
-    def pt(u, v): a, b = u * math.tau, lerp(-.9, PI / 2, v); k = r * (.90 + .05 * math.sin(a * 3 + a0 + v * 5) + .035 * math.sin(a * 11 + v * 9) * math.cos(b)); return M @ V(math.cos(a) * math.cos(b) * k, r * .74 + math.sin(b) * k * .92, -math.sin(a) * math.cos(b) * k)
-    def col(p): l = I @ p; a = math.atan2(-l.z, l.x); h = l.y / r / 1.6; q = noise3(np.array([[l.x, l.y, l.z]]), 70, seed)[0]; w = max(0, 1 - 5 * abs(math.sin(a * 2.5 + a0 + l.y * 9))) * .8 + .5 * max(0, q - .62) * 2.6; c = [lerp(x, y, clamp(h * 1.1 - .1 + (q - .5) * .9, 0, 1)) for x, y in zip(lo, hi)]; return tuple(lerp(x, y, clamp(w, 0, .75)) for x, y in zip(c, rib))
-    K.vc = col; K.soft(K.grid, pt, n, m, 'tinted', lambda p: p - M @ V(0, r * .74, 0)); K.vc = None
-    for i in range(4):
-        a = i * math.tau / 4 + R.uniform(-.25, .25); top = R.uniform(1.35, 1.6); w = .92
-        def leaf(u, v): b = lerp(.25, top, v); s = (u - .5) * 2 * w * math.sin(clamp(.25 + v * .85, 0, 1) * PI * .72) ** .8; q = r * (.98 + .40 * v ** 2 + .07 * math.sin(u * 15 + i) * v); p = math.sin(b) * q * (1 - .06 * s * s); return M @ V(math.cos(a + s) * p, max(.004, r * .78 - math.cos(b) * q), math.sin(a + s) * p)
-        q = R.uniform(.8, 1); K.tone = [(lambda e: (min(1, (.50 + .42 * e) * q), min(1, (.60 + .36 * e) * q), min(1, (.46 + .40 * e) * q)))(max(math.exp(-((u - .5) / .10) ** 2) * (1.1 - v), .6 * v ** 6)) for v in (0, .333, .667, 1) for u in (0, .167, .333, .5, .667, .833, 1)]; K.sheet(leaf, 6, 3, 'cabbage', None, 0, 1.3, False)
+    """Cabbage: leaves wrapped round each other, pale ribs and edges, and a few loose leaves around it."""
+    R = random.Random(seed); lo, hi, rib = rgb('#44643a'), rgb('#7f9f5c'), rgb('#bccb97'); K.hue = tuple(x * .9 for x in hi); K.ball(r * .84, 'tinted', M @ T(0, r * .78, 0, R.random() * .4, R.random()), 9)
+    for i in range(8):
+        out = i > 4; a = (i - 5) * math.tau / 3 + .6 if out else i * 2.4; a += R.uniform(-.2, .2); top = R.uniform(1.25, 1.55) if out else R.uniform(2.35, 2.75); w = .95 if out else 1.0; k = .985 if out else .875 + .022 * (4 - i)
+        def leaf(u, v): b = lerp(.25, top, v); e = (u - .5) * 2; s = e * w * math.sin(clamp(.22 + v * .80, 0, 1) * PI * .80) ** .7; q = r * (k + (.38 * v ** 2 + .06 * math.sin(u * 15 + i) * v if out else .030 * abs(e) ** 4 + .020 * math.sin(u * 19 + i * 2) * abs(e) + .02 * v ** 5)); p = math.sin(b) * q * (1 - .05 * s * s); return M @ V(math.cos(a + s) * p, max(.004, r * .78 - math.cos(b) * q), math.sin(a + s) * p)
+        us, vs = (0, .25, .5, .75, 1), (0, .3333, .6667, 1); q = R.uniform(.85, 1.12)
+        def shade(u, v): e = abs(u - .5) * 2; m = max(math.exp(-(e / .22) ** 2) * (1.05 - .5 * v), .75 * max(e, v) ** 8, .35 * (1 - v) ** 2, .22 * abs(math.sin(v * 9.4 + e * 4))); return tuple(lerp(lerp(x, y, .35 + .5 * v), z, clamp(m, 0, .9)) * q for x, y, z in zip(lo, hi, rib))
+        if out: K.tone = [tuple(min(1, x * 3.2) for x in shade(u, v)) for v in vs for u in us]
+        else: K.tone = [shade(u, v) for v in vs for u in us]
+        K.round = True; K.sheet(leaf, 4, 3, 'cabbage' if out else 'tinted', None, 0, 1, False); K.round = False
 def carrots(K, M, n, seed, hue='#c4611c'):
     R = random.Random(seed)
     for i in range(n): x, y = (i % 5 - 2) * .030 + R.uniform(-.006, .006), .018 + (i // 5) * .028; K.hue = tuple(q * R.uniform(.85, 1.1) for q in rgb(hue)); L = R.uniform(.17, .22); K.lathe([(.004, L), (.007, L * .7), (.013, L * .3), (.0165, .02), (.012, .003), (0, 0)][::-1], 6, 'tinted', M @ T(x, y, 0, PI / 2 + R.uniform(-.06, .06), R.uniform(-.12, .12))); K.hue = rgb('#4e6e2c'); [K.rod(M @ V(x, y, .004), M @ V(x + R.uniform(-.03, .03), y + R.uniform(-.005, .03), -R.uniform(.09, .15)), .0022, 'tinted', .0010, 4) for _ in range(3)]
