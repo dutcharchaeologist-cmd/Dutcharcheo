@@ -15,7 +15,7 @@ export default g => {
       const soft = A.createBiquadFilter(), oo = A.createBiquadFilter(), v = G(.05); soft.type = 'lowpass'; soft.frequency.value = 1500; oo.type = 'peaking'; oo.frequency.value = 620; oo.Q.value = 2.4; oo.gain.value = 13; soft.connect(oo); oo.connect(v); v.connect(all); [220, 261.6, 329.6, 440, 523.3].forEach((f, i) => { const o = A.createOscillator(), a = G(.4), l = A.createOscillator(), m = G(.34), d = A.createOscillator(), e = G(f * .006); o.type = 'sawtooth'; o.frequency.value = f * (1 + (i % 2 ? .0022 : -.0018)); l.frequency.value = .07 + i * .023; l.connect(m); m.connect(a.gain); d.frequency.value = 4.6 + i * .21; d.connect(e); e.connect(o.frequency); o.connect(a); a.connect(soft); for (const q of [o, l, d]) { q.start(); stop.push(q); } }); air = { all, stop, A }; }
     air.all.gain.setTargetAtTime(k * .85, air.A.currentTime, .6); if (k < .01) { const q = air; air = null; g.after(3, () => { for (const s of q.stop) try { s.stop(); } catch { /* already silent */ } q.all.disconnect(); }); }
   }
-  const toll = (n = 1, gap = 3.4) => { for (let i = 0; i < n; i++) g.after(i * gap, () => sfx.bell(.35)); };
+  const toll = (n = 1, gap = 3.4) => { for (let i = 0; i < n; i++) g.after(i * gap, () => sfx.bell(120)); };
 
   // ----- St. Elmo's fire: small cold flames on the points of a ship -----
   let FM = null; function flames(v, few) {

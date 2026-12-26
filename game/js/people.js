@@ -180,7 +180,7 @@ export function steerer(h, m, v) { const s = m.tm.scale.x; h.wheel = { r: .40 * 
 
 // ---------- harbour ----------
 /** A small barrel lying on the right shoulder, pointing the way he walks, with his hand over it. */
-function keg(h) {
+export function keg(h) {
   const b = model('barrel'), k = new THREE.Group(), box = new THREE.Box3(), at = V(0, 0, 0), sh = V(0, 0, 0); b.scale.setScalar(.50); b.updateMatrixWorld(true); box.setFromObject(b); b.position.sub(box.getCenter(at)); const r = (box.max.x - box.min.x) / 2; k.add(b);
   h.g.updateWorldMatrix(true, true); h.b.armR.getWorldPosition(sh); h.g.worldToLocal(sh); const y = sh.y + r + .045, x = sh.x * 1.12; k.position.set(x, y, .03); k.rotation.set(Math.PI / 2 - .10, 0, 0); h.g.add(k); k.updateWorldMatrix(true, true); h.b.chest.attach(k); b.traverse(o => o.layers.set(1)); h.hug = [x - .03, y + r * .42, .16]; return k;
 }
@@ -203,9 +203,9 @@ export function makeHarbour(scene, side, many, ground) {
     update(dt, cam, you) {
       const f = side(0, 0), near = Math.hypot(cam.x - f[0], cam.z - f[1]) < 190; group.visible = near; if (!near) return;
       for (const h of all) {
-        const g = h.g.position, d = Math.hypot(g.x - cam.x, g.z - cam.z); h.g.visible = d < 170; h.acc = (h.acc || 0) + dt; if (d > 60 && h.acc < .08) continue; const q = Math.min(.1, h.acc); h.acc = 0; const by = you ? Math.hypot(you.x - g.x, you.z - g.z) : 99, look = by < 6.5 ? you : null; let act = h.job;
-        if (h.way) { const w = h.way[h.n]; if (h.left > 0) { h.left -= q; act = w.act || 'idle'; if (w.face != null) { const [x2, z2] = side(cos(w.face), sin(w.face)); h.face(Math.atan2(x2 - f[0], z2 - f[1]), q, 2.5); } if (h.left <= 0) h.n = (h.n + 1) % h.way.length; } else if (by < 1.7) { act = 'greet'; h.face(Math.atan2(you.x - g.x, you.z - g.z), q, 2.5); } else { act = 'walk'; h.load = w.load; if (h.go(w.x, w.z, q, 1.08 + h.s * .25)) { if (w.wait) h.left = w.wait * (.8 + Math.random() * .5); else h.n = (h.n + 1) % h.way.length; } g.y = ground(g.x, g.z); } if (h.cargo) h.cargo.visible = !!h.way[h.n].load; }
-        else if (h.job === 'talk' && by < 2.4) act = 'greet'; if (h.scare > 0) { h.scare -= q; act = 'ears'; } h.update(q, act, look);
+        const g = h.g.position, d = Math.hypot(g.x - cam.x, g.z - cam.z); const seen = d < 6 || (g.x - cam.x) * env.look[0] + (g.z - cam.z) * env.look[1] > d * .40 - 1.5; h.g.visible = d < 170 && !h.off && seen; /* people behind you are not drawn */ h.acc = (h.acc || 0) + dt; if (h.off || (d > 60 && h.acc < .08)) continue; const q = Math.min(.1, h.acc); h.acc = 0; const by = you ? Math.hypot(you.x - g.x, you.z - g.z) : 99, look = by < 6.5 ? you : null; let act = h.job;
+        if (h.way) { const w = h.way[h.n]; if (h.left > 0) { h.left -= q; act = w.act || 'idle'; if (w.yaw != null) h.face(w.yaw, q, 2.5); else if (w.face != null) { const [x2, z2] = side(cos(w.face), sin(w.face)); h.face(Math.atan2(x2 - f[0], z2 - f[1]), q, 2.5); } if (h.left <= 0) h.n = (h.n + 1) % h.way.length; } else if (by < 1.7) { act = 'greet'; h.face(Math.atan2(you.x - g.x, you.z - g.z), q, 2.5); } else { act = 'walk'; h.load = w.load; if (h.go(w.x, w.z, q, 1.08 + h.s * .25)) { if (w.wait) h.left = w.wait * (.8 + Math.random() * .5); else h.n = (h.n + 1) % h.way.length; } g.y = ground(g.x, g.z); } if (h.cargo) h.cargo.visible = !!h.way[h.n].load; }
+        else if (h.job === 'talk' && by < 2.4) act = 'greet'; if (h.scare > 0) { h.scare -= q; act = 'ears'; } h.update(q, act, look, h.over);
       }
     } };
 }

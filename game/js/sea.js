@@ -18,7 +18,7 @@ const STEEP = 1.5; // how far points move sideways; 0 = plain sine waves
 export const ROUGH = .8, STORMY = 2.1; // height of the waves in normal weather and in a storm. A storm throws ships about, but never damages them or slows them down
 export const SWELL = 2.1, STORM_SWELL = 2.4, // height of the swell, and how many times higher it is in a storm
  OPEN = [30, 250]; // how far from any coast (m) the swell starts and is full
-export const env = { hold: 0, swell: 0, high: SWELL, rough: ROUGH, ripple: .65, soft: [1.5, .5, 5], t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
+export const env = { look: [0, 1], mist: 0, hold: 0, swell: 0, high: SWELL, rough: ROUGH, ripple: .65, soft: [1.5, .5, 5], t: 0, amp: 1, windA: 2.2, windS: 1, day: .30, night: 0, sun: new THREE.Vector3(), storm: 0, flash: 0, boltDir: new THREE.Vector3(0, .2, 1) };
 
 const isl = ISLANDS.map(i => ({ ...i, c: Math.cos(i.rot), s: Math.sin(i.rot) }));
 let SM = 0; // metres to the nearest coast, set by shoreDist
