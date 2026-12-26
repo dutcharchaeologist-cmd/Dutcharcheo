@@ -7,7 +7,7 @@ from kit import *
 # ----- one picture for everything small: fish, cheese, salt, spices, sacking, rope -----
 S = 1024
 REG = dict(fishA=(0, 0, 512, 128), fishB=(0, 128, 512, 128), rind=(512, 0, 256, 256), paste=(768, 0, 256, 256), salt=(0, 256, 256, 256), grain=(256, 256, 256, 256), pepper=(512, 256, 256, 256), clove=(768, 256, 256, 256),
-           nutmeg=(0, 512, 128, 128), cinna=(0, 640, 128, 128), brine=(128, 512, 64, 64), lead=(192, 512, 64, 64), patina=(128, 576, 128, 192), end=(256, 512, 256, 256), weave=(512, 512, 256, 256), cast=(768, 512, 256, 256), rope=(0, 768, 1024, 64), hoop=(0, 832, 1024, 96), carve=(0, 928, 1024, 96))
+           nutmeg=(0, 512, 128, 128), cinna=(0, 640, 128, 128), brine=(128, 512, 64, 64), lead=(192, 512, 64, 64), patina=(128, 576, 128, 192), end=(256, 512, 256, 256), weave=(512, 512, 256, 256), cast=(768, 512, 256, 256), rope=(0, 768, 1024, 64), hoop=(0, 832, 1024, 72), carve=(0, 904, 1024, 120))
 def pads(n): x, y, w, h = REG[n]; return (0 if w == S else 8 if w == h == 256 else 4), (8 if h == 256 else 4)
 def at(n, s, t):
     """Place s, t (0..1, t upwards) in part n of the picture. Strips as wide as the picture repeat along s."""
@@ -67,7 +67,7 @@ def textures(out):
     a = noise(112, 112, 9, 47); c = mix(hx('#1c1f17'), hx('#39392a'), .5 + a * .25); c = mix(c, hx('#a39d82'), sm(1.2, 2.2, a) * .6); put('brine', c, a * .3, .16 + .3 * sm(1.2, 2.2, a), cav=0)
     Y, X = np.mgrid[0:112, 0:112]; d = np.hypot(X - 56, Y - 56) / 50; a = noise(112, 112, 5, 48); H = np.exp(-((d - .84) / .05) ** 2) * 4 + ((np.abs(X - Y) < 6) | (np.abs(X + Y - 112) < 6)) * (d < .62) * 5 + (np.abs(X - 56) < 4) * (np.abs(Y - 56) < 30) * 4; H = nd.gaussian_filter(H * 1.0, 1.4) + a * .4; c = mix(hx('#6b6e72'), hx('#a3a6a8'), .3 + H * .09 + a * .06); put('lead', c, H, .5, 'edge', 'edge', cav=.15)
     # old polished iron: stains, fine scratches, a few pits
-    h, w = 368, 240; a, b, g = noise(h, w, 24, 75), noise(h, w, 2.4, 76, 2), noise(h, w, (30, .8), 77, 2); pit = sm(1.8, 2.7, b); c = mix(hx('#b4b7ba'), hx('#e2e4e5'), .5 + g * .07 + b * .06); c = mix(c, hx('#8f7f6e'), sm(.5, 2.0, a) * .5); c = mix(c, hx('#54463a'), pit * .6); put('patina', c, g * .08 + b * .07 - pit * .9, .34 + .24 * sm(-.3, 1.8, a) + .05 * b + .2 * pit, cav=.1)
+    h, w = 368, 240; a, b, g = noise(h, w, 24, 75), noise(h, w, 2.4, 76, 2), noise(h, w, (30, .8), 77, 2); pit = sm(1.8, 2.7, b); c = mix(hx('#b4b7ba'), hx('#e2e4e5'), .5 + g * .07 + b * .06); c = mix(c, hx('#8f7f6e'), sm(.5, 2.0, a) * .5); c = mix(c, hx('#54463a'), pit * .6); put('patina', c, g * .05 + b * .018 - pit * .7, .34 + .24 * sm(-.3, 1.8, a) + .05 * b + .2 * pit, cav=.1)
     # sawn end of a plank: year rings, cracks, saw marks
     m = 240; Y, X = np.mgrid[0:n, 0:n]; f = noise(n, n, 40, 51); d = np.hypot(X - 170, Y - 640) + f * 7; q = (d / 21 + .3 * np.sin(d / 55)) % 1; late = sm(.45, .93, q) * (1 - sm(.93, 1, q)); an = np.arctan2(Y - 640, X - 170); saw = noise(n, n, (1.4, 90), 53, 2); c = mix(hx('#c29a66'), hx('#8b6038'), late * .8); c = c * (1 + saw * .05 + f * .04)[..., None]; H = late * 1.2 + saw * .8
     for i, (a0, l0, l1) in enumerate(((-1.95, 250, 470), (-1.62, 170, 330), (-1.30, 300, 640), (-1.05, 200, 420), (-1.75, 420, 640))): k = np.exp(-((an - a0 - .02 * np.sin(d / 30)) * d / 2.6) ** 2) * sm(l0, l0 + 40, d) * (1 - sm(l1 - 60, l1, d)); c = mix(c, hx('#3a2616'), k * .9); H = H - k * 6
@@ -80,18 +80,19 @@ def textures(out):
     # rope of three strands
     h, w = 112, 2048; Y, X = np.mgrid[0:h, 0:w]; v = Y / h; q = (3 * (v - X / 128)) % 1; f = noise(h, w, (1.1, 12), 81, 2); g = noise(h, w, (30, 90), 82); H = np.sqrt(np.clip(1 - (2 * q - 1) ** 2, 0, 1)); c = mix(hx('#765637'), hx('#d0ae84'), .25 + H * .6 + f * .13 + g * .05); put('rope', c, H * 11 + f * .8, .9, cav=.10, dirt=.6)
     # four split willow hoops next to each other, bark outside
-    h, w = 176, 2048; Y, X = np.mgrid[0:h, 0:w]; i = Y // 44; q = (Y % 44) / 44; f, g = noise(h, w, (3, 60), 85), noise(h, w, (16, 50), 86); H = np.sqrt(np.clip(1 - (2 * q - 1) ** 2, 0, 1)); tone = np.stack([hx(s) for s in ('#7b5b3d', '#8d6c4b', '#664a32', '#80603f')])[i]; c = tone * (1 + f * .10 + g * .09)[..., None]; r = np.random.default_rng(87)
-    for k in range(26): x0, y0 = r.uniform(0, w), r.integers(0, 4) * 44 + 22; e = np.hypot(((X - x0 + w / 2) % w - w / 2) / 26, (Y - y0) / 18); c = mix(c, hx('#4a3423'), np.exp(-e ** 2) * .7); H = H + np.exp(-e ** 2) * .35
+    h, w = 128, 2048; Y, X = np.mgrid[0:h, 0:w]; i = Y // 32; q = (Y % 32) / 32; f, g = noise(h, w, (3, 60), 85), noise(h, w, (16, 50), 86); H = np.sqrt(np.clip(1 - (2 * q - 1) ** 2, 0, 1)); tone = np.stack([hx(s) for s in ('#7b5b3d', '#8d6c4b', '#664a32', '#80603f')])[i]; c = tone * (1 + f * .10 + g * .09)[..., None]; r = np.random.default_rng(87)
+    for k in range(26): x0, y0 = r.uniform(0, w), r.integers(0, 4) * 32 + 16; e = np.hypot(((X - x0 + w / 2) % w - w / 2) / 26, (Y - y0) / 13); c = mix(c, hx('#4a3423'), np.exp(-e ** 2) * .7); H = H + np.exp(-e ** 2) * .35
     for k in range(420): x0, y0 = r.uniform(0, w), r.uniform(0, h); xs = np.s_[max(0, int(y0) - 5):int(y0) + 6, max(0, int(x0) - 14):int(x0) + 15]; c[xs] = mix(c[xs], hx('#b39a78'), np.exp(-((X[xs] - x0) / 5) ** 2 - ((Y[xs] - y0) / 1.6) ** 2) * .6)
-    c = mix(c, hx('#c9a878'), sm(.90, .97, q) * .7); c = mix(c, hx('#20150d'), sm(.10, .0, q) * .9 + sm(.985, 1, q) * .9); put('hoop', c, H * 9 + f * .9, .8, 'edge', cav=.10, dirt=.55)
-    # garland of laurel for gilded work: leaves over each other, berries between; pale, so that the material gives the colour, with brown in the depths. The lowest eighth is plain
-    h, w, p = 176, 2048, 128; Y, X = np.mgrid[0:h, 0:w]; t = 1 - (Y + .5) / h; H = np.full((h, w), .02); r = np.random.default_rng(90)
-    for row, tc in enumerate((.29, .575, .86)):
+    c = mix(c, hx('#c9a878'), sm(.90, .97, q) * .7); c = mix(c, hx('#20150d'), sm(.10, .0, q) * .9 + sm(.985, 1, q) * .9); put('hoop', c, H * 7 + f * .8, .8, 'edge', cav=.10, dirt=.55)
+    # gilded carving, pale, so that the material gives the colour: from below a plain edge, half a leaf lobe with veins (valley below, ridge above), and a garland of laurel with berries
+    h, w, p = 224, 2048, 128; Y, X = np.mgrid[0:h, 0:w]; t = 1 - (Y + .5) / h; H = np.full((h, w), .10); r = np.random.default_rng(90)
+    for row, tc in enumerate((.445, .665, .885)):
         for k in range(16):
-            x0 = (k + .5 * (row % 2)) * p + r.uniform(-4, 4); u = ((X - x0) % w) / (1.62 * p); v = (Y - (1 - tc) * h - r.uniform(-1, 1) - 5 * np.sin(u * 3)) / (27 * np.sin(math.pi * np.clip(u, 0, 1) ** .60) ** .85 + 1e-3); z = .30 + .62 * u - .26 * v * v - .20 * np.exp(-(v / .10) ** 2) * (1 - u) + .05 * np.sin((u * 11 - np.abs(v) * 2.2) * math.pi); H = np.where((u < 1) & (np.abs(v) < 1), np.maximum(H, z), H)
-            for dt, dx, q in ((.143, .30, 8.5), (.143, .44, 7)):
-                if row < 2: e = 1 - (((X - x0 - dx * p + w / 2) % w - w / 2) ** 2 + (Y - (1 - tc - dt) * h) ** 2) / q ** 2; H = np.maximum(H, np.where(e > 0, .62 + .42 * np.sqrt(np.clip(e, 0, 1)), 0))
-    H = nd.gaussian_filter(np.where(t < .13, .55, H), .8, mode=('nearest', 'wrap')); f = noise(h, w, 7, 91); c = mix(hx('#cf9a5c'), hx('#fff4da'), sm(.02, .62, H + f * .04)); c = mix(c, hx('#dcae7c'), sm(1.4, 2.6, f) * .4); put('carve', c, H * 15 + f * .3, .52 - .12 * H + .05 * f, 'edge', cav=.12, dirt=.42)
+            x0 = (k + .5 * (row % 2)) * p + r.uniform(-4, 4); u = ((X - x0) % w) / (1.62 * p); v = (Y - (1 - tc) * h - r.uniform(-1, 1) - 5 * np.sin(u * 3)) / (26 * np.sin(math.pi * np.clip(u, 0, 1) ** .60) ** .85 + 1e-3); z = .30 + .62 * u - .26 * v * v - .20 * np.exp(-(v / .10) ** 2) * (1 - u) + .06 * np.sin((u * 11 - np.abs(v) * 2.2) * math.pi); H = np.where((u < 1) & (np.abs(v) < 1), np.maximum(H, z), H)
+            for dx, q in ((.30, 8), (.44, 6.5)):
+                if row < 2: e = 1 - (((X - x0 - dx * p + w / 2) % w - w / 2) ** 2 + (Y - (1 - tc - .11) * h) ** 2) / q ** 2; H = np.maximum(H, np.where(e > 0, .62 + .42 * np.sqrt(np.clip(e, 0, 1)), 0))
+    g = noise(h, w, (1.5, 60), 92, 2); q = np.clip((t - .085) / .235, 0, 1); V2 = .30 + .40 * q + .30 * np.abs(np.sin((q * 4.5 + g * .05) * math.pi)) ** .7; H = nd.gaussian_filter(np.where(t < .075, .55, np.where(t < .325, V2, H)), .9, mode=('nearest', 'wrap')); f = noise(h, w, 7, 91)
+    c = mix(hx('#b9824a'), hx('#fff4da'), sm(.05, .66, H + f * .03)); c = mix(c, hx('#dcae7c'), sm(1.4, 2.6, f) * .4); put('carve', c, H * 8.5 + f * .25, .46 - .10 * H + .05 * f, 'edge', cav=.14, dirt=.5)
     N = np.stack([NX, NY, np.ones((S, S))], 2); N /= np.linalg.norm(N, axis=2, keepdims=True); im = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)); os.makedirs(out + '/hd', exist_ok=True)
     im(C).save(out + '/hd/goods.webp', quality=84, method=6); im(N * .5 + .5).save(out + '/hd/goods_n.webp', quality=84, method=6); im(np.stack([.35 + .65 * A, R, np.zeros((S, S))], 2)).resize((512, 512), Image.LANCZOS).save(out + '/hd/goods_r.webp', quality=78, method=6); im(C).resize((512, 512), Image.LANCZOS).save(out + '/goods.webp', quality=82, method=6)
     print({f: os.path.getsize(f'{out}/{f}') // 1024 for f in ('hd/goods.webp', 'hd/goods_n.webp', 'hd/goods_r.webp', 'goods.webp')}, 'KB')
@@ -252,7 +253,7 @@ class G(Kit):
         p = [V(0, a, b) for a, b in path]; N = len(p); P = []
         for j in range(N): t = (p[min(j + 1, N - 1)] - p[max(j - 1, 0)]).normalized(); n = V(1, 0, 0).cross(t); w = wid(j / (N - 1)) / 2; P.append([p[j] + V(x * w, 0, 0) + n * y * th / 2 for x, y in ((-1, -.2), (-.72, -1), (.72, -1), (1, -.2), (.80, 1), (-.80, 1))])
         s.sheet(lambda u, v: P[round(v * (N - 1))][round(u * 6) % 6], 6, N - 1, mat, var=var, M=M, k=k, out=lambda c: c - min(p, key=lambda q: (q - c).length), **o); return P
-OUT, WANT = [], None
+OUT, WANT = [], None; SOFT.update(oak=.62, gilt=.22)  # the shade is kept in the corners of the staves, and those lie under the hoops: keep the wood between them light
 def done(K, n, dist=.4, ground=0, angle=70, ao=True, samples=36, **o):
     """Bake the shade, then normals that keep large faces flat and let small bevels turn the light."""
     if WANT and n not in WANT: return
@@ -273,7 +274,7 @@ def staves(K, rad, H, n, M=None, br=.27, k=3.0, mat='oak'):
     hs = [0, br, 1 - br, 1]
     for i in range(n):
         a = i / n * math.tau; w = math.tau / n / 2; cs = [(-w, -.0045), (0, 0), (w, -.0045)]
-        K.sheet(lambda u, v: (lambda c, y: ((rad(y) + c[1]) * math.cos(a + c[0]), y, -(rad(y) + c[1]) * math.sin(a + c[0])))(cs[round(u * 2)], hs[round(v * 3)] * H), 2, 3, mat, out=lambda c: V(c.x, 0, c.z), var=K.r.uniform(1.05, 1.55), M=M, k=k)
+        K.sheet(lambda u, v: (lambda c, y: ((rad(y) + c[1]) * math.cos(a + c[0]), y, -(rad(y) + c[1]) * math.sin(a + c[0])))(cs[round(u * 2)], hs[round(v * 3)] * H), 2, 3, mat, out=lambda c: V(c.x, 0, c.z), var=K.r.uniform(.82, 1.16), M=M, k=k)
 def hoops(K, rad, y0, y1, t0, t1, M=None, n=14, th=.011):
     """A bundle of split willow hoops: in the 17th century casks were bound with wood, not with iron."""
     K.turn([(rad(y0) - .003, y0), (rad(y0) + th, y0 + .003), (rad(y1) + th, y1 - .003), (rad(y1) - .003, y1)], n, 'goods', M, a0=K.r.random() * 6, R='hoop', rep=.70, tv=[t0, t0 + .01, t1 - .01, t1], var=K.r.uniform(.92, 1.1))
@@ -599,14 +600,16 @@ def frame():
     K = G(178); W, H, B, D = 1.0, .7, .115, .055; cy = B + H / 2; per = .74
     P1, P2, P3 = [(0, 0), (0, .015), (.005, .020), (.011, .015), (.026, .013), (.033, .019)], [(.033, .019), (.044, .034), (.058, .043), (.072, .043), (.086, .034), (.096, .021)], [(.096, .021), (.098, .027), (.104, .029), (.111, .023), (.115, .013), (.115, 0)]; PP = P1[1:] + P2[1:] + P3[1:-1]
     def zp(o): k = next((i for i in range(len(PP) - 1) if PP[i + 1][0] >= o - 1e-9), len(PP) - 2); (a, x), (b, y) = PP[k:k + 2]; return lerp(x, y, clamp((o - a) / max(1e-9, b - a), 0, 1))
-    LO = 5; nu = LO * 2; lob = lambda u: round(u * nu) % 2; O = lambda u: lerp(.021, .1065, u); pl = lambda n, m: dict(tu=[.004 * i for i in range(n + 1)], tv=[.06] * (m + 1))
+    LO = 5; nu = LO * 2; lob = lambda u: round(u * nu) % 2; O = lambda u: lerp(.021, .1065, u); pl = lambda n, m: dict(tu=[.004 * i for i in range(n + 1)], tv=[.035] * (m + 1))
     edge = lambda u, L: L * (.66 + .34 * lob(u)) * (1 - .42 * abs(u * 2 - 1) ** 1.5); lift = lambda u, t: (.0004 + .0092 * lob(u)) * (1 - .80 * t ** 3) * (.55 + .45 * min(1, t * 4)) + .0012
+    vein = lambda m, l: lambda i, j, I, J: at('carve', J / m * l / per * 1.6, .315 if I % 2 else .090)
     for i, L in enumerate((W, H, W, H)):
         M = T(0, cy, -D / 2) @ Matrix.Rotation(i * math.pi / 2, 4, 'Z'); q = (H if i % 2 == 0 else W) / 2
-        def side(P, nn, tv, tu): m = len(P) - 1; K.sheet(lambda u, v: (lambda o, h: ((u - .5) * (L + 2 * o), -q - o, h))(*P[round(v * m)]), nn, m, 'gilt', 'carve', tu=tu, tv=tv, out=(0, -.3, 1), M=M)
-        e = (L / 2 + .065) / per; side(P1, 1, [.02, .05, .10, .04, .07, .11], [0, .9]); side(P2, 2, [.17, .32, .49, .67, .84, .985], [e, 0, e]); side(P3, 1, [.03, .06, .10, .07, .04, .02], [0, .9])
-        for s in (1, -1): K.sheet(lambda u, v: (s * (L / 2 + O(u) - v * edge(u, .125)), -q - O(u), zp(O(u)) + lift(u, v)), nu, 4, 'gilt', 'carve', **pl(nu, 4), out=(0, 0, 1), M=M, soft=True)
-        J = [-1, -.72, -.16, 0, .16, .72, 1]; K.sheet(lambda u, v: (lambda t: (t * edge(u, .092), -q - O(u), zp(O(u)) + (lift(u, abs(t)) if abs(t) > .1 else .0135)))(J[round(v * 6)]), nu, 6, 'gilt', 'carve', **pl(nu, 6), out=(0, 0, 1), M=M, soft=True)
+        def side(P, X, tv):  # X: places along the side, clear of the carved leaves, so that their shadow does not darken all of it
+            m, nn = len(P) - 1, len(X) + 1; x = lambda i, o: -L / 2 - o if i == 0 else L / 2 + o if i == nn else X[i - 1]; K.sheet(lambda u, v: (lambda o, h: (x(round(u * nn), o), -q - o, h))(*P[round(v * m)]), nn, m, 'gilt', 'carve', tu=[abs(x(i, .065)) / per for i in range(nn + 1)], tv=tv, out=(0, -.3, 1), M=M)
+        e = L / 2 - .088; side(P1, [-e, e], [.01, .03, .06, .02, .05, .065]); side(P2, [-e, -.108, 0, .108, e], [.337, .47, .60, .73, .87, .985]); side(P3, [-e, e], [.02, .04, .065, .05, .03, .01])
+        for s in (1, -1): K.sheet(lambda u, v: (s * (L / 2 + O(u) - v * edge(u, .125)), -q - O(u), zp(O(u)) + lift(u, v)), nu, 4, 'gilt', 'carve', own=vein(4, .125), out=(0, 0, 1), M=M, soft=True)
+        J = [-1, -.72, -.16, 0, .16, .72, 1]; K.sheet(lambda u, v: (lambda t: (t * edge(u, .092), -q - O(u), zp(O(u)) + (lift(u, abs(t)) if abs(t) > .1 else .0135)))(J[round(v * 6)]), nu, 6, 'gilt', 'carve', own=vein(6, .184), out=(0, 0, 1), M=M, soft=True)
     done(K, 'frame', .035, None)
 def box_money():
     K = G(179); w = .30; d = .26; y0, y1 = .70, .955; m = 'waxed'; K.block(.44, .05, .10, m, T(0, .025, 0), .008, .85, 3, 0); K.block(.10, .05, .44, m, T(0, .026, 0), .008, .8, 3, 2); K.block(.115, .66, .115, m, T(0, .37, 0), .014, 1, 3, 1)
