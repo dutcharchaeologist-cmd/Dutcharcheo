@@ -35,6 +35,9 @@ Open daarna het adres dat verschijnt. Dubbelklikken op `index.html` werkt niet, 
 | `js/voronoi.js`, `js/fracture.js` | Hout dat breekt: gaten in de romp en splinters |
 | `js/life.js` | Zeehonden, bruinvissen, koopvaarder, brand op verslagen schepen |
 | `js/art.js` | Getekende zeilen, vlaggen, spiegels en vondsten |
+| `js/audio.js` | Geluid, muziek en stemmen |
+| `js/mods.js`, `js/mods/` | **Losse onderdelen** van het spel, elk in een eigen bestand. Gaat er een stuk, dan draait de rest door. Uitleg voor bouwers: `js/mods/README.md` |
+| `js/room.js` | Kamers waar je in kunt lopen |
 | `assets/` | Modellen en materialen uit Blender |
 | `blender/` | De bron daarvan. `./build.sh` maakt alles opnieuw |
 
@@ -109,6 +112,8 @@ Steen, hout, dakpannen, keien, riet, gras, zand, aarde, pleister en zeildoek kom
 
 Gezichten en kleding komen van platen die met AI (Higgsfield) zijn gemaakt en in `blender/photo/folk/` staan. Het zijn verzonnen mensen. `folk_views.py` legt elk figuur van alle kanten vast, `folk_photo.py` zet de plaat terug op het model en vult plekken in die geen camera zag. Jassen van matrozen blijven kleurloos, want het spel verft ze zelf.
 
+Elk figuur heeft een of twee andere gezichten, samen twintig verschillende mensen. `folk_faces.py` maakt daar een doorzichtig plakvel van (`assets/tex/folk/<naam>-b.webp`), met meteen andere kleuren voor muts, rok of jas. Welk gezicht iemand krijgt, staat in `LOOKS` in `js/models.js`.
+
 ## Beeldkwaliteit
 
 In het menu kies je Automatisch, Snel of Mooi. Automatisch is Mooi op een computer en Snel op een telefoon. Haalt een computer het niet, dan zet de game stap voor stap zware onderdelen uit (`ease` in `js/main.js`).
@@ -119,18 +124,18 @@ Alle stappen na het 3D-beeld staan in `js/gfx.js`: gloed (`uBloom`), contrast (d
 
 ## Geluid
 
-`js/audio.js` maakt bijna alle geluid zelf. Kanonnen, zwaarden en meeuwen zijn opnames in `assets/snd/`. Meeuwen hoor je overdag, vooral bij de kust, en niet in de storm. Een schot klinkt verder weg zachter, doffer en later. Wil je een ander geluid, vervang dan het bestand en houd de naam gelijk.
+Alle opnames in `assets/snd/` zijn in december 2026 nieuw gemaakt met AI, via het Higgsfield-account van The Dutch Archaeologist. Er zit geen geluid meer in van Myinstants of van onbekende makers. `js/audio.js` speelt ze af en maakt kleine geluidjes zelf. Een schot klinkt verder weg zachter, doffer en later.
 
-Herkomst (nagekeken op 25 december 2026):
-
-| Bestand | Bron | Verkopen? |
+| Bestand | Inhoud | Gemaakt met |
 | --- | --- | --- |
-| `cannon1.mp3` | [SoundBible 909, "Cannon"](https://soundbible.com/909-Cannon.html), nps.gov, publiek domein | Ja |
-| `sword-whoosh.mp3` | [Myinstants, "Whoosh Wind"](https://www.myinstants.com/en/instant/whoosh-wind-64105/), geen licentie vermeld | Eerst vervangen |
-| `cannon2.mp3`, `cannon3.mp3`, `sword-hit.mp3`, `sword-clash.mp3` | Myinstants, maker en licentie onbekend | Eerst vervangen |
-| `gull1.mp3` t/m `gull3.mp3`, `gulls.mp3` | Zelf aangeleverd, maker en licentie onbekend | Eerst vervangen |
+| `cannon1` t/m `3`, `sword-*`, `gull1`, `gull2`, `thunder`, `bell`, `cheer`, `pistol`, `step-stone*` | Losse geluiden | Mirelo SFX 2.0 |
+| `gulls`, `waves`, `storm`, `rain`, `creak`, `tavern`, `fire`, `under` | Geluiden die doorlopen | Mirelo SFX 2.0 |
+| `music-harbour`, `music-sea`, `music-battle`, `music-tavern-dance` | Muziek | ElevenLabs Music 2.5 |
+| `say/nl-*`, `say/en-*` | Gesproken zinnen | Eleven v4, kant-en-klare stemmen |
 
-Myinstants laat bezoekers geluiden uploaden en zegt niet dat je ze commercieel mag gebruiken.
+`tools/sounds.py` knipt en mengt de ruwe opnames, zodat een geluid zonder hoorbare naad doorloopt. Wie wanneer iets zegt en welke muziek erbij hoort, staat in `js/mods/voices.js`. In het menu kun je muziek en stemmen los uitzetten.
+
+Wil je een ander geluid, vervang dan het bestand en houd de naam gelijk. Bij een geluid dat doorloopt hoort ook de lengte in `LOOPS` in `js/audio.js`.
 
 ## Storm
 

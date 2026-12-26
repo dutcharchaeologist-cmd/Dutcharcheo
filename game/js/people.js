@@ -61,7 +61,7 @@ const FIST = {}; for (const [S, k] of [['R', 1], ['L', -1]]) { const c = V(.0203
 export function inHand(h, thing, S = 'R', y = 0) { FIST[S].m.decompose(thing.position, thing.quaternion, thing.scale); thing.position.addScaledVector(V(0, 1, 0).applyQuaternion(thing.quaternion), -y * (thing.userData.k || 1)); thing.scale.setScalar(thing.userData.k || 1); h.b['hand' + S].add(thing); return thing; }
 export class Human {
   constructor(name, o = {}) {
-    this.g = new THREE.Group(); this.s = o.seed ?? Math.random(); this.look = o.look ?? Math.floor(this.s * 97); this.body = person(name, o.coat, this.look); this.g.add(this.body); // look = which face, see LOOKS in models.js
+    this.g = new THREE.Group(); this.kind = name; this.s = o.seed ?? Math.random(); this.look = o.look ?? Math.floor(this.s * 97); this.body = person(name, o.coat, this.look); this.g.add(this.body); // look = which face, see LOOKS in models.js
     this.b = {}; this.rest = {}; this.body.traverse(q => { if (q.isBone) { this.b[q.name] = q; this.rest[q.name] = q.position.clone(); } q.layers.set(1); if (q.isSkinnedMesh) q.frustumCulled = false; });
     this.g.scale.setScalar(o.scale || 1); this.H = (this.rest.head.y + this.rest.chest.y + this.rest.spine.y + this.rest.hips.y) * 1.13; this.ph = this.s * 6; this.pace = 0; this.act = o.act || 'idle'; this.t = this.s * 50; this.lookK = 0; this.tools = {}; this.skip = 0; this.jolt = 0;
     this.up = { L: this.rest.foreL.clone(), R: this.rest.foreR.clone() }; this.lo = { L: this.rest.handL.clone(), R: this.rest.handR.clone() };

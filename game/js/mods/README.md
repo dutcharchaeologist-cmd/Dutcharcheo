@@ -22,7 +22,7 @@ Every file here is one part: `export default g => { ...; return { hooks } }`. A 
 | `ball(foe, point, shot, dmg)` | your ball hits a ship; return true if you dealt with it |
 | `shot(s)` | every step of every ball in the air; return true to remove it |
 | `dig(m)` | the spade hit something; return true to take over and call `g.unearth(m)` later (set `m.dig.find` to choose the find) |
-| `tune(name, value, ...)` | change a number: `'pay'` (value of a find, id) |
+| `tune(name, value, ...)` | change a number: `'pay'` (value of a find, id), `'music'` (harbour, sea, battle, tavern-dance or null) |
 | `walk(dt, forward, sideways, run)` | return true to move the player yourself (mode `land`) |
 | `cam(dt, camera)` | change the camera after it has been placed |
 | `steer()` | -1..1, when nobody holds the wheel |
@@ -36,6 +36,7 @@ Events for `on`: `start` (first time out of the title screen), `ship`(me) (a new
 
 - The world now: `g.me` (your ship, a `Vessel`), `g.foes`, `g.mode` (`title`, `helm`, `deck`, `cannon`, `cross`, `land`), `g.P` (you: x, y, z, hp, swim; on deck in ship space, on land in the world), `g.view` (yaw, pitch), `g.item`, `g.carry`, `g.hold`, `g.shot`, `g.inside`, `g.fight`, `g.raid`, `g.env` (t, day 0..1 with .5 = noon, night 0..1, storm 0..1, windA, windS), `g.scene`, `g.cam`, `g.gfx`, `g.sea`, `g.fx`, `g.world`.
 - Doing: `g.after(s, f)`, `g.fade(f)`, `g.toast(key, isWarning, ...words)`, `g.show(panel, arg)`, `g.hide()`, `g.pay(guilders, xp)`, `g.spend(n)` (false and a message if there is too little), `g.shake(k)`, `g.keep()`, `g.land(x, z, yaw)`, `g.board()`, `g.goAshore()`, `g.takeHelm()`, `g.equip(id)`, `g.addItem({...})`, `g.foe(type, x, z, name)`, `g.crate(x, z, guilders)`, `g.shoot(...)`, `g.goIn(room)`, `g.goOut()`, `g.calmFor(s)` (no new attacks).
+- Sound: `g.sfx.<name>(...)`, `g.snd.say(id, { d, side, gap })` (a spoken line, assets/snd/say), `g.snd.bed(name, volume)` (a sound that goes on, call it every frame, 0 = off: tavern, fire, under, creak, storm, rain, waves, gulls), `g.snd.bus()` for sounds of your own.
 - Places: `g.isle(id)`, `g.nearestIsle(x, z)` → `{ i, d }` (d = metres from the coast), `g.edge(isle, x, z)` (1 = coast), `g.groundH`, `g.terrainH`, `g.seaHeight`, `g.digSpot(isle)`, `g.jettyPoint(along, side)`, `g.JETTY`, `g.solids` (push `{ x, z, r }`), `g.NPCS`.
 - Making: `g.model(name, swap)`, `g.mat(name, colour)`, `g.defMat(name, colour, texture, roughness, metalness, relief)` (a new material, before you load the model that uses it), `g.has(name)`, `await g.load(['file'])` (assets/file.glb, all named objects in it become models), `new g.Human('sailor1', { coat, seed, scale })`, `new g.Room(g, {...})` (js/room.js), `g.Paint`, `g.inHand`, `g.THREE`.
 - Panels: `g.panels.name = (b, arg) => {...}` with title text `name`; `g.el(tag, class, text)`, `g.btn(text, class, f)`, `g.pic(svg)`, `g.shopTabs.push({ id, label, draw(b) })`, `g.t(key, ...words)`, `g.L({ en, nl })`, `g.num(n)`.
