@@ -1,0 +1,107 @@
+# alle mensen van de film als echte mensen. leest dezelfde beschrijvingen als figuur/volk.py en bouwt ze met huid, haar en gevallen stof
+#   MENSUIT=af python volkmens.py naam naam ...
+import re,zlib
+from kleerkast import *
+from klasmens import S1
+VP='/tmp/claude-0/s/482401277063/scratchpad/kaap/figuur/volk.py'
+# letter -> afkomst (afrikaans, aziatisch, europees), huiden, tint
+def HS(g,a,m):return [(SKN(f'{a}_{q}_{g}'),w) for q,w in m if w>.03]
+RAS={'g':((.03,.05,.92),(('caucasian',1.),),(1.,.97,.93)),'j':((.05,.10,.85),(('caucasian',.92),('asian',.08)),(.95,.90,.84)),'a':((.03,.05,.92),(('caucasian',1.),),(1.,.97,.93)),
+'k':((.92,.04,.04),(('african',1.),),(.96,.95,.95)),'d':((.86,.08,.06),(('african',.92),('asian',.08)),(1.,.98,.96)),'i':((.60,.34,.06),(('african',.66),('asian',.34)),(.98,.95,.91)),
+'h':((.40,.48,.12),(('african',.46),('asian',.54)),(.98,.93,.87)),'f':((.12,.78,.10),(('african',.18),('asian',.82)),(.97,.93,.86)),'l':((.56,.38,.06),(('african',.42),('asian',.58)),(1.,.92,.82))}
+# armen ten opzichte van de schouder: (vooruit, naar buiten, omhoog); richting van de vingers en van de handrug, 'i' = naar binnen
+NEER=((.004,.030,-.155),(.045,.036,-.290),None,None,'los')
+A2={'neer':(NEER,NEER),'voor':(((0,.035,-.15),(.125,-.100,-.165),(.5,.85,-.05),(.6,0,.7),'los'),)*2,
+'schrijf':(((.05,.030,-.14),(.190,-.060,-.155),(.85,.40,-.25),(0,.2,1),'schrijf'),((.04,.030,-.14),(.170,-.050,-.165),(.9,.3,-.1),(0,0,1),'los')),
+'draag':(((.01,.030,-.15),(.155,-.040,-.135),(.85,.3,.05),(-.3,-.7,.3),'boek'),)*2,
+'wijs':(((.10,.020,-.10),(.240,-.005,-.045),(1,0,.08),(0,-.3,1),'wijs'),NEER),
+'staf':(((.06,.045,-.13),(.170,.030,-.075),(.6,.6,.15),(.2,-1,0),'vuist'),NEER),
+'hoog':(((.05,.075,.05),(.080,.060,.185),(.2,0,1),(-1,0,.2),'open'),)*2,
+'reik':(((.10,.010,-.10),(.235,-.020,-.045),(1,0,.02),(0,-.2,1),'los'),)*2,
+'steun':(((.045,.050,-.13),(.135,.045,-.235),(.7,.2,-.4),(.2,-.8,.5),'vuist'),((0,.035,-.15),(.110,-.090,-.180),(.5,.85,-.05),(.6,0,.7),'los')),
+'borst':(((.02,.025,-.15),(.125,-.135,-.085),(.35,.9,.15),(1,0,.2),'plat'),)*2}
+def armen(m,arm,hands=None):
+    A=A2.get(arm,A2['neer'])
+    for zij,(e,h,d,n,v) in zip((-1,1),A):
+        p=m.P.reken().punt('upperarm01'+('.L' if zij>0 else '.R'));S=np.array([p[2]/m.K,p[0]/m.K,(p[1]-m.y0)/m.K]);q=lambda o:(S[0]+o[0],S[1]+zij*o[1],S[2]+o[2]);ri=lambda o:None if o is None else (o[0],-zij*o[1],o[2])
+        m.arm(zij,q(e),q(h),ri(d),ri(n));m.vingers(zij,v)
+def hoed(g,mat,soort='hoed'):
+    """vilten hoed met brede rand, of hoge hoed"""
+    L=g.L;V=g.V;f=g.k.f;q=V[g.bu[(L.kop>.9)]];top=q[:,1].max();oog=L.J['eye.L'][0][1];y0=oog+.62*f;sel=np.abs(q[:,1]-y0)<.2*f;a=np.abs(q[sel,0]).max()+.10*f;z1,z0=q[sel,2].max()+.10*f,q[sel,2].min()-.10*f;b=(z1-z0)/2;c=np.array([0,y0,(z0+z1)/2]);n=140;th=np.linspace(0,2*np.pi,n,endpoint=False);H=(top-y0)+(.34*f if soort=='hoed' else 1.15*f);br=1.28*f if soort=='hoed' else .52*f
+    pr=[(1+.0,.0)]+[(1.-.05*u-(.10 if soort=='hoed' else -.02)*u**2,H*u) for u in np.linspace(.04,.90,12)]+[(np.cos(u*np.pi/2)**.7*(.85 if soort=='hoed' else .97),H*(.90+.10*np.sin(u*np.pi/2))) for u in np.linspace(.05,1,12)]
+    pr=[('r',1-u) for u in np.linspace(0,1,14)]+pr;m=len(pr);P=np.zeros((n,m,3));U_=np.zeros((n,m,2));lg=0
+    for j,(r,h) in enumerate(pr):
+        if r=='r':w=h*br;P[:,j]=np.stack([np.sin(th)*(a+w),np.full(n,-.02*f)+h**1.6*f*(.14*np.cos(2*th)*(1 if soort=='hoed' else .5)+.05*np.sin(3*th+1)-.04),np.cos(th)*(b+w)],1)+c
+        else:P[:,j]=np.stack([np.sin(th)*a*r,np.full(n,h)-(.10*f*np.exp(-(np.sin(th)*a*r/(.35*f))**2)*(j>m-9) if soort=='hoed' else 0),np.cos(th)*b*r],1)+c
+        lg+=0 if j==0 else np.linalg.norm(P[0,j]-P[0,j-1]);U_[:,j]=np.stack([th*1.1,np.full(n,lg)],1)
+    ix=lambda i,j:(i%n)*m+j;T=np.array([t for i in range(n) for j in range(m-1) for t in ([ix(i,j),ix(i+1,j),ix(i+1,j+1)],[ix(i,j),ix(i+1,j+1),ix(i,j+1)])]);g.hoofdding('hoed',mat,P.reshape(-1,3),T,U_.reshape(-1,2))
+    jj=[14,15,16];Bd=np.stack([(P[:,j]-c)*np.array([1.03,1,1.03])+c for j in jj],1);ix=lambda i,j:(i%n)*3+j;T=np.array([t for i in range(n) for j in range(2) for t in ([ix(i,j),ix(i+1,j),ix(i+1,j+1)],[ix(i,j),ix(i+1,j+1),ix(i,j+1)])]);g.hoofdding('hoedband',STOF([q*.35 for q in mat['kl']],vuil=.1),Bd.reshape(-1,3),T,np.stack([np.repeat(th*1.1,3),np.tile([0,.1,.2],n)],1))
+def strepen(kl2,r=None,n=26):return dict(kl2=kl2,pat=1,p=(9./n,.35))
+def ruit(kl2,n=28):return dict(kl2=kl2,pat=2,p=(9./n,.34))
+def stofvan(kl,pat=None,**k):
+    if isinstance(pat,dict):return STOF(kl,pat['kl2'],pat['pat'],pat['p'],**k)
+    if isinstance(pat,(tuple,list)) and pat and pat[0]==4:return STOF(kl,pat[2],7,(1.5,1),**k)
+    return STOF(kl,**k)
+def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018),dek=None,dekkl=(.5,.1,.08),dekpat=None,baard=None,baardkl=(.05,.045,.04),boven=(.3,.3,.3),bovenpat=None,zoom=None,onder=(.1,.1,.14),onderpat=None,kous=None,rokl=None,rokkl=None,rokpat=None,jas=None,mantel=None,kraagw=None,schort=None,gordel=None,vest=None,das=None,schoen=(.05,.035,.025),voeten=1,buik=0.,kraag=True,yaw=0,pitch=0,lid=.0145,vrouw=False,lach=.6,kind=0.,hands=('open','open'),blik=(0.,0.)):
+    naam=mens.naam;sd=zlib.crc32(naam.encode())%997;rg=np.random.default_rng(sd);ras,hk,tint=RAS[huid];grijs=np.mean(haar)>.33 and not(kind) and haar[2]>.8*haar[0];lft=(16-9*kind if kind else 66 if grijs else 44 if baard in('lang','half') else 31+sd%13);man=0. if vrouw else 1.
+    lt='old' if lft>55 else 'middleage' if lft>40 else 'young';g_='female' if vrouw else 'male';det={'nose/nose-scale-horiz':float(rg.uniform(-.25,.35)),'head/head-oval':float(rg.uniform(0,.5)),'mouth/mouth-scale-horiz':float(rg.uniform(-.3,.3)),'*cheek/cheek-bones':float(rg.uniform(-.1,.5)),'nose/nose-hump':float(rg.uniform(-.2,.4)) if ras[2]>.5 else 0.}
+    if kind>.5:det['head/head-fat']=.2
+    lc=max(0,lach);V=vorm(ras,man if not kind else (.02 if vrouw else .98),lft,.45 if lft>=10 else .5,.46+min(.35,buik*9)+(.06 if lft>50 else 0),.5,.6 if lft>=10 else .5,details=det,mimiek={'mouth-corner-puller':.28*lc,**({'mouth-depression':.35} if lach<0 else {}),'eye-left-closure':.12+max(0,.0145-lid)*60,'eye-right-closure':.12+max(0,.0145-lid)*60})
+    g=Figuur(naam,V,lang);g.ras=ras;g.grond=True;m=g.m;rug={'sta':1,'loop':4,'zit':6,'buig':34,'kniel':12,'kleermaker':14}[pose]+(4 if arm=='schrijf' else 0);m.buig(rug=rug,draai=float(rg.uniform(-4,4)));benen(m,pose,float(rg.uniform(-.5,.7)));m.hoofd(-yaw if yaw else float(rg.uniform(-6,6)),pitch+(4 if pose!='sta' else 0),float(rg.uniform(-3,3)));armen(m,arm,hands);g.klaar();k=g.k=Kast(g);f=k.f;K=m.K;rm=k.tai+.03
+    lange=rokl is not None;losst=bool(jas or vest or mantel)
+    # benen
+    if lange:
+        z0,r0=rokl;F_,lo,hi=k.boven(k.y0+max(.02,z0)*K,.20,.02,0,rok=r0*K*1.05,riem=rm,riemoff=.08,laag=-3.2*f,voor=0.);zz=k.y0+max(.02,z0)*K
+        def rok_(Q):d,sn=F_(Q);return d,np.maximum(zz-Q[:,1],Q[:,1]-(rm+.12*f))
+        g.draag('rok',stofvan(rokkl or onder,rokpat,grof=1.),rok_,lo,(hi[0],rm+1.,hi[2]),.17,vast=lambda v:1.*(v[:,1]>rm-.18*f),na=20,massa=.3,buig=.6,uv='been0');g.bots=[(g.bots[0][0],g.bots[0][1],g.bots[0][2])]+g.bots[1:]
+        if schort:
+            # schort: ligt precies op de plooien van de rok
+            zs=k.y0+schort[1]*K;zc=(k.z0+k.z1)/2;v0,t0,w0,r0_=g.kl_;hh=np.clip((rm-v0[:,1])/(rm-zs),0,1);sn=np.maximum.reduce([zs-v0[:,1],v0[:,1]-(rm+.06*f),np.abs(v0[:,0])-(.78+.62*hh)*f,zc+.15*f-v0[:,2]]);VV,TT=knip(np.hstack([v0,r0_]),t0,sn);u,ii=np.unique(TT,return_inverse=True);VV=VV[u];TT=ii.reshape(-1,3);vr,rr=VV[:,:3],VV[:,3:];Ns=normaal(rr,TT);e=np.sort(np.concatenate([TT[:,[0,1]],TT[:,[1,2]],TT[:,[2,0]]]),1);q=e[:,0].astype(np.int64)*10**7+e[:,1];uu,cn=np.unique(q,return_counts=True);rp=np.unique(np.concatenate([uu[cn==1]//10**7,uu[cn==1]%10**7])).astype(int);rd=cKDTree(vr[rp]).query(vr)[0];W4=np.zeros((len(vr),4));W4[:,0]=1
+            g.voeg('schort',STOF(schort[0],vuil=.45,grof=.8),rr+Ns*.075,TT,vr[:,:2]*np.array([1.,1.]),W4,np.stack([np.minimum(rd,3),np.zeros(len(vr))],1),None,None,Ns)
+    elif kous:
+        F_,lo,hi=k.broek(k.knie-.30*f,.62,k.tai+.25*f,off=.16);g.draag('broek',stofvan(onder,onderpat),F_,lo,hi,.16*f**.5,vast=lambda v:.95*((v[:,1]>k.tai-.15*f)|(v[:,1]<k.knie-.14*f)),na=20,massa=.26,buig=.6,uv='been')
+        F_,lo,hi=k.broek(k.enk-.10*f,.0,k.knie-.05*f,off=.05);g.draag('kous',STOF(kous,grof=.7,vuil=.25),F_,lo,hi,.15*f**.5,sim=False,buiten=False,uv='been')
+    else:
+        F_,lo,hi=k.broek(k.enk+(.55 if not schoen else .15)*f,.34,k.tai+.25*f);g.draag('broek',stofvan(onder,onderpat),F_,lo,hi,.16*f**.5,vast=lambda v:.95*(v[:,1]>k.tai-.15*f),na=20,massa=.26,buig=.5,uv='been')
+    # bovenlijf
+    zo=(k.kr+.15*f if lange else (k.kr-.9*f if pose in('sta','loop','buig') else k.kr-.4*f)) if zoom is None else k.y0+zoom*K
+    F_,lo,hi=k.boven(zo,.115+(.03 if not losst else 0),1.90,.26 if not jas else .10,riem=rm if gordel or lange else None,riemoff=.10,laag=.14,los=.03 if losst else .10);g.draag('hemd',stofvan(boven,bovenpat,grof=.8),F_,lo,hi,.145*f**.5,vast=k.nekvast(rm if gordel or lange else None,schouder=.5),na=22,massa=.18,buig=.2)
+    if vest:F_,lo,hi=k.boven(k.tai-.75*f,.30,.02,0,laag=-.02,voor=.30,open_=k.vtop(k.tai-3,.10,.26),arms=.42,schouders=.75);g.draag('vest',stofvan(vest[0],vest[1] if len(vest)>1 else None),F_,lo,hi,.15*f**.5,vast=k.nekvast(None,schouder=.75),na=20,massa=.4,buig=2.2);g.onder('vest',('hemd',))
+    if jas:
+        zj=k.y0+jas[1]*K;b1=.30+(jas[4] if len(jas)>4 else .03)*5;F_,lo,hi=k.boven(zj,.36,1.82,.18,laag=.02,voor=.30,rok=max(1.55*f+(k.tai-zj)*.26,(jas[3] if len(jas)>3 else .122)*K*1.12),riem=k.tai-.1*f,riemoff=.30+buik*8,open_=k.vtop(zj-1,.22,b1),schouders=.75);g.draag('jas',stofvan(jas[0],jas[2] if len(jas)>2 else None,grof=1.1),F_,lo,hi,.16*f**.5,vast=k.nekvast(None,schouder=.7),na=24,massa=.45,buig=2.0);g.onder('jas',('hemd','vest','broek'))
+    if mantel:
+        zl=k.y0+max(.05,mantel[1])*K;F_,lo,hi=k.boven(zl,.62,.80,.62,laag=.16,voor=.24,rok=mantel[2]*K*1.12,riem=k.sch[1]-.9*f,riemoff=.70,open_=k.vtop(zl-1,.50*f,.55),schouders=.75);g.draag('mantel',stofvan(mantel[0],mantel[4] if len(mantel)>4 else None,grof=1.8,ruw=1.),F_,lo,hi,.17*f**.5,vast=k.nekvast(None,schouder=.85),na=24,massa=.6,buig=3.);g.onder('mantel',('hemd','broek','rok'))
+    if gordel:ringband(g,'gordel',STOF(gordel),rm+.05,.34*f,uit=.07,plooi=3,dik=.10,seed=sd)
+    if das:ringband(g,'das',STOF(das,vuil=.1),k.nek[1]-.12*f,.62*f,uit=.05,plooi=4,dik=.10,seed=sd,scheef=.03)
+    if kraagw:
+        of=.52 if jas else .27;nk=k.nek
+        def kr_(Q):d,arm_,la,kop=k.L.afst(Q);ro=np.hypot(Q[:,0]*.92,Q[:,2]-nk[2]-.10);return d-of,np.maximum.reduce([ro-kraagw[1]*K*.76,Q[:,1]-(nk[1]+.06*f)-.35*np.maximum(0,nk[2]-Q[:,2]),nk[1]-1.9*f-Q[:,1],np.where(Q[:,2]>nk[2],.035+.10*(nk[1]-Q[:,1])-np.abs(Q[:,0]),-1)])
+        g.draag('kraag',STOF(kraagw[0],vuil=.05,grof=.6),kr_,(-3*f,nk[1]-2.2*f,-2.6*f),(3*f,nk[1]+.7*f,2.8*f),.13*f**.5,sim=False,buiten=False,dekken=False);g.onder('kraag',('hemd','jas','vest'),ruim=.03,ver=.6)
+    if schoen and voeten:kleed_mh(g,'shoes04' if man else 'shoes03',tuple(np.clip(np.array(schoen)*9,.15,1.1)),1024)
+    # gezicht
+    Hk=HS(g_,lt,hk);hr=None;kw={}
+    if haars=='krul':kw['krul']=dict(lengte=.13 if man else .24,lagen=8 if man else 11,grens=.21)
+    elif dek in('tulband','kufi') or grijs and not vrouw:hr='short02' if not dek else None
+    elif haars=='lok':hr='bob01'
+    elif haars=='lang':hr='long01' if sd%2 else 'braid01'
+    else:hr=('short01','short02','short04')[sd%3]
+    if dek in('doek','kappie') :hr=None;kw={}
+    bd={'snor':(None,'grinsegold_moustache'),'kort':('elvs_scruffy_beard1',None),'half':('grinsegold_full_beard','grinsegold_moustache'),'lang':('grinsegold_full_beard','grinsegold_moustache')}.get(baard,(None,None))
+    gezicht(g,huidtex('v_'+naam,Hk,tint,1.02 if ras[2]>.5 else 1.05,.76),brauw=8 if man else 6,wimper=2 if man else 3,haar=hr,haarkl=tuple(np.array(haar)*(.30 if hr else 1)),baard=bd[0],snor=bd[1],baardkl=baardkl,oog='brown' if ras[2]<.5 or sd%3==0 else ('blue','green')[sd%2] if os.path.exists(U+'sys/eyes/materials/blue_eye.png') else 'brown',**kw)
+    ST=stofvan(dekkl,dekpat)
+    if dek in('hoed','hoog'):hoed(g,STOF(dekkl,ruw=1.,vuil=.2),dek)
+    elif dek in('doek','kappie'):doekje(g,ST,sd%5)
+    elif dek=='tulband':tulband(g,ST,wind=7,dik=.28,breed=.6,hoog=.14,los=1.6 if sd%2 else 0,seed=sd%9,kapje=STOF((.16,.05,.04)))
+    elif dek=='kufi':kufi(g,ST)
+    g.ao(n=12);g.schrijf();return g
+# de beschrijvingen zelf komen uit volk.py
+_t=open(VP).read();W=(.62,.59,.52);S_=lambda *v:np.array(v,F)
+for _r in re.findall(r"^((?:W|WI|LIN2?|ZW|[A-Z]{1,4}\d?)\s*=\s*\([^\n]*\))\s*(?:#.*)?$",_t,re.M):
+    try:exec(_r)
+    except Exception:pass
+_m=re.search(r"^LIN.*$",_t,re.M)
+if _m:exec(_m.group(0))
+kaal=rund=schaap=lambda *a,**k:None
+_i=_t.index("KRO=dict(");_j=_t.index("}\n",_t.index("KL={",_i))+1;exec(_t[_i:_j])
+if __name__=='__main__':
+    for n in sys.argv[1:]:t=time.time();mens.naam=n;KL[n]();print(n,round(time.time()-t),'s',flush=True)

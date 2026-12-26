@@ -107,7 +107,7 @@ def hoofd(fig,H,yaw=0,pitch=0,rol=0,huid='a',dek=None,dekkl=(.8,.76,.66),haar=(.
             fig.deel('wenkbrauw',wk,L(lambda q,y=y:U(.003,cap(q,(.0738,y*.0130,.0322),(.0706,y*.0270,.0352),dw*.9,dw),cap(q,(.0706,y*.0270,.0352),(.0590,y*.0420,.0290),dw,dw*.5))),c-.03*k,c+.045*k,.0011*k,int(420*FIJN),.7,None,.0)
     if haars and dek not in('tulband',):
         gol=(lambda q:.0042*np.sin(q[:,0]*175)*np.sin(q[:,1]*175)*np.sin(q[:,2]*175+1)+.0018*np.sin(q[:,0]*390+1)*np.sin(q[:,1]*390)*np.sin(q[:,2]*390)) if haars=='krul' else (lambda q:.0018*np.sin(np.arctan2(q[:,1],q[:,0]+.02)*42+q[:,2]*60))
-        dik=.0065 if haars=='kort' else .010 if haars=='krul' else .013;kapt=(lambda q:q[:,2]-.040) if dek in('doek','hoed','punthoed','kapje','kufi') else (lambda q:np.full(len(q),-1.,F));fig.deel('haar',haar,L(lambda q:np.maximum(smax(ell(q,(-.010,0,.016),(.079+dik,.067+dik,.083+dik))+gol(q),q@A(.80,0,-.60)-(.030 if haars!='lang' else .040)+(.012 if haars=='lok' else .010 if haars=='krul' else 0),.010),kapt(q))),lo,hi,.0030*k,2600,.75,None,.15)
+        dik=.0065 if haars=='kort' else .010 if haars=='krul' else .013;kapt=(lambda q:q[:,2]-.040) if dek in('doek','hoed','punthoed','kapje','kufi','hoog','pet','fez','kappie') else (lambda q:np.full(len(q),-1.,F));fig.deel('haar',haar,L(lambda q:np.maximum(smax(ell(q,(-.010,0,.016),(.079+dik,.067+dik,.083+dik))+gol(q),q@A(.80,0,-.60)-(.030 if haars!='lang' else .040)+(.012 if haars=='lok' else .010 if haars=='krul' else 0),.010),kapt(q))),lo,hi,.0030*k,2600,.75,None,.15)
         if haars=='lok':
             lk=lambda q:U(.012,cap(q,(-.045,0,-.01),(-.052,0,-.088),.048,.038),*[cap(q,(-.012,y*.068,.018),(-.010,y*.074,-.082),.021,.017) for y in(-1,1)])+.0030*np.sin(q[:,2]*120+np.sin(np.arctan2(q[:,1],q[:,0]+.02)*7)*2.2)+gol(q)*.6
             fig.deel('haarnek',haar,L(lk),lo,hi,.0030*k,2600,.75,None,.15)
@@ -134,6 +134,21 @@ def hoofd(fig,H,yaw=0,pitch=0,rol=0,huid='a',dek=None,dekkl=(.8,.76,.66),haar=(.
         def hd(q):
             ro=np.sqrt(q[:,0]**2+q[:,1]**2);z=q[:,2]-.050;rand=np.maximum(np.abs(z+.010*np.cos(np.arctan2(q[:,1],q[:,0])*2)*(ro/.14)**2)-.0045,ro-.140);bol=smax(ro-(.086-.22*np.clip(z,0,.10)),np.abs(z-.034)-.034-.010*np.clip(ro/.06,0,1),.016);return smin(rand,bol,.010)
         fig.deel('hoed',dekkl,L(hd),H-(.17*k,.17*k,.03*k),H+(.17*k,.17*k,.18*k),.0036*k,3600,.8)
+    if dek=='hoog':                                                  # hoge hoed, negentiende eeuw
+        def hh2(q):
+            ro=np.sqrt(q[:,0]**2+q[:,1]**2);z=q[:,2]-.050;rand=np.maximum(np.abs(z+.012*np.cos(np.arctan2(q[:,1],q[:,0])*2)*(ro/.12)**2)-.0038,ro-.117);bol=smax(ro-(.083-.06*np.clip(z,0,.07)+.09*np.clip(z-.07,0,.1)),np.abs(z-.066)-.066,.008);return smin(rand,bol,.006)
+        fig.deel('hoed',dekkl,L(hh2),H-(.15*k,.15*k,.03*k),H+(.15*k,.15*k,.23*k),.0036*k,3600,.45)
+    if dek=='pet':                                                   # platte pet
+        def pt_(q):
+            ro=np.sqrt((q[:,0]+.006)**2+q[:,1]**2);z=q[:,2]-.052;bol=smax(ro-(.085+.22*np.clip(z,0,.030)-.5*np.clip(z-.034,0,.05)),np.abs(z-.022)-.024,.010);kl_=np.maximum(np.abs(z+.006+.10*(q[:,0]-.06))-.0036,np.sqrt((q[:,0]-.055)**2+q[:,1]**2)-.062);return smin(bol,np.maximum(kl_,.045-q[:,0]),.005)
+        fig.deel('hoed',dekkl,L(pt_),H-(.15*k,.15*k,.03*k),H+(.17*k,.15*k,.15*k),.0034*k,3000,.7)
+    if dek=='fez':
+        fig.deel('kufi',dekkl,L(lambda q:smax(np.sqrt((q[:,0]+.008)**2+q[:,1]**2)-(.0835-.16*(q[:,2]-.045)),np.abs(q[:,2]-.090)-.047,.006)),lo,hi+.04,.0030*k,3600,.8)
+        fig.deel('kwast',(.02,.02,.022),L(lambda q:U(.004,cap(q,(-.008,0,.138),(-.070,.0,.137),.0032),cap(q,(-.070,0,.137),(-.088,0,.070),.0036,.0075))),lo,hi+.04,.0030*k,700,.8)
+    if dek=='kappie':                                                # witte kap met brede luifel
+        def kp(q):
+            b=smax(ell(q,(-.014,0,.020),(.096,.084,.094)),q@A(.62,0,-.785)-.030,.006);ro=np.sqrt((q[:,1]*1.0)**2+((q[:,2]-.012)*.95)**2);lf=smax(np.abs(ro-(.090+.20*np.clip(q[:,0]-.02,0,.09)))-.0042,smax(np.abs(q[:,0]-.060)-.045,-.045-q[:,2],.004),.003);return smin(b,lf,.008)+.0012*np.sin(q[:,0]*260)
+        fig.deel('doek',dekkl,L(kp),lo-.02,hi+.04,.0032*k,4200,.85)
     if dek=='kapje':
         fig.deel('kapje',dekkl,L(lambda q:smax(ell(q,(-.016,0,.022),(.092,.082,.088))+.0016*np.sin(np.arctan2(q[:,2],-q[:,0]+.02)*30),q@A(.94,0,-.34)-.018,.006)),lo,hi,.0032*k,3000,.85)
     if dek=='kufi':
