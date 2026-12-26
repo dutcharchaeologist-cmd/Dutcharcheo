@@ -1,5 +1,5 @@
 """Trade goods, weapons and museum furniture.
-Usage: python goods.py <out.glb> [name,name]     builds the models (all, or only the ones named)
+Usage: python goods.py <out.glb> [name,name]     builds the models (all, or only the ones named); pack them with gltf-transform quantize as in build.sh
        python goods.py tex <assets/tex>          draws the picture that the small things share: tex/goods.webp and tex/hd/goods.webp, _n (relief), _r (shade, roughness)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
@@ -65,16 +65,18 @@ def textures(out):
     m = 240; a, b = np.abs(noise(m, m, 9, 41, 2)), noise(m, m, 30, 42); c = mix(hx('#b58f63'), hx('#7a4f31'), sm(.02, .35, a)); put('nutmeg', c * (1 + b * .07)[..., None], sm(.35, 0, a) * 3 + b, .6, cav=.2)
     a, b = noise(m, m, (2.2, 60), 44, 3), noise(m, m, 20, 45); c = mix(hx('#8a4a24'), hx('#c98a55'), .45 + a * .20 + b * .10); put('cinna', c, a * 1.6, .7, cav=.2)
     a = noise(112, 112, 9, 47); c = mix(hx('#1c1f17'), hx('#39392a'), .5 + a * .25); c = mix(c, hx('#a39d82'), sm(1.2, 2.2, a) * .6); put('brine', c, a * .3, .16 + .3 * sm(1.2, 2.2, a), cav=0)
-    Y, X = np.mgrid[0:112, 0:112]; d = np.hypot(X - 56, Y - 56) / 50; a = noise(112, 112, 5, 48); H = np.exp(-((d - .84) / .05) ** 2) * 4 + ((np.abs(X - Y) < 6) | (np.abs(X + Y - 112) < 6)) * (d < .62) * 5 + (np.abs(X - 56) < 4) * (np.abs(Y - 56) < 30) * 4; H = nd.gaussian_filter(H * 1.0, 1.4) + a * .4; c = mix(hx('#6b6e72'), hx('#a3a6a8'), .3 + H * .09 + a * .06); put('lead', c, H, .5, 'edge', 'edge', cav=.15)
+    Y, X = np.mgrid[0:112, 0:112]; d = np.hypot(X - 56, Y - 56) / 50; keys = np.zeros((112, 112))  # the crossed keys of Leiden, as on the seals in Museum De Lakenhal
+    for q in (1, -1): u, v = ((X - 56) * q + (Y - 56)) / 1.414, ((X - 56) * q - (Y - 56)) / 1.414; keys = np.maximum(keys, ((np.abs(v) < 3) & (u > -30) & (u < 22)) | (np.abs(np.hypot(u - 25, v) - 6) < 2.6) | ((u > -31) & (u < -17) & (v * q < 0) & (np.abs(v) < 12) & (np.abs(u + 24) > 2)))
+    keys = keys.astype(float); a = noise(112, 112, 5, 48); H = np.exp(-((d - .84) / .05) ** 2) * 4 + keys * 5; H = nd.gaussian_filter(H * 1.0, 1.4) + a * .4; c = mix(hx('#6b6e72'), hx('#a3a6a8'), .3 + H * .09 + a * .06); put('lead', c, H, .5, 'edge', 'edge', cav=.15)
     # old polished iron: stains, fine scratches, a few pits
-    h, w = 368, 240; a, b, g = noise(h, w, 24, 75), noise(h, w, 2.4, 76, 2), noise(h, w, (30, .8), 77, 2); pit = sm(1.8, 2.7, b); c = mix(hx('#b4b7ba'), hx('#e2e4e5'), .5 + g * .07 + b * .06); c = mix(c, hx('#8f7f6e'), sm(.5, 2.0, a) * .5); c = mix(c, hx('#54463a'), pit * .6); put('patina', c, g * .05 + b * .018 - pit * .7, .34 + .24 * sm(-.3, 1.8, a) + .05 * b + .2 * pit, cav=.1)
+    h, w = 368, 240; a, b, g = noise(h, w, 24, 75), noise(h, w, 2.4, 76, 2), noise(h, w, (30, .8), 77, 2); pit = sm(1.8, 2.7, b); c = mix(hx('#b4b7ba'), hx('#e2e4e5'), .5 + g * .06 + b * .012); c = mix(c, hx('#8f7f6e'), sm(.5, 2.0, a) * .5); c = mix(c, hx('#54463a'), pit * .6); put('patina', c, g * .05 + b * .018 - pit * .7, .33 + .22 * sm(-.3, 1.8, a) + .010 * b + .03 * g + .2 * pit, cav=.1)
     # sawn end of a plank: year rings, cracks, saw marks
     m = 240; Y, X = np.mgrid[0:n, 0:n]; f = noise(n, n, 40, 51); d = np.hypot(X - 170, Y - 640) + f * 7; q = (d / 21 + .3 * np.sin(d / 55)) % 1; late = sm(.45, .93, q) * (1 - sm(.93, 1, q)); an = np.arctan2(Y - 640, X - 170); saw = noise(n, n, (1.4, 90), 53, 2); c = mix(hx('#c29a66'), hx('#8b6038'), late * .8); c = c * (1 + saw * .05 + f * .04)[..., None]; H = late * 1.2 + saw * .8
     for i, (a0, l0, l1) in enumerate(((-1.95, 250, 470), (-1.62, 170, 330), (-1.30, 300, 640), (-1.05, 200, 420), (-1.75, 420, 640))): k = np.exp(-((an - a0 - .02 * np.sin(d / 30)) * d / 2.6) ** 2) * sm(l0, l0 + 40, d) * (1 - sm(l1 - 60, l1, d)); c = mix(c, hx('#3a2616'), k * .9); H = H - k * 6
     put('end', c, H, .85, 'edge', 'edge', cav=.2)
     # sacking: plain weave with thick and thin threads
-    p = 10; r = np.random.default_rng(61); i, j = X // p, Y // p; a, b = np.abs(np.sin(math.pi * X / p)), np.abs(np.sin(math.pi * Y / p)); ti, tj = r.uniform(.90, 1.07, 60)[i], r.uniform(.90, 1.07, 60)[j]; sl = noise(n, n, (24, 3), 62, 2) * .08, noise(n, n, (3, 24), 63, 2) * .08
-    zw, zf = a * (.9 + sl[0]) + .55 * (-1.) ** i * np.sin(math.pi * Y / p), b * (.9 + sl[1]) - .55 * (-1.) ** j * np.sin(math.pi * X / p); H = np.maximum(zw, zf); f = noise(n, n, 70, 64); c = hx('#cfb08b') * np.where(zw > zf, ti + sl[0], tj + sl[1])[..., None] * (1 + f * .05)[..., None]; c = mix(hx('#5a4330') * np.ones_like(c), c, sm(.25, .95, H)); put('weave', c, H * 2.6, .92, cav=.3, dirt=.55)
+    p = 10; r = np.random.default_rng(61); i, j = X // p, Y // p; a, b = np.abs(np.sin(math.pi * X / p)), np.abs(np.sin(math.pi * Y / p)); ti, tj = r.uniform(.955, 1.035, 60)[i], r.uniform(.955, 1.035, 60)[j]; sl = noise(n, n, (24, 3), 62, 2) * .08, noise(n, n, (3, 24), 63, 2) * .08
+    zw, zf = a * (.9 + sl[0]) + .55 * (-1.) ** i * np.sin(math.pi * Y / p), b * (.9 + sl[1]) - .55 * (-1.) ** j * np.sin(math.pi * X / p); H = np.maximum(zw, zf); c = hx('#cfb08b') * np.where(zw > zf, ti + sl[0], tj + sl[1])[..., None]; c = mix(hx('#5a4330') * np.ones_like(c), c, sm(.25, .95, H)); put('weave', c, H * 2.6, .92, cav=.3, dirt=.55)
     # cast iron: pitted, with rust
     a, b = noise(n, n, 34, 71), noise(n, n, 3, 72, 2); H, I, L, W, rn = scatter(n, 230, 5, 4.6, 0, 73, dome, lo=.3, hi=1.3); pit = np.where(H > -8, H, 0); c = mix(hx('#38383a'), hx('#5b5754'), .45 + b * .16 + a * .1); c = mix(c, hx('#7d4c2d'), sm(.5, 1.9, a + b * .35) * .75); c = mix(c, hx('#2b1c14'), np.clip(pit / 7, 0, 1) * .6); put('cast', c, a * 1.2 + b * .7 - pit * .7, .50 + .22 * sm(.4, 1.6, a), cav=.2)
     # rope of three strands
@@ -94,7 +96,7 @@ def textures(out):
     g = noise(h, w, (1.5, 60), 92, 2); q = np.clip((t - .085) / .235, 0, 1); V2 = .30 + .40 * q + .30 * np.abs(np.sin((q * 4.5 + g * .05) * math.pi)) ** .7; H = nd.gaussian_filter(np.where(t < .075, .55, np.where(t < .325, V2, H)), .9, mode=('nearest', 'wrap')); f = noise(h, w, 7, 91)
     c = mix(hx('#b9824a'), hx('#fff4da'), sm(.05, .66, H + f * .03)); c = mix(c, hx('#dcae7c'), sm(1.4, 2.6, f) * .4); put('carve', c, H * 8.5 + f * .25, .46 - .10 * H + .05 * f, 'edge', cav=.14, dirt=.5)
     N = np.stack([NX, NY, np.ones((S, S))], 2); N /= np.linalg.norm(N, axis=2, keepdims=True); im = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)); os.makedirs(out + '/hd', exist_ok=True)
-    im(C).save(out + '/hd/goods.webp', quality=84, method=6); im(N * .5 + .5).save(out + '/hd/goods_n.webp', quality=84, method=6); im(np.stack([.35 + .65 * A, R, np.zeros((S, S))], 2)).resize((512, 512), Image.LANCZOS).save(out + '/hd/goods_r.webp', quality=78, method=6); im(C).resize((512, 512), Image.LANCZOS).save(out + '/goods.webp', quality=82, method=6)
+    im(C).save(out + '/hd/goods.webp', quality=84, method=6); im(N * .5 + .5).save(out + '/hd/goods_n.webp', quality=77, method=6); im(np.stack([.35 + .65 * A, R, np.zeros((S, S))], 2)).resize((512, 512), Image.LANCZOS).save(out + '/hd/goods_r.webp', quality=78, method=6); im(C).resize((512, 512), Image.LANCZOS).save(out + '/goods.webp', quality=82, method=6)
     print({f: os.path.getsize(f'{out}/{f}') // 1024 for f in ('hd/goods.webp', 'hd/goods_n.webp', 'hd/goods_r.webp', 'goods.webp')}, 'KB')
 
 # ----- building blocks -----
@@ -124,13 +126,15 @@ def walk(L, cell):
         if not 0 <= t + d * q <= 1: d = -d
         t = clamp(t + d * q, 0, 1); o.append(t)
     return o
+NOPIC = {'iron', 'brass', 'gold', 'steel', 'flint', 'leather', 'glass_case'}
 class G(Kit):
     """The kit with seams that do not show, finer pictures for small things (k = how much finer) and the shared picture above."""
     def __init__(s, seed): super().__init__(seed); s.crisp, s.soft = set(), set()
     def fit(s, a, b):
         """Scale and random shift that bring a..b inside -1..1: such places in a picture take half the room in the packed file."""
         k = min(1, 1.998 / max(1e-9, b - a)); return k, s.r.uniform(-.9995 - k * a, .9995 - k * b)
-    def put(s, P, F, U, mat, var=1.0, M=None, jit=.0, soft=False, crisp=False):
+    def put(s, P, F, U, mat, var=1.0, M=None, jit=.0, soft=False, crisp=False, paint=False):
+        if mat in NOPIC and not paint: U = [[(0, 0)] * len(f) for f in F]
         n0 = len(s.f); fl = M is not None and M.to_3x3().determinant() < 0; s.raw(P, F, mat, var, [(0, 0)] * len(P), M, True, jit); s.uv[n0:] = [u[::-1] if fl else list(u) for u in U]
         if soft: s.soft.update(range(n0, len(s.f)))
         if crisp: s.crisp.update(range(n0, len(s.f)))
@@ -276,7 +280,7 @@ def staves(K, rad, H, n, M=None, br=.27, k=3.0, mat='oak'):
         a = i / n * math.tau; w = math.tau / n / 2; cs = [(-w, -.0045), (0, 0), (w, -.0045)]
         K.sheet(lambda u, v: (lambda c, y: ((rad(y) + c[1]) * math.cos(a + c[0]), y, -(rad(y) + c[1]) * math.sin(a + c[0])))(cs[round(u * 2)], hs[round(v * 3)] * H), 2, 3, mat, out=lambda c: V(c.x, 0, c.z), var=K.r.uniform(.82, 1.16), M=M, k=k)
 def hoops(K, rad, y0, y1, t0, t1, M=None, n=14, th=.011):
-    """A bundle of split willow hoops: in the 17th century casks were bound with wood, not with iron."""
+    """A bundle of split hoops of willow or poplar, the usual binding for herring and beer casks."""
     K.turn([(rad(y0) - .003, y0), (rad(y0) + th, y0 + .003), (rad(y1) + th, y1 - .003), (rad(y1) - .003, y1)], n, 'goods', M, a0=K.r.random() * 6, R='hoop', rep=.70, tv=[t0, t0 + .01, t1 - .01, t1], var=K.r.uniform(.92, 1.1))
 def boards(K, r, nb, mat, M, k=3.0, ch=.0025):
     """Round head of a cask, made of boards; lies in the plane y = 0 and looks up."""
@@ -393,15 +397,15 @@ def cloth():
     K.sheet(bale, 16, 10, 'goods', 'weave', 1, 1, out=lambda c: V(0, c.y - h / 2, c.z)); [K.local([bale(i / 16, 0 if s < 0 else 1) for i in range(16)], [list(range(16))[::s]], 'goods', None, .8, 1, 0, ends='weave') for s in (-1, 1)]
     for x in (-.55, 0, .55): K.pipe([(x * W / 2, h / 2 + max(-h / 2 + .005, sn * q * (h / 2 * .985 + .003)), cs * q * (D / 2 * .985 + .003)) for cs, sn, q in [(math.cos(a), math.sin(a), (abs(math.cos(a)) ** 5 + abs(math.sin(a)) ** 5) ** -.2) for a in [i / 12 * math.tau + .26 for i in range(12)]]], .0065, 'rope', 4, closed=True)
     folded(K, T(-.17, h * 1.0, .0, 0, .05), .52, .135, .40, 'clothred', 3); folded(K, T(-.165, h + .136, .005, 0, -.03), .50, .085, .38, 'clothraw', 2); tie(K, T(-.17, h + .112, .0, 0, .05), .408, .238, .0055)
-    f = T(0, 0, 0, 0, -math.pi / 2); roll(K, T(.245, h + .080, .06, 0, .08) @ f, .54, .080, 'clothblue', 2); roll(K, T(.405, h + .077, .05, 0, -.05) @ f, .54, .076, 'clothraw', 3); roll(K, T(.328, h + .207, .07, 0, .02) @ f, .56, .073, 'clothred', 5)
+    f = T(0, 0, 0, 0, -math.pi / 2); roll(K, T(.245, h + .080, .06, 0, .08) @ f, .54, .080, 'clothblue', 2); roll(K, T(.405, h + .077, .05, 0, -.05) @ f, .54, .076, 'clothraw', 3, th=.0150); roll(K, T(.328, h + .207, .07, 0, .02) @ f, .56, .073, 'clothred', 5)
     # lead seal of the cloth hall, on a string from the red pack
     K.pipe([(-.05, h + .10, .205), (-.045, h + .07, .222), (-.045, h + .035, .224)], .0018, 'rope', 3); K.turn([(.017, -.003), (.0185, 0), (.017, .003), (0, .003)], 10, 'goods', T(-.045, h + .018, .226, math.pi / 2), R='lead', flat=({0, 1, 2}, .039)); done(K, 'good_cloth', .3)
 def beer():
     K = G(107); L, r0, r1 = .66, .177, .222; rad = lambda y: r0 + (r1 - r0) * math.sin(math.pi * clamp(y / L, 0, 1)) ** .85; y = .315
     for x in (-.235, .235):
-        M = T(x, y, -L / 2, math.pi / 2, 0, 0) @ T(0, 0, 0, 0, K.r.random() * .4); staves(K, rad, L, 13, M, .278)
-        for y0, y1, t0, t1 in ((.012, .080, 0, .75), (.160, .206, .5, 1), (L - .206, L - .160, 0, .5), (L - .080, L - .012, .25, 1)): hoops(K, rad, y0, y1, t0, t1, M, 13)
-        K.turn([(r0 - .003, L - .001), (r0 - .016, L - .004), (r0 - .017, L - .034)], 13, 'oak', M, a0=math.pi / 13, k=3, var=.95); boards(K, r0 - .010, 4, 'oak', M @ T(0, L - .030, 0, 0, .3)); K.local([(math.cos(i / 13 * math.tau) * (r0 - .001), .001, math.sin(i / 13 * math.tau) * (r0 - .001)) for i in range(13)], [list(range(13))], 'oak', M, .7, 3, 2); K.turn([(.024, 0), (.022, .011), (0, .013)], 7, 'oak', T(x, y + r1 - .004, 0), k=4, var=1.15)
+        M = T(x, y, -L / 2, math.pi / 2, 0, 0) @ T(0, 0, 0, 0, K.r.random() * .4); staves(K, rad, L, 12, M, .278)
+        for y0, y1, t0, t1 in ((.012, .080, 0, .75), (.160, .206, .5, 1), (L - .206, L - .160, 0, .5), (L - .080, L - .012, .25, 1)): hoops(K, rad, y0, y1, t0, t1, M, 12)
+        K.turn([(r0 - .003, L - .001), (r0 - .016, L - .004), (r0 - .017, L - .034)], 12, 'oak', M, a0=math.pi / 12, k=3, var=.95); boards(K, r0 - .010, 3, 'oak', M @ T(0, L - .030, 0, 0, .3)); K.local([(math.cos(i / 13 * math.tau) * (r0 - .001), .001, math.sin(i / 13 * math.tau) * (r0 - .001)) for i in range(13)], [list(range(13))], 'oak', M, .7, 3, 2); K.turn([(.024, 0), (.022, .011), (0, .013)], 7, 'oak', T(x, y + r1 - .004, 0), k=4, var=1.15)
     for z in (-.215, .215):
         K.block(1.04, .10, .10, 'timber', T(0, .05, z), .006, .95, 3, ends='end')
         for x, s in ((-.42, 1), (-.05, -1), (.05, 1), (.42, -1)): K.slab([(0, 0), (.13, 0), (0, .075)] if s > 0 else [(0, 0), (0, .075), (-.13, 0)], .075, 'timber', T(x - (.02 if abs(x) > .1 else .0) * s, .10, z), 0, 1.05, 3)
@@ -457,14 +461,14 @@ def sign():
     for z in (-.17, .17): ring(K, T(0, y0 - .046, c + z, 0, math.pi / 2), .018, .0036, sy=1.25); ring(K, T(0, -.020, c + z, 0, 0, 0), .026, .0042, n=6, sy=1.35)
     for s in (1, -1):  # gilded scales on both sides
         M = TR @ T(0, -.085, s * .017, 0, 0 if s > 0 else math.pi)
-        K.pipe([(0, .010, .004), (0, -.05, .004), (0, -.25, .004), (0, -.30, .004)], lambda t: .0055 + .003 * math.sin(t * 9), 'gold', 5, M); K.block(.13, .016, .012, 'gold', M @ T(0, -.31, .004), 0); K.block(.075, .014, .012, 'gold', M @ T(0, -.297, .004), 0); K.pipe([(lerp(-.17, .17, i / 8), -.066 + .020 * math.cos((i / 4 - 1) * 1.5), .006) for i in range(9)], lambda t: .0045 + .0040 * (1 - abs(2 * t - 1)), 'gold', 5, M); K.ball2(.013, 'gold', M @ T(0, .008, .004), 7, 4)
+        K.pipe([(0, .010, .004), (0, -.05, .004), (0, -.25, .004), (0, -.30, .004)], lambda t: .0055 + .003 * math.sin(t * 9), 'gold', 4, M); K.block(.13, .016, .012, 'gold', M @ T(0, -.31, .004), 0); K.block(.075, .014, .012, 'gold', M @ T(0, -.297, .004), 0); K.pipe([(lerp(-.17, .17, i / 8), -.066 + .020 * math.cos((i / 4 - 1) * 1.5), .006) for i in range(9)], lambda t: .0045 + .0040 * (1 - abs(2 * t - 1)), 'gold', 5, M); K.ball2(.013, 'gold', M @ T(0, .008, .004), 6, 3)
         for q in (1, -1):
             x = q * .17; K.sheet(lambda u, v: (x + (u * 2 - 1) * .068, -.225 - math.sin(u * math.pi) * .030 * v, .004 + .012 * math.sin(v * math.pi) ** .5 if 0 < v < 1 else .001), 8, 2, 'gold', out=(0, 0, 1), M=M); K.pipe([(x - .070, -.224, .006), (x + .070, -.224, .006)], .0045, 'gold', 4, M); [K.pipe([(x, -.066, .006), (x + d, -.224, .006)], .0026, 'gold', 3, M, caps=False) for d in (-.062, 0, .062)]
     done(K, 'good_sign', .25, None)
 
 # ----- weapons -----
 def pistol():
-    """Dutch flintlock pistol, about 1660. The barrel points up (+y), the trigger is at +z, the lock at -x (the right-hand side). The hand closes at (0, 0, 0)."""
+    """Dutch flintlock pistol, about 1660, after the ones from Maastricht in the Rijksmuseum (NG-2002-23-191 and 198: 46 cm, bore 12 to 14 mm, ring and drum-shaped band on the barrel). The barrel points up (+y), the trigger is at +z, the lock at -x (the right-hand side). The hand closes at (0, 0, 0)."""
     K = G(150); ax = -.0400; PA = ('patina', .13); st = lambda **o: dict(R='patina', cell=.12, **o)
     # y, z, half width, half height up and down, slope of the grip in degrees, squareness
     ST = [(-.0765, .0385, .0030, .0040, .0040, 28, 2), (-.0748, .0376, .0105, .0125, .0125, 28, 2), (-.0685, .0346, .0172, .0203, .0200, 28, 2.1), (-.0570, .0291, .0202, .0238, .0232, 28, 2.1), (-.0430, .0220, .0185, .0218, .0212, 28, 2.1), (-.0270, .0138, .0150, .0178, .0175, 27, 2.1), (-.0100, .0052, .0134, .0158, .0158, 26, 2.1), (.0080, -.0035, .0130, .0152, .0154, 25, 2.1), (.0260, -.0120, .0134, .0156, .0158, 23, 2.2), (.0430, -.0190, .0147, .0164, .0162, 17, 2.4), (.0580, -.0238, .0164, .0172, .0162, 10, 2.9), (.0740, -.0270, .0176, .0176, .0150, 4, 3.6),
@@ -475,12 +479,12 @@ def pistol():
     ts = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12, 13, 14, 14.5, 15, 15.5, 16, 17, 18, 19]; mid = lambda c: V(0, c.y, SP[min(range(len(SP)), key=lambda i: abs(SP[i][0] - c.y))][1])
     n = 16; N = len(ts) - 1; K.sheet(lambda u, v: skin(ts[round(v * N)], u * math.tau), n, N, 'walnut', out=lambda c: c - mid(c), k=6, grain='v'); K.local([skin(19, i / n * math.tau) for i in range(n)], [list(range(n))[::-1]], 'walnut', None, .6, 7, 1)
     # brass butt cap with a tongue along both sides, and its button; brass nose at the other end
-    tc = lambda a: 2.55 + 1.55 * abs(math.cos(a)) ** 7 + .25 * abs(math.sin(a)) ** 7; q = 6; K.sheet(lambda u, v: (lambda j, a: skin(tc(a) * (0, .24, .46, .66, .84, 1, 1)[j], a, .0012 if j < q else -.0002))(round(v * q), u * math.tau), 18, q, 'brass', out=lambda c: c - V(0, -.045, .022)); K.turn([(.0056, -.001), (.0056, .0014), (.0034, .0032), (0, .0038)], 10, 'brass', T(0, -.0772, .0390, -math.radians(28) + math.pi))
+    tc = lambda a: 2.55 + 1.55 * abs(math.cos(a)) ** 7 + .25 * abs(math.sin(a)) ** 7; q = 6; K.sheet(lambda u, v: (lambda j, a: skin(tc(a) * (0, .24, .46, .66, .84, 1, 1)[j], a, .0012 if j < q else -.0002))(round(v * q), u * math.tau), 18, q, 'brass', out=lambda c: c - V(0, -.045, .022)); K.turn([(.0056, -.001), (.0056, .0014), (.0034, .0032), (0, .0038)], 10, 'brass', T(0, -.0772, .0390, -math.radians(28) + math.pi)); K.block(.0078, .0005, .0010, 'brass', T(0, -.0772, .0390, -math.radians(28) + math.pi) @ T(0, .0037, 0, 0, .5), 0, .12)
     K.sheet(lambda u, v: (lambda t, o: skin(t, u * math.tau, o))((18.35, 18.35, 19, 19)[round(v * 3)], (-.0002, .0009, .0009, -.0030)[round(v * 3)]) + V(0, .0012 * (v > .6), 0), n, 3, 'brass', out=lambda c: c - V(0, .405, -.034))
     # barrel: eight-sided, a turned ring, then round to the muzzle
     B = T(0, 0, ax); fl = 1 / math.cos(math.pi / 8); K.turn([(0, .0975), (.0122 * fl, .0975), (.0128 * fl, .0982), (.0108 * fl, .2130), (.0100 * fl, .2134)], 8, 'gunsteel', B, a0=math.pi / 8, crisp=True, **st())
-    K.turn([(.0100, .2125), (.0116, .2142), (.0121, .2160), (.0103, .2184), (.0103, .2206), (.0110, .2218), (.0099, .2244), (.0090, .3300), (.0083, .4240), (.0083, .4262), (.0092, .4272), (.0095, .4300), (.0092, .4330), (.0082, .4350), (.0068, .4350), (.0066, .3900)], 16, 'gunsteel', B, **st()); K.turn([(.0066, .392), (0, .392)], 8, 'gunsteel', B, var=.05, R='patina')
-    TG = Matrix(((1, 0, 0, 0), (0, math.cos(.24), -math.sin(.24), .0990), (0, math.sin(.24) * -1, -math.cos(.24), -.0463), (0, 0, 0, 1))); K.slab([(-.0045, 0), (.0045, 0), (.0040, -.022), (.0022, -.030), (-.0022, -.030), (-.0040, -.022)], .0022, 'gunsteel', TG, .0005, R=PA); K.pipe([(0, .4215, ax - .0082), (0, .4285, ax - .0082)], .0022, 'brass', 6, sq=.55); K.turn([(.0030, 0), (.0030, .0007), (.0012, .0014), (0, .0014)], 8, 'gunsteel', T(0, .0800, -.0452, -math.pi / 2 - .24), R='patina', cu=8)
+    K.turn([(.0100, .2125), (.0116, .2142), (.0121, .2160), (.0103, .2184), (.0103, .2206), (.0110, .2218), (.0099, .2244), (.0090, .3300), (.0083, .4205), (.0094, .4212), (.0097, .4270), (.0095, .4340), (.0085, .4350), (.0068, .4350), (.0066, .3900)], 16, 'gunsteel', B, **st()); K.turn([(.0066, .392), (0, .392)], 8, 'gunsteel', B, var=.05, R='patina')
+    TG = Matrix(((1, 0, 0, 0), (0, math.cos(.24), -math.sin(.24), .0990), (0, math.sin(.24) * -1, -math.cos(.24), -.0463), (0, 0, 0, 1))); K.slab([(-.0045, 0), (.0045, 0), (.0040, -.022), (.0022, -.030), (-.0022, -.030), (-.0040, -.022)], .0022, 'gunsteel', TG, .0005, R=PA); K.pipe([(0, .4235, ax - .0096), (0, .4310, ax - .0096)], .0022, 'brass', 6, sq=.55); K.turn([(.0030, 0), (.0030, .0007), (.0012, .0014), (0, .0014)], 8, 'gunsteel', T(0, .0800, -.0452, -math.pi / 2 - .24), R='patina', cu=8)
     # ramrod and its pipes
     zr = -.0238; K.turn([(.0036, .200), (.0036, .4110), (.0046, .4160), (.0050, .4270), (.0044, .4305), (0, .4312)], 8, 'walnut', T(0, 0, zr), k=6, var=.75)
     for y0, l in ((.198, .030), (.290, .014), (.368, .014)): K.turn([(.0042, y0), (.0059, y0 + .0010), (.0051, y0 + .0032), (.0051, y0 + l - .0032), (.0059, y0 + l - .0010), (.0040, y0 + l)], 9, 'brass', T(0, 0, zr))
@@ -592,7 +596,7 @@ def cushion():
     q = [c(i / 6) for i in range(6)]; K.pipe([f(t, 0, 1) for t in q] + [f(1, t, 1) for t in q] + [f(1 - t, 1, 1) for t in q] + [f(0, 1 - t, 1) for t in q], .0034, '+gilt', 4, closed=True); done(K, 'cushion', .1)
 def label():
     K = G(177); W, L = .14, .07; a = math.radians(32); d, h = math.cos(a) * L, math.sin(a) * L; b = .008; K.slab([(-d / 2, 0), (d / 2, 0), (d / 2, b), (-d / 2, h + b)][::-1], W, 'waxed', T(0, 0, 0, 0, -math.pi / 2), .0015, .95, 5, 2)
-    M = T(0, b + h / 2 + .0012, 0, a); w, l, t = W / 2 - .004, L / 2 - .004, .0016; q = .0009; P = [(-w, 0, l), (w, 0, l), (w, 0, -l), (-w, 0, -l)]; I = [(x * (1 - q / w), t, z * (1 - q / l)) for x, y, z in P]; uv = lambda x, z: (.5 + x / (2 * w), .5 - z / (2 * l)); F = [[4, 5, 6, 7]] + [[i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i] for i in range(4)]; A = P + I; K.put(A, F, [[uv(A[i][0], A[i][2]) for i in f] for f in F], 'brass', 1, M)
+    M = T(0, b + h / 2 + .0012, 0, a); w, l, t = W / 2 - .004, L / 2 - .004, .0016; q = .0009; P = [(-w, 0, l), (w, 0, l), (w, 0, -l), (-w, 0, -l)]; I = [(x * (1 - q / w), t, z * (1 - q / l)) for x, y, z in P]; uv = lambda x, z: (.5 + x / (2 * w), .5 - z / (2 * l)); F = [[4, 5, 6, 7]] + [[i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i] for i in range(4)]; A = P + I; K.put(A, F, [[uv(A[i][0], A[i][2]) for i in f] for f in F], 'brass', 1, M, paint=True)  # the game can paint a text on the plate
     for x in (1, -1): K.turn([(.0030, 0), (.0028, .0008), (0, .0014)], 8, 'iron', M @ T(x * (w - .007), t, 0), var=1.2); K.block(.0040, .0003, .0007, 'iron', M @ T(x * (w - .007), t + .0013, 0, 0, .6 * x), 0, .15)
     done(K, 'label', .05)
 def frame():
@@ -635,7 +639,7 @@ def sign_lamp():
     t = y0 + h; K.turn([(r + .004, t - .006), (r + .020, t - .004), (r + .022, t + .002), (r + .004, t + .020), (r * .62, t + .052), (.036, t + .072), (.034, t + .078), (.034, t + .100), (.044, t + .102), (.040, t + .110), (.012, t + .126), (0, t + .130)], n, 'iron', T(0, 0, c), crisp=True); ring(K, T(0, t + .140, c, 0, math.pi / 2), .014, .0034); done(K, 'sign_lamp', .2, None)
 def rope_post():
     """Post with a cord to the next one, 1.2 m to the right; and the same post without cord, for the end of the row."""
-    h = .92; K = G(182); K.turn([(.140, 0), (.146, .008), (.144, .022), (.128, .034), (.060, .052), (.034, .070), (.030, .085)], 18, 'brass'); K.turn([(.024, .075), (.030, .095), (.0235, .13), (.0225, .45), (.021, h - .10), (.026, h - .085)], 10, 'dark', k=4); K.turn([(.027, h - .095), (.031, h - .083), (.0265, h - .070), (.0265, h - .030), (.031, h - .017), (.018, h - .004), (.017, h + .006), (.032, h + .028), (.034, h + .044), (.024, h + .064), (0, h + .073)], 14, 'brass')
+    h = .92; K = G(182); K.turn([(.140, 0), (.146, .008), (.144, .022), (.128, .034), (.060, .052), (.034, .070), (.030, .085)], 18, 'brass'); K.turn([(.024, .075), (.030, .095), (.0235, .13), (.0225, .45), (.021, h - .10), (.026, h - .085)], 10, 'waxed', k=4, var=.34); K.turn([(.027, h - .095), (.031, h - .083), (.0265, h - .070), (.0265, h - .030), (.031, h - .017), (.018, h - .004), (.017, h + .006), (.032, h + .028), (.034, h + .044), (.024, h + .064), (0, h + .073)], 14, 'brass')
     for s in (1, -1): ring(K, T(s * .036, h - .052, 0), .011, .0032, 'brass')
     end = done(K, 'rope_post_end', .3); K = G(183); a, y1 = 1.2, h - .058; x0, x1 = .050, a - .050; f = lambda t: y1 - .235 * (1 - (2 * t - 1) ** 2); K.pipe([(lerp(x0 + .024, x1 - .024, t), f(t), 0) for t in [i / 18 for i in range(19)]], .0135, '+cordred', 7, caps=False, lay=1.1)
     for s, x in ((1, x0), (-1, x1)): M = T(x, y1 - .001, 0, 0, 0, -s * math.pi / 2 - s * .62); K.turn([(.0, -.004), (.0165, .003), (.0165, .034), (.0180, .038), (.012, .043)], 9, 'brass', M); K.pipe([(x + s * .002, y1, 0), (x - s * .010, y1 + .010, 0), (x - s * .018, y1 + .006, 0), (x - s * .017, y1 - .004, 0)], .0030, 'brass', 4)
@@ -647,11 +651,16 @@ def shrink(path):
     b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); raw = b[28 + n:]; A, B = j['accessors'], j['bufferViews']; part = [raw[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']] for v in B]
     for i in {p['attributes']['TEXCOORD_0'] for m in j['meshes'] for p in m['primitives']}:
         a = A[i]; d = np.frombuffer(part[a['bufferView']], '<f4').reshape(-1, 2).copy()
+        if np.ptp(d, 0).max() < 1e-6:  # no picture on this part (see NOPIC)
+            for m in j['meshes']:
+                for p in m['primitives']:
+                    if p['attributes'].get('TEXCOORD_0') == i: del p['attributes']['TEXCOORD_0']
+            continue
         if d.min() > -1e-5 and d.max() < 1 + 1e-5: continue
         d -= np.maximum(0, np.ceil(d.max(0) - 1 - 1e-4)); assert d.min() > -1.001 and d.max() < 1.001, (i, d.min(0), d.max(0)); part[a['bufferView']] = np.round(np.clip(d, -1, 1) * 32767).astype('<i2').tobytes(); a.update(componentType=5122, normalized=True); a.pop('min', 0); a.pop('max', 0)
     o = b''
     for v, p in zip(B, part): v['byteOffset'] = len(o); v['byteLength'] = len(p); o += p + b'\0' * (-len(p) % 4)
-    j['buffers'][0]['byteLength'] = len(o); j['extensionsUsed'] = j['extensionsRequired'] = ['KHR_mesh_quantization']; t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(o)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(o), 0x004E4942) + o)
+    j['buffers'][0]['byteLength'] = len(o); j['materials'] = [{'name': m['name']} for m in j['materials']]; j['extensionsUsed'] = j['extensionsRequired'] = ['KHR_mesh_quantization']; t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(o)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(o), 0x004E4942) + o)
 ALL = [herring, cheese, salt, grain, timber, cloth, beer, spice, closed, sign, pistol, chainshot, grape, shot, case_table, case_tall, case_dress, cushion, label, frame, box_money, sign_round, sign_lamp, rope_post]
 if __name__ == '__main__':
     if sys.argv[1] == 'tex': textures(sys.argv[2]); sys.exit()
