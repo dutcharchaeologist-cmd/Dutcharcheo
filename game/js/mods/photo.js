@@ -9,14 +9,14 @@ export default g => {
   /** What the camera looks at: the ship when you stand at the wheel, otherwise you. */
   function begin() {
     const v = g.me, land = g.mode === 'land', ship = !land && g.mode !== 'deck', W = land ? V.set(P.x, P.y + 1.15, P.z) : ship ? V.set(v.x, v.y + v.d.L * .24, v.z) : (g.stand || v).toWorld(P.x, P.y + 1.15, P.z, V), base = land ? 0 : (g.stand || v).yaw;
-    S = { T: W.clone(), yaw: base + (ship ? 2.5 : g.view.yaw + .35), pitch: ship ? .10 : .06, dist: ship ? v.d.L * 1.5 : 3.6, min: ship ? v.d.L * .5 : 1.3, max: g.inside ? 5 : ship ? 160 : 40, ship, shape: innerWidth < innerHeight ? 0 : 2, pose: 0, name: true, t: env.t, fov0: g.cam.fov, day0: env.day, day: env.day, lift: 0, snap: 0, url: null };
+    S = { T: W.clone(), yaw: base + (ship ? 2.5 : g.view.yaw + .35), pitch: ship ? .10 : .06, dist: ship ? v.d.L * 1.5 : 3.6, min: ship ? v.d.L * .5 : 1.3, max: g.inside && !g.inside.open ? 5 : ship ? 160 : 40, ship, shape: innerWidth < innerHeight ? 0 : 2, pose: 0, name: true, t: env.t, fov0: g.cam.fov, day0: env.day, day: env.day, lift: 0, snap: 0, url: null };
   }
   function layout() { // the frame, with room for the buttons below it
     const W = innerWidth, H = innerHeight, [, w, h] = SHAPES[S.shape], low = ui.bar.offsetHeight + 14, k = Math.min((W - 16) / w, (H - low - 16) / h); S.fh = h * k; S.cy = 8 + (H - low - 8) / 2; Object.assign(ui.frame.style, { width: w * k + 'px', height: S.fh + 'px', left: (W - w * k) / 2 + 'px', top: S.cy - S.fh / 2 + 'px' });
   }
   function person(dt) {
     const on = S && !S.ship && POSES[S.pose]; if (!on) { if (doll) doll.g.visible = false; return; } doll ||= new g.Human('captain', { coat: '#7a2a1e', seed: .4, look: 0 }); const h = doll, deck = g.mode === 'deck', ship = g.stand || g.me, home = deck ? ship.m.body : g.scene; if (h.g.parent !== home) home.add(h.g); h.g.visible = true; h.g.position.set(P.x, P.y, P.z); S.face ??= S.yaw - (deck ? ship.yaw : 0); h.g.rotation.set(0, S.face, 0);
-    if (g.save.nova?.hat && g.save.nova.cap !== false && g.has('hat_fox') && !h.cap) { h.cap = g.model('hat_fox'); h.cap.position.set(0, .115, .012); h.b.head.add(h.cap); } const a = S.yaw, c = Math.cos(S.pitch) * S.dist; V.set(S.T.x + Math.sin(a) * c, S.T.y + 1, S.T.z + Math.cos(a) * c); h.update(Math.max(dt, .001), on, home === g.scene ? { x: V.x, y: V.y, z: V.z } : null);
+    if (g.save.nova?.hat && g.save.nova.cap !== false && g.has('hat_fox') && !h.cap) { h.cap = g.model('hat_fox'); h.cap.position.set(0, .115, .012); h.b.head.add(h.cap); } if (h.cap) { const w = g.save.nova.cap !== false; if (h.cap.visible !== w || h.worn == null) { h.worn = h.cap.visible = w; h.bare(w); } } const a = S.yaw, c = Math.cos(S.pitch) * S.dist; V.set(S.T.x + Math.sin(a) * c, S.T.y + 1, S.T.z + Math.cos(a) * c); h.update(Math.max(dt, .001), on, home === g.scene ? { x: V.x, y: V.y, z: V.z } : null);
   }
   /** The picture itself: one frame at its own size. */
   function snap(R) {
@@ -45,7 +45,7 @@ export default g => {
     menu(line) { if (g.G.started && !g.fight && g.mode !== 'cannon') line(t('photo'), btn(t('phOpen'), '', () => g.show('photo'))); },
     always(dt) { if (!S || g.isOpen() !== 'photo') return; env.t = S.t - dt; env.day = S.day - dt / 840; },
     cam(dt, c) {
-      if (!S || g.isOpen() !== 'photo' || !ui) return; const p = Math.cos(S.pitch) * S.dist, y = S.T.y + S.lift * S.dist * .28, x0 = S.T.x + Math.sin(S.yaw) * p, z0 = S.T.z + Math.cos(S.yaw) * p; let h = S.T.y + Math.sin(S.pitch) * S.dist; if (!g.inside) h = Math.max(h, g.groundH(x0, z0) + .35, g.seaHeight(x0, z0) + .5); else { h = clamp(h, g.inside.oy + .25, g.inside.oy + (g.inside.h || 3) - .2); } c.position.set(x0, h, z0); if (g.inside?.fit) { const [a, b] = g.inside.fit(x0, z0); c.position.x = a; c.position.z = b; }
+      if (!S || g.isOpen() !== 'photo' || !ui) return; const p = Math.cos(S.pitch) * S.dist, y = S.T.y + S.lift * S.dist * .28, x0 = S.T.x + Math.sin(S.yaw) * p, z0 = S.T.z + Math.cos(S.yaw) * p; let h = S.T.y + Math.sin(S.pitch) * S.dist; if (!g.inside) h = Math.max(h, g.groundH(x0, z0) + .35, g.seaHeight(x0, z0) + .5); else { const R = g.inside, a = x0 - R.ox, b = z0 - R.oz; h = R.top ? Math.max(h, R.oy + Math.max(0, R.top(a, b)) + .35) : R.floorAt ? clamp(h, R.oy + R.floorAt(a, b) + .35, R.oy + R.deep - .5) : clamp(h, R.oy + .25, R.oy + (R.h || 3) - .2); } c.position.set(x0, h, z0); if (g.inside?.fit) { const [a, b] = g.inside.fit(x0, z0); c.position.x = a; c.position.z = b; }
       c.up.set(0, 1, 0); c.lookAt(S.T.x, y, S.T.z); if (Math.abs(c.fov - 42) > .05) { c.fov = 42; } c.setViewOffset(innerWidth, innerHeight, 0, innerHeight / 2 - S.cy, innerWidth, innerHeight); c.offs = true; c.updateProjectionMatrix(); c.updateMatrixWorld(true); person(dt);
     },
     draw(dt, R) { if (!S || g.isOpen() !== 'photo') return; g.self.hide(); if (g.hand) g.hand.visible = false; if (S.snap && ui) { S.snap = 0; snap(R); } },

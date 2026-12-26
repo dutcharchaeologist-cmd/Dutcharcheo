@@ -46,7 +46,7 @@ pTextL: ['You pay in a new window. After that you get a code by mail, which you 
   tBounty: ['Bounty earned: {0} guilders', 'Premie verdiend: {0} gulden'],
   // objectives
   oTalk: ['Walk down the jetty and ask for a voyage', 'Loop de steiger af en vraag om een reis'],
-  oLeakW: ['Let go of the wheel and close the leak', 'Laat het roer los en dicht het lek'], oLeak: ['Close the leak', 'Dicht het lek'], oPump: ['Pump out the hold', 'Pomp het ruim leeg'], tOutside: ['First go outside', 'Ga eerst naar buiten'],
+  oLeakG: ['Leave the gun and close the leak', 'Laat het kanon los en dicht het lek'], oLeakS: ['Your ship is filling up! Go back on board', 'Je schip loopt vol! Ga terug aan boord'], oLeakW: ['Let go of the wheel and close the leak', 'Laat het roer los en dicht het lek'], oLeak: ['Close the leak', 'Dicht het lek'], oPump: ['Pump out the hold', 'Pomp het ruim leeg'], tOutside: ['First go outside', 'Ga eerst naar buiten'],
   kCut: ['Strike with your sword', 'Uithalen met je zwaard'], kStick: ['Walk, and steer the ship', 'Lopen, en het schip sturen'], kMore: ['More sail', 'Meer zeil'], kLess: ['Less sail', 'Minder zeil'], kFire: ['Fire the guns', 'Vuur de kanonnen af'], kDrag: ['Drag over the screen to look around.', 'Sleep over het scherm om rond te kijken.'],
   oBoard: ['Go back to your ship', 'Ga terug naar je schip'], oAnchor: ['Set sail, the crew raises the anchor', 'Hijs de zeilen, de bemanning licht het anker'], oHelm: ['Take the helm at the stern', 'Neem het roer achterop'],
   oSailTo: ['Sail to {0}', 'Vaar naar {0}'], oLand: ['Go ashore on {0}', 'Ga aan wal op {0}'], oDig: ['Find the X on {0}', 'Zoek de X op {0}'],

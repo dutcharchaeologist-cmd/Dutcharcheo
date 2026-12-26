@@ -93,6 +93,8 @@ export function batch(list) {
   return { root, count: all.length, /** leave out small things that are far away */ cull(p) { for (const o of all) { const on = Math.hypot(o.x - p.x, o.z - p.z) < o.far; if (on !== o.on) { o.on = on; o.b.setVisibleAt(o.id, on); } } } };
 }
 const WHITE = new THREE.Color(1, 1, 1), SIZE = { uv: 2, win: 4, wseed: 1 }, FINE = { iron: 130, rope: 90, gold: 420, door: 420 };
+/** Indoors nothing is wet. */
+export const dry = () => { wetU.value = 0; };
 export function setNight(k, rain = 0) { wetU.value = rain; roomU.uNightR.value = k; roomU.uDayR.value = 1 - k * .92; for (const m of night.lamp) m.emissiveIntensity = .35 + k * 3; }
 export const clothNormal = () => tex('cloth_n');
 export const groundTex = () => [tex('sand'), tex('grass'), tex('sand_n'), tex('cobble'), tex('cobble_n')];

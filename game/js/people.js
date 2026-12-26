@@ -60,6 +60,7 @@ const white = o => o.geometry.setAttribute('color', new THREE.BufferAttribute(ne
 const FIST = {}; for (const [S, k] of [['R', 1], ['L', -1]]) { const c = V(.0203 * k, -.0968, .0265), u = V(.097 * k, .047, .994).normalize(), w = c.clone().addScaledVector(u, -c.dot(u)).normalize(); const m = new THREE.Matrix4().makeBasis(w, u, w.clone().cross(u)); FIST[S] = { c, m: m.clone().setPosition(c), qi: new THREE.Quaternion().setFromRotationMatrix(m).invert() }; }
 /** Puts a stick-like thing (its length along y, held at height y) in a hand, so the fingers close around it. */
 export function inHand(h, thing, S = 'R', y = 0) { FIST[S].m.decompose(thing.position, thing.quaternion, thing.scale); thing.position.addScaledVector(V(0, 1, 0).applyQuaternion(thing.quaternion), -y * (thing.userData.k || 1)); thing.scale.setScalar(thing.userData.k || 1); h.b['hand' + S].add(thing); return thing; }
+const BARE = new Map();
 export class Human {
   constructor(name, o = {}) {
     this.g = new THREE.Group(); this.kind = name; this.s = o.seed ?? Math.random(); this.look = o.look ?? Math.floor(this.s * 97); this.body = person(name, o.coat, this.look); this.g.add(this.body); // look = which face, see LOOKS in models.js
@@ -79,6 +80,13 @@ export class Human {
   /** Hold a stick at point v with its length along a (both seen from this person). The wrist and the turn of the hand follow from that. */
   hold(p, S, v, a, ex, ey, ez) { this.ik(p, S, v.x, v.y, v.z, ex, ey, ez); (p.hold ||= {})[S] = a; }
   tool(n, a, b, len, at) { this.using = [n, a, b, len, at]; }
+  /** Another hat goes on, so your own has to go: the part of the clothes that hangs on the head only. Made once for every model. */
+  bare(on = true) {
+    this.body.traverse(m => {
+      if (!m.isSkinnedMesh || m.userData.part !== 'folk') return; const full = m.userData.full ||= m.geometry; if (!on) { m.geometry = full; return; } let G = BARE.get(full);
+      if (!G) { G = full.clone(); const I = G.index, SI = G.attributes.skinIndex, SW = G.attributes.skinWeight, hd = m.skeleton.bones.findIndex(b => b.name === 'head'), up = v => { let w = 0; for (let k = 0; k < 4; k++) if (SI.getComponent(v, k) === hd) w += SW.getComponent(v, k); return w > .9; }, L = []; for (let t = 0; t < I.count; t += 3) { const [a, b, c] = [I.getX(t), I.getX(t + 1), I.getX(t + 2)]; if (!(up(a) && up(b) && up(c))) L.push(a, b, c); } G.setIndex(L); BARE.set(full, G); } m.geometry = G;
+    });
+  }
   /** Straight walk of dt seconds towards a point in the parent's space; true on arrival. */
   go(x, z, dt, speed = 1.2, y = null) {
     const g = this.g.position, dx = x - g.x, dz = z - g.z, d = Math.hypot(dx, dz); if (d < .06) { this.pace = 0; return true; } const st = Math.min(d, speed * dt), want = Math.atan2(dx, dz), turn = wrap(want - this.g.rotation.y); this.g.rotation.y += clamp(turn, -dt * 5, dt * 5); const k = Math.abs(turn) > 1.2 ? .15 : 1;

@@ -34,19 +34,22 @@ export function purse() { const c = $('coins'); c.replaceChildren(pic(UI.coin), 
 // Messages: long enough to read, one after the other, below whatever stands at the top of the screen. A warning goes first.
 const line = []; let shownT = null, toastT = 0; const pit = () => open && $('panel').className === 'pit';
 function under(e) { // the first free place from the top
-  if (open) return '14px'; const W = innerWidth, half = Math.min(e.offsetWidth, W * .88) / 2 + 8, l = W / 2 - half, r = W / 2 + half; let y = 0; if (!$('hud').hidden) for (const q of [$('top'), $('goal'), $('ship'), $('guns'), $('life'), ...$('slotR').children, $('tools')]) { const b = q.getBoundingClientRect(); if (b.height && b.width && b.top < innerHeight * .46 && b.right > l && b.left < r) y = Math.max(y, b.bottom); } return Math.max(y + 9, 60) + 'px';
+  if (open) return innerHeight - e.offsetHeight - 14 + 'px'; const W = innerWidth, half = Math.min(e.offsetWidth, W * .88) / 2 + 8, l = W / 2 - half, r = W / 2 + half; let y = 0; if (!$('hud').hidden) for (const q of [$('top'), $('goal'), $('ship'), $('guns'), $('life'), ...$('slotR').children, $('tools')]) { const b = q.getBoundingClientRect(); if (b.height && b.width && b.top < innerHeight * .46 && b.right > l && b.left < r) y = Math.max(y, b.bottom); } return Math.max(y + 9, 60) + 'px';
 }
+/** Its place again: something has appeared or gone at the top of the screen. */
+const toastAt = () => { if (shownT) { const e = $('toast'), y = under(e); if (y !== e.style.top) e.style.top = y; } };
 function nextToast() { const e = $('toast'), t0 = performance.now(); while (line.length && !line[0].warn && t0 - line[0].at > 9000) line.shift(); if (pit()) { e.className = ''; shownT = null; if (line.length) { clearTimeout(toastT); toastT = setTimeout(nextToast, 600); } return; } const q = shownT = line.shift() || null; if (!q) { e.className = ''; return; } e.textContent = q.s; e.className = 'on' + (q.warn ? ' warn' : ''); e.style.top = under(e); q.from = t0; clearTimeout(toastT); toastT = setTimeout(nextToast, q.ms * (line.length > 1 ? .7 : 1)); }
 /** Something new begins: what was waiting to be said is no longer about here. */
 toast.fresh = () => { line.length = 0; shownT = null; clearTimeout(toastT); $('toast').className = ''; };
 export function toast(k, warn, ...a) {
   toast.heard?.(k, warn, a); const s = t(k, ...a), q = { s, warn: !!warn, at: performance.now(), ms: Math.min(9500, Math.max(3200, 1500 + 70 * s.length)) }; if (shownT?.s === s || line.some(o => o.s === s)) return;
-  if (warn) { const c = shownT; line.unshift(q); if (c && !c.warn && q.at - c.from < c.ms * .55) line.splice(1, 0, c); clearTimeout(toastT); nextToast(); return; } line.push(q); if (line.length > 3) { const i = line.findIndex(o => !o.warn); line.splice(i < 0 ? 0 : i, 1); } if (!shownT) nextToast();
+  if (warn) { const c = shownT; line.unshift(q); if (c && q.at - c.from < c.ms * .55) line.splice(1, 0, c); clearTimeout(toastT); nextToast(); return; } line.push(q); if (line.length > 3) { const i = line.findIndex(o => !o.warn); line.splice(i < 0 ? 0 : i, 1); } if (!shownT) nextToast();
 }
 
-export function hide() { const was = open; if (!open) return; open = null; ask = null; $('panel').hidden = true; document.body.classList.remove('shopping'); if (was === 'shop') G.applyLook(); G.closed(was); }
+export function hide() { const was = open; if (!open) return; open = null; ask = null; $('panel').hidden = true; document.body.classList.remove('shopping'); if (was === 'shop') G.applyLook(); G.closed(was); toastAt(); }
 export function show(k, arg) {
   if (G?.refuse?.(k)) return; const first = open !== k; open = k; const b = $('pbody'); $('panel').hidden = false; $('panel').className = k === 'shop' ? 'side' : panels[k].cls || ''; document.body.classList.toggle('shopping', k === 'shop'); $('ptitle').textContent = t({ found: 'fFound', sunk: 'sunk' }[k] || k); $('pclose').hidden = k === 'sunk'; $('pclose').setAttribute('aria-label', t('close')); const y = b.scrollTop; b.replaceChildren(); panels[k](b, arg); b.scrollTop = first ? 0 : y; if (first) { G.opened(k); $('sheet').focus({ preventScroll: true }); }
+  if (first) { const q = $('sheet'); q.style.pointerEvents = 'none'; setTimeout(() => { q.style.pointerEvents = ''; }, panels[k].wait || 300); if (shownT) pit() ? nextToast() : toastAt(); } // the finger that opened it is still on the screen
 }
 
 /** Extra tabs in the shipyard: { id, label = text key, draw(b) }. */
@@ -167,5 +170,5 @@ export function hud(s) {
   cc.fillStyle = '#f0b83a'; cc.fillRect(w / 2 - 2, 6, 4, 14);
   $('goal').textContent = s.goal + (s.dist ? ` (${s.dist}\u00a0m)` : ''); dial(s);
   $('waterbar').style.width = s.water * 100 + '%'; $('rowwater').className = s.water > .35 || s.leaks ? 'bad' : ''; $('shot').textContent = s.shot; $('hold').textContent = s.hold; $('rowhold').hidden = !s.hold; $('cross').className = s.aim ? 'aim' : ''; $('cross').hidden = s.helm;
-  $('act2').hidden = !s.act2; if (s.act2) $('act2').lastElementChild.textContent = s.act2; const a = $('act'); a.hidden = !s.act; if (s.act) { $('acttxt').textContent = s.act; $('actbar').style.width = (s.prog || 0) * 100 + '%'; } $('pup').hidden = $('pdown').hidden = !(s.helm || s.deep); $('pfire').hidden = !(s.helm || s.aim); guns(s.guns, s.helm);
+  $('act2').hidden = !s.act2; if (s.act2) $('act2').lastElementChild.textContent = s.act2; const a = $('act'); a.hidden = !s.act; if (s.act) { $('acttxt').textContent = s.act; $('actbar').style.width = (s.prog || 0) * 100 + '%'; } $('pup').hidden = $('pdown').hidden = !(s.helm || s.deep); $('pfire').hidden = !(s.helm || s.aim); guns(s.guns, s.helm); toastAt();
 }
