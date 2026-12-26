@@ -40,6 +40,8 @@ function fresh(g, name, r) {
   c.traverse(m => { if (m.isBone) bones[m.name.replace(/^fox_/, '').replace(/_\d+$/, '')] = m; if (m.isMesh) { m.boundingSphere = new g.THREE.Sphere(new g.THREE.Vector3(0, r * .55, 0), r); if (m.userData.mat === 'bearhair') m.castShadow = false; } });
   return { o, bones };
 }
+/** Where the breath comes out: b.bones.head.localToWorld(new g.THREE.Vector3(...NOSE.bear)). */
+export const NOSE = { bear: [0, -.16, .43], fox: [0, -.02, .125] };
 export const newBear = g => fresh(g, 'bear', 2.3), newFox = g => fresh(g, 'fox', .95);
 
 // ---------- bones ----------
@@ -125,7 +127,7 @@ const foxKinds = {
 /** How a step belongs to a speed: length of the stride, the part of it on the ground, how far the paw goes back meanwhile. */
 const PACE = { walk: v => [.92 + .30 * v, .66], run: v => [1.15 + .30 * v, clamp(.44 - .020 * v, .26, .40)], trot: v => [.28 + .165 * v, .40] };
 function pose(bones, spec, kinds, kind, t, speed, opt) {
-  const s = known.get(bones.root) || begin(bones, spec), K = kinds[kind] ? kind : 'stand', dt = s.t == null ? 0 : clamp(t - s.t, 0, .1); s.t = t; s.clock += dt; const r = s.r; r.done = false;
+  const s = known.get(bones.root) || begin(bones, spec), K = kinds[kind] ? kind : 'stand', dt = s.t == null ? 0 : clamp(t - s.t, 0, .25); s.t = t; s.clock += dt; const r = s.r; r.done = false;
   if (K !== s.kind) { if (s.kind) { s.from = s.kind; s.a.set(s.out); s.mix = 0; s.mixT = s.kind === 'rear' ? .75 : K === 'rear' ? .25 : s.kind === 'run' ? .5 : .38; } s.kind = K; s.tk = 0; } else s.tk += dt;
   const v = PACE[K] ? max(.05, speed || 0) : 0; if (v) { const [L, duty] = PACE[K](v); s.duty = duty; s.S = L * duty; s.ph = frac(s.ph + dt * v / L); }
   const o = s.b; o.fill(0); kinds[K](o, s, s.clock, v);

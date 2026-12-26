@@ -267,13 +267,13 @@ def f_weights(P, c):
         free = free * (1 - m)
     for b, w in T_.items(): W[b] = w * free
     return np.stack([W[b] for b in FB], 1)
-def fox(h, tris=1500):
+def fox(h, tris=1400):
     c = fox_form(h); P, Q = c.mesh(); W = f_weights(P, c); b = thin(P, Q, tris, FH(.065, .01), .062, .13, 2.0); b.verts.index_update(); p = np.array([tuple(v.co) for v in b.verts]); F = np.array([[v.index for v in f.verts] for f in b.faces]); D = cKDTree(P); near = lambda q: (lambda e, i: (W[i] * (1 / (e + 1e-5))[..., None]).sum(1) / (1 / (e + 1e-5)).sum(1)[:, None])(*D.query(q, k=4)); K = Coat(FB); N = c.grad(p); R = (.008, .02, .045, .08); C = f_colour(p, N, c.shade(p, N, R)); cen = p[F].mean(1); fn = unit(np.cross(p[F[:, 1]] - p[F[:, 0]], p[F[:, 2]] - p[F[:, 0]])); ft = c.at(cen, c.part['trunk']); L = np.where((c.at(cen, c.part['legF']) < ft) & (cen[:, 1] < .12), 1, np.where((c.at(cen, c.part['legB']) < ft) & (cen[:, 1] < .12), 3, np.where((c.at(cen, c.part['tail']) < ft) & (cen[:, 2] < -.22), 5, 0))); L = np.where((L > 0) & (L < 5), L + (cen[:, 0] < 0), L)
     ang = np.where((L > 0) & (L < 5), np.arctan2(cen[:, 2] - np.where(L < 3, .108, -.185), np.sign(cen[:, 0]) * -(np.abs(cen[:, 0]) - .047)), 0); cross = lambda a, b: np.where((L[a] > 0) & (L[a] < 5), np.abs(ang[a] - ang[b]) > PI, (cen[a, 0] * cen[b, 0] < 0) & (fn[a, 1] < -.1)); d, u = FH.back(cen); U = lay(p, F, f_flow(cen), .19 - .09 * st(.0, .07, d), L, cross); K.put(p, F, 'bearfur', U, C, N, near(p))
     skin_ = BVHTree.FromPolygons([V(*x) for x in p], F.tolist())
     for q in (1, -1): nn = unit(FH.dir(.52, .34, .74 * q)); e = np.array(skin_.ray_cast(V(*(FH(.072, .0195, .0270 * q) + nn * .03)), V(*-nn), .08)[0]); ball(K, e - nn * .0027, .0049, rgb('#2a1608'), 'head', 8, 5); patch(K, c, skin_, e, nn, .0150, .0098, f_colour, 9)
     nose(K, c, FH, .117, .0112, .0125, -.0050, .01, 6, 5, big=2.6)
-    def want(q, n): d, u = FH.back(q); s = np.where(q[:, 1] < .05, .0165, .0184); s = np.where(d > .0, .0130, s); return np.where((d > .056) | (q[:, 1] < .006), 0, s) * HAIR
+    def want(q, n): d, u = FH.back(q); s = np.where(q[:, 1] < .05, .0168, .0189); s = np.where(d > .0, .0130, s); return np.where((d > .056) | (q[:, 1] < .006), 0, s) * HAIR
     r, f = scatter(p, F, want); x, y, z = r.T; Nr = c.grad(r); d, u = FH.back(r); tail = st(-.24, -.29, z); belly = st(-.1, -.6, Nr[:, 1]) * (y > .06) * (1 - tail); hd = st(-.01, .02, d); foot = st(.10, .06, y) * (1 - tail); L = .038 + .014 * belly + .016 * tail; L = L * (1 - hd) + .021 * hd; L = L * (1 - foot) + .018 * foot; ear = st(.036, .026, np.linalg.norm(np.stack([np.abs(x), y, z], 1) - FH(.016, .056, .044), axis=1)); L = L * (1 - .52 * ear); print('tufts', len(r)); tufts(K, c, r, f_flow(r), L, np.clip(L * .56, .011, .026), .26 + .15 * tail + .2 * belly, .12 + .15 * belly, f_colour(r, Nr, c.shade(r, Nr, R)), near(r), sink=.003, long=9); o = K.build('fox', FB)
     for q in o.data.bones: q.name = 'fox_' + q.name  # three.js wants every name in a file only once
     return o
