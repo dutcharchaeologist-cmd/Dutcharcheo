@@ -188,7 +188,7 @@ export function makeSea(R, scene, high) {
   let span = 0, first = true, land = 0, envL = 0, envY = 9, tick = 0; const air = makeAtmosphere(R, env.sun), aZ = new THREE.Color(), aH = new THREE.Color(), aS = new THREE.Color(), aT = new THREE.Color(), one = { x: 0, y: 0, z: 0 };
   return {
     sky, water, sun, hemi, U,
-    reflect(R) { const gap = env.t - envT, turn = Math.abs(env.storm - envS) > .12 || Math.abs(land - envL) > .3 || Math.abs(env.sun.y - envY) > .07; if (envT >= 0 && gap < (turn ? (high ? .6 : 3) : high ? 8 : 45)) return; if (env.flash > .02) return; envT = env.t; envS = env.storm; envL = land; envY = env.sun.y; air(); pm ||= new THREE.PMREMGenerator(R); const n = pm.fromScene(envScene, 0, .1, 50, { size: high ? 128 : 64 }); scene.environment = n.texture; rt?.dispose(); rt = n; },
+    reflect(R) { const gap = env.t < envT ? 1e9 : env.t - envT, turn = Math.abs(env.storm - envS) > .12 || Math.abs(land - envL) > .3 || Math.abs(env.sun.y - envY) > .07; if (envT >= 0 && gap < (turn ? (high ? .6 : 3) : high ? 8 : 45)) return; if (env.flash > .02) return; envT = env.t; envS = env.storm; envL = land; envY = env.sun.y; air(); pm ||= new THREE.PMREMGenerator(R); const n = pm.fromScene(envScene, 0, .1, 50, { size: high ? 128 : 64 }); scene.environment = n.texture; rt?.dispose(); rt = n; },
     clouds(dt, all) { air(); clouds.update(dt, env, U.uWind.value, all || first); first = false; },
     ships(list) { for (let i = 0; i < 6; i++) { const b = list[i], d = U.uSd.value[i]; if (!b) { d.z = -1; continue; } U.uSh.value[i].set(b.x, b.z, Math.cos(b.yaw), Math.sin(b.yaw)); d.set(b.d.B * .47, b.d.L * .485, Math.min(1, Math.abs(b.speed) / 11) + (b.sinking ? 2 : 0)); } },
     update(dt, cam, focus, size) {
