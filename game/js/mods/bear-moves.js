@@ -29,7 +29,7 @@ function furry(m, card) {
   m.needsUpdate = true;
 }
 export async function loadBears(g) {
-  g.defMat('bearfur', '#ffffff', 'bearfur', .92, 0, .8); g.defMat('bearhair', '#ffffff', 'bearhair', .92, 0, .5); g.defMat('bearskin', '#ffffff', null, .28);
+  g.defMat('bearfur', '#ffffff', 'bearfur', .92, 0, .62); g.defMat('bearhair', '#ffffff', 'bearhair', .92, 0, .5); g.defMat('bearskin', '#ffffff', null, .28);
   if (!g.has('bear')) await g.load(['bear']);
   const h = g.mat('bearhair'); h.alphaTest = .38; h.alphaToCoverage = true; h.side = g.THREE.DoubleSide; furry(h, true); furry(g.mat('bearfur'));
 }
@@ -82,7 +82,7 @@ function step(p, duty, S, lift, off, curl) {
 const legOf = (o, l, x, y, z, p, w = 0, k = 0, a1 = 0, a2 = 0, a3 = 0, out = 0) => put(o, LG + l * LN, x, y, z, p, w, k, a1, a2, a3, out);
 
 // ---------- the bear ----------
-const BEAR = { paw: true, front: { toe: .475, heel: .235 }, hind: { toe: -.545, heel: -.845 } };
+const BEAR = { paw: true, front: { toe: .520, heel: .235 }, hind: { toe: -.495, heel: -.845 } };
 const breath = (o, t, k = 1) => { const b = sin(t * 1.5) * k; o[S2] += -.008 * b; o[1] += .003 * b; o[NK] += .012 * b; };
 const bearKinds = {
   stand(o, s, t) { // weight from one side to the other, the head hangs a little and looks about slowly
@@ -90,7 +90,7 @@ const bearKinds = {
   },
   walk(o, s, t, v) { // hind left, front left, hind right, front right; the head swings low, the paws come down turned in under the body
     const p = s.ph, a = clamp(v / 1.2, .35, 1.25), S = s.S; for (let l = 0; l < 4; l++) { const F = l < 2, c = step(frac(p - [.23, .73, 0, .5][l]), s.duty, S, F ? .105 : .080, F ? .62 : .55, F ? 1.15 : .75), sd = sideOf(l); legOf(o, l, -sd * (F ? .040 : .025) * a + sd * c[1] * .30, c[1], c[0] + (F ? .02 : .05), c[2], -sd * .05); }
-    const w = p * TAU; put(o, 0, .016 * sin(w + .5), -.040 + .011 * cos(2 * w + .6), 0, .012 * sin(2 * w), .035 * a * sin(w + .3), .034 * a * sin(w + .9)); put(o, S1, .0, -.050 * a * sin(w + .3), -.018 * sin(w + .9)); put(o, S2, .010 * sin(2 * w + 1), -.045 * a * sin(w + .1), -.026 * a * sin(w + .4)); put(o, NK, .27 + .035 * sin(2 * w + 1.9), .085 * a * sin(w - .5), 0); put(o, HD, -.06 - .030 * sin(2 * w + 1.4), .060 * sin(w - .9), .045 * a * sin(w - .4)); breath(o, t, .7);
+    const w = p * TAU; put(o, 0, .016 * sin(w + .5), -.040 + .011 * cos(2 * w + .6), 0, .012 * sin(2 * w), .035 * a * sin(w + .3), .034 * a * sin(w + .9)); put(o, S1, .0, -.050 * a * sin(w + .3), -.018 * sin(w + .9)); put(o, S2, .010 * sin(2 * w + 1), -.045 * a * sin(w + .1), -.026 * a * sin(w + .4)); put(o, NK, .34 + .035 * sin(2 * w + 1.9), .085 * a * sin(w - .5), 0); put(o, HD, -.10 - .030 * sin(2 * w + 1.4), .060 * sin(w - .9), .045 * a * sin(w - .4)); breath(o, t, .7);
   },
   run(o, s, t, v) { // gallop: both hind paws, then both front paws, then a moment gathered in the air
     const p = s.ph, S = s.S, a = clamp(v / 7, .5, 1.2), w = p * TAU, up = cos(w - 1.15), fold = cos(w + .45); for (let l = 0; l < 4; l++) { const F = l < 2, c = step(frac(p - [.44, .56, 0, .10][l]), s.duty, S, F ? .24 : .19, F ? .80 : .85, F ? 1.35 : 1.05), sd = sideOf(l); legOf(o, l, -sd * .035 + sd * c[1] * .06, c[1], c[0] + (F ? .04 : .12), c[2], 0); }
@@ -101,7 +101,7 @@ const bearKinds = {
   },
   rear(o, s, t) { // sits back, pushes off, stands upright with hanging paws and keeps its balance
     const u = s.tk, sit = key(u, [[0, 0], [.55, 1], [.95, .75], [1.65, 0]]), up = key(u, [[.42, 0], [1.75, 1]]), bal = up * sm(1.4, 2.4, u), a = sin(u * 1.3) * bal, b = sin(u * .83 + 1) * bal, hang = sm(.62, 1.25, u);
-    put(o, 0, .02 * b, -.20 * sit + key(u, [[.5, 0], [1.75, -.035]]) + .008 * a, -.10 * sit - .10 * up + .012 * a, -.16 * sit - 1.00 * up + .022 * a, .05 * b, .02 * b); put(o, S1, -.10 * sit - .13 * up + .012 * a, .04 * b, 0); put(o, S2, -.06 * sit - .10 * up, .05 * b, 0); put(o, NK, -.10 * sit + .42 * up - .03 * a, .06 * b, 0); put(o, HD, .10 * sit + .56 * up + .04 * sin(u * .9) * bal, .10 * sin(u * .6) * bal, .04 * b); o[JW] = .10 * bal * sm(.3, .9, sin(u * .7));
+    put(o, 0, .02 * b, -.20 * sit + key(u, [[.5, 0], [1.75, .105]]) + .008 * a, -.10 * sit - .11 * up + .012 * a, -.16 * sit - 1.07 * up + .022 * a, .05 * b, .02 * b); put(o, S1, -.10 * sit - .13 * up + .012 * a, .04 * b, 0); put(o, S2, -.06 * sit - .10 * up, .05 * b, 0); put(o, NK, -.10 * sit + .25 * up - .03 * a, .06 * b, 0); put(o, HD, .10 * sit + .74 * up + .04 * sin(u * .9) * bal, .10 * sin(u * .6) * bal, .04 * b); o[JW] = .10 * bal * sm(.3, .9, sin(u * .7));
     for (let l = 0; l < 2; l++) { const q = sin(u * 1.3 + l * 2.2) * bal; legOf(o, l, 0, .10 * sm(.55, .9, u), -.05 * sit, .7 * sm(.5, .9, u), 0, hang, key(u, [[.6, -.25], [1.15, .10], [1.75, 1.06]]) + .07 * q, key(u, [[.6, -.3], [1.15, -.95], [1.75, -.62]]) + .06 * q, key(u, [[.6, .7], [1.2, 1.1], [1.75, .85]]) + .08 * q, .04); }
     for (let l = 2; l < 4; l++) legOf(o, l, sideOf(l) * .045 * up, 0, l === 2 ? .05 : -.06, 0, sideOf(l) * .12 * up);
   }
