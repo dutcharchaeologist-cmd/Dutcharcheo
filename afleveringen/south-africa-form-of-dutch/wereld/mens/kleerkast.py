@@ -127,7 +127,10 @@ def oogtex(k):
     p=TEX+f'oog_{k}.jpg'
     if not os.path.exists(p):im=Image.open(U+f'sys/eyes/materials/{k}_eye.png').convert('RGB');im.save(p,quality=93)
     return f'oog_{k}.jpg'
-def gezicht(g,huidmap,krul=None,brauw=8,wimper=2,oog='brown',baard=None,snor=None,haar=None,haarkl=(.05,.04,.035),baardkl=None,bump=1.):
+def _plat(g,P):
+    """haar boven de hoedrand tegen het hoofd drukken"""
+    f=g.k.f;oog=g.L.J['eye.L'][0][1];q=g.V[g.bu[(g.L.kop>.9)]];c=np.array([0,0,(q[:,2].min()+q[:,2].max())/2]);t=ss(P[:,1],oog+.50*f,oog+.78*f);k=1-.13*t;return np.stack([P[:,0]*k,np.minimum(P[:,1],q[:,1].max()+.03*f),(P[:,2]-c[2])*k+c[2]],1)
+def gezicht(g,huidmap,krul=None,onderhoed=False,brauw=8,wimper=2,oog='brown',baard=None,snor=None,haar=None,haarkl=(.05,.04,.035),baardkl=None,bump=1.):
     g.lijf(dict(soort='huid',map=huidmap,bump=bump));g.ding(U+'sys/eyes/high-poly',OOG(oog),'oog',alfa=U+'sys/eyes/materials/brown_eye.png')
     g.ding(U+'sys/teeth/teeth_base',dict(soort='oog',map=alfatex(U+'sys/teeth/teeth_base/teeth.png','tanden',512)),'tanden')
     b=f'{brauw:03d}';g.ding(U+f'sys/eyebrows/eyebrow{b}',dict(soort='brauw',map=alfatex(U+f'sys/eyebrows/eyebrow{b}/'+[q for q in os.listdir(U+f'sys/eyebrows/eyebrow{b}') if q.endswith('.png')][0],f'brauw{b}',512),kl=list(haarkl)),'brauw')
@@ -137,4 +140,4 @@ def gezicht(g,huidmap,krul=None,brauw=8,wimper=2,oog='brown',baard=None,snor=Non
         d=Q+baard;t=[q for q in os.listdir(d) if q.endswith('.png') and 'normal' not in q and '_hn' not in q][0];g.ding(d,dict(soort='haar',map=alfatex(d+'/'+t,baard),kl=bk),'baard')
     if snor:d=Q+snor;t=[q for q in os.listdir(d) if q.endswith('.png') and 'normal' not in q and '_hn' not in q][0];g.ding(d,dict(soort='haar',map=alfatex(d+'/'+t,snor),kl=bk),'snor')
     if krul:g.krul(haarkl,**krul)
-    if haar:d=U+'sys/hair/'+haar;t=[q for q in os.listdir(d) if q.endswith('.png') and 'normal' not in q][0];g.ding(d,dict(soort='haar',map=alfatex(d+'/'+t,haar,2048),kl=list(haarkl)),'haar')
+    if haar:d=U+'sys/hair/'+haar;t=[q for q in os.listdir(d) if q.endswith('.png') and 'normal' not in q][0];g.ding(d,dict(soort='haar',map=alfatex(d+'/'+t,haar,2048),kl=list(haarkl)),'haar',f=(lambda P:_plat(g,P)) if onderhoed else None)

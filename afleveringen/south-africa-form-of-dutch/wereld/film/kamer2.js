@@ -1,6 +1,6 @@
 // plek 4: het huis van de commandeur. Krotoa, tien of elf jaar, en zes jaar later als tolk
 import * as T from 'three';import {W,H,S,cam,ren,tx,mat,add,doek,font,baan,film,G,ss,s5,cl,mix,rnd} from './kern.js';
-import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,lijst,inktwoord} from './dingen.js';import {figmat,figuur,leven,loop,geefstaf} from './figlaad_echt.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,lijst,inktwoord} from './dingen.js';import {figmat,figuur,leven,loop,geefstaf,inhand} from './figlaad_echt.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 await Promise.all([font('Fell','fell.woff2'),font('FellI','fell-i.woff2'),laadhout()]);
 S.environment=new T.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.13;S.background=new T.Color(.002,.002,.002);
 const BR_=4.4,D0=-1.7,D1=2.3,HG=1.95;                      // breedte, achterwand, voorwand, hoogte
@@ -46,7 +46,7 @@ const zacht=new T.SpotLight(new T.Color(.90,.93,1),0,0,1.05,1,1.2);zacht.positio
 const vl=new T.PointLight(new T.Color(1,.48,.16),0,3.4,2);vl.position.set(1.42,.34,D0+.42);S.add(vl);const hem=new T.HemisphereLight(new T.Color(.78,.82,.92),new T.Color(.46,.36,.24),.34);S.add(hem);
 // ---------- camera
 const K=[[112.4,.06,.44,-.2,2.90,0,1,0,34,6],[113.3,.06,.46,-.4,2.55,3,4,0,37,8],[114.5,.35,.50,-.75,1.95,6,6,0,38,10],[115.6,.45,.83,-1.50,.92,7,2,0,36,14],[117.6,.45,.845,-1.55,.80,3,1,0,36,14],[119.2,.52,.60,-.75,1.45,-2,6,0,37,12],[120.9,.62,.42,-.42,1.36,-8,6,0,36,12],[122.4,.40,.58,-.50,1.62,-8,6,0,37,10],[124.4,.32,.66,-.62,1.90,-5,6,0,38,10],[126.4,.26,.80,-.55,1.50,6,3,0,36,12],[128.8,.32,.92,-.62,1.18,10,0,0,35,13],[130.4,.30,.86,-.34,.62,7,1,0,33,18],[131.6,.30,.84,-.36,.60,3,2,0,33,18],[134.6,.22,.62,-.50,2.05,-4,6,0,38,10],[136.2,-.30,.74,-.45,2.35,-14,6,0,39,9],[137.6,-1.70,1.02,.30,1.30,40,4,0,38,10],[138.8,-2.20,1.10,.62,.30,78,3,0,36,8]];
-const cb=baan(K,.11);const wissel=122.22;
+const cb0=baan(K,.11),cb=t=>{const c=cb0(t);if(t>121.4&&t<134){const k=ss(t,121.4,122.4)*(1-ss(t,132.6,134));c.fd=mix(c.d,c.p.distanceTo(new T.Vector3(.31,.80,-.33)),k)}return c};const wissel=122.22;
 function zetT(t,c){leven(t);for(const f of S.userData.vuur){f.material.uniforms.t.value=t;f.quaternion.copy(cam.quaternion)}const fl=flikker(t,.7);vl.intensity=.95*fl;kaarsen(t);
  // stand van de zon schuift; aan het eind wordt het schemerig
  const e=ss(t,131.5,136.5);zon.intensity=mix(2.5,1.7,e);zon.color.setRGB(1,mix(.93,.74,e),mix(.80,.46,e));zon.position.set(-6.2,mix(3.6,2.9,e),mix(.9,1.5,ss(t,112,137)));zacht.intensity=mix(2.7,1.6,e);hem.intensity=mix(.34,.24,e);for(const g of S.userData.gl)g.material.color.setRGB(mix(1.9,1.9,e),mix(1.75,1.35,e),mix(1.45,.80,e));

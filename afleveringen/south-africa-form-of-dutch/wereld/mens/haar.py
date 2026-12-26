@@ -78,13 +78,13 @@ def halsdoek(g,mat,seed=1,punten=1.1,hoog=.62):
     for s_ in(-1,1):
         nn,mm=22,9;t=np.linspace(0,1,nn);Q=np.zeros((nn,mm,3))
         for j in range(mm):u=j/(mm-1)-.5;w=(.12+.30*t**.8)*f;z=np.interp(ky-t*punten*f,*_borst(g));Q[:,j]=np.stack([s_*(.03+.13*t)*f+u*w,ky-t*punten*f+.02*f*np.sin(t*8+s_),np.maximum(zv,z+.42*f)*1.-(.10*f)*(1-t)*0+.05*f*np.cos(u*7+t*2)],1)
-        iy=lambda i,j:i*mm+j;Tq=np.array([q for i in range(nn-1) for j in range(mm-1) for q in ([iy(i,j),iy(i+1,j),iy(i+1,j+1)],[iy(i,j),iy(i+1,j+1),iy(i,j+1)])]);_leg(g,'halsdoek',mat,Q.reshape(-1,3),Tq,np.stack([np.repeat(t*punten,mm),np.tile(np.linspace(0,.4,mm),nn)],1))
+        iy=lambda i,j:i*mm+j;Tq=np.array([q for i in range(nn-1) for j in range(mm-1) for q in ([iy(i,j),iy(i+1,j),iy(i+1,j+1)],[iy(i,j),iy(i+1,j+1),iy(i,j+1)])]);_leg(g,'halsdoek',mat,Q.reshape(-1,3),Tq,np.stack([np.repeat(t*punten,mm),np.tile(np.linspace(0,.4,mm),nn)],1),voor=True)
 def _borst(g):
     B=g.V[g.bu];y=np.linspace(g.k.tai,g.k.nek[1]+.4,30);z=np.array([B[(np.abs(B[:,1]-q)<.15)&(np.abs(B[:,0])<.4*g.k.f)][:,2].max() if ((np.abs(B[:,1]-q)<.15)&(np.abs(B[:,0])<.4*g.k.f)).any() else 0 for q in y]);return y,z
-def _leg(g,naam,mat,v,T,uv):
+def _leg(g,naam,mat,v,T,uv,voor=False):
     """vorm uit de ruststand met het bovenlijf mee in de houding zetten"""
     d,i=g.L.T.query(v,k=6);w=1/(d+.08);w/=w.sum(1,keepdims=True);W=(g.L.W[i]*w[:,:,None]).sum(1);W[:,ARMB]=0;W/=W.sum(1,keepdims=True);o=huid(g.P.M,v,W);N=normaal(o,T);c=o.mean(0)
-    if ((o-c)*N).sum(1).mean()<0:T=T[:,::-1];N=-N
+    if (N[:,2].mean()<0 if voor else ((o-c)*N).sum(1).mean()<0):T=T[:,::-1];N=-N
     g.voeg(naam,mat,o,T,uv,vier(W),np.stack([np.full(len(v),3.),np.zeros(len(v))],1),None,None,N)
 class LijfP:
     """het lichaam in de houding, zonder onderarmen: daar valt een losse mantel overheen"""
@@ -100,7 +100,7 @@ def mantel_los(g,naam,mat,onder_,straal,open_=(.10,.55),off=.30,hoog=.12,massa=.
     f=g.k.f;LP=LijfP(g);R,t0=g.P.M['spine01'];nk=R@g.L.J['neck01'][0]+t0;sh=[g.P.punt('upperarm01'+z) for z in('.L','.R')];ys=(sh[0][1]+sh[1][1])/2;zc=(sh[0][2]+sh[1][2])/2;br=abs(sh[0][0]-sh[1][0])/2;yt=ys+.10*f;r0=br+.42*f
     def F(Q):
         d,arm,kop=LP.afst(Q);ch,sh_=math.cos(math.radians(hoek)),math.sin(math.radians(hoek));xr=(Q[:,0]-nk[0])*ch-(Q[:,2]-zc)*sh_;zr=(Q[:,0]-nk[0])*sh_+(Q[:,2]-zc)*ch;k=np.clip((yt-Q[:,1])/(yt-onder_),0,1.1);r=r0+(straal-r0)*k**.8;a=np.arctan2(Q[:,0],Q[:,2]-zc);ko=np.maximum(np.hypot(Q[:,0],(Q[:,2]-zc)*(1.42-.30*k))-r*(1+.035*np.cos(7*a)*k),Q[:,1]-yt);e=smin(d-off*f,ko,.42*f);u=np.clip((nk[1]-Q[:,1])/(nk[1]-onder_),0,1);w=(open_[0]+(open_[1]-open_[0])*u)*f
-        sn=np.maximum.reduce([onder_-Q[:,1]+.10*f*np.sin(a*3+1),(Q[:,1]-(nk[1]+(hoog+kraag)*f))-.30*np.maximum(0,nk[2]-Q[:,2])+.42*np.maximum(0,Q[:,2]-nk[2]),np.where(zr>.05*f,w-np.abs(xr),-1.)]+([np.minimum.reduce([-.86*f-Q[:,0],(ys-.52*f)-Q[:,1],Q[:,2]-(zc-.45*f)])] if armvrij else []));return smax(e,onder_-.2-Q[:,1],.05),sn
+        sn=np.maximum.reduce([onder_-Q[:,1]+.10*f*np.sin(a*3+1),(Q[:,1]-(nk[1]+(hoog+kraag)*f))-.30*np.maximum(0,nk[2]-Q[:,2])+.42*np.maximum(0,Q[:,2]-nk[2]),np.where(zr>.05*f,w-np.abs(xr),-1.)]+([np.minimum(-(.60+.34*np.clip((ys-Q[:,1])/(2.4*f),0,1))*f-Q[:,0],Q[:,2]-(zc-.42*f))] if armvrij else []));return smax(e,onder_-.2-Q[:,1],.05),sn
     b=max(straal,r0)+1.0;lo,hi=(-b,onder_-.6,zc-b),(b,nk[1]+1.1*f,zc+b);v,t=kleed(LP,F,lo,hi,h*f**.5);K=g.NKK;B=[([g.o[g.bu]]*K,g.bt,.0045)]+[([fr[-1]]*K,tt,dk) for fr,tt,dk in g.bots[1:]]
     va=np.where(v[:,1]>nk[1]-.42*f,.80,0.)*(np.hypot(v[:,0]-nk[0],v[:,2]-nk[2])<1.15*f)
     sl=hashlib.md5(repr((v.round(2).sum(0).tolist(),len(v),na,massa,buig,[len(q[1]) for q in B],g.o.round(2).sum(0).tolist())).encode()).hexdigest()[:12];p=M0+f'sim/{g.naam}_{naam}_{sl}.npz'
@@ -152,9 +152,9 @@ def kappie(g,mat):
     g.hoofdding('kappierand',mat,P.reshape(-1,3),_rooster(n,m,False),U.reshape(-1,2));n,m=100,14;th=np.radians(np.linspace(95,265,n));P=np.zeros((n,m,3))
     for j in range(m):u=j/(m-1);P[:,j]=np.stack([np.sin(th)*(a+(.10+.42*u)*f)*(1+.05*np.sin(th*34)*u),oog-.35*f-u*1.05*f+0*th,(z0+z1)/2+np.cos(th)*((z1-z0)/2+(.10+.34*u)*f)*(1+.05*np.sin(th*34)*u)],1)
     g.hoofdding('nekstrook',mat,P.reshape(-1,3),_rooster(n,m,False),np.stack([np.repeat(th*1.0,m),np.tile(np.linspace(0,1,m),n)],1))
-def opgestoken(g,kl,speld=True,knot=True):
+def opgestoken(g,kl,speld=True,knot=True,vol=.13):
     """glad naar achteren, met een knot en een grote gouden speld (Angas 1849)"""
-    f=g.k.f;A,oog=_wortels(g);uq,iv=np.unique(A,return_inverse=True);tk=iv.reshape(-1,3);nk=normaal(g.V,g.L.t)[uq];d=np.sort(np.concatenate([tk[:,[0,1]],tk[:,[1,2]],tk[:,[2,0]]]),1);q=d[:,0].astype(np.int64)*10**7+d[:,1];uu,cn=np.unique(q,return_counts=True);rp=np.unique(np.concatenate([uu[cn==1]//10**7,uu[cn==1]%10**7])).astype(int);P0=g.V[uq];rd=np.clip(cKDTree(P0[rp]).query(P0)[0]/.5,0,1)**.5;W=WM[uq];v=P0+nk*((.02+.13*rd)*f)[:,None];o=huid(g.P.M,v,W);f_,oog,top,a,z0,z1=_kop(g);g.voeg('haarkap',dict(soort='lok',kl=list(kl)),o,tk,np.stack([P0[:,0]*2.2,P0[:,2]*1.],1),vier(W),np.stack([np.full(len(uq),3.),np.zeros(len(uq))],1),None,None,normaal(o,tk))
+    f=g.k.f;A,oog=_wortels(g);uq,iv=np.unique(A,return_inverse=True);tk=iv.reshape(-1,3);nk=normaal(g.V,g.L.t)[uq];d=np.sort(np.concatenate([tk[:,[0,1]],tk[:,[1,2]],tk[:,[2,0]]]),1);q=d[:,0].astype(np.int64)*10**7+d[:,1];uu,cn=np.unique(q,return_counts=True);rp=np.unique(np.concatenate([uu[cn==1]//10**7,uu[cn==1]%10**7])).astype(int);P0=g.V[uq];rd=np.clip(cKDTree(P0[rp]).query(P0)[0]/.5,0,1)**.5;W=WM[uq];v=P0+nk*((.02+vol*rd)*f)[:,None];o=huid(g.P.M,v,W);f_,oog,top,a,z0,z1=_kop(g);g.voeg('haarkap',dict(soort='lok',kl=list(kl)),o,tk,np.stack([P0[:,0]*2.2,P0[:,2]*1.],1),vier(W),np.stack([np.full(len(uq),3.),np.zeros(len(uq))],1),None,None,normaal(o,tk))
     if not knot:return
     n,m=44,20;th=np.linspace(0,2*np.pi,n,endpoint=False);ph=np.linspace(0,np.pi,m);B=np.stack([np.sin(ph)[None]*np.sin(th)[:,None]*.46,np.tile(np.cos(ph),(n,1))*.40,np.sin(ph)[None]*np.cos(th)[:,None]*.34],2)*f*(1+.05*np.sin(th[:,None]*3+ph[None]*5)[:,:,None])+np.array([0,oog+.55*f,z0-.22*f]);g.hoofdding('knot',dict(soort='lok',kl=list(kl)),B.reshape(-1,3),_rooster(n,m),np.stack([np.repeat(th*1.2,m),np.tile(ph,n)],1))
     if speld:t=np.linspace(0,2*np.pi,10,endpoint=False);x=np.linspace(-.78,.78,8);P=np.stack([np.repeat(x,10)*f,np.tile(np.cos(t),8)*.035*f+oog+.62*f+np.repeat(x,10)*.10*f,np.tile(np.sin(t),8)*.035*f+z0-.26*f],1);T=np.array([q for i in range(7) for j in range(10) for q in([i*10+j,(i+1)*10+j,(i+1)*10+(j+1)%10],[i*10+j,(i+1)*10+(j+1)%10,i*10+(j+1)%10])]);g.hoofdding('speld',STOF((.62,.40,.10),ruw=.3,glans=1.,vuil=0),P,T,P[:,:2])
@@ -276,7 +276,7 @@ def _muts(g,mat,voor,ruim=.13,plooi=.028,zak=1.,nk=26):
     f,oog,top,a,z0,z1=_kop(g);cz=(z0+z1)/2;pm=np.radians(128);n,m=120,34;ph=np.linspace(-pm,pm,n);P=np.zeros((n,m,3));U_=np.zeros((n,m,2));co=oog+.12*f;ho=top-co+ruim*f;ao=a+ruim*f;zo=np.interp(np.abs(ph)/pm,[0,.35,.7,1],[z1-voor*f,z1-(voor+.16)*f,cz+.22*f,cz+.10*f]);Bz=z0-.16*f*zak;By=oog-.34*f
     for j in range(m):
         u=j/(m-1);h=u*np.pi/2;ro=np.cos(h)**.58*(1+.13*zak*np.sin(np.pi*u));cy=co+(By-co)*u**1.7;pl=1+plooi*np.sin(ph*nk)*ss(np.array([u]),.25,.95)[0];P[:,j]=np.stack([np.sin(ph)*ao*ro*pl,cy+np.cos(ph)*ho*ro*pl,zo+(Bz-zo)*np.sin(h)**1.15],1);U_[:,j]=np.stack([ph*1.0*f,np.full(n,u*2.0*f)],1)
-    P=_vrijvanhoofd(g,P,ruim*.72*f);g.hoofdding('muts',mat,P.reshape(-1,3),_rooster(n,m,False),U_.reshape(-1,2));return ph,P,(f,oog,top,a,z0,z1,cz,pm)
+    P=_vrijvanhoofd(g,P,ruim*.98*f);g.hoofdding('muts',mat,P.reshape(-1,3),_rooster(n,m,False),U_.reshape(-1,2));return ph,P,(f,oog,top,a,z0,z1,cz,pm)
 def _linten(g,mat,P,f,oog,cz):
     """twee linten van de rand van de muts onder de kin door, met een strikje"""
     V=g.V[g.bu];kin=V[(g.L.kop>.8)&(np.abs(V[:,0])<.12*f)&(V[:,1]<oog-.55*f)];ky=kin[:,1].min()-.06*f if len(kin) else oog-1.05*f;kz=kin[kin[:,1]<kin[:,1].min()+.20*f][:,2].max()-.16*f if len(kin) else cz+.4*f;E=np.array([0,ky,kz]);b=[]

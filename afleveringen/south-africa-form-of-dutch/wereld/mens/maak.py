@@ -87,7 +87,10 @@ class Figuur:
         t0=time.time();v,t=kleed(s.L,f,lo,hi,h);w,i,ww=s.gew(v);
         if meng is not None:w=meng(v,w)
         if dekken:
-            sn=f(s.V+0)[1];d_=np.zeros(len(s.V),bool);d_[s.bu]=(f(s.V[s.bu]+s.L.N*.25)[1]<-dekm);s.dek|=d_
+            sn=f(s.V+0)[1];d_=np.zeros(len(s.V),bool);dm=np.full(len(s.bu),dekm);nk_=s.L.J['neck01'][0];dm[(np.hypot(s.L.P[:,0],s.L.P[:,2]-nk_[2])<1.15)&(s.L.P[:,1]>nk_[1]-.75)]=max(dekm,.50);vb=f(s.V[s.bu]+s.L.N*.25)[1]<-dm
+            if naam in('rok','broek','wikkel','kous'):vb&=s.L.arm<.25
+            else:vb&=~((s.L.arm>.3)&(s.L.la>1.80))
+            d_[s.bu]=vb;s.dek|=d_
         RK=[huid(M,v,w) for M in s.KEYS];lu=getattr(s,'lus',None);va=vast(v) if vast is not None else None
         if sim:
             sl=hashlib.md5(repr((v.round(2).sum(0).tolist(),len(v),RK[-1].round(2).sum(0).tolist(),kw,na,h,None if va is None else round(float(va.sum()),2),len(s.bots),[len(b[1]) for b in s.bots])).encode()).hexdigest()[:12];p=M0+f'sim/{s.naam}_{naam}_{sl}.npz'

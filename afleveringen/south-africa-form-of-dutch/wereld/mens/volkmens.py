@@ -23,6 +23,7 @@ A2={'neer':(NEER,NEER),'voor':(((.0,.040,-.150),(.128,-.062,-.176),(.10,.98,-.16
 'steun':(((.045,.050,-.13),(.135,.045,-.235),(.7,.2,-.4),(.2,-.8,.5),'vuist'),((0,.035,-.15),(.110,-.090,-.180),(.5,.85,-.05),(.6,0,.7),'los')),
 'borst':(((.02,.025,-.15),(.125,-.135,-.085),(.35,.9,.15),(1,0,.2),'plat'),)*2,
 'houdt':(((.015,.045,-.150),(.108,-.058,-.052),(.05,.86,.50),(1,-.05,.05),'boek'),NEER),
+'smeek':(((.085,.025,-.075),(.222,-.005,.035),(.88,.10,.44),(.42,-.15,-.88),'open'),((.015,.045,-.150),(.108,-.058,-.052),(.05,.86,.50),(1,-.05,.05),'boek')),
 'hamer':(((.075,.070,-.045),(.170,.062,.075),(.30,.05,.95),(.05,-1,.05),'vuist'),((.040,.055,-.13),(.170,.050,-.120),(.92,.20,.05),(-.05,.05,1),'los'))}
 Figuur.krul=krul2
 def armen(m,arm,hands=None):
@@ -83,38 +84,39 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
             zs=k.y0+schort[1]*K;zc=(k.z0+k.z1)/2;v0,t0,w0,r0_=g.kl_;hh=np.clip((rm-v0[:,1])/(rm-zs),0,1);sn=np.maximum.reduce([zs-v0[:,1],v0[:,1]-(rm+.06*f),np.abs(v0[:,0])-(1.18+.72*hh)*f,zc+.15*f-v0[:,2]]);VV,TT=knip(np.hstack([v0,r0_]),t0,sn);u,ii=np.unique(TT,return_inverse=True);VV=VV[u];TT=ii.reshape(-1,3);vr,rr=VV[:,:3],VV[:,3:];Ns=normaal(rr,TT);e=np.sort(np.concatenate([TT[:,[0,1]],TT[:,[1,2]],TT[:,[2,0]]]),1);q=e[:,0].astype(np.int64)*10**7+e[:,1];uu,cn=np.unique(q,return_counts=True);rp=np.unique(np.concatenate([uu[cn==1]//10**7,uu[cn==1]%10**7])).astype(int);rd=cKDTree(vr[rp]).query(vr)[0];W4=np.zeros((len(vr),4));W4[:,0]=1
             g.voeg('schort',STOF(schort[0],vuil=.45,grof=.8),rr+Ns*.075,TT,vr[:,:2]*np.array([1.,1.]),W4,np.stack([np.minimum(rd,3),np.zeros(len(vr))],1),None,None,Ns)
     elif broekk:
-        F_,lo,hi=k.broek(k.knie-.55*f,.55,k.tai+.25*f,off=.14);g.draag('broek',stofvan(onder,onderpat,vuil=.5),F_,lo,hi,.16*f**.5,vast=lambda v:.95*(v[:,1]>k.tai-.15*f),na=20,massa=.26,buig=.6,uv='been')
+        F_,lo,hi=k.broek(k.knie-(.95 if pose!='kleermaker' else 1.0)*f if pose!='kleermaker' else k.enk+.18*f,.55,k.tai+.25*f,off=.14);g.draag('broek',stofvan(onder,onderpat,vuil=.5),F_,lo,hi,.16*f**.5,vast=lambda v:.95*(v[:,1]>k.tai-.15*f),na=20,massa=.26,buig=1.4,stijf=34,uv='been',zoom=14 if pose!='kleermaker' else 26,vlak=3 if pose!='kleermaker' else 12,dekm=.14 if pose!='kleermaker' else 1.6)
     elif kous:
         F_,lo,hi=k.broek(k.knie-.30*f,.62 if broekw is None else broekw,k.tai+.25*f,off=.16);g.draag('broek',stofvan(onder,onderpat),F_,lo,hi,.16*f**.5,vast=lambda v:.95*((v[:,1]>k.tai-.15*f)|(v[:,1]<k.knie-.14*f)),na=20,massa=.26,buig=.6,uv='been')
         F_,lo,hi=k.broek(k.enk-.20*f,.0,k.knie-.05*f,off=.055);g.draag('kous',STOF(kous,grof=.7,vuil=.25),F_,lo,hi,.13*f**.5,sim=False,buiten=False,uv='been');bw=WM[:,BEENB].sum(1)>.5;g.dek|=bw&(g.V[:,1]<k.knie-.2*f)&(g.V[:,1]>k.enk-.34*f)
     else:
-        F_,lo,hi=k.broek(k.enk+(.55 if not schoen else .30)*f if pose!='kleermaker' else k.enk+.16*f,.34 if broekw is None else broekw,k.tai+.25*f);g.draag('broek',stofvan(onder,onderpat),F_,lo,hi,.16*f**.5,vast=lambda v:.95*(v[:,1]>k.tai-.15*f),na=20,massa=.26,buig=1.2,stijf=34,uv='been',dekm=.14 if pose not in('kleermaker','kniel') else 1.6)
+        F_,lo,hi=k.broek(k.enk+(.55 if not schoen else .30)*f if pose!='kleermaker' else k.enk+.16*f,.34 if broekw is None else broekw,k.tai+.25*f);g.draag('broek',stofvan(onder,onderpat),F_,lo,hi,.16*f**.5,vast=lambda v:.95*(v[:,1]>k.tai-.15*f),na=20,massa=.26,buig=1.2,stijf=34,uv='been',zoom=14 if pose not in('kleermaker','kniel') else 26,vlak=3 if pose not in('kleermaker','kniel') else 10,dekm=.14 if pose!='kleermaker' else 1.6)
     # bovenlijf
-    wambuis=bool(kraagw);instop=lange or not(wambuis or los or broekk or hemdlang)
-    zo=(rm-.12*f if instop else k.kr+.12*f if wambuis else k.kr-(.55 if pose in('sta','loop','buig') else .25)*f) if zoom is None else k.y0+zoom*K
+    wambuis=bool(kraagw);los=los or pose=='buig';instop=(lange and not los) or not(lange or wambuis or los or broekk or hemdlang)
+    zo=(rm-.12*f if instop else k.kr+.12*f if wambuis else k.kr-(.55 if pose in('sta','loop') and not lange else .10)*f) if zoom is None else k.y0+zoom*K
     if hemdlang:zo=k.kr-hemdlang*f
     hemd=not khoi and (wikkel is None or hemdlang)
-    if hemd:F_,lo,hi=k.boven(zo,.135+(.05 if not losst else 0)+(.05 if vrouw and not kind else 0),1.90,.10 if not jas else .05,riem=rm if gordel or instop else None,riemoff=.10,laag=.16 if not kind else .20,voor=.42 if not kind else .20,los=.03 if losst else .10,schouders=.42,pols=0. if manch is False else 1.)
+    if hemd:F_,lo,hi=k.boven(zo,.135+(.05 if not losst else 0)+(.05 if vrouw and not kind else 0),1.90,.10 if not jas else .05,riem=rm if gordel or instop else None,riemoff=.10,laag=.16 if not kind else .02,voor=.42 if not kind else .30,los=.03 if losst else (.10 if not los else .20),schouders=.42 if not kind else .26,pols=0. if manch is False else 1.)
     if khoi and (vrouw or kind):F_,lo,hi=k.boven(k.tai-.5*f,.10,.02,0,laag=-.75,voor=.10,arms=.36);g.draag('hemd',stofvan((.21,.13,.075),dict(kl2=(.33,.22,.135),pat=8,p=(1,1)),ruw=.86),F_,lo,hi,.145*f**.5,vast=k.nekvast(k.tai,schouder=.9),na=16,massa=.3,buig=1.2)
     if hemd:g.draag('hemd',stofvan(boven,bovenpat,grof=.8),F_,lo,hi,.145*f**.5,vast=k.nekvast(rm if gordel or instop else None,schouder=.5,manchet=.9),na=22,massa=.22,buig=.9,stijf=30,vlak=5)
     if hemd and instop and not lange:g.onder('broek',('hemd',));ringband(g,'tailleband',stofvan(onder,onderpat),k.tai+.12*f,.24*f,uit=.045,plooi=0,dik=.0,seed=sd,scheef=.0)
-    if hemd and lange and not schort and not khoi and not gordel:ringband(g,'tailleband',stofvan(rokkl or onder,rokpat),rm+.03*f,.20*f,uit=.045,plooi=1,dik=.03,seed=sd,scheef=.02)
-    if vest:F_,lo,hi=k.boven(k.tai-.75*f,.30,.02,0,laag=-.02,voor=.30,open_=k.vtop(k.tai-3,.10,.26),arms=.50,schouders=.75);g.draag('vest',stofvan(vest[0],vest[1] if len(vest)>1 else None),F_,lo,hi,.15*f**.5,vast=k.nekvast(None,schouder=.75),na=20,massa=.4,buig=3.,stijf=40,vlak=4);g.onder('vest',('hemd',))
+    if hemd and lange and instop and not schort and not khoi and not gordel:ringband(g,'tailleband',stofvan(rokkl or onder,rokpat),rm+.03*f,.20*f,uit=.045,plooi=1,dik=.03,seed=sd,scheef=.02)
+    if vest:F_,lo,hi=k.boven(k.tai-.75*f,.30,.02,0,laag=-.02,voor=.30,open_=k.vtop(k.tai-3,.10,.26),arms=.50,schouders=.75);g.draag('vest',stofvan(vest[0],vest[1] if len(vest)>1 else None),F_,lo,hi,.15*f**.5,vast=k.nekvast(None,schouder=.75),na=20,sim=False,vlak=4);g.onder('vest',('hemd',))
     if jas:
         zj=k.y0+jas[1]*K;b1=.30+(jas[4] if len(jas)>4 else .03)*5;F_,lo,hi=k.boven(zj,.36,1.80,jasmouw,laag=.02,voor=.30,rok=max(1.55*f+(k.tai-zj)*.26,(jas[3] if len(jas)>3 else .122)*K*1.12),riem=k.tai-.1*f,riemoff=.30+buik*8,open_=k.vtop(zj-1,*(jasopen or (.22,b1))),schouders=.75)
         if rokjas:
             F0=F_;zc_=(k.z0+k.z1)/2
             def F_(Q):d,sn=F0(Q);return d,np.maximum(sn,np.minimum(k.tai-.30*f-Q[:,1],(Q[:,2]-(zc_-.05*f)+.10*(k.tai-Q[:,1]))*1.))
-        g.draag('jas',stofvan(jas[0],jas[2] if len(jas)>2 else None,grof=1.1),F_,lo,hi,.16*f**.5,vast=k.nekvast(None,schouder=.7,manchet=.75 if arm=='hoog' else 0.),na=24,massa=.45,buig=2.6,stijf=40,vlak=4);g.onder('jas',('hemd','vest','broek','tailleband','rok'))
+        g.draag('jas',stofvan(jas[0],jas[2] if len(jas)>2 else None,grof=1.1),F_,lo,hi,.16*f**.5,vast=k.nekvast(None,schouder=.7,manchet=.75 if arm=='hoog' else 0.),na=24,massa=.45,buig=2.6,stijf=40,vlak=4);g.onder('jas',('hemd','vest','broek','tailleband','rok'),ruim=.05 if not jasopen else .10,ver=.45 if not jasopen else .9)
     if mantel:mantel_los(g,'mantel',stofvan(mantel[0],mantel[4] if len(mantel)>4 else None,grof=1.8 if khoi else 1.2,ruw=1.),k.y0+max(.07,mantel[1])*K,mantel[2]*K*1.12,open_=opening or ((-.9,-.5) if khoi else (.22,.95)),off=.26,kraag=.0,armvrij=armvrij)
+    if mantel and not khoi:g.onder('mantel',('hemd','vest','broek','tailleband'),ruim=.06,ver=.7)
     if cape:mantel_los(g,'cape',stofvan(cape[0],cape[2] if len(cape)>2 else None),k.sch[1]-cape[1]*f,(1.95+.30*max(0,cape[1]-1.3))*f,open_=capeopen,off=.15,massa=.34,buig=1.1,h=.15,hoek=capeh)
     if gordel:ringband(g,'gordel',STOF(gordel),rm+.05,.34*f,uit=.07,plooi=3,dik=.10,seed=sd)
     if schort and lange:ringband(g,'schortband',STOF(schort[0],vuil=.3,grof=.8),rm+.02*f,.20*f,uit=.035,plooi=1,dik=.03,seed=sd,scheef=.02)
     if das:halsdoek(g,STOF(das,vuil=.05,grof=.5),seed=sd,punten=das2)
     if kraagw:
-        of=.52 if jas else .42 if mantel else .27;nk=k.nek
+        of=.52 if jas else .36 if mantel else .27;nk=k.nek
         def kr_(Q):d,arm_,la,kop=k.L.afst(Q);ro=np.hypot(Q[:,0]*.92,Q[:,2]-nk[2]-.10);return d-of,np.maximum.reduce([ro-kraagw[1]*K*.76,Q[:,1]-(nk[1]+.06*f)-.35*np.maximum(0,nk[2]-Q[:,2]),nk[1]-1.9*f-Q[:,1],np.where(Q[:,2]>nk[2],.035+.10*(nk[1]-Q[:,1])-np.abs(Q[:,0]),-1)])
-        g.draag('kraag',STOF(kraagw[0],vuil=.05,grof=.6),kr_,(-3*f,nk[1]-2.2*f,-2.6*f),(3*f,nk[1]+.7*f,2.8*f),.13*f**.5,sim=False,buiten=False,dekken=False);g.onder('kraag',('hemd','jas','vest','mantel'),ruim=.03,ver=.9)
+        g.draag('kraag',STOF(kraagw[0],vuil=.05,grof=.6),kr_,(-3*f,nk[1]-2.2*f,-2.6*f),(3*f,nk[1]+.7*f,2.8*f),.13*f**.5,sim=False,buiten=False,dekken=False,zoom=24,vlak=5);g.onder('kraag',('hemd','jas','vest','mantel'),ruim=.03,ver=.9)
     # afwerking: manchetten en knopen
     if manch:manchet(g,STOF(manch[0],vuil=.05,grof=.6),manch[1]*1.,uit=.045,taps=manch[2] if len(manch)>2 else .10,wie=manch[3] if len(manch)>3 else (-1,1))
     elif hemd and not hemdlang and manch is not False:manchet(g,stofvan(boven,bovenpat,grof=.8),.36,uit=.02,taps=.02)
@@ -127,21 +129,21 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
     # gezicht
     Hk=HS(g_,lt,hk);hr=None;kw={};lk=0
     if haars=='krul':kw['krul']=dict(lengte=.13 if man else .24,lagen=8 if man else 11,grens=.21)
-    elif dek in('tulband','kufi') or grijs and not vrouw:hr='short02' if not dek else None
+    elif dek in('tulband','kufi') or grijs and not vrouw:hr='short02' if not dek or dek in('hoed','hoog') else None
     elif haars=='lok':hr=None;lk=hlang or (2.7 if not kind else 1.9)
     elif haars=='lang':hr='long01' if sd%2 else 'braid01'
     else:hr=('short01','short02','short04')[sd%3]
     if (punt or rond) or (dek=='doek' and ras[0]>.3):kw=dict(krul=dict(lengte=.09,lagen=6));hr=None;lk=0
     elif dek in('doek','kappie') or muts or kap or knot or pruik:hr=None;kw={};lk=0
     bd={'snor':(None,None),'kort':('grinsegold_full_beard','grinsegold_moustache'),'half':('grinsegold_full_beard','grinsegold_moustache'),'lang':('grinsegold_full_beard','grinsegold_moustache')}.get(baard,(None,None))
-    gezicht(g,huidtex('v_'+naam,Hk,tint,1.02 if ras[2]>.5 else 1.05,.76),brauw=8 if man else 6,wimper=2 if man else 3,haar=hr,haarkl=tuple(np.array(haar)*(.30 if hr else 1)),baard=None,snor=None,oog='brown' if ras[2]<.5 or huid=='j' or sd%3==0 else ('blue','green')[sd%2] if os.path.exists(U+'sys/eyes/materials/blue_eye.png') else 'brown',**kw)
+    gezicht(g,huidtex('v2_'+naam,Hk,tint if not(lt=='old' and ras[0]>.5) else (.92,.97,1.02),1.02 if ras[2]>.5 else 1.05,.76 if not(lt=='old' and ras[0]>.5) else .52),brauw=8 if man else 6,wimper=2 if man else 3,haar=hr,haarkl=tuple(np.array(haar)*(.30 if hr else 1)),baard=None,snor=None,onderhoed=dek in('hoed','hoog'),oog='brown' if ras[2]<.5 or huid=='j' or sd%3==0 else ('blue','green')[sd%2] if os.path.exists(U+'sys/eyes/materials/blue_eye.png') else 'brown',**kw)
     if baard=='snor':snorhaar(g,tuple(baardkl),sd)
     elif baard:globals()['baard'](g,tuple(baardkl),baard,sd)
     if bakke:bakkebaard(g,tuple(haar),bakke,sd)
     if lk:g.lokken(tuple(haar),lk,n=1700 if lk>1.5 else 1300,breed=.135 if lk>1.5 else .115,hoed=dek in('hoed','hoog'),golf=.055 if lk>1.5 else .025,scheiding=float(rg.uniform(-.12,.12)),seed=sd)
     if pruik:g.lokken(tuple(pruik),4.2,n=1500,breed=.120,golf=.115,scheiding=0,seed=sd,krulf=4.2)
     if knot:opgestoken(g,tuple(knot))
-    if (muts or kap) and vrouw:opgestoken(g,tuple(np.array(haar) if haar!=(.03,.022,.018) or ras[2]<.5 else (.20,.13,.07)),speld=False,knot=False)
+    if (muts or kap) and vrouw:opgestoken(g,tuple(np.array(haar) if haar!=(.03,.022,.018) or ras[2]<.5 else (.20,.13,.07)),speld=False,knot=False,vol=.035)
     if muts:mutsje(g,STOF(muts,vuil=.05,grof=.6),sd%4)
     if kap:kappie(g,STOF(kap,vuil=.1,grof=.6))
     if punt:puntmuts(g,STOF(punt,[q*1.5 for q in punt],7,(1.5,1),ruw=1.,grof=1.6),STOF([q*.55 for q in punt],grof=2.))
