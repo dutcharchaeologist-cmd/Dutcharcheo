@@ -228,7 +228,7 @@ def wk_plates():
 @model
 def wk_bell():
     """Ship's bell on its side: crown away from you (-z), mouth towards you, the band for the name on top."""
-    K = W(59); M = T(0, .140, .13, -PI / 2 - .14); pr = [(0, .300), (.045, .298), (.078, .285), (.092, .262), (.097, .235), (.1015, .214), (.1015, .150), (.110, .128), (.120, .090), (.136, .048), (.154, .018), (.160, .004), (.156, 0), (.142, .004), (.126, .030), (.110, .075), (.098, .14), (.09, .22), (.06, .27), (0, .28)]; pat = patina('#6f8276', '#96a696', '#473f33', 1.5, .8); K.spot = ('grit', .7); K.turn(pr, 24, 'wksea', M, tone=lambda X: np.where(np.arange(len(pr))[:, None, None] > 13, .5, 1) * pat(X), size=2)
+    K = W(59); M = T(.04, .128, .13, 0, .28) @ T(0, 0, 0, -PI / 2 + .06); pr = [(0, .300), (.045, .298), (.078, .285), (.092, .262), (.097, .235), (.1015, .214), (.1015, .150), (.110, .128), (.120, .090), (.136, .048), (.154, .018), (.160, .004), (.156, 0), (.142, .004), (.126, .030), (.110, .075), (.098, .14), (.09, .22), (.06, .27), (0, .28)]; pat = patina('#6f8276', '#96a696', '#473f33', 1.5, .8); K.spot = ('grit', .7); K.turn(pr, 24, 'wksea', M, tone=lambda X: np.where(np.arange(len(pr))[:, None, None] > 13, .5, 1) * pat(X), size=2)
     for r, y, t in ((.1035, .222, .0035), (.1035, .144, .0040), (.128, .066, .003)): K.hue = rgb('#7c8c80'); K.torus(r, t, 'wksea', M @ T(0, y, 0), 24, 3)
     for t in (0, PI / 2): K.line([M @ T(0, .292, 0, 0, t) @ V(math.cos(g) * .038, math.sin(g) * .052, 0) for g in np.linspace(0, PI, 8)], .011, 'wksea', 6)  # crown: two loops across each other
     K.spot = None; K.hue = (1, 1, 1); K.line([M @ V(.0, .27, .0), M @ V(-.02, .12, .05), M @ V(-.035, .02, .085)], [.010, .011, .012], 'wkcrust', 6, bumps=.006, freq=30); K.ball2(M @ V(-.037, .005, .092), (.030, .034, .030), 'wkcrust', 8, 5, .25, 24)
@@ -237,7 +237,7 @@ def wk_bell():
     if X[0, 0, 0] > X[0, -1, 0]: X = X[:, ::-1]
     if X[:, :, 1].mean() < .118: X = A([[M @ V(-math.cos(t) * .1032, y, -math.sin(t) * .1032) for t in np.linspace(PI / 2 - 1.13, PI / 2 + 1.13, 19)] for y in (.206, .158)])
     K.hue = (.95, .95, .95); K.hold += tuple(range(len(K.v), len(K.v) + 38)); K.skin(X, 'bellname', [[(i / 18, v) for i in range(19)] for v in (0., 1.)], flip=bool(np.cross(X[0, 10] - X[0, 9], X[1, 9] - X[0, 9])[1] < 0)); K.hue = (1, 1, 1); drift(K, (.0, -.02), .34, .30, .040, n=9, seed=4); tr = K.tree()
-    dress(K, tr, [(-.10, .09, .04, 5)], [(.08, .08, .05, 7, .006)]); done(K, 'wk_bell', {'wksea': seastuff(9, .2, 12), 'wkcrust': seairon(5)}, dist=.25, samples=64, sand=None)
+    dress(K, tr, [(-.12, .07, .035, 5)], [(.13, .10, .04, 6, .006)]); done(K, 'wk_bell', {'wksea': seastuff(9, .2, 12), 'wkcrust': seairon(5)}, dist=.25, samples=64, sand=None)
 @model
 def wk_millstone():
     K = W(60); M = T(0, .055, 0, .13, .3, .06); n = 48; a = np.linspace(0, TAU, n + 1); R = .55; h = .10; c = A(rgb('#77736d')); rows = []; tone = []; odd = np.arange(n + 1) % 2

@@ -76,7 +76,7 @@ def wreck_big():
     for c in [((2.55, -3.6), .95, 2.9, .17), ((2.75, 5.6), .95, 2.4, .15), ((3.0, .9), .8, 1.6, .12), ((-1.9, -6.3), 1.6, 2.3, .20), ((-2.35, 6.4), 1.2, 1.9, .26), ((1.9, 3.4), 1.3, 1.9, .14), ((-1.0, 10.6), 1.5, 1.7, .22), ((.4, -11.4), 1.7, 1.6, .2)]: drift(K, *c, turn=ru(0, 3), seed=int(q.integers(99)))
     # growth
     tr = K.tree(); hi = sorted(tops, key=lambda t: -t[2]); up = A((0, 1, 0))
-    for i in (0, 2, 4, 5, 8, 12, 15, 19, 23): p, u, y = hi[i]; ax = np.cross(u, (0, 0, 1)); ax = ax * np.sign(ax[1]); mussels_on(K, tr, p - ax * ru(.10, .22), unit(u + up * .2), ru(.12, .16), 11, axis=ax, el=1.35)
+    for i in (0, 2, 4, 5, 8, 12, 15, 19, 23): p, u, y = hi[i]; ax = np.cross(u, (0, 0, 1)); ax = ax * np.sign(ax[1]); mussels_on(K, tr, p - ax * ru(.27, .38), unit(u + up * .2), ru(.12, .16), 11, axis=ax, el=1.35)
     for (x, z), k in (((-.15, -2.4), 12), ((-1.6, .8), 12), ((.88, -5.2), 9), ((-2.75, 3.2), 12), ((-.2, 6.3), 11), ((.88, 4.4), 8)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and mussels_on(K, tr, h[0], h[1], ru(.14, .18), k, axis=(0, 0, 1), el=1.35)
     for i in (1, 3, 6, 9, 13): p, u, y = hi[i]; h = near(tr, p - A((0, .05, 0)), up); h and (anemone if i % 3 else fingers)(K, h[0], unit(h[1] + up), ru(.09, .15), ((.46, .40, .32), (.60, .27, .09))[i % 2])
     for x, z in ((-.15, 3.4), (-.2, -6.7), (1.9, .4), (-2.6, -2.9)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and anemone(K, h[0], unit(h[1] + up), ru(.08, .13), (.46, .40, .32))
@@ -134,7 +134,7 @@ def wreck_small():
     for c in [((2.15, -4.9), 2.6, .28, .05, .5), ((-2.75, -3.9), 2.9, .27, .05, .15), ((-2.55, 3.2), 2.4, .28, .05, -.25), ((1.0, 6.7), 2.0, .26, .05, 1.2), ((-.2, -.6), 2.2, .26, .05, .9)]: loose(K, *c, ru(-.05, .05), ru(-.2, .2), ru(0, .08), n=4, y=.03 if abs(c[0][0]) > 1 else .23)
     for c in [((-1.35, -2.5), .8, 1.5, .16), ((.35, 3.9), .9, 1.3, .15), ((-.4, -6.9), 1.1, .9, .16)]: drift(K, *c, turn=ru(0, 3), seed=int(q.integers(99)), n=7)
     tr = K.tree(); up = A((0, 1, 0)); hi = sorted(tops, key=lambda t: -t[1])
-    for i in (0, 2, 5): p, h = hi[i]; mussels_on(K, tr, p - up * .13, A((1., .2, 0)), .10, 8, .05, axis=up, el=1.3)
+    for i in (0, 2, 5): p, h = hi[i]; mussels_on(K, tr, p - up * .20, A((1., .2, 0)), .10, 8, .05, axis=up, el=1.3)
     for x, z in ((x0 + .1, 1.6), (x0 + .7, -2.4)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and mussels_on(K, tr, h[0], h[1], .18, 10, .05)
     for i in (1, 3, 6): p, h = hi[i]; q_ = near(tr, p - up * .04, up); anemone(K, q_[0], unit(q_[1] + up), ru(.07, .11), ((.46, .40, .32), (.60, .27, .09))[i % 2])
     for x, z in ((x0 - .8, 4.2), (x0 + 2.6, -1.6)): h = cast(tr, (x, 3, z), (0, -1, 0), 5); h and barnacles_on(K, tr, h[0], h[1], .20, 8, .014)

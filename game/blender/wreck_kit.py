@@ -185,7 +185,7 @@ def mussels_on(K, tr, p, n, R=.18, k=12, L=.06, axis=None, el=1.):
     for i, (c, r, y) in enumerate(D): lump(K, c, n, r, y, int(K.q.integers(1, 90)), 9 if i == 0 else 7, 'bed', axis, el)
     for i in range(max(4, round(k * .7))):
         c, r, y = D[int(K.q.random() * len(D))]; w = K.q.random() * TAU; s = K.q.uniform(.25, 1.0); o = a * math.cos(w) * ra + b * math.sin(w) * rb; q = c + o * r * s + n * y * (.95 - 1.0 * s * s)
-        if tr.find_nearest(Vector(q))[3] > y * .9 + .012: continue  # beside the timber
+        if tr.find_nearest(Vector(q))[3] > y * .45 + .008: continue  # beside the timber
         shell(K, q - n * .015, unit(n * (1.05 - .55 * s) + o * s + (K.q.random(3) - .5) * .9), L * K.q.uniform(.75, 1.25), K.q.random() * 6)
 def barnacles_on(K, tr, p, n, R=.2, k=14, r=.011): patch(K, tr, p, n, R, k, lambda q, m, _: barnacle(K, q, m, r * K.q.uniform(.6, 1.5)))
 
