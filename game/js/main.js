@@ -252,7 +252,7 @@ let stepN = 0, gait = 0, wasAt = [0, 0];
 function sticks() { const s = hand.stick, W = hand.matrixWorld, p = s.p.clone().applyMatrix4(W), a = s.a.clone().transformDirection(W); return { R: { p, a }, L: item === 'spade' || TOOLS[item].both ? { p: s.p2.clone().applyMatrix4(W), a } : null }; }
 function body(dt) {
   const on = mode === 'land' || mode === 'deck', v = dt > 0 ? Math.min(6, Math.hypot(P.x - wasAt[0], P.z - wasAt[1]) / dt) : 0; wasAt = [P.x, P.z]; if (!on || P.swim) { self.hide(); return; } gait = lerp(gait, v, Math.min(1, dt * 10)); cam.updateMatrixWorld(true);
-  self.update(dt, mode === 'deck' ? standOn().m.body : scene, P.x, P.y, P.z, view.yaw, gait, .10, carry ? hand.hold : null, P.hop > 0 || (mode === 'land' && P.air), mode === 'land' ? h => landFloor(h, ground) : h => deckFloor(h, standOn().m), carry || inside ? null : sticks());
+  const rod = carry || inside ? null : sticks(), lean = rod?.L ? .16 * clamp((-view.pitch - .8) / .3, 0, 1) : 0; self.update(dt, mode === 'deck' ? standOn().m.body : scene, P.x, P.y, P.z, view.yaw, gait, .10 + lean, carry ? hand.hold : null, P.hop > 0 || (mode === 'land' && P.air), mode === 'land' ? h => landFloor(h, ground) : h => deckFloor(h, standOn().m), rod);
   const n = Math.floor(P.step / Math.PI); if (n !== stepN) { stepN = n; if (gait > .8 && !isOpen()) { const a = (P.x - JETTY.x) * JETTY.dx + (P.z - JETTY.z) * JETTY.dz, b = Math.abs(-(P.x - JETTY.x) * JETTY.dz + (P.z - JETTY.z) * JETTY.dx); sfx.step(inside ? inside.floor === 'marble' || inside.floor === 'clay' ? 'stone' : 'wood' : mode === 'deck' || onJetty(P.x, P.z) ? 'wood' : a < 0 && a > -46 && b < 3.4 ? 'stone' : 'sand'); } }
 }
 const threat = { x: 0, z: 0, alert: false };

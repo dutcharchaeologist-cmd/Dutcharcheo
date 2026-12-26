@@ -186,7 +186,7 @@ export class Self {
   }
   /** parent = scene or ship, grips = [left, right] objects in the camera to hold (or null) */
   update(dt, parent, x, y, z, yaw, moving, back, grips, air = false, floor = null, sticks = null) {
-    if (sticks?.L) back += .16; const h = this.h, g = h.g; g.visible = true; if (g.parent !== parent) parent.add(g); g.position.set(x - sin(yaw) * back, y, z - cos(yaw) * back); g.rotation.set(0, yaw, 0); if (moving > .05) { h.ph += moving * dt * 7.2; h.pace = .5; } g.updateWorldMatrix(true, false); M.copy(g.matrixWorld).invert(); // the wrist stops a hand's length before the thing it holds
+    const h = this.h, g = h.g; g.visible = true; if (g.parent !== parent) parent.add(g); g.position.set(x - sin(yaw) * back, y, z - cos(yaw) * back); g.rotation.set(0, yaw, 0); if (moving > .05) { h.ph += moving * dt * 7.2; h.pace = .5; } g.updateWorldMatrix(true, false); M.copy(g.matrixWorld).invert(); // the wrist stops a hand's length before the thing it holds
     const pts = grips?.map((o, i) => { if (!o) return null; const q = o.getWorldPosition(new THREE.Vector3()).applyMatrix4(M); A.set(i ? -.2 : .2, h.H * .80, 0).sub(q).setLength(.085); return q.add(A); });
 const turn = v => v.clone().transformDirection(M); h.floor = floor && !air ? floor(h) : null;
     h.update(dt, air ? 'jump' : moving > .05 ? 'walk' : 'idle', null, p => { p.spine = [.02, 0, 0]; p.chest = sticks?.L ? [.10, -.45, 0] : [.02, 0, 0]; p.hips = [0, 0, 0]; for (const [n, S, s] of [[0, 'L', 1], [1, 'R', -1]]) { if (sticks?.[S]) h.hold(p, S, sticks[S].p.clone().applyMatrix4(M), turn(sticks[S].a), s * ELBOW[0], ELBOW[1], ELBOW[2]); else if (pts?.[n]) h.ik(p, S, pts[n].x, pts[n].y, pts[n].z, s, -.7, -.3); } });
