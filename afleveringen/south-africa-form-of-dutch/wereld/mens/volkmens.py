@@ -24,6 +24,8 @@ A2={'neer':(NEER,NEER),'voor':(((.0,.040,-.150),(.128,-.062,-.176),(.10,.98,-.16
 'borst':(((.02,.025,-.15),(.125,-.135,-.085),(.35,.9,.15),(1,0,.2),'plat'),)*2,
 'houdt':(((.015,.045,-.150),(.108,-.058,-.052),(.05,.86,.50),(1,-.05,.05),'boek'),NEER),
 'smeek':(((.085,.025,-.075),(.222,-.005,.035),(.88,.10,.44),(.42,-.15,-.88),'open'),((.015,.045,-.150),(.108,-.058,-.052),(.05,.86,.50),(1,-.05,.05),'boek')),
+'vuisth':(((.030,.060,.045),(.050,.052,.200),(.10,0,1),(.2,1,.1),'vuist'),NEER),
+'bord':(((.02,.045,-.14),(.150,.075,-.105),(.30,.10,1.),(.2,-1,.1),'vuist'),)*2,
 'hamer':(((.075,.070,-.045),(.170,.062,.075),(.30,.05,.95),(.05,-1,.05),'vuist'),((.040,.055,-.13),(.170,.050,-.120),(.92,.20,.05),(-.05,.05,1),'los'))}
 Figuur.krul=krul2
 def armen(m,arm,hands=None):
@@ -49,7 +51,7 @@ def stofvan(kl,pat=None,**k):
     if isinstance(pat,(tuple,list)) and pat and pat[0]==4:return STOF(kl,pat[2],7,(1.5,1),**k)
     return STOF(kl,**k)
 ZELFDE={'krotoa1o':'krotoa2','krotoa1':'krotoa2','krotoa3':'krotoa2','effendiz':'effendi','gurus':'guru','oud25b':'oud25','jong25w':'jong25','herder1s':'herder1'}
-def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018),dek=None,dekkl=(.5,.1,.08),dekpat=None,baard=None,baardkl=(.05,.045,.04),boven=(.3,.3,.3),bovenpat=None,zoom=None,onder=(.1,.1,.14),onderpat=None,kous=None,rokl=None,rokkl=None,rokpat=None,jas=None,mantel=None,kraagw=None,schort=None,gordel=None,vest=None,das=None,schoen=(.05,.035,.025),voeten=1,buik=0.,kraag=True,yaw=0,pitch=0,lid=.0145,vrouw=False,lach=.6,kind=0.,hands=('open','open'),blik=(0.,0.),khoi=False,muts=None,punt=None,rond=None,kap=None,knot=None,pruik=None,cape=None,wikkel=None,broekw=None,broekk=False,rokjas=False,hlang=None,sandalen=None,ringen=False,leeft=None,hemdlang=0.,das2=1.1,opening=None,pas=None,zwaai=.075,los=False,gz=None,jasopen=None,jasmouw=.18,knoop=None,manch=None,capeh=0.,capeopen=(-.5,.02),armvrij=False,schoot=False,hemdvrij=False,bakke=None):
+def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018),dek=None,dekkl=(.5,.1,.08),dekpat=None,baard=None,baardkl=(.05,.045,.04),boven=(.3,.3,.3),bovenpat=None,zoom=None,onder=(.1,.1,.14),onderpat=None,kous=None,rokl=None,rokkl=None,rokpat=None,jas=None,mantel=None,kraagw=None,schort=None,gordel=None,vest=None,das=None,schoen=(.05,.035,.025),voeten=1,buik=0.,kraag=True,yaw=0,pitch=0,lid=.0145,vrouw=False,lach=.6,kind=0.,hands=('open','open'),blik=(0.,0.),khoi=False,muts=None,punt=None,rond=None,kap=None,knot=None,pruik=None,cape=None,wikkel=None,broekw=None,broekk=False,rokjas=False,hlang=None,sandalen=None,ringen=False,leeft=None,hemdlang=0.,das2=1.1,opening=None,pas=None,zwaai=.075,los=False,gz=None,jasopen=None,jasmouw=.18,knoop=None,manch=None,capeh=0.,capeopen=(-.5,.02),armvrij=False,schoot=False,hemdvrij=False,bakke=None,trui=None):
     pose=mens.forceer or pose;naam=mens.naam;sd=zlib.crc32(ZELFDE.get(naam,naam).encode())%997;rg=np.random.default_rng(sd);ras,hk,tint=RAS[huid];grijs=np.mean(haar)>.33 and not(kind) and haar[2]>.8*haar[0];lft=leeft or (16-9*kind if kind else 66 if grijs else 44 if baard in('lang','half') else 31+sd%13);man=0. if vrouw else 1.
     lt='old' if lft>55 else 'middleage' if lft>40 else 'young';g_='female' if vrouw else 'male';det={'nose/nose-scale-horiz':float(rg.uniform(-.25,.35)),'head/head-oval':float(rg.uniform(0,.5)),'mouth/mouth-scale-horiz':float(rg.uniform(-.3,.3)),'*cheek/cheek-bones':float(rg.uniform(-.1,.5)),'nose/nose-hump':float(rg.uniform(-.2,.4)) if ras[2]>.5 else 0.}
     if kind>.5:det['head/head-fat']=.1
@@ -72,7 +74,7 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
         if 'FR' in c['deel']:g.lus['FR']=c['deel']['FR']
     else:m.buig(rug=rug,draai=v1);benen(m,pose,v2);m.hoofd(-yaw if yaw else v3,pitch+(4 if pose!='sta' else 0),v4);armen(m,arm,hands)
     g.klaar();k=g.k=Kast(g);k.klep=pose not in('kleermaker','kniel');f=k.f;K=m.K;rm=k.tai+.03
-    lange=rokl is not None;losst=bool(jas or vest or mantel)
+    lange=rokl is not None;losst=bool(jas or vest or mantel or trui)
     if khoi:onder=onder if not man else (.23,.145,.085);rokl=rokl or (.30 if man and not kind else .20,.120 if man else .135);lange=True;schoen=None;gordel=None
     # benen
     if wikkel:
@@ -107,12 +109,14 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
     if hemd and instop and not lange:g.onder('broek',('hemd',));ringband(g,'tailleband',stofvan(onder,onderpat),k.tai+.12*f,.24*f,uit=.045,plooi=0,dik=.0,seed=sd,scheef=.0)
     if hemd and lange and instop and not schort and not khoi and not gordel:ringband(g,'tailleband',stofvan(rokkl or onder,rokpat),rm+.03*f,.20*f,uit=.045,plooi=1,dik=.03,seed=sd,scheef=.02)
     if vest:F_,lo,hi=k.boven(k.tai-.75*f,.30,.02,0,laag=-.02,voor=.30,open_=k.vtop(k.tai-3,.10,.26),arms=.30,schouders=.60);g.draag('vest',stofvan(vest[0],vest[1] if len(vest)>1 else None),F_,lo,hi,.15*f**.5,vast=k.nekvast(None,schouder=.75),na=20,sim=False,vlak=4);g.onder('vest',('hemd',))
+    if trui:                                                         # gebreide trui met v-hals, met of zonder mouwen
+        F_,lo,hi=k.boven(k.tai-(.78 if not lange else .10)*f,.27,1.84 if len(trui)>1 and trui[1] else .02,.06,laag=-.02,voor=.30,open_=k.vtop(k.nek[1]-1.75*f,.02,.60),arms=.30,schouders=.45,riem=k.tai-.55*f if not lange else None,riemoff=.20);g.draag('trui',stofvan(trui[0],trui[2] if len(trui)>2 else None,grof=1.5,ruw=1.),F_,lo,hi,.15*f**.5,vast=k.nekvast(None,schouder=.75),na=20,sim=False,vlak=4);g.onder('trui',('hemd','tailleband'))
     if jas:
         zj=k.y0+jas[1]*K;b1=.30+(jas[4] if len(jas)>4 else .03)*5;F_,lo,hi=k.boven(zj,.36,1.80,jasmouw,laag=.02,voor=.30,rok=max(1.55*f+(k.tai-zj)*.26,(jas[3] if len(jas)>3 else .122)*K*1.12),riem=k.tai-.1*f,riemoff=.30+buik*8,open_=k.vtop(zj-1,*(jasopen or (.22,b1))),schouders=.75)
         if rokjas:
             F0=F_;zc_=(k.z0+k.z1)/2
             def F_(Q):d,sn=F0(Q);return d,np.maximum(sn,np.minimum(k.tai-.30*f-Q[:,1],(Q[:,2]-(zc_-.05*f)+.10*(k.tai-Q[:,1]))*1.))
-        g.draag('jas',stofvan(jas[0],jas[2] if len(jas)>2 else None,grof=1.1),F_,lo,hi,.16*f**.5,vast=k.nekvast(None,schouder=.7,manchet=.75 if arm=='hoog' else 0.),na=24,massa=.45,buig=2.6,stijf=40,vlak=4);g.onder('jas',('hemd','vest','broek','tailleband','rok'),ruim=.05 if not jasopen else .10,ver=.45 if not jasopen else .9)
+        g.draag('jas',stofvan(jas[0],jas[2] if len(jas)>2 else None,grof=1.1),F_,lo,hi,.16*f**.5,vast=k.nekvast(None,schouder=.7,manchet=.75 if arm=='hoog' else 0.),na=24,massa=.45,buig=2.6,stijf=40,vlak=4);g.onder('jas',('hemd','vest','trui','broek','tailleband','rok'),ruim=.05 if not jasopen else .10,ver=.45 if not jasopen else .9)
     if schoot:schootkleed(g,stofvan(boven,bovenpat,grof=.9));ringband(g,'gordel',stofvan(boven,bovenpat,grof=.9),k.tai+.05*f,.34*f,uit=.05,plooi=3,dik=.06,seed=sd,scheef=.02)
     if mantel:mantel_los(g,'mantel',stofvan(mantel[0],mantel[4] if len(mantel)>4 else None,grof=1.8 if khoi else 1.2,ruw=1.),k.y0+max(.07,mantel[1])*K,mantel[2]*K*1.12,open_=opening or ((-.9,-.5) if khoi else (.22,.95)),off=.26,kraag=.0,armvrij=armvrij)
     if mantel and khoi:vb_=(g.L.arm>.3)&(g.L.la>.80)&((g.L.P[:,0]>0) if armvrij else True);g.dek[g.bu[vb_]]=True        # armen onder de mantel kunnen er nooit doorheen prikken
@@ -169,7 +173,7 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
 mens.lus=False;mens.fase=0;mens.forceer=None
 STA2={'jong25','oud25','oud25b'}                                      # stilstand uit dezelfde stofberekening als de pas
 def machtR_(R):u,_,v=np.linalg.svd(R);return u@np.diag([1,1,np.sign(np.linalg.det(u@v))])@v
-STAAN={'krotoa1','reede','secr','trek1','trek2','trek3','dien1','dien2','dien3','dien4','boer85','ank1','ank2','ank3','ank4','ank5','ank6'}   # kunnen ook stilstaan
+STAAN={'st1','st2','st3','st4','st5','st6','krotoa1','reede','secr','trek1','trek2','trek3','dien1','dien2','dien3','dien4','boer85','ank1','ank2','ank3','ank4','ank5','ank6'}   # kunnen ook stilstaan
 # de beschrijvingen zelf komen uit volk.py
 _t=open(VP).read();W=(.62,.59,.52);S_=lambda *v:np.array(v,F)
 for _r in re.findall(r"^((?:W|WI|LIN2?|ZW|[A-Z]{1,4}\d?)\s*=\s*\([^\n]*\))\s*(?:#.*)?$",_t,re.M):
