@@ -150,6 +150,34 @@ In `js/storm.js` staat hoe vaak en hoe lang het stormt (`FIRST`, `CALM` en `LAST
 
 Voeg in `js/data.js` een regel toe aan `FINDS` en in `js/art.js` een tekening aan `ICON` met dezelfde `id`. De rest gaat vanzelf.
 
+## Museum en opgraven
+
+`js/mods/museum.js` is de rariteitenkamer op de kade: elke vondst krijgt een eigen vitrine, en bezoekers betalen entree. `js/mods/dig.js` maakt van graven echt werk: grond weghalen, de vondst schoonmaken zonder hem te beschadigen, en raden hoe oud hij is. De 3D-vondsten worden geladen in `js/mods/finds.js`.
+
+## De stad
+
+- `js/mods/inn.js`: de herberg, met soep, geruchten en sjoelen (`js/mods/shuffle.js`, alleen om de eer).
+- `js/mods/house.js`: het grachtenhuis van Cornelia. Zij geeft je brieven mee voor de eilanden.
+- `js/mods/street.js`: paard en slee, hond, duiven, een schuit, de nachtwacht en de torenklok.
+
+## De Vliegende Hollander
+
+`js/mods/dutchman.js` (verhaal) en `dutchman-ship.js` (schip en mist). Hij verschijnt af en toe bij storm of nacht op open zee en kan je niets doen. Er zijn drie ontmoetingen.
+
+## Duiken naar wrakken
+
+`js/mods/dive.js` en `dive-site.js`. Bij een ton met een rode vlag kun je duiken. Je neemt niets mee: je tekent wat er ligt, en de tekening wordt uit de 3D-modellen zelf gemaakt. Wat er ligt, wat erbij verteld wordt en de vraag aan het eind staan in `SITES`. Drie wrakken: het palmhoutwrak bij Texel (naar een echt wrak, Burgzand Noord 17), een beurtschip bij Urk (een voorbeeld van wat er in de Zuiderzee veel is gevonden) en De Gouden Reiger (verzonnen, pas na het verhaal).
+
+## Nova Zembla
+
+`js/mods/nova.js` (de zeven hoofdstukken), `nova-world.js` (de wereld) en `nova-place.js` (het land). De kaartenmaker op de kade vertelt het verhaal en je speelt het zelf. Wat onder "Echt gebeurd" staat, komt uit het dagboek van Gerrit de Veer (1598); alleen de kaartenmaker is verzonnen. De tijd van je eigen reis staat stil zolang je in het verhaal bent.
+
+## Samen varen
+
+`js/mods/crew.js` (het spel) en `crew-net.js` (de verbinding). Tot vier spelers op één schip. De kapitein maakt een code van vier letters, de anderen typen die in. Het spel van de kapitein beslist over schip, zee, vijanden en geld. De anderen zien zijn wereld en sturen door wat zij doen: sturen, schieten, lekken dichten, pompen, ankeren, graven en meevechten. Hun eigen schip en voortgang blijven zolang apart staan.
+
+De verbinding loopt via claude.ai en werkt alleen voor mensen die zijn ingelogd en persoonlijk zijn uitgenodigd via Delen. Zet je het spel op een eigen website, dan is daar iets anders voor nodig: alleen `crew-net.js` hoeft dan te veranderen. Alles wat van een ander binnenkomt wordt gecontroleerd (`num`, `int`, `arr`, `word`) en komt nooit als HTML op de bladzijde.
+
 ## Handel en een sterker schip
 
 `js/mods/trade.js`. Elke plaats maakt iets goedkoop en vraagt om iets anders (`PLACES`). Prijzen schommelen langzaam en bewegen mee als je veel koopt of verkoopt. Prijzen, goederen en feiten staan in `GOODS`, de verbeteringen aan het schip in `UPS`. Alles gaat met verdiende guldens. Zinkt je schip, dan ben je de lading kwijt.
@@ -173,5 +201,26 @@ Verkopen kan zonder eigen server, met aankoopcodes die alleen jij kunt maken:
 Het spel controleert of een code echt van jou komt. Het ziet niet of iemand zijn code aan een vriend geeft; daarvoor zijn accounts en een server nodig. Regel ook voorwaarden, btw en de regels voor verkoop aan minderjarigen.
 
 ## Bronnen en licentie
+
+In het spel staat dit onder Menu, Bronnen (`js/mods/credits.js`).
+
+| Wat | Voorbeeld | Licentie |
+| --- | --- | --- |
+| Tegel | [Rijksmuseum BK-NM-11954](https://data.rijksmuseum.nl/200141217), 1664 | Foto gebruikt, CC0 |
+| Leeuwendaalder | [Rijksmuseum KOG-MP-1-1558A](https://data.rijksmuseum.nl/20094627), 1663. Jaartal veranderd in 1641 | Foto gebruikt, CC0 |
+| Spaanse mat | [Rijksmuseum NG-1986-1-15](https://data.rijksmuseum.nl/20047846), uit 't Vliegend Hert. Jaartal veranderd in 1628 | Foto gebruikt, CC0 |
+| Baardmankruik | [Rijksmuseum BK-NM-10069](https://data.rijksmuseum.nl/200107305) | Foto gebruikt, CC0 |
+| Prenten van Nova Zembla | [Rijksmuseum NG-2011-42-2](https://data.rijksmuseum.nl/200651150) | Foto gebruikt, CC0 |
+| Pelgrimsinsigne | [The Met 466291](https://www.metmuseum.org/art/collection/search/466291) | Foto gebruikt, publiek domein |
+| Kam | [The Met 465459](https://www.metmuseum.org/art/collection/search/465459) | Foto gebruikt, publiek domein |
+| Schildering in het virginaal | [The Met 437586](https://www.metmuseum.org/art/collection/search/437586), Salomon van Ruysdael, 1648 | Foto gebruikt, publiek domein |
+| Pijp, pistool | Rijksmuseum BK-NM-318 en 319, [NG-2002-23-191-A](https://www.rijksmuseum.nl/en/collection/NG-2002-23-191-A) | Alleen vorm en maten |
+| Jurk, klompje | Museum Kaap Skil (palmhoutwrak), Alkmaar (Waagplein) | Alleen beschrijvingen |
+| Nova Zembla | Gerrit de Veer, 1598, in de uitgave van de Hakluyt Society (1876), [Project Gutenberg 64257](https://www.gutenberg.org/ebooks/64257) | Publiek domein |
+| Palmhoutwrak | [BZN 17, Rijksdienst voor het Cultureel Erfgoed](https://mass.cultureelerfgoed.nl/burgzand-noord-17-bzn-17) | Alleen feiten |
+| Duikklok | [Vasamuseet](https://www.vasamuseet.se/) | Alleen feiten |
+| Lichamen van de mensen | MakeHuman | CC0 |
+
+De wrakken, het huis op Nova Zembla en de spullen daarin zijn gemaakt naar beschrijvingen, niet nagetekend van foto's of opgravingstekeningen. Laat een vakgenoot er eens naar kijken voordat je ze precies noemt.
 
 three.js staat in `vendor/` (MIT, zie `vendor/THREE-LICENSE.txt`).

@@ -81,7 +81,7 @@ export default g => {
     helpers();
     // what comes in is for everybody
     const d = save.g - H.g, x = save.xp - H.xp; if (d > 0 && !g.isOpen()) tellAll('$', Math.min(2000, d), clamp(x, 0, 400)); H.g = save.g; H.xp = save.xp;
-    if ((sendT -= dt) > 0 || !H.who.size && (sendT = .4)) { if (H.who.size || sendT !== .4) return; } sendT = RATE; const v = me, out = { p: [r3(env.t), r2(v.x), r2(v.z), r3(v.yaw), r2(v.speed), r2(v.rudder), r2(v.sailNow), r2(v.sail), r2(v.water), (v.anchor ? 1 : 0) | (g.isOpen() ? 2 : 0) | (g.inside ? 4 : 0) | (g.fight ? 8 : 0) | (g.mode === 'land' ? 16 : 0), v.m.holes.reduce((s, h, i) => s | (h.open ? 1 << i : 0), 0), g.shot, H.wheel, r2(v.tear || 0), r1(v.sinking), r2(v.steer)], b: myself() };
+    if ((sendT -= dt) > 0) return; sendT = H.who.size ? RATE : .4; const v = me, out = { p: [r3(env.t), r2(v.x), r2(v.z), r3(v.yaw), r2(v.speed), r2(v.rudder), r2(v.sailNow), r2(v.sail), r2(v.water), (v.anchor ? 1 : 0) | (g.isOpen() ? 2 : 0) | (g.inside ? 4 : 0) | (g.fight ? 8 : 0) | (g.mode === 'land' ? 16 : 0), v.m.holes.reduce((s, h, i) => s | (h.open ? 1 << i : 0), 0), g.shot, H.wheel, r2(v.tear || 0), r1(v.sinking), r2(v.steer)], b: myself() };
     if (H.who.size) { const F = g.foes.filter(f => Math.hypot(f.x - v.x, f.z - v.z) < 1300).slice(0, 6).map(f => [fid(f), TYPES.indexOf(f.type), r2(f.x), r2(f.z), r3(f.yaw), r1(f.speed), r2(f.sailNow), (f.seen ? 1 : 0) | (f.prize ? 2 : 0) | (f.hunt ? 4 : 0) | (g.fight?.foe === f ? 8 : 0), r2(f.tear || 0), r2(clamp(f.hp / f.d.hp, 0, 1)), r1(f.sinking)]); out.f = F; const z = brawl(); if (z || H.z) { out.z = z; H.z = !!z; } const T = g.life?.trader; if (T) out.w = [r2(T.x), r2(T.z), r3(T.yaw), r1(T.speed), r2(T.sailNow)]; }
     if ((slowT -= RATE) <= 0) { slowT = .5; const o = g.goalNow()?.o; Object.assign(out, { e: [r3(env.t), Math.round(env.day * 1e5) / 1e5, g.storm.left > 0 ? 1 : 0, r2(env.storm), r3(env.windA), r2(env.hold)], o: o ? [r1(o.x), r1(o.z)] : null, d: g.marks.slice(0, 6).filter(m => m.dig && !m.dig.done).map(m => [r1(m.dig.x), r1(m.dig.z)]), c: g.crates.slice(0, 9).map(c => [fid(c), r1(c.x), r1(c.z)]), k: g.forts.list.filter(f => g.forts.cleared(f)).map(f => f.id) }); const s = shipLook(), k = s.join(); if (k !== H.look) { H.look = k; out.s = s; } H.list = true; }
     if (H.list) { H.list = false; out.m = [...H.who].map(([id, m]) => [id, m.no]); } H.ev = H.ev.filter(e => e.n++ < 14 || now - e.at < 5); let q = H.ev.map(e => e.v); while (q.length && JSON.stringify(q).length > 1700) q = q.slice(1); const qs = q.length ? q[q.length - 1][0] + ':' + q.length : ''; if (qs !== H.qs) { H.qs = qs; out.q = q; } W.send(out);
@@ -100,7 +100,7 @@ export default g => {
   /** A guest wants something. m = who, M = where he stands. */
   function order(m, M, [, k, a, b, c]) {
     const v = g.me, D = o => Math.hypot(M.to.x - o.x, M.to.z - o.z), deck = M.c >= 1 && M.c <= 3; if (g.mode === 'title' || v.sinking) return;
-    if (k === 'g' && M.c === 3) { const q = v.m.cannons[int(a, 0, 40, -1)]; if (q && q !== g.gun) { H.by = m.no; g.gunFire(q, num(b, -.7, .7), num(c, -.2, .45), {}); H.by = 0; } }
+    if (k === 'g' && M.c === 3) { const q = v.m.cannons[int(a, 0, 40, -1)]; if (q && q !== g.gun) { if (q.load < .5) q.load = 0; H.by = m.no; g.gunFire(q, num(b, -.7, .7), num(c, -.2, .45), {}); H.by = 0; } }
     else if (k === 'b' && H.wheel === m.no) g.broadside(num(a, -7, 7)); else if (k === 'r' && deck) { const h = v.m.holes[int(a, 0, 40, -1)]; if (h?.open && D(h) < 3.2) { v.setHole(a, false); g.toast('tFixed'); } }
     else if (k === 'p' && deck && D(v.m.pump) < 3 && now - (m.pump || 0) > .55) { m.pump = now; v.water = Math.max(0, v.water - .055); v.pumpT = .9; }
     else if (k === 'c' && deck && D(v.m.capst) < 3.2) { if (g.mode === 'land' || g.fight) return; v.anchor = !v.anchor; v.capSpin = v.anchor ? -6 : 4; sfx.chain(); g.toast(v.anchor ? 'tAnchorDown' : 'tAnchorUp'); }
@@ -116,8 +116,10 @@ export default g => {
     const code = cleanCode(text); if (code.length !== 4) { why = 'cwCode4'; refresh(); return; } if (g.fight || g.stand || g.raid?.phase === 'fight') { why = 'cwBusy'; refresh(); return; }
     code0(async () => { W = await Wire.open(code); role = 'g'; now = secs(); G = { t: now, acts: [], an: 0, clock: new Clock(), ship: new Track(), foes: new Map(), last: 0, L: null, e: null, crates: new Map(), skip: {}, y: new Map(), in: false }; W.send({ v: VERSION, r: 'g', n: C.name || t('cwMate'), b: myself(), y: spoke, a: [], i: [0, 0] }); phase = 'seek'; }, code);
   }
+  /** Not allowed here, or only a hitch? */
+  const reasonOf = c => /^(none|not_|capability_|revoked)/.test(c || '') ? 'cwNone' : 'cwFail';
   /** Everything about the connection that can take a while or fail. */
-  async function code0(f, code = newCode()) { phase = 'busy'; why = ''; refresh(); try { await f(code); } catch (e) { why = e?.message === 'none' ? 'cwNone' : 'cwFail'; W?.leave(); W = null; role = ''; phase = ''; } refresh(); }
+  async function code0(f, code = newCode()) { phase = 'busy'; why = ''; refresh(); try { await f(code); } catch (e) { why = reasonOf(e?.message === 'none' ? 'none' : e?.code); W?.leave(); W = null; role = ''; phase = ''; } refresh(); }
   const look = s => { const a = arr(s, 5), o = { type: TYPES.includes(a[0]) ? a[0] : 'jacht' }; LOOK.forEach((k, i) => { o[k] = g.COSMETICS[k].some(c => c.id === a[i + 1]) ? a[i + 1] : g.COSMETICS[k][0].id; }); return o; };
   function guestTick(dt) {
     const L = W.list(), mine = L.find(p => p.me), H0 = G.id ? L.find(p => p.id === G.id) : L.find(p => !p.me && p.d.r === 'h'); 
@@ -149,9 +151,9 @@ export default g => {
   const onDeck = () => { const v = g.me; if (g.mode === 'cannon') g.leaveGun(); g.mode = 'deck'; const s = G.no === 2 ? -1 : 1; P.x = s * .9; P.z = v.m.helm.z + (G.no === 3 ? 2.2 : 1.3); P.y = P.base = v.H.walk(P.x, P.z); P.hop = P.vy = 0; P.swim = false; g.view.yaw = s * -.5; g.view.pitch = -.04; g.captain.g.visible = false; };
   /** On board of the captain's ship. My own ship, voyage and money stay as they are. */
   function enter() {
-    if (!g.G.started) g.G.start(); if (g.inside) g.comeOut(); if (g.isOpen()) g.hide(); if (g.mode === 'title') g.G.start(); if (g.mode === 'cannon') g.leaveGun(); if (g.mode === 'helm') g.leaveHelm(); if (g.carry) { g.hold.push(g.carry); g.carry = null; } g.keep(); const me = g.me;
+    const fresh = !save.seenHelp; if (!g.G.started) g.G.start(); if (g.inside) g.comeOut(); if (g.isOpen()) g.hide(); if (g.mode === 'title') g.G.start(); if (g.mode === 'cannon') g.leaveGun(); if (g.mode === 'helm') g.leaveHelm(); if (g.carry) { g.hold.push(g.carry); g.carry = null; } g.keep(); const me = g.me;
     G.own = { me, shot: g.shot, marks: [...g.marks], wind: env.windA }; me.sail = 0; me.m.group.visible = false; me.wake.m.visible = false; for (const f of g.foes) f.drop(); g.foes.length = 0; for (const m of g.marks) m.visible = false; g.marks.length = 0; for (const c of g.crates) c.m.removeFromParent(); g.crates.length = 0; g.shots.length = 0; for (const f of g.forts.list) f.raid?.home?.();
-    g.guest = api; phase = 'on'; const { type, ...eq } = G.kind; g.sailOn(new g.Vessel(g.scene, type, eq)); G.clock.tick(0, now); api.sail(0); onDeck(); g.toast('cwAboard', false, G.cap); sfx.bell(); g.me.crew.hail = 5; refresh();
+    g.guest = api; phase = 'on'; const { type, ...eq } = G.kind; g.sailOn(new g.Vessel(g.scene, type, eq)); G.clock.tick(0, now); api.sail(0); onDeck(); g.toast('cwAboard', false, G.cap); sfx.bell(); g.me.crew.hail = 5; if (fresh) g.after(1.5, () => { if (!g.isOpen()) g.show('help'); }); refresh();
   }
   /** The captain has another ship, or other sails. */
   function change() { const old = g.me, { type, ...eq } = G.kind; if (old.type === type) { old.dress(eq); g.sailOn(old); return; } if (!g.has(type)) return; g.sailOn(new g.Vessel(g.scene, type, eq)); old.drop(); if (g.mode !== 'land') onDeck(); }
@@ -191,7 +193,7 @@ export default g => {
     leave: () => stop('cwLeft'), rescue: () => { g.stand = null; onDeck(); },
     cut(yaw) { act('x', r2(wrap(yaw))); if (Z && G.hot) for (const h of Z.cast) { if (h.zs === 'dead') continue; const p = h.g.position, dx = p.x - P.x, dz = p.z - P.z; if (Math.hypot(dx, dz) < 2.3 && Math.cos(Math.atan2(dx, dz) - yaw) > .42) { sfx.cut(0); g.shake(.12); break; } } },
     weather(dt) {
-      const s = G.clock.tick(dt, now), e = G.e; env.t = s - dt; env.day = (((e.day + (s - e.t - dt) / 840) % 1) + 1) % 1; env.windA = e.windA; env.hold = e.hold; if (!!e.on !== !!G.storm) { G.storm = e.on; e.on ? g.storm.start(1e6) : g.storm.stop(); } const was = env.storm; g.storm.update(dt, false, g.cam); env.storm = was + (e.storm - was) * Math.min(1, dt * 2); return null;
+      const s = G.clock.tick(dt, now), e = G.e; env.t = s - dt; env.day = (((e.day + (s - e.t - dt) / 840) % 1) + 1) % 1; env.windA = e.windA; env.hold = e.hold; if (!!e.on !== !!G.storm) { G.storm = e.on; e.on ? g.storm.start(1e6) : g.storm.stop(); } const was = env.storm; g.storm.update(dt, false, g.cam, !!g.inside); env.storm = was + (e.storm - was) * Math.min(1, dt * 2); return null;
     },
     sail(dt) {
       const v = g.me, L = G.L, s = G.ship.at(G.clock.t); if (!s) { v.pose(dt); return; } v.rudder = s[4]; v.sailNow = s[5]; v.sail = L.sail; v.steer = g.mode === 'helm' ? G.steer || 0 : L.steer; v.sinking = L.sinking && Math.max(L.sinking, v.sinking + (v.sinking ? dt : 0)); if (v.sinking > L.sinking + 1) v.sinking = L.sinking; v.water += (L.water - v.water) * Math.min(1, dt * 3); v.tear = L.tear; v.m.tear.value += (L.tear - v.m.tear.value) * Math.min(1, dt * 6); const down = !!(L.bits & 1); if (down !== v.anchor && now > (G.skip.anchor || 0)) { v.anchor = down; v.capSpin = down ? -6 : 4; if (dt) sfx.chain(); }
@@ -256,7 +258,7 @@ export default g => {
     title(nav) { const b = el('button', '', t('crew')); b.dataset.t = 'crew'; b.onclick = () => g.show('crew'); nav.append(b); },
     menu(line) { line(t('crew'), btn(t(phase === 'on' ? 'cwChip' : 'cwOpen', 1 + (role === 'h' ? H.who.size : mates.size)), phase === 'on' ? 'blue' : '', () => g.show('crew'))); },
     always(dt) {
-      if (!W) { if (chip) chip.hidden = true; return; } now = secs(); if (W.dead) { stop('cwFail'); return; } if (role === 'h' && phase === 'on') hostTick(dt); else if (role === 'g') guestTick(dt); if (!W) return; if (g.hand?.sword) { const u = g.hand.sword.userData.t; if (u < shut) swings++; shut = u; }
+      if (!W) { if (chip) chip.hidden = true; return; } now = secs(); if (W.dead) { stop(reasonOf(W.dead)); return; } if (role === 'h' && phase === 'on') hostTick(dt); else if (role === 'g') guestTick(dt); if (!W) return; if (g.hand?.sword) { const u = g.hand.sword.userData.t; if (u < shut) swings++; shut = u; }
       if (phase === 'on') for (const m of mates.values()) m.update(dt); if (phase !== 'on') return; if (!chip) { chip = el('button', 'chip cwk'); chip.addEventListener('click', () => g.show('crew')); document.getElementById('slotR').prepend(chip); } const s = role === 'h' ? H.who.size ? t('cwChip', H.who.size + 1) : t('cwChipC', W.code) : G.clock.quiet(now) > 3 ? t('cwStill') : G.L.bits & 4 ? t('cwIn') : G.L.bits & 2 ? t('cwPause') : t('cwChip', mates.size + 1); if (s !== chipS) chip.textContent = chipS = s; chip.hidden = false;
     },
     steer: () => role === 'h' && H.man ? num(H.man.i[0], -1, 1) : null,

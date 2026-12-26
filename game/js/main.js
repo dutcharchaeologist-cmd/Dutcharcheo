@@ -235,7 +235,7 @@ function ease() { const f = [() => { ratio = Math.min(ratio, 1); size(); }, () =
 // ---------- per frame ----------
 let last = 0; function loop(now) { requestAnimationFrame(loop); let dt = (now - last) / 1000; last = now; if (dt > .25) dt = .05; slow = lerp(slow, dt, .04); if (slow > .031 && !isT) { slow = .018; ease(); } step(Math.min(dt, .05)); }
 function step(dt) {
-  each('always', dt); const paused = !!isOpen() || mode === 'title', news = guest ? guest.weather(dt) : storm.update(dt, !paused, cam); if (news && !inside) { toast(news === 'come' ? 'tStorm' : 'tCalm', news === 'come'); if (news === 'come') sfx.bell(); }
+  each('always', dt); const paused = !!isOpen() || mode === 'title', news = guest ? guest.weather(dt) : storm.update(dt, !paused, cam, !!inside); if (news && !inside) { toast(news === 'come' ? 'tStorm' : 'tCalm', news === 'come'); if (news === 'come') sfx.bell(); }
   env.hold += ((fight ? 1 : 0) - env.hold) * Math.min(1, dt * (fight ? .9 : .35)); sea.update(dt, cam, inside ? V3(inside.ox, inside.oy, inside.oz) : standOn().m.group.position, inside ? inside.span : mode === 'land' ? (quality ? 62 : 34) : me.d.L * .9 + 6); if (inside) inside.light(scene, sea, lamp); tickFlags(env.t);
   for (let i = queue.length - 1; i >= 0; i--) { queue[i][0] -= dt; if (queue[i][0] <= 0) queue.splice(i, 1)[0][1](); }
   if (mode === 'title' || shopLook) { const s = me.sail; me.sail = 1; me.update(dt); me.sail = mode === 'title' && !G.started ? 1 : s; } else if (paused) { guest ? guest.sail(dt) : me.update(dt * .0001); } else if (inside) { walk(dt); inside.update(dt); each('update', dt); doAct(dt); } else {

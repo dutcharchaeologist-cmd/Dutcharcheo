@@ -45,6 +45,14 @@ Events for `on`: `start` (first time out of the title screen), `ship`(me) (a new
 - Panels: `g.panels.name = (b, arg) => {...}` with title text `name` (`g.panels.name.cls` = extra class, `.keys = true` = the keyboard goes to `g.keys` while it is open); `g.el(tag, class, text)`, `g.btn(text, class, f)`, `g.pic(svg)`, `g.shopTabs.push({ id, label, draw(b) })`, `g.t(key, ...words)`, `g.L({ en, nl })`, `g.num(n)`.
 - `g.save.<your part>`: saved with `g.keep()`. Old saves do not have it, so start with `g.save.x ||= ...`.
 
+## Worlds of their own
+
+A room (`js/room.js`) or a site of your own can take the place of the world: `g.goIn(x)` hides everything outside, `g.goOut()` brings it back. A site is any object with `id, group, ox, oy, oz` (its origin), `span` (size of the shadow), `start: [x, z]`, `yaw`, `at(x, z)` (to the world), `ground(x, z)`, `fit(x, z)` (where may you stand), `light(scene, sea, lamp)`, `act(P, yaw)`, `goal(at)`, `update(dt)`, and if you like `entered()` and `left()`. In a site you usually move the player yourself (`walk`). Examples: `dive-site.js`, `nova-world.js`. The place and the time of day of the player's own voyage have to be as they were when he comes out.
+
+## Sailing along with somebody else
+
+While `g.guest` is set the player is on board of somebody else's ship (`crew.js`). Then `g.me` is a picture of the captain's ship, nothing is saved (`g.keep()` does nothing; `g.store()` writes money and experience), and only what `g.guest.act()` allows can be done. A part that lets things happen by itself (enemies, weather, events at sea) starts with `if (g.guest) return;` in its `update`.
+
 ## House rules
 
 - Two languages, always. Dutch: short, plain, "je". No jargon, no exclamation marks in every line.

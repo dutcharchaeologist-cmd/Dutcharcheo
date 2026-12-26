@@ -49,14 +49,14 @@ export function makeStorm(scene, quality) {
     /** Start a storm now, for a number of seconds (used by tests). */
     start(s = rand(LAST)) { left = s; },
     stop() { left = 0; wait = rand(CALM); },
-    /** play = the player is sailing or walking, so time counts. Returns 'come' or 'gone' when the weather turns. */
-    update(dt, play, cam) {
+    /** play = the player is sailing or walking, so time counts. indoors = no rain or lightning to be seen. Returns 'come' or 'gone' when the weather turns. */
+    update(dt, play, cam, indoors = false) {
       let news = null; if (play) { if (left > 0) { left -= dt; if (left <= 0) { left = 0; wait = rand(CALM); news = 'gone'; } } else if ((wait -= dt) <= 0) { left = rand(LAST); news = 'come'; } }
       const want = left > 0 ? 1 : 0; env.storm = Math.min(1, Math.max(0, env.storm + Math.sign(want - env.storm) * Math.min(Math.abs(want - env.storm), dt / RAMP)));
-      const s = env.storm, k = Math.max(0, (s - .25) / .75); rain.visible = k > .01;
+      const s = env.storm, k = Math.max(0, (s - .25) / .75); rain.visible = k > .01 && !indoors;
       if (rain.visible) { U.uT.value = env.t % 1000; U.uC.value.copy(cam.position); U.uW.value.set(Math.sin(env.windA) * .42, Math.cos(env.windA) * .42); U.uA.value = k * .42; U.uCol.value.setScalar(.16 + .55 * (1 - env.night) + env.flash * .5); }
       if (s > .7 && (strike -= dt) < 0) { strike = 5 + Math.random() * 9; const R = 420 + Math.random() * 900; draw(cam, R); flash = 1; shown = .55; setTimeout(() => sfx.thunder(R), R / .34); }
-      flash = Math.max(0, flash - dt * 2.6); shown -= dt; age += dt; bolt.visible = shown > 0; BU.uAge.value = age; let glow = 0; for (const p of pulses) if (age > p) glow = Math.max(glow, Math.exp(-(age - p) * (still ? 5 : 16))); BU.uFade.value = glow; // two or three strokes through the same channel
+      flash = Math.max(0, flash - dt * 2.6); shown -= dt; age += dt; bolt.visible = shown > 0 && !indoors; BU.uAge.value = age; let glow = 0; for (const p of pulses) if (age > p) glow = Math.max(glow, Math.exp(-(age - p) * (still ? 5 : 16))); BU.uFade.value = glow; // two or three strokes through the same channel
       env.flash = still ? 0 : flash * flash * .85; // one soft flash per strike; none for people who prefer less motion
       return news;
     }
