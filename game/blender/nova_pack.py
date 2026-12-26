@@ -9,11 +9,18 @@ def put(a, idx):
     x['byteOffset'] = len(out); x['bufferView'] = k
     for i in range(x['count']): out.extend(B[o + i * st:o + i * st + e]); out.extend(b'\0' * (to - e))
     acc.append(x); return len(acc) - 1
+def half(a):
+    """Picture coordinates between -1 and 1 in half the room."""
+    x = j['accessors'][a]; v = j['bufferViews'][x['bufferView']]; st = v.get('byteStride') or 8; o = v.get('byteOffset', 0) + x.get('byteOffset', 0)
+    if x['componentType'] != 5126: return put(a, False)
+    q = [struct.unpack_from('<2f', B, o + i * st) for i in range(x['count'])]
+    if max(abs(c) for w in q for c in w) > 1: return put(a, False)
+    k = (False, 4); out = part.setdefault(k, bytearray()); x = dict(x, byteOffset=len(out), bufferView=k, componentType=5122, normalized=True); out.extend(b''.join(struct.pack('<2h', *(round(c * 32767) for c in w)) for w in q)); acc.append(x); return len(acc) - 1
 for m in j['meshes']:
     m.pop('name', None)
     for p in m['primitives']:
         if j['materials'][p['material']]['name'] in FLAT: p['attributes'].pop('TEXCOORD_0', None)
-        p['attributes'] = {k: put(a, False) for k, a in p['attributes'].items()}; p['indices'] = put(p['indices'], True)
+        p['attributes'] = {k: half(a) if k == 'TEXCOORD_0' else put(a, False) for k, a in p['attributes'].items()}; p['indices'] = put(p['indices'], True)
 out, views, at = bytearray(), [], {}
 for (idx, to), b in sorted(part.items(), key=lambda q: str(q[0])):
     while len(out) % 4: out.append(0)

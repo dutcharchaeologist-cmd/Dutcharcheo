@@ -25,10 +25,10 @@ def ice(N=512):
 def nova(N=512):
     """Four pictures of N/2: two log ends, the dial of the clock, white fur."""
     n = N // 2; C = np.zeros((N, N, 3), np.float32); Hh = np.zeros((N, N), np.float32); Rg = np.full((N, N), .88, np.float32); y, x = np.mgrid[0:n, 0:n].astype(np.float32) / n * 2 - 1
-    for k, (cx, cy, a, b, crk) in enumerate(((.06, -.05, '#a3937c', '#cdbfa6', 7), (-.12, .10, '#857662', '#b8a88d', 5))):
+    for k, (cx, cy, a, b, crk) in enumerate(((.06, -.05, '#a08a6c', '#c9b797', 9), (-.12, .10, '#87765f', '#b5a386', 7))):
         w = noise(n, n, 3, 31 + k, 4, False); d = np.hypot(x - cx, y - cy) * (1 + (w - .5) * .22); ang = np.arctan2(y - cy, x - cx); ring = .5 + .5 * np.sin((d * 15 + (noise(n, n, 2, 41 + k, 3, False) - .5) * 1.6) * math.tau); ring = ring ** 1.5; f = noise(n, n, 50, 51 + k, 2, False); c = hx(a) * (1 - ring[..., None]) + hx(b) * ring[..., None]; c = c * (.86 + .26 * f + .22 * (w - .5))[..., None]; r = np.random.default_rng(61 + k); cr = np.zeros((n, n), np.float32)
-        for i in range(crk): t = r.random() * math.tau; L = r.uniform(.35, .95); da = np.abs((ang - t - (d - .3) * r.uniform(-.25, .25) + math.pi) % math.tau - math.pi) * d; cr = np.maximum(cr, np.exp(-(da / (.010 + .020 * d)) ** 2) * (d < L) * np.clip(d * 6, 0, 1))
-        c = c * (1 - .72 * cr[..., None]); edge = np.clip((np.hypot(x, y) - .80) * 5, 0, 1); c = c * (1 - .28 * edge[..., None]); heart = np.exp(-(d / .10) ** 2); c = c * (1 - .35 * heart[..., None]); s = (slice(0, n), slice(k * n, k * n + n)); C[s] = c; Hh[s] = ring * .9 + f * 1.1 - cr * 4
+        for i in range(crk): t = r.random() * math.tau; L = r.uniform(.35, .95); da = np.abs((ang - t - (d - .3) * r.uniform(-.25, .25) + math.pi) % math.tau - math.pi) * d; cr = np.maximum(cr, np.exp(-(da / (.005 + .016 * d)) ** 2) * r.uniform(.35, 1) * (d < L) * np.clip(d * 6, 0, 1))
+        c = c * (1 - .62 * cr[..., None]); edge = np.clip((np.hypot(x, y) - .80) * 5, 0, 1); c = c * (1 - .28 * edge[..., None]); heart = np.exp(-(d / .10) ** 2); c = c * (1 - .35 * heart[..., None]); s = (slice(0, n), slice(k * n, k * n + n)); C[s] = c; Hh[s] = ring * .9 + f * 1.1 - cr * 4
     im = np.zeros((n * 3, n * 3), np.float32); m = n * 3; c0 = m / 2; R = c0 * .96  # dial: painted ring with Roman numerals
     P = lambda r, a: (int((c0 + math.sin(a) * r * R) * 16), int((c0 - math.cos(a) * r * R) * 16))
     for r, w in ((.985, 7), (.52, 6), (.60, 3)): cv2.circle(im, (int(c0 * 16), int(c0 * 16)), int(r * R * 16), 1., w, cv2.LINE_AA, 4)

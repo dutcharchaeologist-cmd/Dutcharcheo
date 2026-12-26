@@ -22,8 +22,40 @@ class N(H):
             if len(set(g)) == len(pick) > 2: F.append(([g[i] for i in pick], [q[1][i] for i in pick], *q[2:]))
         for n, L in enumerate((s.f, s.uv, s.m, s.k, s.smooth)): L[f0:] = [x[n] for x in F]
         if F:
-            z = FREE[mat]; F = [(f[0], [(a * z, b * z) for a, b in f[1]], *f[2:]) for f in F]; s.uv[f0:] = [f[1] for f in F]; lo = [min(u[i] for f in F for u in f[1]) for i in (0, 1)]; sp = [max(u[i] for f in F for u in f[1]) - lo[i] for i in (0, 1)]; o = [s.r.random() * max(0, .998 - q) if q < .998 else 0 for q in sp]; s.uv[f0:] = [[(u[0] - lo[0] + o[0], u[1] - lo[1] + o[1]) for u in f[1]] for f in F]
+            z = FREE[mat]; s.uv[f0:] = [s.lie([(u * z, v * z) for u, v in f[1]], f[0], z) if s.along else [(u * z, v * z) for u, v in f[1]] for f in F]; s.uv[f0:] = s.settle([f[0] for f in F], s.uv[f0:], mat)
         s.sf += [s.round] * len(F); s.fm += [s.firm] * len(F); tn, s.tone = s.tone, None; tn = tn and dict(zip(to, tn)); s.c += [[tn[i] for i in f[0]] if tn else s.hue if mat in TINT else WHITE for f in F]
+    along = None
+    def settle(s, F, U, mat):
+        """Moves every loose piece of the picture to a place between -1 and 1 (0 and 2 upwards, the game counts from the top): that takes half the room in the file. Wide snow and ice get a somewhat larger picture."""
+        up, K = {}, [[(i, round(u, 3), round(v, 3)) for i, (u, v) in zip(f, q)] for f, q in zip(F, U)]
+        def find(a):
+            while up[a] != a: up[a] = up[up[a]]; a = up[a]
+            return a
+        for ks in K:
+            for k in ks: up.setdefault(k, k)
+            for k in ks[1:]: up[find(k)] = find(ks[0])
+        part = {}; [part.setdefault(find(ks[0]), []).append(n) for n, ks in enumerate(K)]
+        for fs in part.values():
+            lo = [min(u[i] for n in fs for u in U[n]) for i in (0, 1)]; sp = [max(u[i] for n in fs for u in U[n]) - lo[i] for i in (0, 1)]; m = max(sp); k = 1.985 / m if 1.985 < m < 6.4 and mat in ('snow', 'ice') else 1; o = [t + s.r.random() * max(0, 1.99 - q * k) if q * k < 1.99 else 0 for q, t in zip(sp, (-.995, .005))]
+            for n in fs: U[n] = [((u[0] - lo[0]) * k + o[0], (u[1] - lo[1]) * k + o[1]) for u in U[n]]
+        return U
+    def lie(s, u, f, z):
+        """Grain along a long beam: the picture runs to and fro between its two ends instead of on and on."""
+        Mi, g, ts, us = s.along; t = [(Mi @ s.v[i])[g] for i in f]
+        if max(t) - min(t) < .012: a, b = (min(q[i] for q in u) for i in (0, 1)); return [(q[0] - a, q[1] - b) for q in u]
+        b = math.floor(min(q[1] for q in u)); return [(float(np.interp(w, ts, us)), q[1] - b) for w, q in zip(t, u)]
+    def bx(s, w, h, d, mat, M=None, bev=.006, var=1.0, grain=None, n=1, wob=0, jit=.06, ends=None):
+        D = (w, h, d); g = D.index(max(D)) if grain is None else grain; L = D[g] / 2
+        if mat in FREE and D[g] * FREE[mat] > 1.9: ts = [lerp(-L, L, j / n) for j in range(n + 1)]; s.along = ((M or T()).inverted(), g, ts, fold(ts, FREE[mat] / 2))
+        super().bx(w, h, d, mat, M, bev, var, grain, n, wob, jit, ends); s.along = None
+def fold(ts, k):
+    """Picture coordinates for steps along a beam, turning back at a step whenever the picture ends."""
+    u, d, o = 0.0, 1, [0.0]
+    for a, b in zip(ts, ts[1:]):
+        q = abs(b - a) * k
+        if not -1e-6 <= u + d * q <= .998: d = -d
+        u = clamp(u + d * q, 0, .998) if -1e-6 <= u + d * q <= .998 else (.998 if u < .5 else 0); o.append(u)
+    return o
 def mesh_in(K, P, F, mat, tris=0, var=1.0, scale=2.0, tone=None):
     """Loose mesh into the kit, with fewer triangles if asked; picture laid on from above."""
     if tris and sum(len(f) - 2 for f in F) > tris:
@@ -31,7 +63,7 @@ def mesh_in(K, P, F, mat, tris=0, var=1.0, scale=2.0, tone=None):
     if not F: return
     if tone: K.tone = [tone(p) for p in P]
     K.round = True; K.raw(P, F, mat, var, [(p[0] / scale, p[2] / scale) for p in P]); K.round = False
-def snow_on(K, depth=.05, cell=.08, box=None, slope=.62, bare=0.0, corner=0.0, seed=1, skip=(), tris=0, step=None, wide=None, ragged=.16, keep=None, top=60, lumps=.5, f=1.1):
+def snow_on(K, depth=.05, cell=.08, box=None, slope=.62, bare=0.0, corner=0.0, seed=1, skip=(), tris=0, step=None, wide=None, ragged=.16, keep=None, top=60, lumps=.5, f=1.1, crumb=6):
     """Lets snow fall on everything built so far: it lies where the surface is flat enough, thins out to nothing at an edge, and heaps up against anything that rises beside it (corner).
     bare = share blown clean, keep(x, y, z) -> 0..1 = how much stays there."""
     fc = [q for q, m in zip(K.f, K.m) if K.mats[m] not in ('ember', 'flame', *skip)]; bvh = BVHTree.FromPolygons([tuple(v) for v in K.v], fc); down = V(0, -1, 0); step = step or cell * 1.05; wide = wide or max(cell * 1.4, depth * 1.6)
@@ -53,6 +85,14 @@ def snow_on(K, depth=.05, cell=.08, box=None, slope=.62, bare=0.0, corner=0.0, s
             else: hi = t
         return best, lo, wall
     link = lambda a, b: a in node and b in node and abs(node[a] - node[b]) < step
+    left = set(node)
+    while left:  # loose crumbs of snow look like mistakes: only patches of some size stay
+        q = [left.pop()]; part = list(q)
+        while q:
+            k = q.pop()
+            for m in (k - 1, k + 1, k - W, k + W):
+                if m in left and abs(m % W - k % W) < 2 and link(k, m): left.discard(m); q.append(m); part.append(m)
+        if len(part) < crumb: [node.pop(k) for k in part]
     edge, far, near = {}, {k: 9.0 for k in node}, {k: 9.0 for k in node}
     for k in node:
         i, j = k % W, k // W
@@ -105,14 +145,14 @@ def endgrain(K, ring, cell, var=1.0, flip=False, spin=0):
 def trunk(K, a, b, r0, r1=None, n=9, rows=None, mat='greywood', bend=.010, wob=.09, var=1.0, ends=(1, 1), seed=0, flare=0, tw=.5):
     """Driftwood: no bark, not quite round, not quite straight. ends: 0 = open, 1 = cut (rings show), 2 = worn round, 3 = broken off."""
     a, b = V(*a), V(*b); R = random.Random(seed * 7 + 3); r1 = r0 * .86 if r1 is None else r1; L = (b - a).length; t = (b - a) / L; u = t.orthogonal().normalized(); v = t.cross(u); rows = rows or max(2, round(L / .8)); w = [1 + R.uniform(-wob, wob) for _ in range(n)]; ph, sp = R.uniform(0, 6.28), R.uniform(-tw, tw); bd = (u * math.cos(ph) + v * math.sin(ph)) * bend * L; o = (R.random(), R.random()); var *= R.uniform(.88, 1.08)
-    P, U = [], []; S = [(j / rows, 1, 0) for j in range(rows + 1)]
+    P, U = [], []; fu = fold([j / rows * L for j in range(rows + 1)], .5); S = [(j / rows, 1, 0) for j in range(rows + 1)]
     if ends[0] == 2: S = [(0, .30, -.62), (0, .74, -.38)] + S
     if ends[1] == 2: S = S + [(1, .74, .38), (1, .30, .62)]
     if ends[0] == 3: S = [(0, .55, -1.5)] + S
     if ends[1] == 3: S = S + [(1, .55, 1.5)]
     for j, (s, k, e) in enumerate(S):
         r = lerp(r0, r1, s) * (1 + flare * max(0, (s - .72) / .28) ** 2); c = a + (b - a) * s + bd * math.sin(PI * s) + t * e * r
-        for i in range(n + 1): q = i / n * math.tau + sp * s; h = r * k * (w[i % n] + .035 * math.sin(j * 2.3 + (i % n) * 1.9)) * (1 if abs(e) < 1 else R.uniform(.3, 1.5)); P.append(c + (u * math.cos(q) + v * math.sin(q)) * h + (t * R.uniform(-.7, .7) * r if abs(e) > 1 else V(0, 0, 0))); U.append((s * L / 2 + e * r / 2 + o[0], i / n * math.tau * (r0 + r1) / 4 + o[1]))
+        for i in range(n + 1): q = i / n * math.tau + sp * s; h = r * k * (w[i % n] + .035 * math.sin(j * 2.3 + (i % n) * 1.9)) * (1 if abs(e) < 1 else R.uniform(.3, 1.5)); P.append(c + (u * math.cos(q) + v * math.sin(q)) * h + (t * R.uniform(-.7, .7) * r if abs(e) > 1 else V(0, 0, 0))); U.append((fu[round(s * rows)] + abs(e) * r / 2 * (1 if fu[round(s * rows)] < .5 else -1), i / n * math.tau * (r0 + r1) / 4 + o[1]))
         if abs(e) > 1: P[-1] = P[-1 - n].copy()
     m = len(S); K.soft(K.raw, P, [[j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i] for j in range(m - 1) for i in range(n)], mat, var, U)
     for e, j, f in ((ends[0], 0, True), (ends[1], m - 1, False)):
@@ -120,13 +160,13 @@ def trunk(K, a, b, r0, r1=None, n=9, rows=None, mat='greywood', bend=.010, wob=.
         if e == 1: endgrain(K, ring, R.randrange(2), var * R.uniform(.85, 1.05), f, R.random() * 6)
         elif e: K.raw(ring, [list(range(n))[::-1] if f else list(range(n))], mat, var * .8)
     return t, u, v
-def shard(K, M, w, d, th, seed=0, n=8, crust=1.0, var=1.0, deep=1.0, rows=3):
+def shard(K, M, w, d, th, seed=0, n=8, crust=1.0, var=1.0, deep=1.0, rows=3, under=True):
     """Broken slab of ice, lying flat in M with its upper side at y = 0: white crust on top, blue-green and clear in the breaks. crust = 0: bare ice on top as well."""
     R = random.Random(seed); ph = R.random() * 6.28; A = [(i + R.uniform(-.36, .36)) / n * math.tau + ph for i in range(n)]; E = [(math.cos(a) * w / 2 * R.uniform(.76, 1.06), math.sin(a) * d / 2 * R.uniform(.76, 1.06)) for a in A]; P, C = [], []
     lv = [(-.0, .955, (1, 1, 1)), (-.12, 1.0, (.90, .97, .98)), (-.52, 1.0, (.70, .88, .91)), (-1.0, .95, (.56, .78, .84))] if rows > 2 else [(0, .96, (1, 1, 1)), (-.16, 1.0, (.86, .95, .97)), (-1.0, .96, (.60, .82, .87))]
     for j, (y, k, c) in enumerate(lv):
         for i in range(n): q = k * R.uniform(.955, 1.03) if j > 1 else k; P.append(V(E[i][0] * q, y * th * (R.uniform(.86, 1.12) if j > 1 else 1), E[i][1] * q)); g = R.uniform(.88, 1.1); C.append(tuple(min(1.1, lerp(1, x, deep) * g) for x in c))
-    m = len(lv); F = [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i][::-1] for j in range(m - 1) for i in range(n)] + [[(m - 1) * n + i for i in range(n)]]
+    m = len(lv); F = [[j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i][::-1] for j in range(m - 1) for i in range(n)] + ([[(m - 1) * n + i for i in range(n)]] if under else [])
     F = [f[::-1] for f in F]; K.tone = C; K.raw(P, F, 'ice', var, None, M)
     top = [P[i] for i in range(n)]; g = .9 + .1 * crust; K.tone = [(g, g, 1)] * n; K.raw(top, [list(range(n))[::-1]], 'snow' if crust else 'ice', var * (.97 if crust else .9), None, M)
 def chunk(K, M, size, seed=0, mat='rock', cuts=10, sub=2, rough=.10, var=1.0, tone=None, smooth=True, low=None):
@@ -170,7 +210,7 @@ def staves(K, M, L, R, r, n=14, rows=3, mat='oak', var=.85, hoops=(-.44, -.30, .
     return rad
 def fin(K, name, tint=None, **k):
     """Bake, then make the shade in snow and ice blue instead of brown."""
-    home_kit.CACHE = None; o = done(K, name, **k); OUT.pop(); me = o.data; n = len(me.loops); c = np.empty(n * 4, np.float32); a = me.color_attributes['Col'].data; a.foreach_get('color', c); c = c.reshape(-1, 4); m = np.repeat(np.array(K.mats)[np.array(K.m)], [len(f) for f in K.f])
+    home_kit.CACHE = None; k.setdefault('floor', .30); k.setdefault('power', 1.0); o = done(K, name, **k); OUT.pop(); me = o.data; n = len(me.loops); c = np.empty(n * 4, np.float32); a = me.color_attributes['Col'].data; a.foreach_get('color', c); c = c.reshape(-1, 4); m = np.repeat(np.array(K.mats)[np.array(K.m)], [len(f) for f in K.f])
     for q, cold, p in (('snow', (.50, .70, 1.02), 1.5), ('ice', (.50, .74, .88), 1.0)):
         i = m == q
         if not i.any(): continue

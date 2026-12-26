@@ -56,35 +56,28 @@ def bh_walls():
     K.bx(1.62, .12, .12, 'greywood', T(DOOR, 1.86, 4.20), .012, .95, 0, 1, ends=1); K.bx(1.05, .05, .30, 'oldwood', T(DOOR, .30, 3.02), .01, .8, 0, 1)
     snow_on(K, .05, .10, bare=.18, tris=520, seed=5, step=.11, box=(-5.6, 5.6, -3.5, 4.4), keep=lambda x, y, z: 1 if y < 1.9 else .5)
     fin(K, 'bh_walls', dist=.7, ground=0, angle=40)
-def icicles(K, a, b, y, seed, every=.13, long=.34):
+def icicles(K, a, b, y, seed, every=.19, long=.40):
     r = random.Random(seed); a, b = V(*a), V(*b); L = (b - a).length; t = 0
     while t < L:
-        if r.random() < .75:
-            l = long * r.random() ** 1.9 + .05; q = .009 + l * .040; p = a + (b - a) * (t / L); p.y = y(p); k = r.uniform(-.012, .012); P = []; C = []
+        if r.random() < .78:
+            l = long * r.random() ** 1.7 + .05; q = .009 + l * .040; p = a + (b - a) * (t / L); p.y = y(p); k = r.uniform(-.012, .012); P = []; C = []
             for f, h in ((0, 1.5), (.16, .85), (.60, .48)): P += [p + V(math.cos(i / 4 * math.tau + t) * q * h + k * f, .02 - f * l, math.sin(i / 4 * math.tau + t) * q * h) for i in range(4)]; C += [(1, 1, 1) if f == 0 else (.93, .99, 1)] * 4
             P.append(p + V(k, -l, 0)); C.append((1, 1, 1)); K.tone = C; K.soft(K.raw, P, [[j * 4 + i, j * 4 + (i + 1) % 4, (j + 1) * 4 + (i + 1) % 4, (j + 1) * 4 + i] for j in range(2) for i in range(4)] + [[8 + i, 8 + (i + 1) % 4, 12] for i in range(4)], 'ice', 1.12)
         t += every * r.uniform(.45, 1.9)
-def cloth_roof(K, zz, y, x0, x1, nx, hem, mat='canvas', seed=0, uvk=2.0):
-    """Sail cloth across the ridge: zz = steps across, y(x, z) = height, hanging loose at the hem."""
-    r = random.Random(seed); P = []; R = len(zz)
-    for i, z in enumerate(zz):
-        for j in range(nx + 1): x = lerp(x0, x1, j / nx) + (r.uniform(-.03, .03) if j in (0, nx) else 0); P.append((x, *hem(x, z, i, R) , ) if False else (x, y(x, z), z))
-    return P
 @model
 def bh_roof():
     K = N(3); r = K.r
     for s in (1, -1):  # roof boards: the lowest rows are seen from below
         tl = -s * math.atan(SL)
-        for k in range(8):
-            d = .24 + .455 * k; z = s * d; ps = [(-5.42, -1.9), (-1.9, 1.7), (1.7, 5.42)] if k > 6 else [(-5.42, 5.42)]
+        K.box(10.70, .026, 3.36, 'oldwood', T(0, lay(1.60) - .002, s * 1.60, -tl), 0, .7, grain=0)
+        for k in (6, 7):
+            d = .24 + .455 * k; z = s * d; ps = [(-5.42, -1.9), (-1.9, 1.7), (1.7, 5.42)] if k > 6 else [(-5.42, .4), (.4, 5.42)]
             for a, b in ps:
                 m, v = shade(r); a += r.uniform(-.05, .05) if a < -5 else 0; b += r.uniform(-.06, .05) if b > 5 else 0
-                if k > 6: K.bx(b - a - .008, .030, .46, m, T((a + b) / 2, lay(z), z, -tl), .006, v * r.uniform(.9, 1.1), 0, 1, ends=1)
-                else: K.box(b - a, .028, .46, m, T((a + b) / 2, lay(z), z, -tl), 0, v)
+                K.bx(b - a - .008, .030, .46, m, T((a + b) / 2, lay(z), z, -tl), .006, v * r.uniform(.9, 1.1), 0, 1, ends=1)
     # sail cloth over the boards, laid across the ridge, its hem hanging loose along the eaves
     cy = lambda x, z: lay(z) + .034 + ((n1(x, 0, z * .35, 1.6, 5) - .5) * .09 - .030 * abs(math.sin(x / 1.7 * PI))) * min(1, .3 + abs(z) / 2)
     K.sheet(lambda u, v: V(lerp(-5.34, 5.34, u), cy(lerp(-5.34, 5.34, u), lerp(-3.68, 3.68, v)), lerp(-3.68, 3.68, v)), 20, 12, 'canvas', None, .01, .80, False)
-    K.sheet(lambda u, v: V(lerp(5.34, -5.34, u), cy(lerp(5.34, -5.34, u), lerp(-3.68, 3.68, v)), lerp(-3.68, 3.68, v)), 1, 1, 'canvas', None, .01, .4, False) if False else None
     for s in (1, -1): K.sheet(lambda u, v: (lambda x: V(x, lerp(cy(x, 3.68), cy(x, 3.68) - hem(x, s), max(0, (v - .3) / .7) ** .8) + (.012 if v == .35 else 0), s * lerp(3.68, 3.735 + .030 * math.sin(x * 7 + 2 * math.sin(x * 2.3)) * v, min(1, v / .35))))(lerp(-5.36, 5.36, u if s < 0 else 1 - u)), 44, 3, 'canvas', None, .01, .72, False)
     for i, x in enumerate((-4.6, -2.9, -1.35, 1.25, 2.95, 4.55)):  # poles that hold the cloth down
         for s in (1, -1): d = r.uniform(-.12, .12); trunk(K, (x + d, lay(3.60) + .080, s * 3.60), (x - d, lay(.12) + .085, s * .12), .036, .028, 5, 2, seed=200 + i * 2 + (s > 0), bend=.008)
@@ -96,7 +89,7 @@ def bh_roof():
     py = lambda z: 2.085 - (z - 3.05) * .22  # roof of the porch
     for i in range(3): z = 3.30 + i * .46; m, v = shade(r); K.bx(1.86, .03, .47, m, T(DOOR + r.uniform(-.02, .02), py(z), z, math.atan(.22)), .006, v, 0, 1, ends=1)
     K.sheet(lambda u, v: (lambda x, w: V(x, py(lerp(3.0, 4.53, min(1, w / .8))) + .03 + .014 * math.sin(x * 9 + w * 3) - max(0, w - .8) * .5 * (.6 + n1(x, 4, 0, 1.5, 3)), lerp(3.0, 4.53, min(1, w / .8)) + max(0, w - .8) * .10))(DOOR + (.5 - u) * 1.98, 1 - v), 16, 6, 'canvas', None, .006, .74, False)
-    snow_on(K, .13, .16, slope=.55, bare=.20, corner=.06, tris=1250, seed=11, step=.19, box=(-5.5, 5.5, -3.8, 4.6), wide=.26, lumps=.8, f=.8, ragged=.10, keep=lambda x, y, z: min(1, max(0, (math.hypot(x, z) - .42) / .8)) if y > 2.6 else 1)
+    snow_on(K, .13, .16, slope=.55, bare=.20, corner=.06, tris=1080, seed=11, step=.19, box=(-5.5, 5.5, -3.8, 4.6), wide=.26, lumps=.8, f=.8, ragged=.10, keep=lambda x, y, z: min(1, max(0, (math.hypot(x, z) - .42) / .8)) if y > 2.6 else 1)
     drip = lambda p: cy(p.x, 3.68) - hem(p.x, 1) + .012
     icicles(K, (-5.2, 0, 3.738), (DOOR - .95, 0, 3.738), drip, 5); icicles(K, (DOOR + 1.0, 0, 3.738), (5.2, 0, 3.738), drip, 6); icicles(K, (DOOR - .9, 0, 4.545), (DOOR + .9, 0, 4.545), lambda p: py(4.53) - .045, 7, .15, .24)
     fin(K, 'bh_roof', dist=.6, ground=0, angle=42)
@@ -112,7 +105,7 @@ def bh_drift():
             p, d = per[i % n]; wind = ss((-p.x * .72 - p.z * 1.15) / 5 + .55); front = p.z > B - .05 and abs(p.x - DOOR) < 1.75; H = lerp(.46, 1.92, wind) * (.86 + .28 * n1(p.x, 0, p.z, .45, 3)); w = lerp(1.7, 4.4, wind) * (.85 + .3 * n1(p.x, 5, p.z, .5, 4))
             if front: H *= .22 + .78 * ss((abs(p.x - DOOR) - .85) / .9)
             q = p + d * (t * w - .12); P.append(V(q.x, max(-.06, H * h + (n1(q.x, 0, q.z, .9, 6) - .5) * .34 * min(1, 4 * t) * (1 - t) if h > 0 else -.06), q.z))
-    F = [[j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i][::-1] for j in range(len(rows) - 1) for i in range(n)]; mesh_in(K, P, F, 'snow')
+    F = [[j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i] for j in range(len(rows) - 1) for i in range(n)]; mesh_in(K, P, F, 'snow')
     # blanket on the roof, hanging over the eaves like a rounded lip
     zs = [-3.72, -3.98, -4.02, -3.86, -3.5, -2.9, -2.1, -1.3, -.6, 0, .6, 1.3, 2.1, 2.9, 3.4, 3.66, 3.74, 3.70, 3.55]; lip = {0: -.20, 1: -.10, 2: .06, 3: .20, 15: .16, 16: .05, 17: -.06, 18: -.14}; nx = 30; P = []
     for i, z in enumerate(zs):
