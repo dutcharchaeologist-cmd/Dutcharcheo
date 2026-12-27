@@ -1,0 +1,73 @@
+{
+ "uitleg": "Een bron voor alle vlaggen, labels en jaartallen. NL = Nederlands, EN = Engels. Bedoeld is de macht over het fort, niet over het hele gebied.",
+ "momenten": [
+  {
+   "id": "m1",
+   "label": "Early 1664",
+   "manhattan": "NL",
+   "suriname": "EN",
+   "tm": "1664-09-07"
+  },
+  {
+   "id": "m2",
+   "label": "September 1664",
+   "manhattan": "EN",
+   "suriname": "EN",
+   "vanaf": "1664-09-08",
+   "tm": "1667-02-26"
+  },
+  {
+   "id": "m3",
+   "label": "February 1667",
+   "manhattan": "EN",
+   "suriname": "NL",
+   "vanaf": "1667-02-27",
+   "tm": "1667-10-16"
+  },
+  {
+   "id": "m4",
+   "label": "May 1667",
+   "manhattan": "EN",
+   "suriname": "NL",
+   "peildatum": "Breda, 20 May 1667"
+  },
+  {
+   "id": "m5",
+   "label": "October 1667",
+   "manhattan": "EN",
+   "suriname": "EN",
+   "vanaf": "1667-10-17",
+   "tm": "1668-04-30"
+  },
+  {
+   "id": "m6",
+   "label": "Spring 1668",
+   "manhattan": "EN",
+   "suriname": "NL",
+   "vanaf": "1668-05-01",
+   "tm": "1673-08-08"
+  },
+  {
+   "id": "m7",
+   "label": "Early 1672",
+   "manhattan": "EN",
+   "suriname": "NL",
+   "peildatum": "Westminster, before the war of 1672"
+  },
+  {
+   "id": "m8",
+   "label": "August 1673",
+   "manhattan": "NL",
+   "suriname": "NL",
+   "vanaf": "1673-08-09",
+   "tm": "1674-11-09"
+  },
+  {
+   "id": "m9",
+   "label": "November 1674",
+   "manhattan": "EN",
+   "suriname": "NL",
+   "vanaf": "1674-11-10"
+  }
+ ]
+}
