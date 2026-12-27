@@ -3,7 +3,7 @@ import * as O from './figlaad.js';import * as T from 'three';import {mens} from 
 export const RUIS3=O.RUIS3,HOUT=O.HOUT,figmat=O.figmat,figdata=O.figdata,ECHT=[];
 export const figuur=async(u,m,o={})=>{if(/\/pop/.test(u))return O.figuur(u,m);const n=u.split('/').pop().replace('.fig',''),f=await mens('mensv/'+n+'.mens',o);f.naam=n;if(HELDER[n])f.licht(HELDER[n]);ECHT.push(f);return f};
 // donkere gezichten in vlak licht een beetje helpen, zodat je hun ogen en gezicht goed ziet
-const HELDER={jong25:1.32,jong25w:1.32,oud25:1.30,oud25b:1.30,kok25:1.25,Ljong25:1.32,Loud25:1.30,Loud25b:1.30,kind25:1.28,Ldien1:1.30,Ldien2:1.22,Ldien3:1.18,Ldien4:1.25,leer1:1.35,leer2:1.35,leer3:1.30,kh85:1.15,herder1s:1.35,herder2:1.12,krotoa2:1.10};
+const HELDER={jong25:1.32,jong25w:1.32,oud25:1.30,oud25b:1.30,kok25:1.25,Ljong25:1.32,Loud25:1.30,Loud25b:1.30,kind25:1.28,Ldien1:1.30,Ldien2:1.22,Ldien3:1.18,Ldien4:1.25,leer1:1.35,leer2:1.35,leer3:1.30,kh85:1.15,herder1s:1.35,herder2:1.12,krotoa2:1.10,sz1:1.42,sz2:1.38,sz3:1.42,sz4:1.38,Lst1:1.28,Lst2:1.26,Lst3:1.24,Lst4:1.26,Lst5:1.28,Lst6:1.30,Lkrotoa1:1.05};
 // ademen en knipperen voor iedereen; per persoon mag een scene iets extra's meegeven (dicht, mond, adem)
 export const leven=(t,extra={})=>ECHT.forEach(f=>f.leef(t,{adem:1.1,...(extra[f.naam]||{})}));
 // lopen: s = afgelegde weg in de scene. de fase volgt uit de weg, dus een voet kan nooit glijden

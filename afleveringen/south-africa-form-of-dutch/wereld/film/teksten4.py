@@ -1,0 +1,68 @@
+# teksten in beeld, versie 2: groter, een lettertype (Libre Caslon), nooit over gezichten.  (tekst, begin, eind, soort, x, y); negatief = vanaf rechts of onder
+T=[('Bayân al-Dîn, printed in Istanbul, 1877. Letters traced from the original page.',3.2,8.2,'inkt',-64,-74),
+('1877',16.05,21.7,'jaar',70,-330),(300,16.3,21.7,'lijn',78,-134),('Cape Town, South Africa',19.05,21.7,'onder',76,-124),('Illustrative scene, after G.F. Angas, 1849',16.8,21.7,'bron',-64,-74),
+('Dutch sea chart, National Archives, The Hague. Routes are illustrative.',22.6,26.7,'bron',-64,-74),
+('Model of an apartheid-era sign',33.9,36.7,'bron',64,-74),
+('6 in 10',37.25,41.5,'cijfer',-70,70),('people who speak Afrikaans at home',37.75,41.5,'onder',-74,292),('are not white',38.0,41.5,'onder',-74,352),('South Africa, Census 2022 (Statistics South Africa)',37.9,41.5,'bron',-64,-74),
+('Believed to be Jan van Riebeeck, c. 1660. Rijksmuseum.',48.1,49.8,'bron',64,-74),
+('Table Bay, 6 April 1652',57.5,62.2,'titel',70,-180),('Illustrative reconstruction. Mountains from modern elevation data.',57.7,62.2,'bron',-64,-74),
+# --- 3. de hut en het dagboek
+('Journal of the Cape settlement, 6 April 1652. National Archives, The Hague.',67.9,71.7,'bron',64,-74),('Illustrative reconstruction',72.9,78.4,'bron',64,-74),
+# --- 4. de kaart van 1656
+('Map of the Cape, c. 1656. National Archives, The Hague. Garden and fort: illustrative model.',83.0,87.4,'bron',64,-74),
+('Believed to be Jan van Riebeeck, c. 1660. Rijksmuseum.',88.7,92.0,'bron',-64,-74),('Commander\u2019s staff, Rijksmuseum NG-322. Shown here as a model.',92.6,96.0,'bron',-64,-74),
+('Illustrative reconstruction',98.9,102.8,'bron',-64,-74),('Journal, 29 October 1652. National Archives, The Hague.',105.2,109.6,'bron',-64,-74),
+# --- 5. Krotoa
+('Illustrative reconstruction. No portrait of Krotoa is known.',111.9,117.2,'bron',64,-74),('Her words in the journal, 21 June 1658',126.9,130.6,'bron',64,-74),
+# --- 6. de steiger, de school, het plein
+('Table Bay, March 1658',139.8,144.6,'titel',70,-180),('Illustrative reconstruction',140.2,147.0,'bron',-64,-74),
+('Journal, 17 April 1658',158.0,163.0,'bron',-64,-74),
+('63,000',168.8,176.9,'jaar',70,-330),(560,169.2,176.9,'lijn',78,-134),('people brought here as slaves, 1652\u20131808',169.5,176.9,'onder',76,-124),('Estimate: R. Shell. Each figure stands for 100 people.',170.2,177.0,'bron',-64,-74),
+# --- 7. de muur, 1685
+('Cape Town, 1685',197.0,201.6,'titel',70,-180),('Illustrative reconstruction',197.4,202.2,'bron',-64,-74),
+('Journal of H.A. van Reede, 24 April 1685',210.9,215.9,'bron',-64,-74),('Journal of H.A. van Reede, June 1685',218.2,224.6,'bron',-64,-74),
+# --- 8. de keuken
+('Cape Town, 1825',270.7,275.6,'titel',70,-180),('Illustrative reconstruction, after M.D. Teenstra, 22 June 1825',271.2,276.6,'bron',-64,-74),
+('Her words, written down by M.D. Teenstra in 1825',284.9,291.4,'bron',-64,-74),
+('Relief from modern elevation data. Routes shown in outline.',335.0,342.8,'bron',-64,-74),
+('Cape Argus, 1857, quoted in H. Giliomee (2003). Page reset.',348.0,352.7,'bron',-64,-74),
+# --- 9. de school van Tuan Guru
+('Coast drawn from Robben Island, attributed to R.J. Gordon, 1777. Rijksmuseum.',360.2,363.6,'bron',-64,-74),
+('Illustrative reconstruction. One line for every year.',366.6,370.8,'bron',-64,-74),
+('Cape Town from Table Bay, J.H. Butt, 1867. National Maritime Museum, Greenwich.',371.2,373.8,'bron',-64,-74),
+('G.F. Angas, 1849',374.3,377.4,'bron',-64,-74),('Illustrative reconstruction',378.2,384.0,'bron',-64,-74),
+('Letters traced from the book of 1877',390.6,394.0,'bron',-64,-74),('Notebooks: illustrative models. Dating after A. Davids (1991).',395.8,403.8,'bron',-64,-74),
+('Cape Town, 1862',412.7,416.8,'titel',70,-180),('Letter of 1862, translated in H. Gen\u00E7o\u011Flu (2014)',418.0,426.8,'bron',-64,-74),
+('Sultan Abd\u00FClaziz, 1869, Ankara museum. Abu Bakr Effendi, photograph before 1880.',428.4,431.6,'bron',-64,-74),
+('Illustrative reconstruction',432.2,440.8,'bron',-64,-74),
+# --- 10. Paarl
+('Paarl, 1875',452.0,456.4,'titel',70,-180),('Illustrative reconstruction',452.4,458.2,'bron',-64,-74),
+('De Zuid-Afrikaan, 7 September 1872: \u201Cfor the spiritual good of the coloured population of this country\u201D',459.3,463.0,'bron',-64,-74),
+('Die Afrikaanse Patriot, 15 January 1876. Front page reset from the original text.',475.2,478.0,'bron',-64,-74),('Rule of the society, 1875, in our translation',480.9,484.5,'bron',-64,-74),
+('Cape Argus, 13 September 1877, quoted in A. Davids (1991). Page reset.',491.9,502.2,'bron',-64,-74),
+('Map: US War Department, 1899. Library of Congress.',509.6,512.2,'bron',-64,-74),('Underwood & Underwood, 1900\u20131901. Rijksmuseum. Depth measured from both stereo halves.',513.3,519.3,'bron',-64,-74),
+('Each light stands for 100 people',520.6,529.6,'bron',-64,-74),
+('A story that was widely told, not a documented case',535.4,541.0,'bron',-64,-74),('Act No. 8 of 1925, Statutes of the Union of South Africa',543.8,551.6,'bron',-64,-74),
+('C.J. Langenhoven, quoted in H. Giliomee (2003)',558.2,563.6,'bron',-64,-74),
+# --- 11. de staat
+('Prime Minister D.F. Malan, photographed in 1953. National Archives of the Netherlands / Anefo.',569.9,572.9,'bron',-64,-74),
+('Illustration: the ten Afrikaans speakers from the opening',574.6,579.4,'bron',-64,-74),
+('Cape Town station, 1955, and a train, 1952. National Archives of the Netherlands.',582.0,583.9,'bron',-64,-74),
+('Illustrative reconstruction',588.4,597.0,'bron',-64,-74),
+('Soweto, 16 June 1976',609.4,614.8,'titel',70,-180),('Illustrative reconstruction',609.8,615.2,'bron',-64,-74),
+('Sign in Soweto, 1976, quoted in H. Giliomee (2003)',616.4,620.8,'bron',-64,-74),('B.J. Vorster, photographed in 1974. National Archives of the Netherlands / Anefo.',622.2,624.0,'bron',-64,-74),
+('Each light is one person. Positions are schematic. Cilli\u00E9 Commission.',635.8,641.2,'bron',64,-74),
+('Desmond Tutu, photographed in 1984. National Archives of the Netherlands / Anefo.',643.9,648.6,'bron',-64,-74),('Interview, Academy of Achievement, 12 June 2004',650.2,656.4,'bron',64,-74),
+# --- 12. van wie is de taal
+('South Africa, Census 2022 (Statistics South Africa)',667.6,674.2,'bron',-64,-74),('Illustrative figures',675.2,678.3,'bron',-64,-74),
+('Kaaps Woriboek / Woordeboek / Dictionary, 2026. Cover is illustrative.',680.7,683.6,'bron',-64,-74),
+('District Six, emptied under apartheid. Photo: Coolcaesar, 2013, CC BY 4.0. Taxi rank: H. Trotter, 2001.',686.8,690.0,'bron',-64,-74),
+('Castle of Good Hope: illustrative model on real elevation data',690.6,693.2,'bron',-64,-74),('Cape Argus, 13 September 1877 and 24 April 2026. Pages reset.',694.4,698.5,'bron',-64,-74),
+('Illustrative. She was buried in the church inside the Castle.',700.4,703.8,'bron',-64,-74),
+('Journal of the Cape, 29 July 1674. National Archives, The Hague.',708.4,713.6,'bron',-64,-74),('byna: almost',712.45,714.5,'onder',70,-150),
+('Commander\u2019s staff, Rijksmuseum NG-322. Model, with the museum\u2019s own photograph beside it.',717.4,723.9,'bron',-64,-74),
+('Aernout Smit, c. 1680, Iziko. S.J. du Toit, 1880s. Train, 1952, National Archives of the Netherlands.',736.9,745.4,'bron',-64,-74),
+('Illustrative figures',752.7,760.8,'bron',-64,-74),
+('Table Mountain at dusk: photograph by EKS / Jaanus Ree, CC BY 2.0',769.4,773.6,'bron',-64,-74),
+('Which language did your',774.9,780.3,'onder',74,84),('grandparents speak at home?',775.1,780.3,'onder',74,146),
+('Why does nobody in Indonesia',782.6,790.4,'onder',74,84),('speak Dutch?',782.8,790.4,'onder',74,146),('View of Batavia, H.J. Dubbels, 1640\u20131676. Rijksmuseum.',782.8,787.4,'bron',64,-74)]
