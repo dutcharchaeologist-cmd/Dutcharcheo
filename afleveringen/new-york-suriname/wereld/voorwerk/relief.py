@@ -3,13 +3,19 @@
 import sys,cv2,numpy as np,json,os
 cv2.setNumThreads(2);sys.path.insert(0,'/tmp/claude-0/s/482401277063/scratchpad/ny/echt');from diep import diepte
 E='/tmp/claude-0/s/482401277063/scratchpad/ny/echt/';F='/tmp/claude-0/s/482401277063/scratchpad/ny/film/'
-P=json.load(open(E+'relief.json'))[sys.argv[1]];n=sys.argv[1]
+def _c(k):
+    import glob
+    d=json.load(open(E+k+'.json'))
+    for q in sorted(glob.glob(E+'conf/'+k+'_*.json')):d.update(json.load(open(q)))
+    return d
+P=_c('relief')[sys.argv[1]];n=sys.argv[1]
 im=cv2.imread(E+P['bron']);x0,y0,x1,y1=P.get('uit',[0,0,im.shape[1],im.shape[0]]);im=im[y0:y1,x0:x1];H0,W0=im.shape[:2]
 if P.get('vouw'): # een vouw in het papier: alleen de helderheid gladstrijken
     a,b=P['vouw'];g=cv2.cvtColor(im,cv2.COLOR_BGR2LAB).astype(np.float32);L=g[...,0];m=cv2.GaussianBlur(L,(0,0),3);z=cv2.blur(m,(max(3,int((b-a)*1.6)|1),1));w=np.zeros(W0,np.float32);w[a:b]=1;w=cv2.GaussianBlur(w[None],(0,0),(b-a)*.12)[0];L+=np.clip(z-m,-60,60)*w[None]*.8;im=cv2.cvtColor(np.clip(g,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)
 W=min(4096,W0);H=int(round(H0*W/W0));im=cv2.resize(im,(W,H),interpolation=cv2.INTER_AREA) if W!=W0 else im
 c=E+'dt/'+n+'_d.npy'
-if not os.path.exists(c):np.save(c,diepte(im,P.get('k',700)))
+if not os.path.exists(c):
+    q=int(.11*min(H,W));z_=cv2.copyMakeBorder(im,q,q,q,q,cv2.BORDER_REFLECT_101);u_=diepte(z_,P.get('k',700));fy,fx=u_.shape[0]/z_.shape[0],u_.shape[1]/z_.shape[1];np.save(c,u_[int(q*fy):int((q+H)*fy),int(q*fx):int((q+W)*fx)])
 d=np.load(c);w=1280;h=int(round(H*w/W));kl=cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA);d=cv2.resize(d,(w,h),interpolation=cv2.INTER_LINEAR);lo,hi=np.percentile(d,1),np.percentile(d,99.7);d=np.clip((d-lo)/(hi-lo),0,1).astype(np.float32)
 def snel(x,sg): # grote vervaging op een kleiner beeld: zelfde uitkomst, veel minder werk
     if sg<5:return cv2.GaussianBlur(x,(0,0),sg)
@@ -31,7 +37,14 @@ if 'alleen' in P:
 for q in P.get('extra',[]):cv2.fillPoly(vw,[np.int32(np.array(q)*[w,h])],1)
 for q in P.get('weg',[]):cv2.fillPoly(vw,[np.int32(np.array(q)*[w,h])],0)
 vw=cv2.morphologyEx(vw,cv2.MORPH_OPEN,np.ones((2,2),np.uint8));nl,lab,st,_=cv2.connectedComponentsWithStats(vw);vw=np.isin(lab,[i for i in range(1,nl) if st[i,4]>P.get('min',60)]).astype(np.uint8)
-land=1-lucht;land[vw>0]=np.where(yn[vw>0]<P.get('voet',k0),0,1)
+SO=P.get('soort')
+if SO=='portret': # de persoon los van de achtergrond, op diepte
+    lucht[:]=0;vw=(cv2.GaussianBlur(d,(0,0),1.5)>P.get('ld',.42)).astype(np.uint8);vw=cv2.morphologyEx(vw,cv2.MORPH_OPEN,np.ones((7,7),np.uint8));nl,lab,st,_=cv2.connectedComponentsWithStats(vw);vw=np.isin(lab,[i for i in range(1,nl) if st[i,4]>h*w*.02]).astype(np.uint8);nl,lab,st,_=cv2.connectedComponentsWithStats(1-vw);vw[np.isin(lab,[i for i in range(1,nl) if st[i,4]<h*w*.004])]=1
+elif SO=='zee': # schepen los van het water: alles wat boven het watervlak uitsteekt
+    ry=np.arange(h)/h;bs=np.percentile(d,P.get('pc',22),axis=1);ok=ry>k0+.03;co=np.polyfit(ry[ok],bs[ok],2);vlak_=np.where(ry>k0,np.polyval(co,ry),0)[:,None];vlak_=np.maximum(vlak_,0);lu=((d<P.get('ld',.09))&(yn<k0)).astype(np.uint8);lu=cv2.morphologyEx(lu,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8));nl,lab,st,_=cv2.connectedComponentsWithStats(1-lu);lucht=((yn<k0)&~np.isin(lab,[i for i in range(1,nl) if st[i,4]>h*w*.0006 and st[i,1]+st[i,3]>h*(k0-.05)])).astype(np.uint8);vw=(((yn<k0)&(lucht==0))|((yn>=k0)&(d>vlak_+P.get('drempel',.05)))).astype(np.uint8);vw=cv2.morphologyEx(vw,cv2.MORPH_OPEN,np.ones((2,2),np.uint8));nl,lab,st,_=cv2.connectedComponentsWithStats(vw);vw=np.isin(lab,[i for i in range(1,nl) if st[i,4]>P.get('min',90)]).astype(np.uint8);d=np.where((yn>=k0)&(vw==0),vlak_,d).astype(np.float32);P['voet']=k0
+elif SO=='doek':lucht[:]=0;vw[:]=0;d=cv2.GaussianBlur(d,(0,0),3)
+elif 'alleen' not in P and 'extra' not in P:vw[:]=0
+land=1-lucht;land[vw>0]=1 if SO=='portret' else np.where(yn[vw>0]<P.get('voet',k0),0,1)
 # randen precies uitsnijden op vol formaat: elke rand is een mengsel van de kleur links en rechts ervan
 s=lambda x,a,b:np.clip((x-a)/(b-a),0,1)
 def piramide(I,m,S,G):
@@ -43,6 +56,7 @@ def snij(m,band):
     M=cv2.resize(m.astype(np.float32),(Wm,Hm),interpolation=cv2.INTER_LINEAR);M=(M>.5).astype(np.uint8);k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*band+1,2*band+1));bi,bu=cv2.erode(M,k),1-cv2.dilate(M,k);zone=(bi==0)&(bu==0)
     Fk=piramide(I,bi.astype(np.float32),(4,12,40),(1.,.01,1e-4));Bk=piramide(I,bu.astype(np.float32),(4,12,40),(1.,.01,1e-4));d_=Fk-Bk;n2=(d_**2).sum(2);al=((I-Bk)*d_).sum(2)/np.maximum(n2,1.);al=np.clip((al-.12)/.76,0,1);zeker=s(n2,120.,700.);zacht=cv2.GaussianBlur(M.astype(np.float32),(0,0),1.6);al=al*zeker+zacht*(1-zeker);return np.where(zone,al,M).astype(np.float32),Fk,zone
 aLg,FL,zL=snij(land,P.get('band_l',9));aOg,FO,zO=snij(vw,P.get('band_o',6));aLg=cv2.GaussianBlur(aLg,(0,0),.6);aOg=cv2.GaussianBlur(aOg,(0,0),.6)
+if SO=='doek':aLg[:]=1
 aL=cv2.resize(aLg,(w,h),interpolation=cv2.INTER_AREA);aO=cv2.resize(aOg,(w,h),interpolation=cv2.INTER_AREA)
 # randkleuren van de laag zelf gebruiken, zodat er geen lichte zoom om een boot of boom ligt
 def rand_schoon(C,al,F_,zo):
@@ -64,6 +78,7 @@ gx,gy=P.get('net',[480,300]);R=lambda z:cv2.resize(cv2.GaussianBlur(z,(0,0),w/gx
 np.concatenate([R(dL).ravel(),R(dO).ravel()]).astype(np.float32).tofile(F+'bin_/r_%s.bin'%n)
 wat=np.zeros((h,w),np.float32)
 for q in P.get('water',[]):cv2.fillPoly(wat,[np.int32(np.array(q)*[w,h])],1.)
+if SO=='zee':wat=((yn>k0+.01)&(land>0)&(vw==0)).astype(np.float32)
 wat=cv2.GaussianBlur(wat,(0,0),4)*(1-np.clip(cv2.GaussianBlur(aO,(0,0),2)*1.6,0,1));wap=np.zeros((h,w),np.float32)
 for q in P.get('wapper',[]):cv2.fillPoly(wap,[np.int32(np.array(q)*[w,h])],1.)
 wap=cv2.GaussianBlur(wap,(0,0),6)

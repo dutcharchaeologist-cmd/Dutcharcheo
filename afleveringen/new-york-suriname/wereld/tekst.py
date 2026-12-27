@@ -9,6 +9,8 @@ def plaat(regels,soort):
     L=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(L);s=Image.new('L',(W,H),0);ds=ImageDraw.Draw(s)
     if soort=='stem':
         f=F('LibreCaslonText_wght.ttf',46);f.set_variation_by_axes([500]);D_=[(r,f,None,H-(66+(len(regels)-i)*58)*k,(250,244,230,255)) for i,r in enumerate(regels)]
+    elif soort=='merk':
+        f=F('LibreCaslonText_wght.ttf',21);D_=[(r,f,W-60*k-d.textlength(r,font=f),(34+i*30)*k,(250,244,230,190)) for i,r in enumerate(regels)]
     else:
         f=F('LibreCaslonText_wght.ttf',28);f.set_variation_by_axes([500]);g=F('LibreCaslonText_wght.ttf',23);D_=[(r,f if i==0 else g,60*k,H-(52+(len(regels)-i)*37)*k,(250,244,230,255) if i==0 else (240,232,214,225)) for i,r in enumerate(regels)]
     for r,fn,x,y,kl in D_:

@@ -4,11 +4,12 @@ from scipy.signal import butter,sosfilt
 D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';SR=48000;T=re.search(r'TIJD=window\.TIJD\|\|\{([^}]*)\}',open(D+'opening.js').read())[1];Z={k:float(v) for k,v in re.findall(r'(\w+):([\d.]+)',T)};DUUR=float(sys.argv[2]) if len(sys.argv)>2 else 40.
 def lees(n):
     r=subprocess.run(['ffmpeg','-v','error','-i',D+'geluid1/%s.mp3'%n,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).reshape(-1,2).copy()
-C={}
+C={};LOG=[]
 def luid(x):
     s=butter(2,[60,12000],'band',fs=SR,output='sos');y=sosfilt(s,x.mean(1));b=int(.2*SR);e=[np.sqrt((y[i:i+b]**2).mean()) for i in range(0,max(1,len(y)-b),b)] or [np.sqrt((y**2).mean())];return 20*np.log10(np.percentile(e,70)+1e-9)
 M=np.zeros((int(DUUR*SR)+SR*3,2),np.float32)
 def zet(n,t,dur,db,fi=.05,fo=.4,van=0,lp=0,hp=0,pan=0,snel=1.,piek=False):
+    LOG.append((round(t,2),n,round(dur,2),round(db,1)))
     if n not in C:C[n]=lees(n)
     x=C[n][int(van*SR):int((van+dur*snel)*SR)].copy()
     if len(x)<200:return
@@ -36,3 +37,7 @@ x=Z['stuk'];zet('papier1',x+.05,1.0,-24,.1,.3,van=1.2,piek=True);zet('papval',x+
 zet('wind',o,DUUR-o+1,-43,1.5,1.5,van=80)
 n=int(DUUR*SR);M=M[:n];f=int(.6*SR);M[-f:]*=np.linspace(1,0,f)[:,None];p=np.abs(M).max();print('piek',round(20*np.log10(p),1),'dB');M*=min(1,10**(-2/20)/p)
 subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s16le',D+sys.argv[1]],input=M.astype(np.float32).tobytes())
+TI={'stad':'Ambience, Air, City, Skyline, Distant Traffic, Hum','hoorn':'Boats, Horn, Ship, Ferry, Medium Close','rommel':'Designed, Rumble, Low, Sub, Slight Air','stroom':'Water, Turbulent, River, Large, Heavy Flow','haven':'Ambience, Historical, Busy Harbor, Nature Layer 01','dorp':'Medieval Village, Voices, Farm Animals, Workers Hammering, Calm 02','papier1':'Paper, Handle, Large, Old, Crispy, Movement 01','papier2':'Paper, Handle, Large, Old, Crispy, Movement 02','woud':'Ambience, Tropical, Dawn, Amazonian Rainforest 01','riet':'Vegetation, Grass, Wheat In Wind 04','molen':'Machines, Antique, Designed Machinery, Wood, Rotation, Gear Combination 04','pen':'Objects, Writing, Writing Letters, Pen 02','stempel':'Tools, Hand, Stamp, Grab, Handle, Seal, Impact','bons':'Wood, Impact, Wooden Object, Heavy, Drop On Floor 02','vlag':'Cloth, Flap, Flag, Strong Wind, Medium','touw':'Boats, Mechanism, Sailboat, Rope, Pull, Squeaks','kamer':'Ambience, Room Tone, Library 03','wind':'Ambience, Alpine, High Mountain Silence, Calm Wind, Deep','roei':'Boats, Rowboat, Rowing, Wooden Oars, Water Splashing, Wood Creak','lijst':'Objects, Household, Picture Frame, Large, Hang On Wall 02','blok':'Toys, Toy Train, Wooden Track Piece, Place Down 02','papval':'Paper, Flutter, Laminated, Large Sheet, Drop 02','aap':'Animals, Primate, Howler Monkeys, Tikal'}
+import csv
+with open(D+'geluidslijst.csv','w',newline='') as f:
+    w=csv.writer(f);w.writerow(['start (s)','duur (s)','geluid','titel in Epidemic Sound','niveau (dB)']);w.writerows([(a,c,b,TI.get(b,''),d) for a,b,c,d in sorted(LOG)])
