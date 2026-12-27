@@ -1,0 +1,56 @@
+{
+ "westminsterprent": {
+  "bron": "rm/westminster_lairesse.jpg",
+  "uit": [
+   1455,
+   1345,
+   3745,
+   2825
+  ],
+  "kim": 0.6,
+  "ld": -1,
+  "soort": "doek"
+ },
+ "hellevoetsluis": {
+  "bron": "schepen/21-hellevoetsluis-fleet-1688-drawing.jpg",
+  "uit": [
+   200,
+   1100,
+   5820,
+   3395
+  ],
+  "kim": 0.45,
+  "ld": -1,
+  "soort": "doek"
+ },
+ "marienbosch": {
+  "bron": "suriname/17-marienbosch.jpg",
+  "uit": [
+   2960,
+   1400,
+   7285,
+   4720
+  ],
+  "kim": 0.8,
+  "soort": "doek",
+  "ld": -1
+ },
+ "paramaribo1772": {
+  "bron": "rm/paramaribo1772.jpg",
+  "uit": [
+   540,
+   645,
+   4490,
+   2415
+  ],
+  "kim": 0.86,
+  "soort": "doek",
+  "ld": -1
+ },
+ "vanaerssen": {
+  "bron": "rm/vanaerssen.jpg",
+  "soort": "doek",
+  "ld": -1,
+  "kim": 0.5
+ }
+}

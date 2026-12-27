@@ -1,0 +1,94 @@
+{
+ "p_west56": {
+  "bron": "documenten/03-westminster-1674-articles5-6-original.jpg",
+  "los": 22
+ },
+ "p_vrede1674": {
+  "bron": "rm/west_sa.jpg",
+  "uit": [
+   0.028,
+   0.418,
+   0.99,
+   0.972
+  ]
+ },
+ "p_charter1682": {
+  "bron": "documenten/12-charter-suriname-1682-seal.jpg"
+ },
+ "p_260000": {
+  "bron": "documenten/13-sale-suriname-260000-p616.jpg",
+  "uit": [
+   0.19,
+   0.072,
+   0.982,
+   0.925
+  ]
+ },
+ "p_goederen": {
+  "bron": "documenten/09-goods-and-slaves-1674-p5.jpg",
+  "uit": [
+   0.03,
+   0.04,
+   0.93,
+   0.945
+  ]
+ },
+ "p_dorpen": {
+  "bron": "suiker/06-map-ndyuka-villages-detail.jpg"
+ },
+ "p_ndyuka1": {
+  "bron": "documenten/14-ndyuka-treaty-article1-p780.jpg",
+  "uit": [
+   0.225,
+   0.072,
+   0.982,
+   0.925
+  ]
+ },
+ "p_ndyuka4": {
+  "bron": "documenten/15-ndyuka-treaty-article4-p781.jpg",
+  "uit": [
+   0.015,
+   0.072,
+   0.8,
+   0.925
+  ]
+ },
+ "p_1863": {
+  "bron": "suiker/03-compensation-bill-300-guilders-1863.jpg",
+  "uit": [
+   0,
+   0,
+   1,
+   0.8
+  ],
+  "los": 14
+ },
+ "p_vrijbrief": {
+  "bron": "suiker/02-freedom-letter-christoffel-1849.jpg",
+  "uit": [
+   0.021,
+   0.022,
+   0.984,
+   0.985
+  ]
+ },
+ "p_vrouwen": {
+  "bron": "suiker/12-free-woman-suriname-angisa.jpg"
+ },
+ "p_vrouwen2": {
+  "bron": "suiker/12b-free-woman-suriname-pearls.jpg"
+ },
+ "p_vrouwen3": {
+  "bron": "suiker/12c-free-woman-suriname.jpg"
+ },
+ "p_evertsen1688": {
+  "bron": "schepen/21-hellevoetsluis-fleet-1688-drawing.jpg",
+  "uit": [
+   0.022,
+   0.245,
+   0.975,
+   0.965
+  ]
+ }
+}

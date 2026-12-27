@@ -1,0 +1,1626 @@
+[
+{
+"id": "z000",
+"al": 0,
+"deel": 1,
+"van": 0.45,
+"tot": 2.31,
+"tekst": "Imagine giving away New York."
+},
+{
+"id": "z001",
+"al": 1,
+"deel": 1,
+"van": 2.49,
+"tot": 3.61,
+"tekst": "The skyline."
+},
+{
+"id": "z002",
+"al": 1,
+"deel": 1,
+"van": 3.87,
+"tot": 4.55,
+"tekst": "Wall Street."
+},
+{
+"id": "z003",
+"al": 1,
+"deel": 1,
+"van": 4.95,
+"tot": 5.79,
+"tekst": "The harbor."
+},
+{
+"id": "z004",
+"al": 1,
+"deel": 1,
+"van": 5.79,
+"tot": 6.43,
+"tekst": "All of it."
+},
+{
+"id": "z005",
+"al": 2,
+"deel": 1,
+"van": 8.99,
+"tot": 10.07,
+"tekst": "For Suriname."
+},
+{
+"id": "z006",
+"al": 2,
+"deel": 1,
+"van": 11.27,
+"tot": 15.95,
+"tekst": "Rainforest, wide rivers and sugar, on the north coast of South America."
+},
+{
+"id": "z007",
+"al": 3,
+"deel": 1,
+"van": 17.85,
+"tot": 21.77,
+"tekst": "Here in the Netherlands, many of us grow up hearing about that trade."
+},
+{
+"id": "z008",
+"al": 4,
+"deel": 1,
+"van": 22.49,
+"tot": 25.37,
+"tekst": "But look at sixteen seventy-three."
+},
+{
+"id": "z009",
+"al": 4,
+"deel": 1,
+"van": 26.07,
+"tot": 29.81,
+"tekst": "Six years after the supposed trade, the Dutch held both."
+},
+{
+"id": "z010",
+"al": 5,
+"deel": 1,
+"van": 31.43,
+"tot": 33.69,
+"tekst": "So was there ever a trade at all?"
+},
+{
+"id": "z011",
+"al": 6,
+"deel": 1,
+"van": 35.39,
+"tot": 37.67,
+"tekst": "Keep your eye on two forts."
+},
+{
+"id": "z012",
+"al": 6,
+"deel": 1,
+"van": 37.99,
+"tot": 40.89,
+"tekst": "One on Manhattan, one on the Suriname River."
+},
+{
+"id": "z013",
+"al": 6,
+"deel": 1,
+"van": 41.17,
+"tot": 44.83,
+"tekst": "In about ten years, each flag will change three times."
+},
+{
+"id": "z014",
+"al": 6,
+"deel": 1,
+"van": 45.45,
+"tot": 49.53,
+"tekst": "And a flag shows who holds the fort, not the land behind it."
+},
+{
+"id": "z015",
+"al": 7,
+"deel": 2,
+"van": 51.03,
+"tot": 55.29,
+"tekst": "Manhattan was home to the Lenape long before any Dutch ship arrived."
+},
+{
+"id": "z016",
+"al": 8,
+"deel": 2,
+"van": 56.09,
+"tot": 61.11,
+"tekst": "In the sixteen twenties, the Dutch West India Company settled at its southern tip."
+},
+{
+"id": "z017",
+"al": 8,
+"deel": 2,
+"van": 61.45,
+"tot": 67.73,
+"tekst": "It grew into a town, with a fort, a few hundred houses and, being Dutch, a canal."
+},
+{
+"id": "z018",
+"al": 9,
+"deel": 2,
+"van": 70.11,
+"tot": 71.27,
+"tekst": "New Amsterdam."
+},
+{
+"id": "z019",
+"al": 9,
+"deel": 2,
+"van": 72.91,
+"tot": 75.13,
+"tekst": "About fifteen hundred people lived here."
+},
+{
+"id": "z020",
+"al": 9,
+"deel": 2,
+"van": 75.73,
+"tot": 81.97,
+"tekst": "Africans held in slavery by the company had helped build that fort, cut the timber and clear the land."
+},
+{
+"id": "z021",
+"al": 10,
+"deel": 2,
+"van": 83.69,
+"tot": 85.59,
+"tekst": "Why would England want this place?"
+},
+{
+"id": "z022",
+"al": 11,
+"deel": 2,
+"van": 86.57,
+"tot": 87.89,
+"tekst": "Start with a hat."
+},
+{
+"id": "z023",
+"al": 12,
+"deel": 2,
+"van": 89.23,
+"tot": 94.41,
+"tekst": "Up the Hudson, Mohawk and Mahican traders brought beaver skins to a Dutch post."
+},
+{
+"id": "z024",
+"al": 12,
+"deel": 2,
+"van": 94.71,
+"tot": 99.39,
+"tekst": "The skins went down the river, across the Atlantic, and became felt hats."
+},
+{
+"id": "z025",
+"al": 13,
+"deel": 2,
+"van": 100.65,
+"tot": 101.81,
+"tekst": "Remember that hat."
+},
+{
+"id": "z026",
+"al": 13,
+"deel": 2,
+"van": 101.99,
+"tot": 103.71,
+"tekst": "We'll meet one with a hole in it."
+},
+{
+"id": "z027",
+"al": 14,
+"deel": 3,
+"van": 104.95,
+"tot": 106.27,
+"tekst": "Then there's the coast."
+},
+{
+"id": "z028",
+"al": 14,
+"deel": 3,
+"van": 106.61,
+"tot": 108.49,
+"tekst": "English colonies to the north."
+},
+{
+"id": "z029",
+"al": 14,
+"deel": 3,
+"van": 109.07,
+"tot": 110.63,
+"tekst": "English colonies to the south."
+},
+{
+"id": "z030",
+"al": 14,
+"deel": 3,
+"van": 110.87,
+"tot": 115.27,
+"tekst": "And right in between, the Dutch, with a superb harbor."
+},
+{
+"id": "z031",
+"al": 15,
+"deel": 3,
+"van": 115.77,
+"tot": 124.05,
+"tekst": "In sixteen sixty-four, King Charles the Second of England gave the land in between to his younger brother James, the Duke of York."
+},
+{
+"id": "z032",
+"al": 15,
+"deel": 3,
+"van": 124.49,
+"tot": 127.11,
+"tekst": "The yearly payment, if the king asked for it?"
+},
+{
+"id": "z033",
+"al": 16,
+"deel": 3,
+"van": 127.95,
+"tot": 129.39,
+"tekst": "Forty beaver skins."
+},
+{
+"id": "z034",
+"al": 17,
+"deel": 3,
+"van": 131.01,
+"tot": 132.69,
+"tekst": "New Amsterdam was included."
+},
+{
+"id": "z035",
+"al": 17,
+"deel": 3,
+"van": 133.17,
+"tot": 134.73,
+"tekst": "Nobody had asked the Dutch."
+},
+{
+"id": "z036",
+"al": 17,
+"deel": 3,
+"van": 134.91,
+"tot": 136.03,
+"tekst": "Or the Lenape."
+},
+{
+"id": "z037",
+"al": 18,
+"deel": 3,
+"van": 136.53,
+"tot": 138.67,
+"tekst": "The two countries were at peace."
+},
+{
+"id": "z038",
+"al": 18,
+"deel": 3,
+"van": 139.19,
+"tot": 141.37,
+"tekst": "James sent four armed ships anyway."
+},
+{
+"id": "z039",
+"al": 19,
+"deel": 3,
+"van": 142.37,
+"tot": 146.23,
+"tekst": "Back in Amsterdam, the company had told its governor not to worry."
+},
+{
+"id": "z040",
+"al": 19,
+"deel": 3,
+"van": 146.53,
+"tot": 151.11,
+"tekst": "The English, it wrote, were sending men to New England, to install bishops."
+},
+{
+"id": "z041",
+"al": 20,
+"deel": 3,
+"van": 152.43,
+"tot": 157.77,
+"tekst": "That August, a ship landed two hundred and ninety enslaved Africans in New Amsterdam."
+},
+{
+"id": "z042",
+"al": 20,
+"deel": 3,
+"van": 158.99,
+"tot": 161.87,
+"tekst": "Less than two weeks later, the English arrived."
+},
+{
+"id": "z043",
+"al": 21,
+"deel": 4,
+"van": 164.05,
+"tot": 166.85,
+"tekst": "Imagine you live in one of those houses by the water."
+},
+{
+"id": "z044",
+"al": 21,
+"deel": 4,
+"van": 167.23,
+"tot": 173.77,
+"tekst": "Your governor, Peter Stuyvesant, has about a hundred and fifty soldiers, and hardly any good gunpowder."
+},
+{
+"id": "z045",
+"al": 22,
+"deel": 4,
+"van": 174.53,
+"tot": 175.95,
+"tekst": "The English make an offer."
+},
+{
+"id": "z046",
+"al": 22,
+"deel": 4,
+"van": 176.33,
+"tot": 178.45,
+"tekst": "Surrender, and you keep your house."
+},
+{
+"id": "z047",
+"al": 23,
+"deel": 4,
+"van": 179.95,
+"tot": 182.41,
+"tekst": "Stuyvesant tries to keep their promises quiet."
+},
+{
+"id": "z048",
+"al": 23,
+"deel": 4,
+"van": 182.73,
+"tot": 185.19,
+"tekst": "He even has one of their letters torn up."
+},
+{
+"id": "z049",
+"al": 23,
+"deel": 4,
+"van": 185.35,
+"tot": 189.19,
+"tekst": "But the town finds out, and the pieces have to be put back together."
+},
+{
+"id": "z050",
+"al": 24,
+"deel": 4,
+"van": 190.68,
+"tot": 195.87,
+"tekst": "Then two English ships sail right past the fort, and drop anchor in front of your window."
+},
+{
+"id": "z051",
+"al": 25,
+"deel": 4,
+"van": 197.63,
+"tot": 199.09,
+"tekst": "Would you want him to fight?"
+},
+{
+"id": "z052",
+"al": 26,
+"deel": 4,
+"van": 200.95,
+"tot": 205.07,
+"tekst": "More than ninety men signed a petition, begging him to give in."
+},
+{
+"id": "z053",
+"al": 26,
+"deel": 4,
+"van": 205.27,
+"tot": 209.03,
+"tekst": "The second name on that list was Balthazar Stuyvesant."
+},
+{
+"id": "z054",
+"al": 27,
+"deel": 4,
+"van": 209.97,
+"tot": 211.17,
+"tekst": "His own son."
+},
+{
+"id": "z055",
+"al": 28,
+"deel": 4,
+"van": 212.89,
+"tot": 217.51,
+"tekst": "In September sixteen sixty-four, the town surrendered without a battle."
+},
+{
+"id": "z056",
+"al": 28,
+"deel": 4,
+"van": 217.79,
+"tot": 219.49,
+"tekst": "It took the duke's name."
+},
+{
+"id": "z057",
+"al": 29,
+"deel": 4,
+"van": 220.86,
+"tot": 221.53,
+"tekst": "New York."
+},
+{
+"id": "z058",
+"al": 30,
+"deel": 5,
+"van": 224.32,
+"tot": 228.34,
+"tekst": "On the other side of the map, England had a colony in Suriname, too."
+},
+{
+"id": "z059",
+"al": 30,
+"deel": 5,
+"van": 228.64,
+"tot": 230.76,
+"tekst": "For the moment, it held both."
+},
+{
+"id": "z060",
+"al": 31,
+"deel": 5,
+"van": 231.88,
+"tot": 238.4,
+"tekst": "Settlers from Barbados had started sugar plantations here, on the land of the Kali'na and Lokono."
+},
+{
+"id": "z061",
+"al": 32,
+"deel": 5,
+"van": 238.8,
+"tot": 245.64,
+"tekst": "In iron kettles like this one, from a later plantation in Suriname, cane juice was boiled into sugar."
+},
+{
+"id": "z062",
+"al": 32,
+"deel": 5,
+"van": 246.48,
+"tot": 252.8,
+"tekst": "Cut cane turns sour within days, so at harvest time, the fires burned day and night."
+},
+{
+"id": "z063",
+"al": 32,
+"deel": 5,
+"van": 253.48,
+"tot": 258.04,
+"tekst": "Enslaved people, most of them from Africa, were forced to work through the night."
+},
+{
+"id": "z064",
+"al": 32,
+"deel": 5,
+"van": 258.66,
+"tot": 260.1,
+"tekst": "The skill was theirs."
+},
+{
+"id": "z065",
+"al": 32,
+"deel": 5,
+"van": 260.44,
+"tot": 261.74,
+"tekst": "The profit was not."
+},
+{
+"id": "z066",
+"al": 33,
+"deel": 5,
+"van": 263.36,
+"tot": 265.56,
+"tekst": "The Dutch knew what sugar was worth."
+},
+{
+"id": "z067",
+"al": 33,
+"deel": 5,
+"van": 266.12,
+"tot": 269.0,
+"tekst": "Amsterdam alone had about fifty refineries."
+},
+{
+"id": "z068",
+"al": 33,
+"deel": 5,
+"van": 269.46,
+"tot": 273.84,
+"tekst": "And Dutch merchants made money selling the people who were forced to produce it."
+},
+{
+"id": "z069",
+"al": 34,
+"deel": 6,
+"van": 275.37,
+"tot": 279.65,
+"tekst": "In sixteen sixty-five, England and the Dutch Republic went to war."
+},
+{
+"id": "z070",
+"al": 35,
+"deel": 6,
+"van": 280.67,
+"tot": 285.47,
+"tekst": "That April, the English captured a Dutch captain, twenty-two years old."
+},
+{
+"id": "z071",
+"al": 35,
+"deel": 6,
+"van": 285.97,
+"tot": 287.49,
+"tekst": "Cornelis Evertsen."
+},
+{
+"id": "z072",
+"al": 35,
+"deel": 6,
+"van": 287.79,
+"tot": 292.81,
+"tekst": "He was brought before the Duke of York, and somebody noticed a bullet hole in his hat."
+},
+{
+"id": "z073",
+"al": 35,
+"deel": 6,
+"van": 293.11,
+"tot": 298.41,
+"tekst": "According to Samuel Pepys, Evertsen said he wished it had gone through his head instead."
+},
+{
+"id": "z074",
+"al": 36,
+"deel": 6,
+"van": 299.87,
+"tot": 303.61,
+"tekst": "King Charles set him free, and gave him fifty gold pieces."
+},
+{
+"id": "z075",
+"al": 37,
+"deel": 6,
+"van": 304.51,
+"tot": 309.35,
+"tekst": "Evertsen came from Zeeland, a small Dutch province full of sailors."
+},
+{
+"id": "z076",
+"al": 37,
+"deel": 6,
+"van": 309.61,
+"tot": 316.79,
+"tekst": "And in December sixteen sixty-six, Zeeland sent seven ships to Suriname, under Abraham Crijnssen."
+},
+{
+"id": "z077",
+"al": 38,
+"deel": 6,
+"van": 317.19,
+"tot": 319.99,
+"tekst": "They found the English fort only half finished."
+},
+{
+"id": "z078",
+"al": 38,
+"deel": 6,
+"van": 320.35,
+"tot": 322.81,
+"tekst": "Enslaved people had been forced to build it."
+},
+{
+"id": "z079",
+"al": 38,
+"deel": 6,
+"van": 322.99,
+"tot": 328.37,
+"tekst": "In February sixteen sixty-seven, after a few hours of gunfire, it surrendered."
+},
+{
+"id": "z080",
+"al": 38,
+"deel": 6,
+"van": 329.21,
+"tot": 332.49,
+"tekst": "In the chaos, some of those people fled into the forest."
+},
+{
+"id": "z081",
+"al": 38,
+"deel": 6,
+"van": 332.85,
+"tot": 335.31,
+"tekst": "The English governor called it rebellion."
+},
+{
+"id": "z082",
+"al": 39,
+"deel": 6,
+"van": 336.59,
+"tot": 338.43,
+"tekst": "The fort got a new name."
+},
+{
+"id": "z083",
+"al": 39,
+"deel": 6,
+"van": 338.93,
+"tot": 340.46,
+"tekst": "Fort Zeelandia."
+},
+{
+"id": "z084",
+"al": 40,
+"deel": 7,
+"van": 342.06,
+"tot": 343.32,
+"tekst": "Look at the two flags."
+},
+{
+"id": "z085",
+"al": 40,
+"deel": 7,
+"van": 343.68,
+"tot": 345.04,
+"tekst": "Manhattan, English."
+},
+{
+"id": "z086",
+"al": 40,
+"deel": 7,
+"van": 345.7,
+"tot": 346.92,
+"tekst": "Suriname, Dutch."
+},
+{
+"id": "z087",
+"al": 40,
+"deel": 7,
+"van": 347.24,
+"tot": 348.48,
+"tekst": "It looks like a swap."
+},
+{
+"id": "z088",
+"al": 40,
+"deel": 7,
+"van": 348.78,
+"tot": 350.76,
+"tekst": "But nobody has signed anything yet."
+},
+{
+"id": "z089",
+"al": 41,
+"deel": 7,
+"van": 351.74,
+"tot": 355.1,
+"tekst": "That happened in July, in the Dutch city of Breda."
+},
+{
+"id": "z090",
+"al": 41,
+"deel": 7,
+"van": 355.44,
+"tot": 357.62,
+"tekst": "This is where the famous trade should be."
+},
+{
+"id": "z091",
+"al": 42,
+"deel": 7,
+"van": 358.38,
+"tot": 360.6,
+"tekst": "The treaty never names New York."
+},
+{
+"id": "z092",
+"al": 42,
+"deel": 7,
+"van": 360.86,
+"tot": 362.54,
+"tekst": "It never names Suriname."
+},
+{
+"id": "z093",
+"al": 43,
+"deel": 7,
+"van": 363.78,
+"tot": 365.34,
+"tekst": "What it has is a rule."
+},
+{
+"id": "z094",
+"al": 43,
+"deel": 7,
+"van": 365.98,
+"tot": 368.96,
+"tekst": "Imagine a picture of the world, taken that May."
+},
+{
+"id": "z095",
+"al": 43,
+"deel": 7,
+"van": 369.38,
+"tot": 371.9,
+"tekst": "Each side keeps what it holds in the picture."
+},
+{
+"id": "z096",
+"al": 44,
+"deel": 7,
+"van": 372.96,
+"tot": 374.62,
+"tekst": "Put your finger on Manhattan."
+},
+{
+"id": "z097",
+"al": 44,
+"deel": 7,
+"van": 374.96,
+"tot": 378.54,
+"tekst": "In May, the English had been there for nearly three years."
+},
+{
+"id": "z098",
+"al": 45,
+"deel": 7,
+"van": 379.22,
+"tot": 380.86,
+"tekst": "Move it down to Suriname."
+},
+{
+"id": "z099",
+"al": 45,
+"deel": 7,
+"van": 381.08,
+"tot": 383.54,
+"tekst": "The Dutch had been there for less than three months."
+},
+{
+"id": "z100",
+"al": 46,
+"deel": 7,
+"van": 384.64,
+"tot": 386.46,
+"tekst": "Nobody swapped one for the other."
+},
+{
+"id": "z101",
+"al": 46,
+"deel": 7,
+"van": 386.72,
+"tot": 388.1,
+"tekst": "The map simply froze."
+},
+{
+"id": "z102",
+"al": 47,
+"deel": 8,
+"van": 390.43,
+"tot": 394.35,
+"tekst": "Then, in October, an English fleet attacked Suriname."
+},
+{
+"id": "z103",
+"al": 47,
+"deel": 8,
+"van": 394.69,
+"tot": 399.51,
+"tekst": "The peace had already been signed, but the English said later that they hadn't heard."
+},
+{
+"id": "z104",
+"al": 47,
+"deel": 8,
+"van": 399.83,
+"tot": 401.25,
+"tekst": "They took the fort back."
+},
+{
+"id": "z105",
+"al": 48,
+"deel": 8,
+"van": 402.03,
+"tot": 405.29,
+"tekst": "For the second time, English soldiers held both."
+},
+{
+"id": "z106",
+"al": 49,
+"deel": 8,
+"van": 406.51,
+"tot": 408.35,
+"tekst": "Who gets to keep Suriname?"
+},
+{
+"id": "z107",
+"al": 49,
+"deel": 8,
+"van": 408.69,
+"tot": 410.19,
+"tekst": "Look at the picture from May."
+},
+{
+"id": "z108",
+"al": 50,
+"deel": 8,
+"van": 410.99,
+"tot": 411.81,
+"tekst": "The Dutch."
+},
+{
+"id": "z109",
+"al": 51,
+"deel": 8,
+"van": 413.03,
+"tot": 418.77,
+"tekst": "Even once the news was out, the English held on until the spring of sixteen sixty-eight."
+},
+{
+"id": "z110",
+"al": 51,
+"deel": 8,
+"van": 418.77,
+"tot": 420.41,
+"tekst": "The Dutch sent them a bill."
+},
+{
+"id": "z111",
+"al": 51,
+"deel": 8,
+"van": 420.41,
+"tot": 425.77,
+"tekst": "By their count, the English had carried off a hundred and sixty-eight enslaved people."
+},
+{
+"id": "z112",
+"al": 51,
+"deel": 8,
+"van": 426.27,
+"tot": 427.99,
+"tekst": "Eight copper kettles."
+},
+{
+"id": "z113",
+"al": 51,
+"deel": 8,
+"van": 427.99,
+"tot": 430.03,
+"tekst": "A hundred and twenty-six cattle."
+},
+{
+"id": "z114",
+"al": 52,
+"deel": 8,
+"van": 431.35,
+"tot": 432.79,
+"tekst": "All on one list."
+},
+{
+"id": "z115",
+"al": 53,
+"deel": 9,
+"van": 435.34,
+"tot": 438.8,
+"tekst": "Now remember this year: sixteen seventy-two."
+},
+{
+"id": "z116",
+"al": 53,
+"deel": 9,
+"van": 438.8,
+"tot": 442.94,
+"tekst": "England went to war with the Dutch again, this time together with France."
+},
+{
+"id": "z117",
+"al": 53,
+"deel": 9,
+"van": 443.4,
+"tot": 448.96,
+"tekst": "French armies marched into the Netherlands, and the Dutch flooded their own farmland to stop them."
+},
+{
+"id": "z118",
+"al": 54,
+"deel": 9,
+"van": 450.44,
+"tot": 452.42,
+"tekst": "Go back to your window in New York."
+},
+{
+"id": "z119",
+"al": 55,
+"deel": 9,
+"van": 453.46,
+"tot": 456.24,
+"tekst": "It's August, sixteen seventy-three."
+},
+{
+"id": "z120",
+"al": 55,
+"deel": 9,
+"van": 456.24,
+"tot": 458.4,
+"tekst": "There are warships in front of it again."
+},
+{
+"id": "z121",
+"al": 55,
+"deel": 9,
+"van": 458.66,
+"tot": 461.06,
+"tekst": "But this time, the flags are Dutch."
+},
+{
+"id": "z122",
+"al": 56,
+"deel": 9,
+"van": 461.88,
+"tot": 465.46,
+"tekst": "And on one of those ships is the man with the hole in his hat."
+},
+{
+"id": "z123",
+"al": 57,
+"deel": 9,
+"van": 466.46,
+"tot": 471.78,
+"tekst": "Evertsen and another commander, Jacob Benckes, have been hunting English ships."
+},
+{
+"id": "z124",
+"al": 57,
+"deel": 9,
+"van": 472.2,
+"tot": 474.38,
+"tekst": "Nobody ordered them to take New York."
+},
+{
+"id": "z125",
+"al": 57,
+"deel": 9,
+"van": 474.52,
+"tot": 478.88,
+"tekst": "But they've heard it's weak, and Dutch farmers from Long Island confirm it."
+},
+{
+"id": "z126",
+"al": 57,
+"deel": 9,
+"van": 479.08,
+"tot": 480.48,
+"tekst": "The governor is away."
+},
+{
+"id": "z127",
+"al": 57,
+"deel": 9,
+"van": 480.72,
+"tot": 482.1,
+"tekst": "The garrison is small."
+},
+{
+"id": "z128",
+"al": 58,
+"deel": 9,
+"van": 482.8,
+"tot": 486.06,
+"tekst": "The English send a boat to ask for his official papers."
+},
+{
+"id": "z129",
+"al": 58,
+"deel": 9,
+"van": 486.46,
+"tot": 490.7,
+"tekst": "By his own account, Evertsen says they're stuck in the barrel of his cannon."
+},
+{
+"id": "z130",
+"al": 59,
+"deel": 9,
+"van": 491.88,
+"tot": 493.74,
+"tekst": "They give the fort half an hour."
+},
+{
+"id": "z131",
+"al": 59,
+"deel": 9,
+"van": 494.1,
+"tot": 495.74,
+"tekst": "Then the ships open fire."
+},
+{
+"id": "z132",
+"al": 59,
+"deel": 9,
+"van": 495.74,
+"tot": 497.5,
+"tekst": "The fort fires back."
+},
+{
+"id": "z133",
+"al": 59,
+"deel": 9,
+"van": 497.8,
+"tot": 499.66,
+"tekst": "Six hundred men go ashore."
+},
+{
+"id": "z134",
+"al": 59,
+"deel": 9,
+"van": 499.9,
+"tot": 503.1,
+"tekst": "By evening, the Duke of York's city is Dutch."
+},
+{
+"id": "z135",
+"al": 60,
+"deel": 9,
+"van": 504.48,
+"tot": 507.88,
+"tekst": "They called it New Orange, after the Prince of Orange."
+},
+{
+"id": "z136",
+"al": 60,
+"deel": 9,
+"van": 508.08,
+"tot": 511.98,
+"tekst": "And one of the ships they left behind to guard it had a name you know."
+},
+{
+"id": "z137",
+"al": 61,
+"deel": 9,
+"van": 512.92,
+"tot": 513.98,
+"tekst": "The Suriname."
+},
+{
+"id": "z138",
+"al": 62,
+"deel": 10,
+"van": 516.72,
+"tot": 517.48,
+"tekst": "There it is."
+},
+{
+"id": "z139",
+"al": 62,
+"deel": 10,
+"van": 517.72,
+"tot": 519.2,
+"tekst": "The map we started with."
+},
+{
+"id": "z140",
+"al": 62,
+"deel": 10,
+"van": 519.46,
+"tot": 521.68,
+"tekst": "Two forts, two Dutch flags."
+},
+{
+"id": "z141",
+"al": 63,
+"deel": 10,
+"van": 523.02,
+"tot": 525.2,
+"tekst": "Why on earth would you give that back?"
+},
+{
+"id": "z142",
+"al": 64,
+"deel": 10,
+"van": 526.12,
+"tot": 528.72,
+"tekst": "Because a captured ship brings in money."
+},
+{
+"id": "z143",
+"al": 64,
+"deel": 10,
+"van": 528.98,
+"tot": 531.02,
+"tekst": "A captured city costs it."
+},
+{
+"id": "z144",
+"al": 64,
+"deel": 10,
+"van": 531.22,
+"tot": 535.7,
+"tekst": "It needs soldiers, food and gunpowder, year after year."
+},
+{
+"id": "z145",
+"al": 64,
+"deel": 10,
+"van": 536.34,
+"tot": 540.0,
+"tekst": "New Orange begged for help, but the letter was captured at sea."
+},
+{
+"id": "z146",
+"al": 64,
+"deel": 10,
+"van": 540.54,
+"tot": 543.96,
+"tekst": "And at home, the Dutch were fighting France for survival."
+},
+{
+"id": "z147",
+"al": 65,
+"deel": 10,
+"van": 545.06,
+"tot": 547.38,
+"tekst": "Peace would take England out of that war."
+},
+{
+"id": "z148",
+"al": 65,
+"deel": 10,
+"van": 547.88,
+"tot": 552.8,
+"tekst": "So in January sixteen seventy-four, the Dutch government wrote to King Charles."
+},
+{
+"id": "z149",
+"al": 65,
+"deel": 10,
+"van": 553.1,
+"tot": 559.48,
+"tekst": "It offered him the colony back, and I quote, \"without the hope of receiving anything in exchange for it.\""
+},
+{
+"id": "z150",
+"al": 66,
+"deel": 10,
+"van": 560.48,
+"tot": 564.38,
+"tekst": "What they wanted was peace, and they even agreed to pay for it."
+},
+{
+"id": "z151",
+"al": 66,
+"deel": 10,
+"van": 564.56,
+"tot": 566.54,
+"tekst": "But Suriname wasn't the price."
+},
+{
+"id": "z152",
+"al": 66,
+"deel": 10,
+"van": 566.96,
+"tot": 568.52,
+"tekst": "Suriname was already Dutch."
+},
+{
+"id": "z153",
+"al": 67,
+"deel": 11,
+"van": 570.64,
+"tot": 572.46,
+"tekst": "The peace was signed at Westminster."
+},
+{
+"id": "z154",
+"al": 67,
+"deel": 11,
+"van": 572.72,
+"tot": 575.08,
+"tekst": "And this time, the rule was different."
+},
+{
+"id": "z155",
+"al": 67,
+"deel": 11,
+"van": 575.8,
+"tot": 577.36,
+"tekst": "Breda had frozen the map."
+},
+{
+"id": "z156",
+"al": 67,
+"deel": 11,
+"van": 577.82,
+"tot": 579.28,
+"tekst": "Westminster rewound it."
+},
+{
+"id": "z157",
+"al": 67,
+"deel": 11,
+"van": 579.76,
+"tot": 582.88,
+"tekst": "Each side had to give back what it had taken in this war."
+},
+{
+"id": "z158",
+"al": 67,
+"deel": 11,
+"van": 583.26,
+"tot": 588.16,
+"tekst": "So go back to the moment before it, early in sixteen seventy-two."
+},
+{
+"id": "z159",
+"al": 68,
+"deel": 11,
+"van": 588.96,
+"tot": 590.38,
+"tekst": "Who held New York?"
+},
+{
+"id": "z160",
+"al": 69,
+"deel": 11,
+"van": 591.36,
+"tot": 591.82,
+"tekst": "England."
+},
+{
+"id": "z161",
+"al": 70,
+"deel": 11,
+"van": 592.88,
+"tot": 594.28,
+"tekst": "Who held Suriname?"
+},
+{
+"id": "z162",
+"al": 71,
+"deel": 11,
+"van": 595.2,
+"tot": 595.86,
+"tekst": "The Dutch."
+},
+{
+"id": "z163",
+"al": 72,
+"deel": 11,
+"van": 597.26,
+"tot": 600.46,
+"tekst": "In November, New Orange became New York again."
+},
+{
+"id": "z164",
+"al": 73,
+"deel": 11,
+"van": 601.38,
+"tot": 602.92,
+"tekst": "And Evertsen?"
+},
+{
+"id": "z165",
+"al": 73,
+"deel": 11,
+"van": 602.92,
+"tot": 606.96,
+"tekst": "Back home, he got a list of complaints, and had to say he was sorry."
+},
+{
+"id": "z166",
+"al": 74,
+"deel": 11,
+"van": 608.46,
+"tot": 613.7,
+"tekst": "Fourteen years later, he commanded a squadron in the fleet that brought William of Orange to England."
+},
+{
+"id": "z167",
+"al": 74,
+"deel": 11,
+"van": 614.06,
+"tot": 615.96,
+"tekst": "It cost the king his throne."
+},
+{
+"id": "z168",
+"al": 74,
+"deel": 11,
+"van": 616.44,
+"tot": 619.5,
+"tekst": "That king was James, once the Duke of York."
+},
+{
+"id": "z169",
+"al": 75,
+"deel": 11,
+"van": 621.0,
+"tot": 624.5,
+"tekst": "So, did the Dutch really trade New York for Suriname?"
+},
+{
+"id": "z170",
+"al": 75,
+"deel": 11,
+"van": 624.9,
+"tot": 626.76,
+"tekst": "The result looks like a trade."
+},
+{
+"id": "z171",
+"al": 75,
+"deel": 11,
+"van": 626.88,
+"tot": 628.64,
+"tekst": "But that's not what they signed."
+},
+{
+"id": "z172",
+"al": 75,
+"deel": 11,
+"van": 628.92,
+"tot": 630.42,
+"tekst": "They signed two treaties."
+},
+{
+"id": "z173",
+"al": 75,
+"deel": 11,
+"van": 630.92,
+"tot": 632.22,
+"tekst": "One froze the map."
+},
+{
+"id": "z174",
+"al": 75,
+"deel": 11,
+"van": 632.58,
+"tot": 633.72,
+"tekst": "One rewound it."
+},
+{
+"id": "z175",
+"al": 76,
+"deel": 11,
+"van": 634.72,
+"tot": 637.12,
+"tekst": "And was it the worst deal in history?"
+},
+{
+"id": "z176",
+"al": 76,
+"deel": 11,
+"van": 637.44,
+"tot": 639.38,
+"tekst": "Forget the skyline for a moment."
+},
+{
+"id": "z177",
+"al": 76,
+"deel": 11,
+"van": 639.6,
+"tot": 646.24,
+"tekst": "If you had to defend that harbor year after year, with a war still raging at home, what would you have done?"
+},
+{
+"id": "z178",
+"al": 77,
+"deel": 11,
+"van": 649.0,
+"tot": 656.16,
+"tekst": "In seventeen fifty-seven, a book printed in London remembered that many people had called it a bad exchange."
+},
+{
+"id": "z179",
+"al": 78,
+"deel": 11,
+"van": 657.42,
+"tot": 658.32,
+"tekst": "For England."
+},
+{
+"id": "z180",
+"al": 79,
+"deel": 12,
+"van": 661.0,
+"tot": 663.6,
+"tekst": "One of the two places really was sold, though."
+},
+{
+"id": "z181",
+"al": 79,
+"deel": 12,
+"van": 664.16,
+"tot": 664.96,
+"tekst": "Not New York."
+},
+{
+"id": "z182",
+"al": 79,
+"deel": 12,
+"van": 665.52,
+"tot": 666.08,
+"tekst": "Suriname."
+},
+{
+"id": "z183",
+"al": 80,
+"deel": 12,
+"van": 667.14,
+"tot": 675.02,
+"tekst": "In sixteen eighty-two, Zeeland agreed to sell it to the Dutch West India Company, for two hundred and sixty thousand guilders."
+},
+{
+"id": "z184",
+"al": 80,
+"deel": 12,
+"van": 675.22,
+"tot": 679.72,
+"tekst": "A year later, the company took on two partners, for a third each."
+},
+{
+"id": "z185",
+"al": 80,
+"deel": 12,
+"van": 680.08,
+"tot": 681.38,
+"tekst": "One was a nobleman."
+},
+{
+"id": "z186",
+"al": 80,
+"deel": 12,
+"van": 681.64,
+"tot": 683.02,
+"tekst": "The other was a city."
+},
+{
+"id": "z187",
+"al": 81,
+"deel": 12,
+"van": 684.14,
+"tot": 688.5,
+"tekst": "None of these treaties had asked the Lenape, the Kali'na or the Lokono."
+},
+{
+"id": "z188",
+"al": 81,
+"deel": 12,
+"van": 688.5,
+"tot": 694.32,
+"tekst": "And when the one from sixteen seventy-four mentions enslaved people, it's as property."
+},
+{
+"id": "z189",
+"al": 81,
+"deel": 12,
+"van": 694.84,
+"tot": 700.26,
+"tekst": "English subjects may leave Suriname, it says, with \"their goods and slaves.\""
+},
+{
+"id": "z190",
+"al": 82,
+"deel": 12,
+"van": 702.14,
+"tot": 708.56,
+"tekst": "Over the next century and a half, slave traders shipped more than two hundred thousand Africans to Suriname."
+},
+{
+"id": "z191",
+"al": 82,
+"deel": 12,
+"van": 709.04,
+"tot": 715.02,
+"tekst": "From the start, people escaped into the forest, fought back, and built free Maroon communities."
+},
+{
+"id": "z192",
+"al": 82,
+"deel": 12,
+"van": 715.56,
+"tot": 721.42,
+"tekst": "In seventeen sixty, one of them, the Ndyuka, forced the colony to sign a peace treaty."
+},
+{
+"id": "z193",
+"al": 82,
+"deel": 12,
+"van": 721.68,
+"tot": 723.44,
+"tekst": "It recognized their freedom."
+},
+{
+"id": "z194",
+"al": 82,
+"deel": 12,
+"van": 723.66,
+"tot": 726.96,
+"tekst": "But they had to hand over anyone who escaped after them."
+},
+{
+"id": "z195",
+"al": 83,
+"deel": 12,
+"van": 728.02,
+"tot": 731.84,
+"tekst": "The Netherlands abolished slavery there in eighteen sixty-three."
+},
+{
+"id": "z196",
+"al": 83,
+"deel": 12,
+"van": 731.84,
+"tot": 733.14,
+"tekst": "It paid the owners."
+},
+{
+"id": "z197",
+"al": 83,
+"deel": 12,
+"van": 733.46,
+"tot": 738.12,
+"tekst": "Most of the people it freed had to work ten more years under state supervision."
+},
+{
+"id": "z198",
+"al": 83,
+"deel": 12,
+"van": 738.86,
+"tot": 742.52,
+"tekst": "Suriname became independent in nineteen seventy-five."
+},
+{
+"id": "z199",
+"al": 84,
+"deel": 12,
+"van": 744.02,
+"tot": 747.42,
+"tekst": "And that city, the one that bought a third of Suriname?"
+},
+{
+"id": "z200",
+"al": 85,
+"deel": 12,
+"van": 748.9,
+"tot": 749.46,
+"tekst": "Amsterdam."
+},
+{
+"id": "z201",
+"al": 86,
+"deel": 12,
+"van": 751.72,
+"tot": 754.38,
+"tekst": "New Amsterdam was the city the Dutch lost."
+},
+{
+"id": "z202",
+"al": 87,
+"deel": 12,
+"van": 755.94,
+"tot": 759.62,
+"tekst": "Old Amsterdam was the city that bought a share of Suriname."
+}
+]

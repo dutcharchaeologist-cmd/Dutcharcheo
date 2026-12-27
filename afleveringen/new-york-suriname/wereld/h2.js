@@ -1,26 +1,26 @@
 // h2.js : 42,5 tot 104 s. de forten uitgelegd, het land van de Lenape, Nieuw-Amsterdam, en het begin van het verhaal van de hoed
-import * as T from 'three';import {wereld,pl} from './wereld.js';import {basis,inkt,kring} from './basis.js';import {ss,s5,cl} from './kern.js';import {stadje} from './stadje.js';
+import * as T from 'three';import {wereld,pl} from './wereld.js';import {basis,inkt,kring} from './basis.js';import {ss,s5,cl} from './kern.js';import {stadje,naambord} from './stadje.js';
 const Z=await fetch('zinnen.json').then(r=>r.json()),z=i=>Z[i].van,e=i=>Z[i].tot;
 const X=await wereld({stukken:[
  {id:'PN',s:'schilderij',n:'vingboons',b:25,verte:3.4,helder:1.06,golf:.8,contrast:1.28,r:0,f:6.9,af:z(16)-.9},
  {id:'PS',s:'schilderij',n:'waterlant',b:25,verte:3.4,helder:1.28,r:64.2,f:6.5},
  {id:'VB',s:'papier',n:'breda',b:27,zegel:.85,r:32,f:-12.4,y:.04,draai:-2,af:49.6},
- {id:'NB',s:'papier',n:'novibelgii',b:46,krul:.35,r:56,f:-41,y:.15,op:49.8},
- {id:'AK',s:'papier',n:'p_akte57',b:17,krul:.45,r:49,f:-58,y:.8,draai:4,op:50.4},
- {id:'NM',s:'papier',n:'p_namen44',b:17,krul:.45,r:9,f:-37,y:1.1,draai:-3,op:z(19)-1.},
+ {id:'NB',s:'papier',n:'novibelgii',b:46,krul:.35,r:56,f:-41,y:.15,op:49.8,af:z(25)},
+ {id:'AK',s:'papier',n:'p_akte57',b:17,krul:.45,r:49,f:-58,y:.8,draai:4,op:50.4,af:z(22)},
+ {id:'NM',s:'papier',n:'p_namen44',b:17,krul:.45,r:9,f:-37,y:1.1,draai:-3,op:z(19)-1.,af:z(22)},
  {id:'HD',s:'stuk',n:'hoed',b:11,diep:4.2,r:23,f:-8,op:z(22)-.5,licht:.75},
- {id:'HM',s:'schilderij',n:'hoedenmaker',b:20,verte:1.9,helder:1.05,golf:0,wolk:0,r:74,f:100},
+ {id:'HM',s:'schilderij',n:'hoedenmaker',b:20,verte:1.9,helder:1.05,golf:0,wolk:0,r:74,f:100,af:z(26)+.3},
  {id:'BV',s:'film',n:'bever',b:12,leun:.86,r:63,f:-42,op:z(23)+.5,af:z(24)+2.4}],
  sleutels:X=>[[38.9,[9,4],68,-4,36],[40.9,[55,4],68,4,36],[43.9,[33,3.5],106,0,41.5],[49.7,[30,2.5],100,0,42.5],
   [z(15)+.6,['NB',-.07,.03],32,0,60],[z(15)+2.0,['NB',-.075,.035],24,1,60],[z(15)+4.1,['AK',-.18,-.16],17.5,-1,62],[e(15)+.1,['AK',-.20,.0],14.5,2,62],[z(16)+.9,[34,-26],52,0,55],
   [z(16)+2.1,[.6,.6],24,0,52],[z(16)+3.7,[.7,1.0],14.5,2,47],[z(17)+.6,[.1,.55],7.0,-4,33],[z(17)+2.0,[-.15,.25],3.2,-10,24],[z(17)+3.8,[.05,.9],2.6,-2,23],[e(17)-.3,[.02,1.75],1.75,8,25],[e(17)+1.3,[.55,2.0],2.1,2,21],
-  [z(18)+.9,[1.3,1.6],4.6,-16,20],[z(19)+.6,[1.05,1.3],3.4,-26,18],[z(20)-.2,[.2,.35],3.0,-14,22],[z(20)+1.7,[-.12,.15],2.1,-4,27],[z(20)+2.8,[.4,-.4],6.5,0,44],
+  [z(18)+.4,[1.3,-.6],10.5,-8,32],[z(19)-.5,[1.3,.6],7.0,-14,25],[z(19)+.6,[1.05,1.3],3.4,-26,18],[z(20)-.2,[.2,.35],3.0,-14,22],[z(20)+1.7,[-.12,.15],2.1,-4,27],[z(20)+2.8,[.4,-.4],6.5,0,44],
   [z(20)+4.4,['NM',.02,.24],20,-2,60],[z(20)+5.7,['NM',.10,.285],11.5,0,60],[e(20)+.9,['NM',.12,.30],10.2,1,60],
   [z(21)+1.6,[12,2],46,2,38],[z(22)+.9,['HD',.5,.5],24,-6,22],[z(23)-.2,['HD',.5,.5],21,5,20],
   [z(23)+2.2,['NB',-.075,-.10],27,0,60],[e(23)+.1,['NB',-.075,-.17],23,0,61],
   [z(24)+1.9,[62,38],122,0,46],[z(24)+3.9,['HM',.0,-.02],27,-4,30],[e(24)+.3,['HM',.04,-.04],15,4,28],
-  [z(25)+1.0,[40,40],96,0,44],[z(26)+.9,['HD',.62,.6],17,8,20],[e(26)+.4,['HD',.93,.66],7.2,14,24],[108,[10,0],70,0,42]],
- extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'NL']],su:[[-9,'NL']]},bord:t=>[1-ss(t,z(16)-1.6,z(16)-.6),1]});X.A.jaar('1673');X.dorp=await stadje(X);X.lmin=t=>16-13.4*ss(t,z(16)+1.9,z(17)+1.2)*(1-ss(t,z(20)+2.0,z(20)+3.4));X.ap=(t,d)=>d<16&&t>z(16)+1&&t<z(20)+3?2.6*(1-ss(d,8,16)):0;X.rol=t=>1-ss(t,z(16)+.6,z(16)+1.6)*(1-ss(t,z(20)+3.0,z(20)+4.2));
+  [z(25)+1.0,[40,40],96,0,44],[z(26)+.9,['HD',.62,.6],17,8,20],[e(26)+.4,['HD',.93,.66],7.2,14,24],[107.1,[4,1.5],70,0,49],[110.6,[3,.5],58,0,51]],
+ extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'NL'],[z(16)-.3,'WIC']],su:[[-9,'NL'],[z(19),'EN']]},bord:t=>[1-ss(t,z(16)-1.6,z(16)-.6),1]});X.A.jaar('1673');X.dorp=await stadje(X,{zonder:[0,2]});X.bord=await naambord('NEW AMSTERDAM','NEW YORK');X.lmin=t=>16-13.4*ss(t,z(16)+1.9,z(17)+1.2)*(1-ss(t,z(20)+2.0,z(20)+3.4));X.ap=(t,d)=>d<16&&t>z(16)+1&&t<z(20)+3?2.6*(1-ss(d,8,16)):0;X.rol=t=>1-ss(t,z(16)+.6,z(16)+1.6)*(1-ss(t,z(20)+3.0,z(20)+4.2));
   const tel=[[13.5,-3.2],[15.2,-3],[16.9,-3.3],[52,-3.1],[50.3,-3.3],[48.6,-3]].map(([r,f],i)=>inkt([[r,f-1.9],[r+.5,f+1.9]],{b:.34,glad:0}));const c1=kring(.4,-.6,8.6,{b:.36}),c2=kring(64,0,8.2,{b:.36});
   const NB=X.NB,on=(u0,u1,v)=>inkt([[u0,v+.012],[(u0+u1)/2,v+.0135],[u1,v+.012]],{op:NB,b:.13,kl:'#8a1c10'});
   X.namen=[[.4474,.4711,.5255],[.3834,.4084,.5185],[.3572,.3846,.566],[.417,.455,.560]].map(([a,b,v])=>on(a-.5,b-.5,v-.5));
@@ -28,6 +28,6 @@ const X=await wereld({stukken:[
   ;
   const NM=X.NM,nl=(u0,u1,v)=>inkt([[u0-.5,v-.5],[(u0+u1)/2-.5,v+.0008-.5],[u1-.5,v-.5]],{op:NM,b:.05,kl:'#9a2414',alfa:.8});X.mensen=[nl(.555,.93,.789),nl(.235,.98,.8065),nl(.235,.65,.8185)];
   X.zeeweg=inkt([[2,3],[12,26],[30,56],[52,82],[71,95]],{b:.42});
-  X.per=t=>{X.st(t);{const g=s5(t,z(16)+.4,z(16)+2.4)*(1-s5(t,z(20)+4.6,z(20)+5.9)),k=9.5*(1-g)+1.*g;X.F.NY.scale.setScalar(k);X.F.NY.visible=g<.985;X.F.NY.children.forEach(c=>c.visible=true);X.dorp(t,{aan:[z(16)+.2,z(16)+2.2],groei:[z(16)+1.9,z(17)+.9],uit:z(20)+2.3,vlaggen:[[-9,'WIC']]})}X.A.jaar('1673').visible=t<51.6;tel.forEach((f,i)=>f(ss(t,z(13)+2.2+(i%3)*.36,z(13)+2.5+(i%3)*.36),ss(t,50.4,51.4)));c1(ss(t,z(14)+.4,z(14)+2.0),ss(t,50.4,51.4));c2(ss(t,z(14)+.8,z(14)+2.4),ss(t,63,64));
-   X.namen.forEach((f,i)=>f(ss(t,z(15)+.5+i*.4,z(15)+1.2+i*.4)));X.mensen.forEach((f,i)=>f(ss(t,z(20)+4.6+i*1.1,z(20)+5.7+i*1.1)));X.hudson(ss(t,z(23)+.6,z(23)+3.2));X.volk.forEach((f,i)=>f(ss(t,z(23)+1.2+i*.7,z(23)+2.0+i*.7)));X.oranje(ss(t,z(23)+3.6,z(23)+4.8));X.zeeweg(ss(t,z(24)+.4,z(24)+3.4),ss(t,z(27),z(27)+1))}}});
+  X.per=t=>{X.st(t);X.bord(ss(t,z(18)-.6,z(18)+.6)*(1-ss(t,z(20)+2.0,z(20)+3.0)));{const g=s5(t,z(16)+.4,z(16)+2.4)*(1-s5(t,z(20)+4.6,z(20)+5.9)),k=9.5*(1-g)+1.*g;X.F.NY.scale.setScalar(k);X.F.NY.visible=g<.985;X.F.NY.children.forEach(c=>c.visible=true);X.dorp(t,{aan:[z(16)+.2,z(16)+2.2],groei:[z(16)+1.9,z(17)+.9],uit:z(20)+2.3,vlaggen:[[-9,'WIC']]})}X.A.jaar('1673').visible=t<51.6;tel.forEach((f,i)=>f(ss(t,z(13)+2.2+(i%3)*.36,z(13)+2.5+(i%3)*.36),ss(t,50.4,51.4)));c1(ss(t,z(14)+.4,z(14)+2.0),ss(t,50.4,51.4));c2(ss(t,z(14)+.8,z(14)+2.4),ss(t,63,64));
+   X.namen.forEach((f,i)=>f(ss(t,z(15)+.5+i*.4,z(15)+1.2+i*.4)));X.mensen.forEach((f,i)=>f(ss(t,z(20)+4.6+i*1.1,z(20)+5.7+i*1.1)));X.hudson(ss(t,z(23)+.6,z(23)+3.2));X.volk.forEach((f,i)=>f(ss(t,z(23)+1.2+i*.7,z(23)+2.0+i*.7)));X.oranje(ss(t,z(23)+3.6,z(23)+4.8));X.zeeweg(ss(t,z(24)+.4,z(24)+3.4),ss(t,z(25)+1.4,z(26)+.4))}}});
 window.klaar=true;

@@ -16,27 +16,34 @@ export async function wereld({stukken=[],sleutels,extra,lichtstukken}){
   else if(q.s=='film')o=await filmpje(q.n,{b:q.b||22,leun:q.leun??.42,helder:q.helder||1.05});
   else if(q.s=='stuk')o=await stuk(q.n,{b:q.b||12,diep:q.diep??5,licht:q.licht??.55,ruw:q.ruw??.6,leun:q.leun??0});
   o.position.copy(pl(q.r,q.f,q.y??.02));o.rotation.y=HOEK+(q.draai||0)*rd;X[q.id]=o;o.q=q;
+  // op de golvende kaart: net boven het hoogste punt onder het vel of voorwerp
+  if(q.y==null&&A.hg){let m=-9;const bb=(q.s=='papier'?o.b:o.b*.8)/2,hh=q.s=='papier'?o.h/2:q.s=='stuk'?1.5:1.;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const p=pl(q.r+i/3*bb,q.f+j/3*hh);m=Math.max(m,A.hg(p.x,p.z))}o.position.y=Math.max(.02,m+(q.s=='papier'?-.02:-.05))}
   if(q.s=='papier'){o.punt=(u=0,v=0)=>{o.updateWorldMatrix(true,true);return o.localToWorld(new T.Vector3(u*o.b,.4,v*o.h))};o.strepen=(q.strepen||[]).map(z=>[z[0],z[1]||.9,streep(o,z[2])])}
   return o}));
  ZONE.forEach((z,i)=>{z.uK.value=i<2?0:1e5;z.uKb.value=.4});
  // licht: warme lamp van linksvoor, dezelfde richting als in de opening
  const zon=new T.DirectionalLight(new T.Color(1,.91,.78),2.9),lucht=new T.HemisphereLight(new T.Color(.95,.86,.72),new T.Color(.30,.24,.18),1.15);zon.castShadow=true;zon.shadow.mapSize.set(4096,4096);S.add(zon,zon.target,lucht);S.background=new T.Color(.045,.030,.020);S.fog=new T.Fog(new T.Color(.045,.030,.020),260,900);
- const licht=(p,h)=>{zon.target.position.set(p.x,0,p.z);zon.position.copy(ZON).multiplyScalar(h*4+12).add(zon.target.position);Object.assign(zon.shadow.camera,{left:-h,right:h,top:h*.9,bottom:-h*.9,near:1,far:h*8+30});zon.shadow.camera.updateProjectionMatrix();zon.shadow.bias=-.00025*Math.sqrt(h);zon.shadow.radius=2;zon.shadow.intensity=h>30?.62:.85;zon.target.updateMatrixWorld()};
+ const licht=(p,h)=>{zon.target.position.set(p.x,0,p.z);zon.position.copy(ZON).multiplyScalar(h*4+12).add(zon.target.position);Object.assign(zon.shadow.camera,{left:-h,right:h,top:h*.9,bottom:-h*.9,near:h<3?Math.max(1,h*1.2+6):1,far:h<3?h*7+18:h*8+30});zon.shadow.camera.updateProjectionMatrix();zon.shadow.bias=-.00025*Math.sqrt(h);zon.shadow.radius=2;zon.shadow.intensity=h>30?.62:.85;zon.target.updateMatrixWorld()};
  {const c=ZON.y*zon.intensity/Math.PI,h=lucht.intensity/Math.PI;LK.value.set(zon.color.r*c+lucht.color.r*h,zon.color.g*c+lucht.color.g*h,zon.color.b*c+lucht.color.b*h)}
  if(extra)await extra(X);
  // sleutels: [t, doel, afstand, draai t.o.v. vooraanzicht, hoogtehoek, beeldhoek]; doel = 'id' , ['id',u,v] of [r,f]
- const doel=d=>typeof d=='string'?X[d].punt(0,0):typeof d[0]=='string'?X[d[0]].punt(d[1],d[2]):pl(d[0],d[1],d[2]||0),K=sleutels(X).map(([t,d,a,az=0,el=44,fov=30])=>{const g=doel(d);return [t,g.x,g.y,g.z,Math.log(a),AZ+az,el,fov]}),P=pchip(K),SC=L.filter(o=>o.q.s=='schilderij');
+ const doel=d=>d.isVector3?d:typeof d=='string'?X[d].punt(0,0):typeof d[0]=='string'?X[d[0]].punt(d[1],d[2]):pl(d[0],d[1],d[2]||0),K=sleutels(X).map(([t,d,a,az=0,el=44,fov=30])=>{const g=doel(d);(window.SLEUTELS??=[]).push({t,doel:typeof d=='string'?d:d.isVector3?'V':typeof d[0]=='string'?d[0]:'K',x:g.x,y:g.y,z:g.z,a,az,el});return [t,g.x,g.y,g.z,Math.log(a),AZ+az,el,fov]}),P=pchip(K),SC=L.filter(o=>o.q.s=='schilderij');
  const ruw=t=>{const a=new Array(7).fill(0);let w=0;for(let k=-4;k<=4;k++){const g=Math.exp(-k*k/6),v=P(t+k*.10);for(let i=0;i<7;i++)a[i]+=g*v[i];w+=g}return a.map(v=>v/w)};
- const cm=t=>{const a=ruw(t),d=Math.exp(a[3]),e=a[5]*rd,z=a[4]*rd,g=new T.Vector3(a[0],a[1],a[2]),p=g.clone().add(new T.Vector3(Math.cos(e)*Math.sin(z),Math.sin(e),Math.cos(e)*Math.cos(z)).multiplyScalar(d)),h=.0013*d;p.x+=nz(t,.9,2.1,1)*h;p.y+=nz(t,1.2,2.5,2)*h;p.z+=nz(t,.8,1.9,3)*h;const dicht=1-ss(d,24,52),ro=-(X.rol?X.rol(t):1)*dicht*Math.atan(Math.tan((a[4]-AZ)*rd)*Math.sin(e))/rd;return {p,g,d,ro,fov:a[6],ap:X.ap?X.ap(t,d):0,ver:Math.max(420,d*9),dichtbij:cl(d*.02,.03,1.2)}};
+ // reizen gaat van hoger af: waar de camera anders te snel over de kaart zou schieten, komt hij vanzelf omhoog en duikt daarna weer omlaag
+ const LF=(()=>{const F=24,t0=K[0][0],n=Math.ceil((K[K.length-1][0]-t0)*F)+1,E=new Float32Array(n),lim=X.maxtempo||125;let v=null;for(let i=0;i<n;i++){const a=ruw(t0+i/F);if(v){const e=a[5]*rd,z=a[4]*rd,dx=Math.cos(e)*Math.sin(z),dy=Math.sin(e),dz=Math.cos(e)*Math.cos(z),gx=a[0]-v[0],gy=a[1]-v[1],gz=a[2]-v[2],s=gx*dx+gy*dy+gz*dz,q=Math.sqrt(Math.max(0,gx*gx+gy*gy+gz*gz-s*s));E[i]=Math.max(0,Math.log(q*540/Math.tan(a[6]*rd/2)/lim+1e-9)-a[3])}v=a}
+  const M=E.map((_,i)=>{let m=0;for(let k=-3;k<=3;k++)m=Math.max(m,E[cl(i+k,0,n-1)]);return m}),G_=M.map((_,i)=>{let s=0,w=0;for(let k=-13;k<=13;k++){const g=Math.exp(-k*k/50);s+=g*M[cl(i+k,0,n-1)];w+=g}return s/w});return q=>{const x=cl((q-t0)*F,0,n-1.001),i=x|0;return mix(G_[i],G_[i+1],x-i)}})();
+ const cm=t=>{const a=ruw(t),d=Math.exp(a[3]+LF(t)),e=a[5]*rd,z=a[4]*rd,g=new T.Vector3(a[0],a[1],a[2]),p=g.clone().add(new T.Vector3(Math.cos(e)*Math.sin(z),Math.sin(e),Math.cos(e)*Math.cos(z)).multiplyScalar(d)),h=.0013*d;p.x+=nz(t,.9,2.1,1)*h;p.y+=nz(t,1.2,2.5,2)*h;p.z+=nz(t,.8,1.9,3)*h;const dicht=1-ss(d,24,52),ro=-(X.rol?X.rol(t):1)*dicht*Math.atan(Math.tan((a[4]-AZ)*rd)*Math.sin(e))/rd;return {p,g,d,ro,fov:a[6],ap:X.ap?X.ap(t,d):0,ver:Math.max(420,d*9),dichtbij:X.nabij?X.nabij(t,d):cl(d*.02,.03,1.2)}};
  // hoogte net buiten beeld, zodat iets dat valt nooit plots verschijnt
  const boven=(o,t,maat)=>{if(t<-5)return 60;const c=cm(t),h=Math.hypot(c.p.x-o.position.x,c.p.z-o.position.z),el=Math.asin((c.p.y-c.g.y)/c.d);return cl(c.p.y-h*Math.tan(el-c.fov*rd/2-.02)+maat,24,150)};
+ const inbeeld=(o,c)=>{o.updateWorldMatrix(true,false);const m=o.localToWorld(new T.Vector3(0,o.h*.5,0)),v=m.sub(c.p),d=v.length(),r=.62*Math.hypot(o.b,o.h)+1.5;if(d<r*1.05)return true;const a=Math.acos(cl(v.dot(c.g.clone().sub(c.p).normalize())/d,-1,1)),hd=Math.atan(Math.tan(c.fov*rd/2)*2.04);return a<hd+Math.asin(Math.min(1,r/d))+.06};
  const zet=t=>{TD.value=t;const c=cm(t);
   for(const o of L){const q=o.q,t0=q.op??-9,t1=q.af??1e9;
-   if(q.s=='schilderij'||q.s=='film'){const k=s5(t,t0,t0+1.3)*(1-s5(t,t1,t1+1.1));o.klap(t0<-5?1-s5(t,t1,t1+1.1):k);if(o.visible){const l=o.punt(0,0),z=c.p.distanceTo(l)/o.b;o.zet(c.p,mix(q.diep0??.05,1,1-ss(z,1.12,2.1)))}}
+   if(q.s=='schilderij'||q.s=='film'){const k=s5(t,t0,t0+1.3)*(1-s5(t,t1,t1+1.1));o.klap(t0<-5?1-s5(t,t1,t1+1.1):k);if(o.visible&&o.lagen){const zi=inbeeld(o,c);for(const y of o.lagen)y.visible=zi}if(o.visible){const l=o.punt(0,0),z=c.p.distanceTo(l)/o.b;o.zet(c.p,mix(q.diep0??.05,1,1-ss(z,1.12,2.1)))}}
    else if(q.s=='papier'){o.val(t0<-5?9:t-t0,o.van??=boven(o,t0,o.b*.6));if(t>t1)o.visible=t<t1+.9,o.children[0].position.y=60*Math.pow(cl((t-t1)/.9),2);for(const [a,d,f] of o.strepen)f(ss(t,a,a+d))}
    else{const k=t0<-5?9:(t-t0)/.62;o.visible=k>0&&t<t1+.8;if(k>0){o.van??=boven(o,t0,o.h);const y=k<1?o.van*(1-Math.pow(k,2.1)):.5*Math.exp(-(k-1)*5)*Math.abs(Math.sin((k-1)*9));o.children[0].position.y=y+(t>t1?60*Math.pow(cl((t-t1)/.8),2):0)}}
   }
-  licht(c.g.clone().lerp(c.p,.12),cl(c.d*.62,X.lmin?X.lmin(t):16,75));X.per&&X.per(t,c)};
- const graad=t=>{G.recht.value=.42;G.vig.value=.50;G.gloed.value=.34;G.verz.value=1.02;G.tint.value.set(1.03,1,.955);G.exp.value=1.10};
+  licht(c.g.clone().lerp(c.p,.12),cl(c.d*.62,X.lmin?X.lmin(t):16,75));X.per&&X.per(t,c);if(X.donker){const n=cl(X.donker(t));zon.intensity=2.9*(1-.86*n);lucht.intensity=1.15*(1-.62*n);const c_=ZON.y*zon.intensity/Math.PI,h=lucht.intensity/Math.PI;LK.value.set(zon.color.r*c_+lucht.color.r*h,zon.color.g*c_+lucht.color.g*h,zon.color.b*c_+lucht.color.b*h);if(n>.01){LK.value.multiply(new T.Vector3(1+.55*n,1-.02*n,1-.38*n))}}};
+ const graad=t=>{G.recht.value=.42;G.vig.value=.50;G.gloed.value=.34;G.verz.value=1.02;G.tint.value.set(1.03,1,.955);G.exp.value=1.10;if(X.graad)X.graad(t)};
  const laad=async t=>{for(const o of L)if(o.laad&&t>=(o.q.op??-9)-.1&&t<(o.q.af??1e9)+1.3)await o.laad((t-(o.q.start??o.q.op??0))*(o.q.tempo||1)+(o.q.van||0))};
+ window.STUKKEN=stukken.map(q=>({id:q.id,s:q.s,n:q.n,op:q.op??null,af:q.af??null}));
  film({cam:cm,zet,graad,laad});return X}

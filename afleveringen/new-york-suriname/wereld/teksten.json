@@ -1,1 +1,937 @@
-[[0.4, 2.6, "stem", ["Imagine giving away New York."]], [2.9, 3.9, "stem", ["The skyline."]], [4.1, 5.1, "stem", ["Wall Street."]], [5.3, 6.3, "stem", ["The harbor."]], [6.6, 7.8, "stem", ["All of it."]], [8.4, 9.6, "stem", ["For Suriname."]], [9.9, 12.2, "stem", ["Rainforest, wide rivers and sugar,"]], [12.2, 14.5, "stem", ["on the north coast of South America."]], [15.0, 17.6, "stem", ["Here in the Netherlands, many of us"]], [17.6, 20.4, "stem", ["grow up hearing about that trade."]], [21.0, 23.1, "stem", ["But look at sixteen seventy-three."]], [23.4, 25.6, "stem", ["Six years after the supposed trade,"]], [25.6, 27.9, "stem", ["the Dutch held both."]], [28.4, 31.0, "stem", ["So was there ever a trade at all?"]], [32.0, 33.8, "stem", ["Keep your eye on two forts."]], [34.0, 37.9, "stem", ["One on Manhattan, one on the Suriname River."]], [0.5, 2.8, "bron", ["Aerial photograph, 2014", "Jon Flobrant"]], [4.3, 8.4, "bron", ["Original map: New Amsterdam in 1660", "Castello Plan, New York Public Library", "Houses and fort: reconstruction"]], [9.5, 11.3, "bron", ["Original sea chart, c. 1659", "Hendrick Doncker, Boston Public Library"]], [12.2, 16.3, "bron", ["Original painting, c. 1708", "Dirk Valkenburg, Amsterdam Museum", "Depth and motion added"]], [19.0, 20.9, "bron", ["Left: New Amsterdam, c. 1664", "Johannes Vingboons, Nationaal Archief"]], [24.0, 28.0, "bron", ["Original document, 1667", "Sealed by King Charles II", "Nationaal Archief, The Hague"]]]
+[
+[
+0.6,
+3.3,
+"bron",
+[
+"Lower Manhattan from the air, 2014",
+"Photo: Jon Flobrant"
+]
+],
+[
+5.5,
+9.8,
+"bron",
+[
+"New Amsterdam in 1660, after the Castello Plan",
+"Gardens after the 1916 redraft by Adams and Stokes",
+"Houses, trees and fort: reconstruction"
+]
+],
+[
+10.7,
+12.6,
+"bron",
+[
+"Sea chart, c. 1659, colour added",
+"Hendrick Doncker, Boston Public Library"
+]
+],
+[
+13.6,
+18.4,
+"bron",
+[
+"Waterland sugar plantation, Suriname, c. 1708",
+"Dirk Valkenburg, Amsterdam Museum",
+"Depth and motion added"
+]
+],
+[
+21.6,
+24.4,
+"bron",
+[
+"Left: New Amsterdam, c. 1664",
+"Johannes Vingboons, Nationaal Archief, The Hague"
+]
+],
+[
+27.3,
+31.0,
+"bron",
+[
+"Document sealed by King Charles II, 1667",
+"Nationaal Archief, The Hague"
+]
+],
+[
+51.33,
+54.63,
+"bron",
+[
+"Map of New Netherland, c. 1655 to 1684",
+"Published by Nicolaes Visscher, Rijksmuseum"
+]
+],
+[
+54.93,
+57.09,
+"bron",
+[
+"Land deed for Staten Island, signed with marks, 1657",
+"New York State Archives"
+]
+],
+[
+61.65,
+66.05,
+"bron",
+[
+"New Amsterdam in 1660, after the Castello Plan",
+"Gardens after the 1916 redraft by Adams and Stokes",
+"Houses, ships and people: reconstruction"
+]
+],
+[
+79.93,
+83.89,
+"bron",
+[
+"Council minutes, 25 February 1644",
+"Names of Africans freed on conditions",
+"New York State Archives"
+]
+],
+[
+86.97,
+89.43,
+"bron",
+[
+"Hat of Hendrik Casimir I, 1612 to 1640",
+"Rijksmuseum, Amsterdam"
+]
+],
+[
+91.23,
+94.63,
+"bron",
+[
+"Map: Nicolaes Visscher, Rijksmuseum",
+"Beaver film, 1934: U.S. Bureau of Biological Survey"
+]
+],
+[
+98.31,
+101.15,
+"bron",
+[
+"Hatmaker, 1635",
+"Print by Jan Gillisz. van Vliet, Rijksmuseum"
+]
+],
+[
+118.57,
+120.97,
+"bron",
+[
+"King Charles II, miniature, 1665",
+"Samuel Cooper, Rijksmuseum"
+]
+],
+[
+121.97,
+124.45,
+"bron",
+[
+"James, Duke of York, print, before 1673",
+"Theodoor van Merlen, Rijksmuseum"
+]
+],
+[
+125.49,
+128.89,
+"bron",
+[
+"Charter to the Duke of York, 12 March 1664",
+"New York State Archives"
+]
+],
+[
+134.63,
+136.93,
+"bron",
+[
+"Land deed for Staten Island, 1657",
+"New York State Archives"
+]
+],
+[
+138.43,
+140.79,
+"bron",
+[
+"Charles II arrives in Rotterdam, 24 May 1660",
+"Lieve Verschuier, Rijksmuseum"
+]
+],
+[
+143.67,
+146.43,
+"bron",
+[
+"The West India House in Amsterdam, print, 1663",
+"Published by Jacob van Meurs, Rijksmuseum"
+]
+],
+[
+147.53,
+151.51,
+"bron",
+[
+"Company letter of 21 April 1664, copied in 1665",
+"Nationaal Archief, The Hague"
+]
+],
+[
+154.63,
+157.97,
+"bron",
+[
+"Ship model 'De Witte Oliphant', 1755",
+"Probably modelled on a slave ship, Rijksmuseum"
+]
+],
+[
+164.95,
+167.65,
+"bron",
+[
+"Room by the water: reconstruction"
+]
+],
+[
+169.23,
+172.13,
+"bron",
+[
+"Peter Stuyvesant, c. 1660",
+"Attributed to Hendrick Couturier",
+"New-York Historical Society"
+]
+],
+[
+172.63,
+175.23,
+"bron",
+[
+"Powder flask, 1600 to 1625, and musket, 1650 to 1675",
+"Rijksmuseum, Amsterdam"
+]
+],
+[
+176.93,
+179.95,
+"bron",
+[
+"The Little Street, Delft, c. 1658",
+"Johannes Vermeer, Rijksmuseum"
+]
+],
+[
+180.65,
+184.13,
+"bron",
+[
+"Stuyvesant admits the letter was torn up, 1666",
+"Nationaal Archief, The Hague"
+]
+],
+[
+184.53,
+188.55,
+"bron",
+[
+"Torn letter: reconstruction"
+]
+],
+[
+201.65,
+209.83,
+"bron",
+[
+"Petition to Stuyvesant, 5 September 1664",
+"Copy with the names of the signers",
+"Nationaal Archief, The Hague"
+]
+],
+[
+229.04,
+233.08,
+"bron",
+[
+"Sea chart, c. 1659, colour added",
+"Hendrick Doncker, Boston Public Library"
+]
+],
+[
+236.28,
+239.0,
+"bron",
+[
+"Carib camp in Suriname, paper diorama, 1810",
+"Gerrit Schouten, Rijksmuseum"
+]
+],
+[
+240.0,
+243.2,
+"bron",
+[
+"Sugar kettle from Suriname, 1800 to 1850",
+"Rijksmuseum, Amsterdam",
+"Brick hearth and fire: reconstruction"
+]
+],
+[
+243.8,
+246.54,
+"bron",
+[
+"Sugar making, print, c. 1593 to 1598",
+"After Jan van der Straet, Rijksmuseum"
+]
+],
+[
+247.68,
+250.68,
+"bron",
+[
+"Sugar cane harvest, Suriname, newsreel, 1948",
+"Polygoon-Profilti, Sound and Vision"
+]
+],
+[
+255.08,
+261.54,
+"bron",
+[
+"Slave register of Suriname, 1830s",
+"Nationaal Archief, The Hague"
+]
+],
+[
+264.36,
+265.86,
+"bron",
+[
+"Sugar pot from a Rotterdam refinery, 1700 to 1841",
+"Rijksmuseum, Amsterdam"
+]
+],
+[
+266.42,
+268.32,
+"bron",
+[
+"Fire at an Amsterdam sugar refinery, 1669",
+"Attributed to Jan van der Heyden, Rijksmuseum"
+]
+],
+[
+270.66,
+274.44,
+"bron",
+[
+"Auction ledger, Berbice, 21 and 22 July 1762",
+"Middelburg Commercial Company, Zeeuws Archief"
+]
+],
+[
+278.27,
+280.45,
+"bron",
+[
+"The Four Days' Battle, June 1666",
+"Attributed to Willem van de Velde I, Rijksmuseum"
+]
+],
+[
+282.37,
+287.39,
+"bron",
+[
+"Cornelis Evertsen, painted in 1680",
+"Nicolaes Maes, Rijksmuseum"
+]
+],
+[
+288.69,
+290.39,
+"bron",
+[
+"James, Duke of York, print, before 1673",
+"Theodoor van Merlen, Rijksmuseum"
+]
+],
+[
+290.79,
+293.61,
+"bron",
+[
+"Hat of Hendrik Casimir I, 1612 to 1640",
+"Rijksmuseum, Amsterdam",
+"Shown in place of Evertsen's own hat"
+]
+],
+[
+294.11,
+299.11,
+"bron",
+[
+"Diary of Samuel Pepys, 17 April 1665",
+"Edition by H.B. Wheatley, 1893"
+]
+],
+[
+301.07,
+304.01,
+"bron",
+[
+"Gold coin of King Charles II, 1661 to 1662",
+"The Metropolitan Museum of Art",
+"Repeated fifty times"
+]
+],
+[
+306.01,
+309.75,
+"bron",
+[
+"Harbour of Middelburg, Zeeland, 1615",
+"Adriaen van de Venne, Rijksmuseum"
+]
+],
+[
+311.81,
+315.41,
+"bron",
+[
+"Ships and forts: reconstruction"
+]
+],
+[
+330.21,
+335.51,
+"bron",
+[
+"Mangrove, Commewijne, Suriname, 2016",
+"Photo: -JvL-, Flickr, CC BY 2.0"
+]
+],
+[
+337.19,
+339.73,
+"bron",
+[
+"Fort Zeelandia, Paramaribo, 2016",
+"Photo: -JvL-, Flickr, CC BY 2.0"
+]
+],
+[
+353.74,
+355.94,
+"bron",
+[
+"Swearing to the Peace of Breda, 1667",
+"Print by Romeyn de Hooghe, Rijksmuseum"
+]
+],
+[
+356.64,
+358.88,
+"bron",
+[
+"Treaty of Breda, 31 July 1667: signatures and seals",
+"Nationaal Archief, The Hague"
+]
+],
+[
+359.58,
+367.58,
+"bron",
+[
+"Treaty of Breda, 1667, article 3, in Latin",
+"Nationaal Archief, The Hague"
+]
+],
+[
+420.07,
+428.59,
+"bron",
+[
+"King Charles II to Lord Willoughby, 8 July 1668",
+"Calendar of State Papers, no. 1785"
+]
+],
+[
+439.4,
+441.1,
+"bron",
+[
+"Battle of Solebay, 1672, painted in 1691",
+"Willem van de Velde II, Rijksmuseum"
+]
+],
+[
+441.4,
+443.44,
+"bron",
+[
+"Charles II, 1665, Samuel Cooper",
+"Louis XIV, 1665 to 1675, Jean Petitot",
+"Miniatures, Rijksmuseum"
+]
+],
+[
+444.2,
+446.4,
+"bron",
+[
+"The French army crosses the Rhine at Lobith, 12 June 1672",
+"Adam Frans van der Meulen, Rijksmuseum"
+]
+],
+[
+446.8,
+449.66,
+"bron",
+[
+"Flooded Dutch land, newsreel, December 1939",
+"Polygoon-Profilti, Sound and Vision"
+]
+],
+[
+456.84,
+459.06,
+"bron",
+[
+"Room and ships: reconstruction"
+]
+],
+[
+463.48,
+466.56,
+"bron",
+[
+"Hat of Hendrik Casimir I, 1612 to 1640",
+"Rijksmuseum, Amsterdam",
+"Shown in place of Evertsen's own hat"
+]
+],
+[
+467.06,
+468.96,
+"bron",
+[
+"Cornelis Evertsen, painted in 1680",
+"Nicolaes Maes, Rijksmuseum"
+]
+],
+[
+469.86,
+472.38,
+"bron",
+[
+"Jacob Benckes (Binkes)",
+"Nicolaes Maes, The Metropolitan Museum of Art"
+]
+],
+[
+473.2,
+478.48,
+"bron",
+[
+"Evertsen's fleet off Long Island, map detail, c. 1674",
+"Hugo and Carel Allard, New York Public Library"
+]
+],
+[
+483.6,
+486.26,
+"bron",
+[
+"Harbor, ships and boat: reconstruction"
+]
+],
+[
+486.96,
+491.0,
+"bron",
+[
+"Bronze ship's gun, 1615",
+"Gerrit Koster I, Rijksmuseum",
+"Deck, carriage and papers: reconstruction"
+]
+],
+[
+498.2,
+502.5,
+"bron",
+[
+"The landing of 600 men: reconstruction"
+]
+],
+[
+509.48,
+514.18,
+"bron",
+[
+"Ship: reconstruction"
+]
+],
+[
+526.62,
+529.02,
+"bron",
+[
+"The captured Royal Charles arrives, 1667",
+"Jeronymus van Diest II, Rijksmuseum"
+]
+],
+[
+531.72,
+535.12,
+"bron",
+[
+"Musket, 1650 to 1675, and powder flask, 1600 to 1625",
+"Rijksmuseum, Amsterdam",
+"Barrels: reconstruction"
+]
+],
+[
+537.24,
+540.2,
+"bron",
+[
+"Letter and ships: reconstruction"
+]
+],
+[
+541.44,
+544.36,
+"bron",
+[
+"The troops of Louis XIV before Naarden, 20 July 1672",
+"Adam Frans van der Meulen, Rijksmuseum"
+]
+],
+[
+548.58,
+551.28,
+"bron",
+[
+"Assembly hall in The Hague, 1651",
+"Bartholomeus van Bassen, Rijksmuseum"
+]
+],
+[
+552.48,
+557.1,
+"bron",
+[
+"Letter to King Charles II, January 1674",
+"Register copy, States General",
+"Nationaal Archief, The Hague"
+]
+],
+[
+571.84,
+573.02,
+"bron",
+[
+"The Treaty of Westminster, allegory, 1674",
+"Etching by Gerard de Lairesse, Rijksmuseum"
+]
+],
+[
+573.72,
+576.0,
+"bron",
+[
+"Printed news of the peace, 1674",
+"Marcus Doornick, Rijksmuseum"
+]
+],
+[
+580.46,
+582.26,
+"bron",
+[
+"Treaty of Westminster, 1674, article 6, in Latin",
+"Nationaal Archief, The Hague"
+]
+],
+[
+601.88,
+605.72,
+"bron",
+[
+"Cornelis Evertsen, painted in 1680",
+"Nicolaes Maes, Rijksmuseum"
+]
+],
+[
+609.66,
+613.0,
+"bron",
+[
+"The fleet of William III at Hellevoetsluis, 1688",
+"Drawing by Daniel Marot, Rijksmuseum"
+]
+],
+[
+613.3,
+614.76,
+"bron",
+[
+"Model of the warship 'William Rex', 1698",
+"Rijksmuseum, Amsterdam"
+]
+],
+[
+614.96,
+616.46,
+"bron",
+[
+"King James II, medal, 1685",
+"Regnier Arondeaux, National Gallery of Art"
+]
+],
+[
+617.34,
+619.9,
+"bron",
+[
+"James, Duke of York, print, before 1673",
+"Theodoor van Merlen, Rijksmuseum"
+]
+],
+[
+629.52,
+631.02,
+"bron",
+[
+"Treaties of Westminster, 1674, and Breda, 1667",
+"Nationaal Archief, The Hague"
+]
+],
+[
+636.12,
+638.34,
+"bron",
+[
+"New York Harbor, 27 April 2012",
+"Photo: NASA, Robert Markowitz"
+]
+],
+[
+641.6,
+645.2,
+"bron",
+[
+"New Amsterdam and ships: reconstruction"
+]
+],
+[
+650.5,
+655.96,
+"bron",
+[
+"An Account of the European Settlements in America",
+"London, 1757, volume 2, page 179",
+"John Carter Brown Library"
+]
+],
+[
+668.34,
+670.14,
+"bron",
+[
+"Vlissingen in Zeeland, drawing, 1600 to 1650",
+"Abraham de Verwer, Rijksmuseum"
+]
+],
+[
+670.54,
+672.34,
+"bron",
+[
+"Charter for Suriname, 1682",
+"Nationaal Archief, The Hague"
+]
+],
+[
+672.64,
+675.32,
+"bron",
+[
+"Sale of Suriname, 1682, as printed in 1770",
+"J.J. Hartsinck, John Carter Brown Library"
+]
+],
+[
+676.82,
+680.08,
+"bron",
+[
+"Left: West India House, print, 1663",
+"Published by Jacob van Meurs, Rijksmuseum"
+]
+],
+[
+680.38,
+682.24,
+"bron",
+[
+"Cornelis van Aerssen van Sommelsdijck, c. 1680",
+"Unknown painter, Rijksmuseum"
+]
+],
+[
+684.54,
+686.74,
+"bron",
+[
+"Club from New Sweden, c. 1643 to 1654",
+"Lenape or Susquehannock maker",
+"Skokloster Castle, Sweden"
+]
+],
+[
+689.7,
+700.46,
+"bron",
+[
+"Treaty of Westminster, English edition, 1674",
+"Early English Books, microfilm"
+]
+],
+[
+703.34,
+708.46,
+"bron",
+[
+"Total: Alex van Stipriaan, 1993",
+"Ship model 'De Witte Oliphant', 1755, Rijksmuseum"
+]
+],
+[
+710.04,
+712.64,
+"bron",
+[
+"Suriname River near Gunsi, 2016",
+"Photo: -JvL-, Wikimedia Commons, CC BY 2.0"
+]
+],
+[
+713.04,
+715.76,
+"bron",
+[
+"Map of Ndyuka villages, 18th century",
+"Nationaal Archief, The Hague"
+]
+],
+[
+716.76,
+719.96,
+"bron",
+[
+"Granman Otoendendoe, Maroon leader",
+"20th century photograph",
+"Nationaal Archief, The Hague"
+]
+],
+[
+720.56,
+723.54,
+"bron",
+[
+"Peace articles, 1760, as printed in 1770",
+"J.J. Hartsinck, John Carter Brown Library"
+]
+],
+[
+724.46,
+727.26,
+"bron",
+[
+"Peace articles, 1760, as printed in 1770",
+"J.J. Hartsinck, John Carter Brown Library"
+]
+],
+[
+729.02,
+731.94,
+"bron",
+[
+"Kwakoe, monument to the abolition of slavery",
+"Photo, 1975: Henk Hovinga, Nationaal Archief, The Hague"
+]
+],
+[
+732.54,
+734.26,
+"bron",
+[
+"Payment to a slave owner, July 1863",
+"Rijksmuseum, Amsterdam"
+]
+],
+[
+734.86,
+738.42,
+"bron",
+[
+"Sugar cane field, Suriname, newsreel, 1948",
+"Polygoon-Profilti, Sound and Vision"
+]
+],
+[
+739.56,
+741.66,
+"bron",
+[
+"Independence of Suriname, 25 November 1975",
+"Photo: Bert Verhoeff, Anefo, Nationaal Archief, The Hague"
+]
+],
+[
+741.96,
+744.42,
+"bron",
+[
+"Independence days in Suriname, November 1975",
+"Photo: Bert Verhoeff, Anefo, Nationaal Archief, The Hague"
+]
+],
+[
+749.7,
+751.7,
+"bron",
+[
+"The Town Hall on Dam Square, 1672",
+"Gerrit Berckheyde, Rijksmuseum"
+]
+],
+[
+752.72,
+754.78,
+"bron",
+[
+"New Amsterdam: reconstruction after the Castello Plan"
+]
+],
+[
+757.84,
+762.94,
+"bron",
+[
+"The Golden Bend in the Herengracht, 1671 to 1672",
+"Gerrit Berckheyde, Rijksmuseum",
+"Depth and motion added"
+]
+]
+]

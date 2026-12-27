@@ -1,0 +1,8 @@
+{"valkenburgmolen":{"bron":"rm/kookhuis.jpg","uit":[98,545,3185,2575],"kim":0.7,"soort":"doek"},
+"kookhuis":{"bron":"rm/kookhuis.jpg","uit":[1240,880,3185,2340],"kim":0.7,"soort":"doek"},
+"raffinaderij":{"bron":"rm/raffinaderijbrand.jpg","uit":[84,95,3115,4383],"kim":0.65,"soort":"doek"},
+"elmina":{"bron":"suiker/13-elmina-de-ruyter-1665.jpg","uit":[345,290,4350,1515],"kim":0.56,"soort":"doek"},
+"caribkamp":{"bron":"suiker/15-diorama-carib-camp-1810.jpg","uit":[916,836,6213,3062],"kim":0.8,"soort":"doek"},
+"sluis":{"bron":"suriname/15-valkenburg-sluis-1708.jpg","uit":[104,96,6420,4305],"kim":0.75,"soort":"doek"},
+"vlissingen":{"bron":"schepen/22-vlissingen-from-the-sea.jpg","uit":[136,150,5826,2322],"kim":0.77,"soort":"doek"},
+"veere":{"bron":"rm/veere.jpg","uit":[242,232,4820,3530],"kim":0.6,"soort":"doek"}}

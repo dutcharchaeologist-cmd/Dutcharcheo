@@ -28,4 +28,4 @@ export async function schilderij(n,{b=24,verte=3.6,E=1,helder=1,rand=1.5,leun=.4
  // klap: 0 plat op de kaart, 1 rechtop tegen een steun. nabij: 0 plat schilderij, 1 echte diepte
  const lok=new T.Vector3();A.klap=v=>{A.visible=v>.001;K.rotation.x=mix(-Math.PI/2+.02,-leun,v)};A.klap(1);A.punt=(x=0,y=0)=>{A.updateWorldMatrix(true,true);return R[2].localToWorld(new T.Vector3(x*b,y*h,0))};A.h=h;A.b=b;A.U=U;
  A.zet=(c,nabij)=>{K.updateWorldMatrix(true,true);lok.copy(c);R[2].worldToLocal(lok);U.uC.value.copy(lok);const z=Math.max(lok.z,.5);U.uE.value.set(mix(lok.x,0,nabij),mix(lok.y,0,nabij),mix(z,E*b,nabij));U.uIn.value=nabij};
- S.add(A);return A}
+ A.lagen=R;S.add(A);return A}

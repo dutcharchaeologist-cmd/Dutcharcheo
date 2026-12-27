@@ -1,0 +1,116 @@
+{
+ "lobith": {
+  "bron": "rm/lobith.jpg",
+  "uit": [
+   20,
+   20,
+   4980,
+   3140
+  ],
+  "kim": 0.42,
+  "soort": "stad",
+  "ld": 0.04
+ },
+ "bodegraven": {
+  "bron": "schepen/20-bodegraven-july-1672.jpg",
+  "uit": [
+   60,
+   30,
+   3500,
+   2190
+  ],
+  "kim": 0.6,
+  "soort": "doek",
+  "ld": 0.04
+ },
+ "kamp1672": {
+  "bron": "schepen/19-princes-camp-bodegraven-1672.jpg",
+  "uit": [
+   30,
+   35,
+   3170,
+   2455
+  ],
+  "kim": 0.55,
+  "soort": "doek"
+ },
+ "coevorden": {
+  "bron": "schepen/08-coevorden-1672.jpg",
+  "uit": [
+   30,
+   30,
+   5720,
+   4650
+  ],
+  "kim": 0.56,
+  "soort": "stad",
+  "ld": 0.04
+ },
+ "kijkduin": {
+  "bron": "rm/kijkduin.jpg",
+  "uit": [
+   15,
+   15,
+   4985,
+   2917
+  ],
+  "kim": 0.82,
+  "soort": "doek"
+ },
+ "ankerplaats": {
+  "bron": "rm/anker.jpg",
+  "uit": [
+   15,
+   15,
+   4985,
+   4290
+  ],
+  "kim": 0.8,
+  "soort": "zee"
+ },
+ "bothuisje": {
+  "bron": "mensen/14-caulking-ij.jpg",
+  "uit": [
+   20,
+   20,
+   5225,
+   4000
+  ],
+  "kim": 0.79,
+  "soort": "stad",
+  "ld": 0.04
+ },
+ "raadzaal": {
+  "bron": "mensen/18-great-assembly.jpg",
+  "uit": [
+   60,
+   30,
+   5640,
+   4400
+  ],
+  "kim": 0.6,
+  "soort": "doek"
+ },
+ "rampjaar": {
+  "bron": "rm/rampjaar.jpg",
+  "uit": [
+   15,
+   15,
+   4360,
+   4985
+  ],
+  "kim": 0.5,
+  "soort": "doek"
+ },
+ "kanonschot": {
+  "bron": "rm/kanonschot.jpg",
+  "uit": [
+   40,
+   75,
+   4205,
+   4970
+  ],
+  "kim": 0.78,
+  "soort": "zee"
+ }
+}
