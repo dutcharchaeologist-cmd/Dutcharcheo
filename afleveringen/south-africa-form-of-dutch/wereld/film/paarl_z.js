@@ -26,7 +26,7 @@ function zetT(t,c){leven(t,{gr6:{mond:t>455.2&&t<459?praat(t,.2):0},gr1:{mond:t>
  LU.zon.value.set(-.5,.35,-.7).normalize();LU.rand.value.setRGB(.052,.070,.115);LU.hoog.value.setRGB(.010,.016,.040);LU.warm.value.setRGB(.05,.06,.09);LU.wolk.value=.10;LU.sterk.value=1;S.fog.color.setRGB(.04,.055,.09);S.fog.density=.012;
  S.userData.ruit.visible=t<563;
  // ---------- wie en wat is er
- const mann=t<508.7;M8.forEach((q,i)=>q.visible=mann);GEZ.forEach(q=>q.visible=t<466);LMP.visible=t<508.7;ST.forEach((q,i)=>{q.visible=!(t>530&&t<545&&(i==1||i==2))&&t<547.0});BYB.visible=t<485;KNP.visible=t<470;ARG.visible=t>491&&t<508.7;KAL.g.visible=t>485&&t<508.7;OK_.visible=t>508.7&&t<545;KL5.visible=t>530&&t<545;KEU.visible=t>545;WET.visible=t>542.3;EF.visible=true;VEL.visible=t>472.4&&t<500;CIT.forEach(w=>w.o.visible=t>556);SCH.forEach(q=>q.visible=t>555.5);
+ const mann=t<508.7;M8.forEach((q,i)=>q.visible=mann);GEZ.forEach(q=>q.visible=t<466);LMP.visible=t<508.7;ST.forEach((q,i)=>{q.visible=!(t>530&&(i==1||i==2))&&t<530.6});BYB.visible=t<485;KNP.visible=t<470;ARG.visible=t>491&&t<508.7;KAL.g.visible=t>485&&t<508.7;OK_.visible=t>508.7&&t<541.2;KL5B.visible=t<540.2;KL5.visible=t>530&&t<545;KEU.visible=t>541.2;WET.visible=t>542.3;EF.visible=true;VEL.visible=t>472.4&&t<500;CIT.forEach(w=>w.o.visible=t>556);SCH.forEach(q=>q.visible=t>555.5);
  // het gezin achter het raam, en de luiken die dichtgaan
  {const k=s5(t,464.05,465.15)*(1-s5(t,563.95,565.0));LUI.forEach(({L,s})=>{L.rotation.y=s*mix(2.62,0,k)});LGZ.intensity=t<466?.52*flikker(t,.5):0;GEZ.forEach((q,i)=>{q.hoofd.rotation.set(0,(i==2?0:(i?.12:-.12))+.06*Math.sin(t*.6+i*2),[-.02,.02,.13][i]+.02*Math.sin(t*.8+i))})}
  // de mannen: elk een eigen beweging, ze kijken naar wie spreekt en later naar de krant

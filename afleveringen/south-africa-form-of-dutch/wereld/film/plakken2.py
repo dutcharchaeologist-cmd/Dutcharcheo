@@ -25,7 +25,7 @@ def breek(s,so):      # te lange regels worden er twee
     if w:f.set_variation_by_axes([w])
     L=lambda q:f.getlength(q)+sp*len(q)
     if L(s)<=1500 or so in('titel','jaar','cijfer') or ' ' not in s:return [s]
-    W=s.split(' ');k=min(range(1,len(W)),key=lambda i:max(L(' '.join(W[:i])),L(' '.join(W[i:])))-(120 if W[i-1][-1] in '.;:' else 0));return [' '.join(W[:k]),' '.join(W[k:])]
+    W=s.split(' ');k=min(range(1,len(W)),key=lambda i:max(L(' '.join(W[:i])),L(' '.join(W[i:])))-(260 if W[i-1][-1] in '.;' and len(W[i-1])>4 else 60 if W[i-1][-1] in ',:' else 0)+(300 if len(W[i-1])<=4 and W[i-1][-1]=='.' else 0));return [' '.join(W[:k]),' '.join(W[k:])]
 TT=[(regel(q,so),a,b,so,x,y-(len(Q)-1-i)*(MT[so][1]+10 if so!='lijn' else 0)) for s,a,b,so,x,y in T for Q in [breek(s,so)] for i,q in enumerate(Q)]
 DK={'inkt':0.,'inkto':0.,'bron':.72,'noot':.74,'waas':.80}
 def lees(p):
