@@ -52,7 +52,7 @@ def stofvan(kl,pat=None,**k):
     if isinstance(pat,(tuple,list)) and pat and pat[0]==4:return STOF(kl,pat[2],7,(1.5,1),**k)
     return STOF(kl,**k)
 ZELFDE={'bied1kub':'bied1','bied2kub':'bied2','bied3kub':'bied3','bied4kub':'bied4','krotoa1o':'krotoa2','krotoa1':'krotoa2','krotoa3':'krotoa2','effendiz':'effendi','gurus':'guru','oud25b':'oud25','jong25w':'jong25','herder1s':'herder1','kh85s':'kh85','khkind':'herderkind'}
-HOUD=.22
+HOUD=.8
 def broek_recht(k):
     f=k.f;F0,lo,hi=k.broek(k.enk-.12*f,.0,k.tai+.25*f,off=0.);J=k.L.J;zm=k.enk-.12*f
     def F_(Q):
@@ -213,10 +213,10 @@ def KUB(n,weg,**nw):
         k.update(nw);k['recht']=True;KL[naam]=lambda:mens(*a,**k)
     exec(l,dict(globals(),K_=K2))
 VK=(.07,.05,.035)
-KUB('bied1',(),boven=(.62,.60,.55),vest=((.52,.45,.28),),knoop=[('vest',(.45,.33,.12),6,-.10,-1.55),('jas',(.45,.33,.12),4,.4,-1.4,True,.05)])
-KUB('bied2',(),boven=(.62,.60,.55),vest=((.48,.41,.27),),knoop=[('vest',VK,6,-.10,-1.55),('jas',VK,4,.4,-1.4,True,.05)])
-KUB('bied3',(),das=(.60,.57,.50),das2=.8,vest=((.17,.115,.070),),knoop=[('vest',(.42,.34,.20),7,-.10,-1.55)])
-KUB('bied4',(),das=(.62,.59,.53),das2=.8,vest=((.23,.095,.065),),knoop=[('vest',(.42,.34,.20),7,-.10,-1.55)])
+KUB('bied1',(),boven=(.62,.60,.55),vest=((.52,.45,.28),),knoop=[('vest',(.45,.33,.12),6,-.10,-1.55,False,.058),('jas',(.45,.33,.12),4,.4,-1.4,True,.05)])
+KUB('bied2',(),boven=(.62,.60,.55),vest=((.48,.41,.27),),knoop=[('vest',VK,6,-.10,-1.55,False,.058),('jas',VK,4,.4,-1.4,True,.05)])
+KUB('bied3',(),das=(.60,.57,.50),das2=.8,vest=((.17,.115,.070),),knoop=[('vest',(.42,.34,.20),7,-.10,-1.55,False,.058)])
+KUB('bied4',(),das=(.62,.59,.53),das2=.8,vest=((.23,.095,.065),),knoop=[('vest',(.42,.34,.20),7,-.10,-1.55,False,.058)])
 if __name__=='__main__':
     for n in sys.argv[1:]:
         t=time.time()

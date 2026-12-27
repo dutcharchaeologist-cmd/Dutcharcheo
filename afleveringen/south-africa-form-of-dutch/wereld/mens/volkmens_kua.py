@@ -222,6 +222,14 @@ K_('oud25kua','buig','d',.90,pas=.42,vrouw=True,gz={'head/head-age':1.,'*eyes/ey
 K_('jong25opkua','sta','k',.80,kind=.45,haars='krul',boven=(.58,.55,.48),bovenpat=ST_,onder=(.22,.145,.085),broekw=.22,los=True,arm='neer',pitch=8,lid=.0150,lach=-.2,**WM2)
 K_('jong25ovkua','sta','k',.80,kind=.45,haars='krul',boven=(.58,.55,.48),bovenpat=ST_,onder=(.22,.145,.085),broekw=.22,los=True,arm='neer',pitch=8,lid=.0150,lach=-.2,**WM2)
 K_('jong25knkua','sta','k',.80,kind=.45,haars='krul',boven=(.58,.55,.48),bovenpat=ST_,onder=(.22,.145,.085),broekw=.22,los=True,arm='neer',pitch=8,lid=.0150,lach=-.2,**WM2)
+# broek van de klimmende jongen: half gevallen stof, half netjes met het been mee, zodat de pijp niet tot een prop kreukt
+import maak as MK_
+_q=open(MK_.__file__).read();_a=_q.index("    def draag(s,naam");_b=_q.index("\n    def ",_a+20);_d=_q[_a:_b]
+_o="r=rond(FRk,lu['fase'],e=len(lu.get('E',[])))";assert _d.count(_o)==1
+def meng_kua(s,naam,r,v,w):
+    if naam!='broek' or s.naam[1:] not in KSO:return r
+    S=huid(s.P.M,v,w);return S+.35*(r-S)
+MK_.meng_kua=meng_kua;_n={};exec(__import__('textwrap').dedent(_d.replace(_o,_o+";r=meng_kua(s,naam,r,v,w)")),MK_.__dict__,_n);Figuur.draag=_n['draag']
 if __name__=='__main__':
     for n in sys.argv[1:]:
         t=time.time()

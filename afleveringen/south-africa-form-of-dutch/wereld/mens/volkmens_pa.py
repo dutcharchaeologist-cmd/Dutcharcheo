@@ -27,10 +27,10 @@ A2={'neer':(NEER,NEER),'voor':(((.0,.040,-.150),(.128,-.062,-.176),(.10,.98,-.16
 'smeek':(((.085,.025,-.075),(.222,-.005,.035),(.88,.10,.44),(.42,-.15,-.88),'open'),((.015,.045,-.150),(.108,-.058,-.052),(.05,.86,.50),(1,-.05,.05),'boek')),
 'vuisth':(((.030,.060,.045),(.050,.052,.200),(.10,0,1),(.2,1,.1),'vuist'),NEER),
 'bord':(((.02,.045,-.14),(.150,.075,-.105),(.30,.10,1.),(.2,-1,.1),'vuist'),)*2,
-'stang':(((.045,.075,-.115),(.190,-.040,-.062),(1,.06,.02),(.05,-.145,1),'stang'),((.045,.075,-.105),(.190,-.040,-.046),(1,.06,.02),(.05,.145,1),'stang')),
+'stang':(((.045,.075,-.095),(.190,-.040,-.017),(1,.06,.02),(.05,-.145,1),'stang'),((.045,.075,-.085),(.190,-.040,-.001),(1,.06,.02),(.05,.145,1),'stang')),
 'hamer':(((.075,.070,-.045),(.170,.062,.075),(.30,.05,.95),(.05,-1,.05),'vuist'),((.040,.055,-.13),(.170,.050,-.120),(.92,.20,.05),(-.05,.05,1),'los'))}
 import inspect,textwrap,houding as _ho
-_s=textwrap.dedent(inspect.getsource(_ho.Mens.vingers)).replace('boek=(24,34,20,28,10))','boek=(24,34,20,28,10),stang=(50,80,52,34,34))').replace('boek=.35)','boek=.35,stang=.15)');assert _s.count('stang')==2;_d=dict(vars(_ho));exec(_s,_d);Mens.vingers=_d['vingers']
+_s=textwrap.dedent(inspect.getsource(_ho.Mens.vingers)).replace('boek=(24,34,20,28,10))','boek=(24,34,20,28,10),stang=('+__import__('os').environ.get('STANG','35,58,62,34,40')+'))').replace('boek=.35)','boek=.35,stang=.15)');assert _s.count('stang')==2;_d=dict(vars(_ho));exec(_s,_d);Mens.vingers=_d['vingers']
 Figuur.krul=krul2
 def armen(m,arm,hands=None):
     A=A2.get(arm,A2['neer'])
