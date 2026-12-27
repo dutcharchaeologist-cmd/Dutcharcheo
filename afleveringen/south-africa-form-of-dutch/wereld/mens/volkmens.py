@@ -20,6 +20,7 @@ A2={'neer':(NEER,NEER),'voor':(((.0,.040,-.150),(.128,-.062,-.176),(.10,.98,-.16
 'staf':(((.06,.045,-.13),(.170,.030,-.075),(.6,.6,.15),(.2,-1,0),'vuist'),NEER),
 'hoog':(((.05,.075,.05),(.080,.060,.185),(.2,0,1),(-1,0,.2),'open'),)*2,
 'reik':(((.10,.010,-.10),(.235,-.020,-.045),(1,0,.02),(0,-.2,1),'los'),)*2,
+'strek':(((.135,.030,-.050),(.300,-.012,-.020),(1,-.02,.10),(.15,-.35,.95),'open'),((.130,.030,-.062),(.290,-.020,-.045),(1,.04,.04),(.12,-.30,.95),'open')),
 'steun':(((.045,.050,-.13),(.135,.045,-.235),(.7,.2,-.4),(.2,-.8,.5),'vuist'),((0,.035,-.15),(.110,-.090,-.180),(.5,.85,-.05),(.6,0,.7),'los')),
 'borst':(((.02,.025,-.15),(.125,-.135,-.085),(.35,.9,.15),(1,0,.2),'plat'),)*2,
 'houdt':(((.015,.045,-.150),(.108,-.058,-.052),(.05,.86,.50),(1,-.05,.05),'boek'),NEER),
@@ -50,13 +51,13 @@ def stofvan(kl,pat=None,**k):
     if isinstance(pat,dict):return STOF(kl,pat['kl2'],pat['pat'],pat['p'],**k)
     if isinstance(pat,(tuple,list)) and pat and pat[0]==4:return STOF(kl,pat[2],7,(1.5,1),**k)
     return STOF(kl,**k)
-ZELFDE={'krotoa1o':'krotoa2','krotoa1':'krotoa2','krotoa3':'krotoa2','effendiz':'effendi','gurus':'guru','oud25b':'oud25','jong25w':'jong25','herder1s':'herder1'}
-def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018),dek=None,dekkl=(.5,.1,.08),dekpat=None,baard=None,baardkl=(.05,.045,.04),boven=(.3,.3,.3),bovenpat=None,zoom=None,onder=(.1,.1,.14),onderpat=None,kous=None,rokl=None,rokkl=None,rokpat=None,jas=None,mantel=None,kraagw=None,schort=None,gordel=None,vest=None,das=None,schoen=(.05,.035,.025),voeten=1,buik=0.,kraag=True,yaw=0,pitch=0,lid=.0145,vrouw=False,lach=.6,kind=0.,hands=('open','open'),blik=(0.,0.),khoi=False,muts=None,punt=None,rond=None,kap=None,knot=None,pruik=None,cape=None,wikkel=None,broekw=None,broekk=False,rokjas=False,hlang=None,sandalen=None,ringen=False,leeft=None,hemdlang=0.,das2=1.1,opening=None,pas=None,zwaai=.075,los=False,gz=None,jasopen=None,jasmouw=.18,knoop=None,manch=None,capeh=0.,capeopen=(-.5,.02),armvrij=False,schoot=False,hemdvrij=False,bakke=None,trui=None):
+ZELFDE={'krotoa1o':'krotoa2','krotoa1':'krotoa2','krotoa3':'krotoa2','effendiz':'effendi','gurus':'guru','oud25b':'oud25','jong25w':'jong25','herder1s':'herder1','kh85s':'kh85','khkind':'herderkind'}
+def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018),dek=None,dekkl=(.5,.1,.08),dekpat=None,baard=None,baardkl=(.05,.045,.04),boven=(.3,.3,.3),bovenpat=None,zoom=None,onder=(.1,.1,.14),onderpat=None,kous=None,rokl=None,rokkl=None,rokpat=None,jas=None,mantel=None,kraagw=None,schort=None,gordel=None,vest=None,das=None,schoen=(.05,.035,.025),voeten=1,buik=0.,kraag=True,yaw=0,pitch=0,lid=.0145,vrouw=False,lach=.6,kind=0.,hands=('open','open'),blik=(0.,0.),khoi=False,muts=None,punt=None,rond=None,kap=None,knot=None,pruik=None,cape=None,wikkel=None,broekw=None,broekk=False,rokjas=False,hlang=None,sandalen=None,ringen=False,leeft=None,hemdlang=0.,das2=1.1,opening=None,pas=None,zwaai=.075,los=False,gz=None,jasopen=None,jasmouw=.18,knoop=None,manch=None,capeh=0.,capeopen=(-.5,.02),armvrij=False,schoot=False,hemdvrij=False,bakke=None,trui=None,mm=None,rimpel=0.):
     pose=mens.forceer or pose;naam=mens.naam;sd=zlib.crc32(ZELFDE.get(naam,naam).encode())%997;rg=np.random.default_rng(sd);ras,hk,tint=RAS[huid];grijs=np.mean(haar)>.33 and not(kind) and haar[2]>.8*haar[0];lft=leeft or (16-9*kind if kind else 66 if grijs else 44 if baard in('lang','half') else 31+sd%13);man=0. if vrouw else 1.
     lt='old' if lft>55 else 'middleage' if lft>40 else 'young';g_='female' if vrouw else 'male';det={'nose/nose-scale-horiz':float(rg.uniform(-.25,.35)),'head/head-oval':float(rg.uniform(0,.5)),'mouth/mouth-scale-horiz':float(rg.uniform(-.3,.3)),'*cheek/cheek-bones':float(rg.uniform(-.1,.5)),'nose/nose-hump':float(rg.uniform(-.2,.4)) if ras[2]>.5 else 0.}
     if kind>.5:det['head/head-fat']=.1
     if gz:det.update(gz)
-    lc=max(0,lach);V=vorm(ras,man if not kind else (.02 if vrouw else .98),lft,.45 if lft>=10 else .5,.46+min(.35,buik*9)+(.06 if lft>50 else 0),.5,.6 if lft>=10 else .5,details=det,mimiek={'mouth-corner-puller':.28*lc,**({'mouth-depression':.35} if lach<0 else {}),'eye-left-closure':.12+max(0,.0145-lid)*60,'eye-right-closure':.12+max(0,.0145-lid)*60})
+    lc=max(0,lach);V=vorm(ras,man if not kind else (.02 if vrouw else .98),lft,.45 if lft>=10 else .5,.46+min(.35,buik*9)+(.06 if lft>50 else 0),.5,.6 if lft>=10 else .5,details=det,mimiek={'mouth-corner-puller':.28*lc,**({'mouth-depression':.35} if lach<0 else {}),'eye-left-closure':.12+max(0,.0145-lid)*60,'eye-right-closure':.12+max(0,.0145-lid)*60,**(mm or {})})
     V=zachteborst(V,(V[:,1].max()-V[:,1].min())/17.2,(.30 if vrouw and not kind else .04));g=Figuur(naam,V,lang);g.ras=ras;g.grond=True;m=g.m;lus=mens.lus
     if lus:g.naam='L'+naam
     rug={'sta':1,'loop':4,'zit':6,'buig':34,'kniel':12,'kleermaker':14}[pose]+(4 if arm=='schrijf' else 0);v1,v2,v3,v4=[float(rg.uniform(*q)) for q in((-4,4),(-.5,.7),(-6,6),(-3,3))]
@@ -148,7 +149,7 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
     if (punt or rond) or (dek=='doek' and ras[0]>.3):kw=dict(krul=dict(lengte=.09,lagen=6));hr=None;lk=0
     elif dek in('doek','kappie') or muts or kap or knot or pruik:hr=None;kw={};lk=0
     bd={'snor':(None,None),'kort':('grinsegold_full_beard','grinsegold_moustache'),'half':('grinsegold_full_beard','grinsegold_moustache'),'lang':('grinsegold_full_beard','grinsegold_moustache')}.get(baard,(None,None))
-    gezicht(g,huidtex(('v2_' if huid!='f' or lt!='old' else 'v3_')+naam,Hk,tint if not(lt=='old' and (ras[0]>.5 or huid=='f')) else (.92,.97,1.02),1.02 if ras[2]>.5 else 1.05,.76 if not(lt=='old' and (ras[0]>.5 or huid=='f')) else .52),brauw=((8,12) if man and not kind else (1,1))[sd%2],wimper=2,haar=hr,haarkl=tuple(np.array(haar)*(.30 if hr else 1)),baard=None,snor=None,onderhoed=dek in('hoed','hoog'),oog='brown' if ras[2]<.5 or huid=='j' or sd%3==0 else ('blue','green')[sd%2] if os.path.exists(U+'sys/eyes/materials/blue_eye.png') else 'brown',**kw)
+    gezicht(g,oudtex(g,rimpel,('v2_' if huid!='f' or lt!='old' else 'v3_')+naam,Hk,tint if not(lt=='old' and (ras[0]>.5 or huid=='f')) else (.92,.97,1.02),1.02 if ras[2]>.5 else 1.05,.76 if not(lt=='old' and (ras[0]>.5 or huid=='f')) else .52),brauw=((8,12) if man and not kind else (1,1))[sd%2],wimper=2,haar=hr,haarkl=tuple(np.array(haar)*(.30 if hr else 1)),baard=None,snor=None,onderhoed=dek in('hoed','hoog'),oog='brown' if ras[2]<.5 or huid=='j' or sd%3==0 else ('blue','green')[sd%2] if os.path.exists(U+'sys/eyes/materials/blue_eye.png') else 'brown',**kw)
     if baard=='snor':snorhaar(g,tuple(baardkl),sd)
     elif baard:globals()['baard'](g,tuple(baardkl),baard,sd)
     if bakke:bakkebaard(g,tuple(haar),bakke,sd)
@@ -172,6 +173,12 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
     g.ao(n=12);g.schrijf();return g
 mens.lus=False;mens.fase=0;mens.forceer=None
 STA2={'jong25','oud25','oud25b'}                                      # stilstand uit dezelfde stofberekening als de pas
+def oudtex(g,rimpel,naam,*a):
+    if not rimpel:return huidtex(naam,*a)
+    naam='r2_'+naam.split('_',1)[1];p=TEX+naam+'.jpg'
+    if not os.path.exists(p):
+        r=huidtex(naam,*a);from rimpel import rimpels;J=g.L.J;rimpels(g.V,np.array(J['eye.L'][0]),np.array(J['eye.R'][0]),p,kracht=rimpel)
+    return 'mens/'+naam+'.jpg'
 def machtR_(R):u,_,v=np.linalg.svd(R);return u@np.diag([1,1,np.sign(np.linalg.det(u@v))])@v
 STAAN={'st1','st2','st3','st4','st5','st6','krotoa1','reede','secr','trek1','trek2','trek3','dien1','dien2','dien3','dien4','boer85','ank1','ank2','ank3','ank4','ank5','ank6'}   # kunnen ook stilstaan
 # de beschrijvingen zelf komen uit volk.py

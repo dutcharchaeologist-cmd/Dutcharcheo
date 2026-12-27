@@ -1,6 +1,6 @@
 # kijktekst.py UIT KOL tijd tijd ... : losse filmbeelden met de teksten erop
 import sys,os
-UIT_,KOL=sys.argv[1],int(sys.argv[2]);TT_=[float(x) for x in sys.argv[3:]];sys.argv=['x','x','0','1'];os.environ['VS']='4'
+UIT_,KOL=sys.argv[1],int(sys.argv[2]);TT_=[float(x) for x in sys.argv[3:]];sys.argv=['x','x','0','1'];os.environ.setdefault('VS','5')
 s=open('plakken2.py').read();exec(s[:s.index("p=subprocess.Popen")])
 B_=1920//KOL;H_=B_*9//16;S=Image.new('RGB',(KOL*B_,((len(TT_)+KOL-1)//KOL)*H_))
 def een(t):

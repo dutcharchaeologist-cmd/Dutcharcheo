@@ -221,3 +221,12 @@ Bronnen: `bronnen.csv`. Beelden: `beelden.csv`.
 - Trek (333 tot 344 s): wielen, ossen, jukken en ketting volgen het landschap.
 - Alles blijft een reconstructie: in beeld aanduiden met "Reconstruction" bij de eerste scene met mensen. Portret in de kamer: "traditionally identified as Jan van Riebeeck".
 - Volledig renderen gebeurt pas na het akkoord van de maker op versie 3 van de opening. Daarna bouwen: moskee (358 tot 451 s), paarl (451 tot 565 s), staat (565 tot 658 s), slot (658 tot 790 s).
+
+## Stand 27 december: opening goedgekeurd, hele film in dezelfde stijl
+
+- De maker heeft versie 3 van de opening goedgekeurd en gevraagd om de rest van de film in deze stijl af te maken, met realistische mensen en dieren.
+- Alle scenes van 1:05 tot 13:11 zijn gebouwd en door vijf onafhankelijke keuringen gegaan. De bevestigde punten zijn verwerkt (`wereld/film/bouw_*.py`).
+- Rekenkern: witte puntjes, gescheurde schaduwen en stippelranden rond onscherpe mensen zijn opgelost in `kern.js`.
+- Nieuw in beeld: Transvaal volgt de landsgrens, foto van Malan zonder de beschadigde rand, de schoen in Soweto is een echte schoolschoen, namen bij de vlaggen van de twee republieken, een gedrukte kaart van Kaapstad in het woordenboek, schriften met het woord uit het boek.
+- Bronregels zijn groter en preciezer (`teksten5.py`), het geluidsplan volgt de nieuwe tijden (`cues4.py`).
+- Daarna: definitief rekenen, samenstellen, nog een onafhankelijke keuring op de klare film, dan voorleggen aan de maker. Muziek doet de maker zelf. Plaatsen op YouTube alleen na zijn akkoord.
