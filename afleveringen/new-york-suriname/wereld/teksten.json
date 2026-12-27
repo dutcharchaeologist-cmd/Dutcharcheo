@@ -69,7 +69,8 @@
 57.09,
 "bron",
 [
-"Land deed for Staten Island, signed with marks, 1657",
+"Land deed for Staten Island, 1657",
+"Copy from the time, with the signers' marks",
 "New York State Archives"
 ]
 ],
@@ -108,12 +109,12 @@
 "bron",
 [
 "Map: Nicolaes Visscher, Rijksmuseum",
-"Beaver film, 1934: U.S. Bureau of Biological Survey"
+"Beaver in Oregon, 2017: U.S. Geological Survey"
 ]
 ],
 [
-98.31,
-101.15,
+97.81,
+99.49,
 "bron",
 [
 "Hatmaker, 1635",
@@ -153,7 +154,7 @@
 "bron",
 [
 "Land deed for Staten Island, 1657",
-"New York State Archives"
+"Copy from the time, New York State Archives"
 ]
 ],
 [
@@ -246,13 +247,29 @@
 ]
 ],
 [
+190.98,
+198.63,
+"bron",
+[
+"Room, harbor and ships: reconstruction"
+]
+],
+[
 201.65,
 209.83,
 "bron",
 [
 "Petition to Stuyvesant, 5 September 1664",
-"Copy with the names of the signers",
+"Clerk's copy, with the names of the signers",
 "Nationaal Archief, The Hague"
+]
+],
+[
+213.39,
+218.79,
+"bron",
+[
+"New Amsterdam and ships: reconstruction"
 ]
 ],
 [
@@ -269,7 +286,7 @@
 239.0,
 "bron",
 [
-"Carib camp in Suriname, paper diorama, 1810",
+"Kali'na (Carib) camp, Suriname, paper diorama, 1810 (detail)",
 "Gerrit Schouten, Rijksmuseum"
 ]
 ],
@@ -288,7 +305,7 @@
 246.54,
 "bron",
 [
-"Sugar making, print, c. 1593 to 1598",
+"Sugar making in Europe, print (detail), c. 1593 to 1598",
 "After Jan van der Straet, Rijksmuseum"
 ]
 ],
@@ -325,7 +342,7 @@
 "bron",
 [
 "Fire at an Amsterdam sugar refinery, 1669",
-"Attributed to Jan van der Heyden, Rijksmuseum"
+"Attributed to Jan van der Heyden, by 1690, Rijksmuseum"
 ]
 ],
 [
@@ -398,15 +415,16 @@
 309.75,
 "bron",
 [
-"Harbour of Middelburg, Zeeland, 1615",
+"Harbor of Middelburg, Zeeland, 1615",
 "Adriaen van de Venne, Rijksmuseum"
 ]
 ],
 [
-311.81,
-315.41,
+311.31,
+317.09,
 "bron",
 [
+"Commander of the seven ships: Abraham Crijnssen",
 "Ships and forts: reconstruction"
 ]
 ],
@@ -434,7 +452,7 @@
 "bron",
 [
 "Swearing to the Peace of Breda, 1667",
-"Print by Romeyn de Hooghe, Rijksmuseum"
+"Print (detail) by Romeyn de Hooghe, Rijksmuseum"
 ]
 ],
 [
@@ -448,7 +466,7 @@
 ],
 [
 359.58,
-367.58,
+366.88,
 "bron",
 [
 "Treaty of Breda, 1667, article 3, in Latin",
@@ -456,17 +474,25 @@
 ]
 ],
 [
+391.23,
+397.69,
+"bron",
+[
+"Ships and forts: reconstruction"
+]
+],
+[
 420.07,
 428.59,
 "bron",
 [
-"King Charles II to Lord Willoughby, 8 July 1668",
-"Calendar of State Papers, no. 1785"
+"The Dutch claim, repeated by King Charles II, 8 July 1668",
+"Later printed summary, Calendar of State Papers, no. 1785"
 ]
 ],
 [
-439.4,
-441.1,
+439.8,
+441.4,
 "bron",
 [
 "Battle of Solebay, 1672, painted in 1691",
@@ -474,7 +500,7 @@
 ]
 ],
 [
-441.4,
+441.55,
 443.44,
 "bron",
 [
@@ -489,7 +515,7 @@
 "bron",
 [
 "The French army crosses the Rhine at Lobith, 12 June 1672",
-"Adam Frans van der Meulen, Rijksmuseum"
+"Adam Frans van der Meulen, 1672 to 1690, Rijksmuseum"
 ]
 ],
 [
@@ -547,6 +573,14 @@
 ]
 ],
 [
+479.38,
+481.92,
+"bron",
+[
+"New York and ships: reconstruction"
+]
+],
+[
 483.6,
 486.26,
 "bron",
@@ -562,6 +596,14 @@
 "Bronze ship's gun, 1615",
 "Gerrit Koster I, Rijksmuseum",
 "Deck, carriage and papers: reconstruction"
+]
+],
+[
+491.98,
+497.34,
+"bron",
+[
+"Ships, fort and gunfire: reconstruction"
 ]
 ],
 [
@@ -613,7 +655,7 @@
 "bron",
 [
 "The troops of Louis XIV before Naarden, 20 July 1672",
-"Adam Frans van der Meulen, Rijksmuseum"
+"Adam Frans van der Meulen, 1672 to 1690, Rijksmuseum"
 ]
 ],
 [
@@ -636,7 +678,7 @@
 ]
 ],
 [
-571.84,
+571.34,
 573.02,
 "bron",
 [
@@ -663,7 +705,15 @@
 ]
 ],
 [
-601.88,
+598.16,
+600.56,
+"bron",
+[
+"New York in miniature: reconstruction"
+]
+],
+[
+602.48,
 605.72,
 "bron",
 [
@@ -672,7 +722,17 @@
 ]
 ],
 [
-609.66,
+606.22,
+607.86,
+"bron",
+[
+"Hat of Hendrik Casimir I, 1612 to 1640",
+"Rijksmuseum, Amsterdam",
+"Shown in place of Evertsen's own hat"
+]
+],
+[
+608.56,
 613.0,
 "bron",
 [
@@ -685,7 +745,7 @@
 614.76,
 "bron",
 [
-"Model of the warship 'William Rex', 1698",
+"Model of a Dutch warship, 'William Rex', 1698",
 "Rijksmuseum, Amsterdam"
 ]
 ],
@@ -740,7 +800,7 @@
 [
 "An Account of the European Settlements in America",
 "London, 1757, volume 2, page 179",
-"John Carter Brown Library"
+"John Carter Brown Library, CC BY 4.0"
 ]
 ],
 [
@@ -767,7 +827,7 @@
 "bron",
 [
 "Sale of Suriname, 1682, as printed in 1770",
-"J.J. Hartsinck, John Carter Brown Library"
+"J.J. Hartsinck, John Carter Brown Library, CC BY 4.0"
 ]
 ],
 [
@@ -795,7 +855,7 @@
 [
 "Club from New Sweden, c. 1643 to 1654",
 "Lenape or Susquehannock maker",
-"Skokloster Castle, Sweden"
+"Skokloster Castle, Sweden, CC BY"
 ]
 ],
 [
@@ -813,12 +873,13 @@
 "bron",
 [
 "Total: Alex van Stipriaan, 1993",
-"Ship model 'De Witte Oliphant', 1755, Rijksmuseum"
+"Ship model 'De Witte Oliphant', 1755",
+"Probably modelled on a slave ship, Rijksmuseum"
 ]
 ],
 [
 710.04,
-712.64,
+712.24,
 "bron",
 [
 "Suriname River near Gunsi, 2016",
@@ -826,8 +887,18 @@
 ]
 ],
 [
-713.04,
-715.76,
+712.94,
+715.62,
+"bron",
+[
+"Granman Otoendendoe, Maroon leader",
+"20th century photograph, community not recorded",
+"Nationaal Archief, The Hague"
+]
+],
+[
+717.06,
+720.16,
 "bron",
 [
 "Map of Ndyuka villages, 18th century",
@@ -835,22 +906,12 @@
 ]
 ],
 [
-716.76,
-719.96,
-"bron",
-[
-"Granman Otoendendoe, Maroon leader",
-"20th century photograph",
-"Nationaal Archief, The Hague"
-]
-],
-[
-720.56,
+720.76,
 723.54,
 "bron",
 [
-"Peace articles, 1760, as printed in 1770",
-"J.J. Hartsinck, John Carter Brown Library"
+"Proposed peace articles, 1759, as printed in 1770",
+"J.J. Hartsinck, John Carter Brown Library, CC BY 4.0"
 ]
 ],
 [
@@ -858,8 +919,8 @@
 727.26,
 "bron",
 [
-"Peace articles, 1760, as printed in 1770",
-"J.J. Hartsinck, John Carter Brown Library"
+"Proposed peace articles, 1759, as printed in 1770",
+"J.J. Hartsinck, John Carter Brown Library, CC BY 4.0"
 ]
 ],
 [
@@ -876,7 +937,7 @@
 734.26,
 "bron",
 [
-"Payment to a slave owner, July 1863",
+"Bill from the abolition payments, 23 July 1863",
 "Rijksmuseum, Amsterdam"
 ]
 ],

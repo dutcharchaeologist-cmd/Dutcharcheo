@@ -429,7 +429,8 @@
 "deel": 4,
 "van": 205.27,
 "tot": 209.03,
-"tekst": "The second name on that list was Balthazar Stuyvesant."
+"tekst": "One name on that list was Balthazar Stuyvesant.",
+"stem_van": 205.94
 },
 {
 "id": "z054",
@@ -613,7 +614,8 @@
 "deel": 6,
 "van": 309.61,
 "tot": 316.79,
-"tekst": "And in December sixteen sixty-six, Zeeland sent seven ships to Suriname, under Abraham Crijnssen."
+"tekst": "And in December sixteen sixty-six, Zeeland sent seven ships to Suriname.",
+"stem_tot": 314.87
 },
 {
 "id": "z077",

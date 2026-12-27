@@ -32,8 +32,13 @@ If you were in The Hague in January 1674, with French armies in the country, wou
 ## In beeld vermelden
 - Kettle: used in Suriname, 1800-1850. Rijksmuseum NG-2020-5.
 - Reconstructies steeds klein als "Reconstruction" of "Illustrative reconstruction".
-- Datums in de nieuwe stijl (Nederlandse kalender).
+- Datums in de nieuwe stijl (Nederlandse kalender). Engelse stukken (het charter van de hertog van York, Pepys, de brief van Karel II) houden hun eigen, oude datum.
 
 ## Na versie 2
 - Openingszin korter: "Here in the Netherlands, many of us grow up hearing about that trade." (was: "...hearing that the Dutch once made exactly that trade.")
 - Wens van de maker: veel meer echte dingen in beeld. De opening gebruikt nu een echte luchtfoto, de echte Castello-kaart van 1660, een echte zeekaart van rond 1659, twee echte schilderijen en het echte verzegelde stuk van Karel II uit 1667. Nagebouwd zijn alleen de huizen en de forten, als maquette op de kaart, met een regel in beeld die dat zegt.
+
+## Na de opname
+- "The second name on that list was Balthazar Stuyvesant" klopte niet: in de kopie in Den Haag is hij de vierde naam in de derde kolom. Alleen een Engelse uitgave uit 1858 zet hem op plaats twee. Nu: "One name on that list was Balthazar Stuyvesant." Gemaakt met stukjes van dezelfde opname.
+- "Under Abraham Crijnssen" is uit de stem gehaald, omdat de naam verkeerd werd uitgesproken. Zijn naam staat nu in beeld bij de zeven schepen.
+- Verder is de stem gelijk aan het script. Alle andere tijden zijn gelijk gebleven.

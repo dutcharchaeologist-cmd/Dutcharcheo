@@ -3,7 +3,7 @@ import * as T from 'three';import {wereld,pl,plaatje} from './wereld.js';import 
 const Z=await fetch('zinnen.json').then(r=>r.json()),z=i=>Z[i].van,e=i=>Z[i].tot,FC=await fetch('focus.json').then(r=>r.json());
 const m=(id,n,i,dx=0,dy=0)=>{const q=FC[n][i];return [id,(q[0]+q[2])/2-.5+dx,(q[1]+q[3])/2-.5+dy]};
 const X=await wereld({stukken:[
- {id:'F7',s:'papier',n:'p_foto1667',b:40,krul:.14,ruw:.42,r:86,f:66,draai:3},
+ {id:'F7',s:'papier',n:'p_foto1667',b:40,krul:.14,ruw:.42,r:86,f:61.5,draai:3},
  {id:'F2',s:'papier',n:'p_foto1672',b:40,krul:.14,ruw:.42,r:41,f:63,draai:-3},
  {id:'RC',s:'schilderij',n:'royalcharles',b:42,verte:2.4,golf:1,helder:1.18,r:24,f:123,op:z(141)+1.2,af:z(145)+1},
  {id:'MK',s:'stuk',n:'musket',b:27,diep:1.6,licht:.4,leun:1.2,r:17,f:-7,op:z(144)-.1,af:z(146)+1},
