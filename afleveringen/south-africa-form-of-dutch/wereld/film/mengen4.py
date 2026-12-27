@@ -37,7 +37,12 @@ sr,v=wavfile.read('vo3.wav' if VS in '34' else 'vo.wav');v=v[max(0,int(A*R)):int
 env=np.sqrt(sg.sosfiltfilt(sg.butter(1,3,'low',fs=R//100,output='sos'),(v[:N//100*100].reshape(-1,100)**2).mean(1)).clip(0));duck=1-.42*np.clip(env/.045,0,1);duck=np.interp(np.arange(N),np.arange(len(duck))*100+50,duck)
 galm=np.zeros((int(.9*R),2));tt=np.arange(len(galm))/R;galm[:]=rg.standard_normal(galm.shape)*np.exp(-tt*7.5)[:,None];galm=filt(galm,250,4200);galm/=np.sqrt((galm**2).sum())
 nat=np.stack([sg.fftconvolve(hit[:,c],galm[:,c])[:N] for c in (0,1)],1)*.22
-y=v[:,None]*1.0+(bed*duck[:,None]+hit*(1-.25*(1-duck))[:,None]+nat)
+gel=bed*duck[:,None]+hit*(1-.25*(1-duck))[:,None]+nat
+if os.environ.get('LOS'):      # losse sporen voor de maker: stem apart en geluiden apart, samen precies de mix
+    fo=int(2.0*R);uit=np.ones((N-int(1.5*R),1))
+    if B>=790.9:uit[-fo:,0]*=np.cos(np.linspace(0,np.pi/2,fo))
+    np.save(UIT.replace('.npy','_stem.npy'),(np.repeat(v[:,None],2,1)[int(1.5*R):]*uit).astype(np.float32));np.save(UIT.replace('.npy','_geluid.npy'),(gel[int(1.5*R):]*uit).astype(np.float32));sys.exit()
+y=v[:,None]*1.0+gel
 y=y[int(1.5*R):]
 if B>=790.9:fo=int(2.0*R);y[-fo:]*=np.cos(np.linspace(0,np.pi/2,fo))[:,None]
 np.save(UIT,y.astype(np.float32));q=lambda z:20*np.log10(np.sqrt((z**2).mean())+1e-9);print('%.0f-%.0f stem %.1f dB, omgeving %.1f, tikken %.1f'%(A0,B,q(v),q(bed),q(hit)))
