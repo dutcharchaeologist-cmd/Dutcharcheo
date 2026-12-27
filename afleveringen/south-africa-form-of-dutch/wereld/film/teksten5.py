@@ -29,7 +29,7 @@ T=[('Bayân al-Dîn, printed in Istanbul, 1877. Letters traced from the original
 ('Her words, written down by M.D. Teenstra in 1825',285.0,288.3,'inkt',-64,-74),
 ('Slavery abolished 1 December 1834. Forced apprenticeship until 1 December 1838.',330.8,334.6,'waas',-64,-74),
 ('Relief from modern elevation data. Wagons and figures are illustrative.',335.2,342.8,'waas',-64,-74),
-('Cape Argus, 1857, quoted in H. Giliomee (2003). Page reset.',348.0,352.7,'waas',-64,-74),
+('Cape Argus, 1857, quoted in H. Giliomee (2003). Page reset.',348.0,352.7,'waas',-64,-74),('Illustrative reconstruction',354.0,356.7,'bron',-64,-74),
 # --- 9. de school van Tuan Guru
 ('Coast drawn from Robben Island, attributed to R.J. Gordon, 1777. Rijksmuseum. Ship: model of a 17th-century type.',360.2,364.8,'waas',-64,-74),
 ('Illustrative reconstruction. One line for every year.',366.6,370.8,'bron',-64,-74),
@@ -58,7 +58,7 @@ T=[('Bayân al-Dîn, printed in Istanbul, 1877. Letters traced from the original
 # --- 11. de staat
 ('Prime Minister D.F. Malan arriving at Schiphol, Amsterdam, 9 June 1953. '+ANE+'.',568.4,573.0,'bron',64,-74),
 ('Ten Afrikaans speakers, not a cross-section of the population. Categories: Population Registration Act, 1950.',574.6,580.0,'bron',-64,-74),
-('Cape Town station, 1955',581.6,584.4,'noot',100,-124),(ANE,581.7,584.4,'waas',100,-70),('Black South Africans in',581.9,584.4,'noot',1010,-124),('a whites-only train, 1952',581.95,584.4,'noot',1010,-74),
+('Cape Town station, 1955',581.3,584.3,'noot',100,-124),('National Archives of the Netherlands / Spaarnestad',581.4,584.3,'waas',100,-70),('Black South Africans in',581.45,584.3,'noot',1060,-174),('a whites-only train, 1952',581.5,584.3,'noot',1060,-124),(ANE,581.55,584.3,'waas',1060,-70),
 ('Illustrative reconstruction',588.4,597.0,'bron',-64,-74),
 ('The sign from the story about English schools after 1902',597.7,601.7,'noot',-64,-84),
 ('Soweto, 16 June 1976',609.4,614.8,'titel',70,-180),('Illustrative reconstruction',609.8,615.2,'bron',-64,-74),
