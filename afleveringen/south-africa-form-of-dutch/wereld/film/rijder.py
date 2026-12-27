@@ -32,7 +32,7 @@ def pak():
     return None
 def werk(i):
     time.sleep(i*3)
-    while not os.path.exists('rij.stop'):
+    while not os.path.exists(LST+'.stop'):
         q=pak()
         if not q:time.sleep(4);continue
         m,u,L,ex,n=q;t=time.time()

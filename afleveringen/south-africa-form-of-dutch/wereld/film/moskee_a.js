@@ -4,7 +4,7 @@ import {kaars,kaarsen,flikker,hout2,laadhout,planken,nerfuv,messing,bult,inktwoo
 await Promise.all([font('Fell','fell.woff2'),font('FellI','fell-i.woff2'),font('Amiri','amiri.woff2')]);const HX=await laadhout();
 S.environment=new T.PMREMGenerator(ren).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.16;const sk=koepel(110);S.fog=new T.FogExp2(new T.Color(.6,.5,.45),.004);
 const DEEL=(VRAAG.get('deel')||'abcd');let VAK='a';const nodig=()=>[...VAK].some(c=>DEEL.includes(c)),stil=()=>{const g=new T.Group();g.hoofd=new T.Group();g.armR=new T.Group();g.armL=new T.Group();g.leef=()=>{};g.zaad=.3;g.info={greep:{R:[.2,.2,.02],L:[.2,.2,-.02]},piv:{armR:[0,.4,.09],armL:[0,.4,-.09]}};g.pas=.4;return g};
-const kz=-Math.PI/2,fm=figmat(),MF=async(n,x,z,r,s=1,y=0,p=S)=>{const f=nodig()?await figuur('fig/'+n+'.fig',fm).catch(()=>stil()):stil();f.position.set(x,y,z);f.rotation.y=r;f.scale.setScalar(s);p.add(f);return f};
+const kz=-Math.PI/2,fm=figmat(),MF=async(n,x,z,r,s=1,y=0,p=S,o={})=>{const f=nodig()?await figuur('fig/'+n+'.fig',fm,o).catch(()=>stil()):stil();f.position.set(x,y,z);f.rotation.y=r;f.scale.setScalar(s);p.add(f);return f};
 const eh=hout2('#5f4a34',[1,1],{roughness:.85}),dh=hout2('#3f2b1a',[1,1],{roughness:.7}),ijz=mat({color:0x2b2926,roughness:.55,metalness:.6,bumpMap:bult(4),bumpScale:.6});
 // ================= A. de baai: zee, de echte tekening van de kust uit 1777 als decor, het schip en de twee cellen
 const A=new T.Group();S.add(A);const ZY=-1.75,zee=watervlak(new T.PlaneGeometry(420,420,1,1).rotateX(-Math.PI/2),{maat:.9,ruw:.105,zon:[.8,.14,-.4],hoog:[.10,.14,.26],laag:[.62,.38,.26],zk:[1,.55,.28],licht:.62});zee.o.position.set(0,ZY,-60);S.add(zee.o);

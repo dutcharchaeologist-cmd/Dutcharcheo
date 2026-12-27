@@ -1,0 +1,4 @@
+#!/bin/bash
+# proefslot.sh MODULE UIT BREEDTE KOLOMMEN DEEL beeld beeld ... : als proef.sh, maar wacht netjes op een van de twee vrije rekenplekken en gebruikt een rekenaar
+cd /tmp/claude-0/s/482401277063/scratchpad/kaap/film; export NODE_PATH=$(npm root -g); M=$1; U=$2; B=$3; K=$4; D=$5; shift 5; L=("$@"); S=/tmp/claude-0/s/482401277063/scratchpad/kaap/keuring/slot
+for i in $(seq 1 600); do for s in 1 2; do exec 9>$S/proef$s.lock; if flock -n 9; then rm -rf ./$U; a=$(IFS=,; echo "${L[*]}"); timeout ${T:-150} nice -n 1 node render.js $M $U $a $B "deel=$D${EXTRA:+&$EXTRA}" 2>&1 | grep "FOUT\|rror" | grep -v 404 | cut -c1-900; [ "$(ls $U 2>/dev/null | grep -c jpg$)" -gt 0 ] && /tmp/claude-0/s/482401277063/scratchpad/map3d/v/bin/python vel.py $U $K $((1920/K)) || echo "geen beelden"; exit; fi; done; sleep 1; done; echo "geen plek vrij"
