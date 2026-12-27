@@ -1,4 +1,4 @@
-# Beschrijving voor YouTube (concept, nog niet geplaatst)
+# Beschrijving voor YouTube (geplaatst bij de privé-upload zonder muziek)
 
 **Titel:** How Dutch Became Afrikaans
 
@@ -53,7 +53,7 @@ The scenes with people are illustrative reconstructions, made in 3D. Real docume
 
 IMAGE CREDITS
 Rijksmuseum, Amsterdam (public domain): portrait believed to be Jan van Riebeeck, commander's staff NG-322, coast drawings attributed to R.J. Gordon, Underwood & Underwood stereo photographs, View of Batavia by H.J. Dubbels
-National Archives of the Netherlands: journals and maps of the Cape; photographs of D.F. Malan (Harry Pot / Anefo, 1953), B.J. Vorster (Anefo, 1974), Desmond Tutu (Rob Bogaerts / Anefo, 1984), Cape Town station (UPI, 1955), train (Sport & General / Anefo, 1952)
+National Archives of the Netherlands: journals and maps of the Cape; photographs of D.F. Malan (Harry Pot / Anefo, 1953), B.J. Vorster (Anefo, 1974), Desmond Tutu (Rob Bogaerts / Anefo, 1984), Cape Town station (UPI / Spaarnestad, 1955), train (Sport & General / Anefo, 1952)
 G.F. Angas, 1849 (Natural History Museum Library / Biodiversity Heritage Library)
 J.H. Butt, Cape Town from Table Bay, 1867 (National Maritime Museum, Greenwich)
 Portrait of Sultan Abdülaziz, 1869 (Ankara Painting and Sculpture Museum); Abu Bakr Effendi, before 1880 (Wikimedia Commons)
@@ -69,6 +69,6 @@ Sound effects: Epidemic Sound
 
 ---
 
-**Tags (concept):** afrikaans, afrikaans language, history of afrikaans, dutch language, dutch east india company, voc, cape of good hope, cape town history, south africa history, krotoa, jan van riebeeck, kaaps, cape malay, arabic afrikaans, soweto 1976, apartheid history, language history, robben island, the dutch archaeologist
+**Tags:** Afrikaans, Afrikaans language, history of Afrikaans, Dutch language, Dutch East India Company, VOC, Cape of Good Hope, Cape Town history, South Africa history, Krotoa, Jan van Riebeeck, Kaaps, Cape Malay, Arabic Afrikaans, Soweto 1976, apartheid history, language history, Robben Island, Khoekhoe, Dutch history, history documentary, The Dutch Archeologist
 
 **Nog doen voor publicatie:** script laten lezen door een paar Zuid-Afrikanen (Kaaps, Afrikaans, Soweto), thumbnail kiezen, muziek door de maker.
