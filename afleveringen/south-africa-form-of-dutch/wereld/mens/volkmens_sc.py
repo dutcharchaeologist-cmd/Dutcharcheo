@@ -141,7 +141,7 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
         g.draag('kraag',STOF(kraagw[0],vuil=.05,grof=.6),kr_,(-3*f,nk[1]-2.2*f,-2.6*f),(3*f,nk[1]+.7*f,2.8*f),.13*f**.5,sim=False,buiten=False,dekken=False,zoom=24,vlak=5);g.onder('kraag',('hemd','jas','vest','mantel'),ruim=.03,ver=.9)
     # afwerking: manchetten en knopen
     if manch:manchet(g,STOF(manch[0],vuil=.05,grof=.6),manch[1]*1.,uit=.045,taps=manch[2] if len(manch)>2 else .10,wie=manch[3] if len(manch)>3 else (-1,1))
-    elif hemd and not hemdlang and manch is not False:manchet(g,stofvan(boven,bovenpat,grof=.8),.36,uit=.02,taps=.02)
+    elif hemd and not hemdlang and manch is not False:manchet(g,stofvan(boven,bovenpat,grof=.8),.62 if naam in('lo3sc','teenstrasc') else .36,uit={'lo3sc':.035,'teenstrasc':.03}.get(naam,.02),taps={'lo3sc':.045,'teenstrasc':.012}.get(naam,.02))
     if knoop:
         for q in knoop:knopen(g,q[0],q[1],q[2],k.tai+q[3]*f,k.nek[1]+q[4]*f,open_=q[5] if len(q)>5 else False,r=q[6] if len(q)>6 else .042)
     if sandalen:sandaal(g,sandalen)
@@ -179,7 +179,12 @@ def mens(pose='sta',huid='a',lang=1.,arm='neer',haars='kort',haar=(.03,.022,.018
         if mens.fase==0:g.ao(n=12)
         return g
     if mens.forceer:return g
+    if naam=='effendizsc':                                           # hemd en gordel diep onder de jas hoeven er niet te zijn: dan kan er ook niets doorheen steken
+        jd=[d for d in g.D if d['naam']=='jas'][0];kt=cKDTree(jd['v'])
+        for d in g.D:
+            if d['naam'] in('hemd','gordel','tailleband'):q_,i_=kt.query(d['v']);w_=(q_<.5)&(jd['ex'][i_,0]>.45);k_=~w_[d['t']].all(1);print('   weg onder jas',d['naam'],(~k_).sum(),flush=True);d['t']=d['t'][k_]
     g.ao(n=12);g.schrijf()
+    if 0:pass
     if hasattr(m,'pen'):
         q_=g.lang/g.m.K;fp=lambda v:[float(v[2]),float(v[1]),float(-v[0])];p_=M0+os.environ.get('MENSUIT','af')+f'/{g.naam}.mens';b_=open(p_,'rb').read();n_=int(np.frombuffer(b_[:4],'<i4')[0]);kop=json.loads(b_[4:4+n_]);a,b,c=m.pen;kop['pen']=dict(p=[x*q_ for x in fp(a-np.array([0,g.m.y0,0]))],r=fp(b),n=fp(c));j_=json.dumps(kop).encode();j_+=b' '*((-len(j_)-4)%4);open(p_,'wb').write(np.array([len(j_)],'<i4').tobytes()+j_+b_[4+n_:]);print('   pen',kop['pen'],flush=True)
     return g
@@ -205,7 +210,7 @@ _i=_t.index("KRO=dict(");_j=_t.index("}\n",_t.index("KL={",_i))+1;exec(_t[_i:_j]
 exec(open('/tmp/claude-0/s/482401277063/scratchpad/kaap/mens/kleding.py').read())
 _k=open('/tmp/claude-0/s/482401277063/scratchpad/kaap/mens/kleding.py').read();_l=lambda n:re.search(r"^K_\('"+n+r"',.*$",_k,re.M).group(0).replace("'"+n+"'","'"+n+"sc'",1)
 exec(_l('teenstra'));exec(_l('lo3'))
-_e=_l('effendiz').replace("mantel=((.030,.028,.032),.04,.195,.05),opening=(.12,.60)","jas=((.030,.028,.032),.30,None,.165,.0),jasopen=(-.20,.42),jasmouw=.34");assert 'jasopen' in _e;exec(_e)
+_e=_l('effendiz').replace("mantel=((.030,.028,.032),.04,.195,.05),opening=(.12,.60)","jas=((.030,.028,.032),.30,None,.165,.0),jasopen=(.24,.44),jasmouw=.34");assert 'jasopen' in _e;exec(_e)
 if __name__=='__main__':
     for n in sys.argv[1:]:
         t=time.time()

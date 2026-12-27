@@ -44,7 +44,7 @@ T=[('Bayân al-Dîn, printed in Istanbul, 1877. Letters traced from the original
 # --- 10. Paarl
 ('Paarl, 1875',452.0,456.4,'titel',70,-180),('Illustrative reconstruction',452.4,458.2,'bron',-64,-74),
 ('for \u201Cthe spiritual good of the coloured population of this country\u201D',459.4,463.0,'onder',76,-132),('De Zuid-Afrikaan, 7 September 1872. Page reset.',459.3,463.0,'waas',-64,-74),
-('Die Afrikaanse Patriot, 15 January 1876. Front page reset from the original text.',473.5,476.05,'waas',-64,-74),('\u201Ca newspaper',476.0,478.0,'onder',64,-250),('in our own',476.05,478.0,'onder',86,-190),('language\u201D',476.1,478.0,'onder',86,-130),
+('Die Afrikaanse Patriot, 15 January 1876. Front page reset from the original text.',473.5,476.05,'waas',-64,-74),('\u201Ca newspaper',476.0,478.0,'onder',56,-480),('in our own',476.05,478.0,'onder',78,-420),('language\u201D',476.1,478.0,'onder',78,-360),
 ('Illustrative sheet. Rule of the society, 1875, in our translation.',478.6,484.5,'waas',-64,-74),
 ('Paarl',486.5,489.9,'onder',90,-128),('Cape Town',486.8,489.9,'onder',1150,-128),
 ('Cape Argus, 13 September 1877, quoted in A. Davids (1991). Page reset.',491.9,502.2,'waas',-64,-74),
@@ -58,7 +58,7 @@ T=[('Bayân al-Dîn, printed in Istanbul, 1877. Letters traced from the original
 # --- 11. de staat
 ('Prime Minister D.F. Malan arriving at Schiphol, Amsterdam, 9 June 1953. '+ANE+'.',568.4,573.0,'bron',64,-74),
 ('Ten Afrikaans speakers, not a cross-section of the population. Categories: Population Registration Act, 1950.',574.6,580.0,'bron',-64,-74),
-('Cape Town station, 1955',581.6,584.4,'noot',100,-124),('Photographs: '+ANE,581.7,584.4,'waas',100,-70),('Black South Africans in',581.9,584.4,'noot',1010,-124),('a whites-only train, 1952',581.95,584.4,'noot',1010,-74),
+('Cape Town station, 1955',581.6,584.4,'noot',100,-124),(ANE,581.7,584.4,'waas',100,-70),('Black South Africans in',581.9,584.4,'noot',1010,-124),('a whites-only train, 1952',581.95,584.4,'noot',1010,-74),
 ('Illustrative reconstruction',588.4,597.0,'bron',-64,-74),
 ('The sign from the story about English schools after 1902',597.7,601.7,'noot',-64,-84),
 ('Soweto, 16 June 1976',609.4,614.8,'titel',70,-180),('Illustrative reconstruction',609.8,615.2,'bron',-64,-74),

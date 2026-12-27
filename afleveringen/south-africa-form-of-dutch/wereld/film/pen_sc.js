@@ -1,0 +1,6 @@
+// een pen die echt in de hand zit: het figuurbestand weet waar de punt van de pen is (info.pen, in de houding zoals gebouwd)
+import * as T from 'three';
+// zet de rechterarm zo dat de punt op 'doel' komt (figuurmaat), gedraaid om de normaal n van het papier. w: 0 = arm in rust, 1 = op het papier. geeft punt en richting van de schacht in figuurmaat
+export const schrijfhand=(f,doel,n=[0,1,0],g=0,w=1)=>{const P=f.info.pen||{p:[.3,.1,0],r:[0,1,0]},V=new T.Vector3(...f.info.piv.armR),q=new T.Quaternion().setFromAxisAngle(new T.Vector3(...n).normalize(),g),a=new T.Vector3(...P.p).sub(V).applyQuaternion(q);f.armR.quaternion.copy(q);f.armR.position.copy(V).lerp(doel.clone().sub(a),w);f.updateMatrixWorld(true);return {p:f.armR.position.clone().add(a),r:new T.Vector3(...P.r).applyQuaternion(q)}};
+// leg een pen (punt op de oorsprong, schacht langs +y) in die hand; ouder = groep waar de pen in zit, op = hoeveel de oorsprong boven de punt ligt
+export const inpen=(o,h,f,ouder,op=0)=>{const u=v=>ouder===f?v:ouder.worldToLocal(f.localToWorld(v)),a=u(h.p.clone()),b=u(h.p.clone().add(h.r)).sub(a).normalize();o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b);o.position.copy(a).addScaledVector(b,op)};
