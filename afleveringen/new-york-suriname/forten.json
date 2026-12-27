@@ -6,7 +6,8 @@
    "label": "Early 1664",
    "manhattan": "NL",
    "suriname": "EN",
-   "tm": "1664-09-07"
+   "tm": "1664-09-07",
+   "vlag_manhattan": "WIC"
   },
   {
    "id": "m2",
@@ -69,5 +70,14 @@
    "suriname": "NL",
    "vanaf": "1674-11-10"
   }
- ]
+ ],
+ "vlaggen": {
+  "WIC": "rood wit blauw met het teken GWC, op Fort Amsterdam tot 8 september 1664 (naar de vlag op de Castello-kaart)",
+  "NL": "rood wit blauw zonder teken, vanaf 1667 op Fort Zeelandia en in 1673 op Manhattan",
+  "EN": "unievlag van 1606, zoals op het Engelse stadsplan van 1664; voor Suriname aangenomen, niet apart bevestigd"
+ },
+ "forten": {
+  "Fort Amsterdam": "vierkant met vier bolwerken, ongeveer 91 m per zijde van punt tot punt, hoge vlaggenmast op het zuidwestelijke bolwerk, kerk in de zuidoosthoek, lange kazerne aan de westkant, molen buiten het fort (weg in april 1664)",
+  "Fort in Suriname": "vijf bolwerken; in februari 1667 half af; als Fort Zeelandia 55 tot 66 m breed volgens latere plattegronden, muren ongeveer 5,5 m; binnenkant in 1667 niet bekend"
+ }
 }

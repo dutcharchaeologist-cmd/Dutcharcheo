@@ -33,3 +33,7 @@ If you were in The Hague in January 1674, with French armies in the country, wou
 - Kettle: used in Suriname, 1800-1850. Rijksmuseum NG-2020-5.
 - Reconstructies steeds klein als "Reconstruction" of "Illustrative reconstruction".
 - Datums in de nieuwe stijl (Nederlandse kalender).
+
+## Na versie 2
+- Openingszin korter: "Here in the Netherlands, many of us grow up hearing about that trade." (was: "...hearing that the Dutch once made exactly that trade.")
+- Wens van de maker: veel meer echte dingen in beeld. De opening gebruikt nu een echte luchtfoto, de echte Castello-kaart van 1660, een echte zeekaart van rond 1659, twee echte schilderijen en het echte verzegelde stuk van Karel II uit 1667. Nagebouwd zijn alleen de huizen en de forten, als maquette op de kaart, met een regel in beeld die dat zegt.
