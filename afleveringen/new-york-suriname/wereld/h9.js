@@ -9,7 +9,7 @@ const X=await wereld({stukken:[
  {id:'LG',s:'papier',n:'p_leeg',b:41,krul:.2,r:46,f:-46,draai:-1},
  {id:'SB',s:'schilderij',n:'solebay',b:40,glad:1.14,helder:1.22,r:27,f:122},
  {id:'KC',s:'stuk',n:'charles2',b:9.5,diep:1.2,licht:.14,leun:.16,voet:.42,r:20,f:100,op:z(116)+.5},
- {id:'KL',s:'stuk',n:'louis',b:10.5,diep:1.2,licht:.5,leun:.16,voet:.42,r:34.5,f:100,op:z(116)+1.6},
+ {id:'KL',s:'stuk',n:'louis',b:10.5,diep:1.2,licht:.5,leun:.16,voet:.42,r:34.5,f:100,op:z(116)+2.2},
  {id:'LO',s:'schilderij',n:'lobith',b:38,glad:1.14,helder:1.14,r:72,f:122},
  {id:'IN',s:'film',n:'inundatie',b:24,leun:.55,helder:1.15,r:104,f:108,op:z(116)+3,start:z(117)+2.6,van:4.67}],
  sleutels:X=>{const q=KM.Q;return [[z(114)+.4,[51,-50.5],92,0,58],[z(115)-.45,[50,-51.5],85,0,58],[z(115)+1.75,['F2',0,.07],56,0,52],[z(115)+3.35,['F2',0,.13],43,1,53],
