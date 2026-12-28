@@ -43,7 +43,7 @@ An Account of the European Settlements in America, vol. 2 (London, 1757)
 Grant to the Duke of York, 1664 (Avalon Project, Yale)
 
 ABOUT THE PICTURES
-Real paintings, maps, documents, photographs and films are named on screen. New Amsterdam, the ships, the room by the water and the landing of 1673 are reconstructions. The colours of the sea chart were added for this film. The hat with the hole is a real seventeenth-century hat, but not Evertsen's. Depth and gentle motion were added to several paintings and prints. The peace articles shown for 1760 are the articles the colony proposed in 1759, as printed in 1770. Translations from Dutch, French and Latin are ours unless a printed translation is named.
+Real paintings, maps, documents, photographs and films are named on screen. New Amsterdam, the ships, the room by the water and the landing of 1673 are reconstructions. The colours of the sea chart were added for this film. The hat with the hole is a real seventeenth-century hat, but not Evertsen's. The part of its brim that is hidden in the museum photo was filled in. Depth and gentle motion were added to several paintings and prints. The peace articles shown for 1760 are the articles the colony proposed in 1759, as printed in 1770. Translations from Dutch, French and Latin are ours unless a printed translation is named.
 
 IMAGE CREDITS
 Boston Public Library, Leventhal Map Center (sea chart by Hendrick Doncker, c. 1659)
