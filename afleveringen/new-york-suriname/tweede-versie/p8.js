@@ -6,7 +6,7 @@ const X=await wereld({stukken:[
  {id:'NA',s:'schilderij',n:'naarden',b:46,glad:1.14,helder:1.14,rand:2,r:28,f:29,in:['A']},
  {id:'LO',s:'schilderij',n:'le7',b:42,glad:1.14,helder:1.08,rand:1.9,r:33,f:16,in:['B']},
  {id:'BO',s:'schilderij',n:'le8',b:42,glad:1.13,rand:1.9,r:33,f:16,in:['B2']},
- {id:'CA',s:'papier',n:'le9',b:56,krul:.22,r:33,f:6,draai:1,in:['D']},
+ {id:'CA',s:'papier',n:'le9',b:56,krul:.22,r:33,f:6,draai:1,in:['D2']},
  {id:'ST',s:'schilderij',n:'la10',b:44,glad:1.16,leef:1,helder:1.12,rand:1.9,r:33,f:16,in:['E','E2']},
  {id:'BK',s:'stuk',n:'binkes',b:15,diep:2.2,licht:.5,leun:.10,voet:.30,r:33,f:16,in:['G']},
  {id:'PL',s:'papier',n:'lc1',b:60,krul:.2,r:33,f:4,in:['J']},
@@ -20,11 +20,12 @@ const X=await wereld({stukken:[
  {van:0,id:'A',K:[[437.3,JT.punt(.0,.10),21,-6,15,30],[438.9,JT.punt(.0,.38),19,-4,16,30],[440.3,['NA',.0,-.04],52,-1,24,30],[442.6,['NA',.03,-.03],38,1,26,30]],ap:(t,d)=>2.6*(1-ss(t,439.0,440.2)),mx:9,scherp:[[437.3,JT.punt(0,0)],[439.0,['NA',0,-.05],.8]],lmin:15},
  {van:442.35,id:'B',K:[[442.3,['LO',-.05,-.02],43,-4,28,30],[445.6,['LO',.10,-.05],29,0,28,30],[449.5,['LO',.17,-.07],19.5,2,28,30]]},
  {van:449.27,id:'B2',K:[[449.2,['BO',.02,.03],40,4,28,30],[451.6,['BO',-.06,.08],29,0,28,30],[454.1,['BO',-.12,.10],21.5,-2,28,30]]},
- {van:453.98,id:'D',K:[[453.9,['CA',.0,.0],52,-4,60],[457.6,['CA',.08,.02],34,0,58],[462.0,['CA',.14,.03],26,2,58]]},
+ {van:453.98,id:'D',K:[[453.9,[36.4,97,1],31,12,23,30],[455.6,[37.6,85],41,8,29,30],[457.3,[52,63],54,4,35,30],[458.9,[77,42],57,0,36,30],[460.4,[101,42.5],50,-3,33,30],[461.8,[115,50],43,-5,31,30]]},
  {van:461.60,id:'E',K:[[461.5,['ST',.02,.0],43,-3,28,30],[464.2,['ST',.02,-.02],34,0,28,30]]},
- {van:463.98,id:'E2',K:[[463.9,['ST',-.02,-.04],25,4,28,30],[468.6,['ST',.05,-.06],19,-2,28,30]]},
- {van:468.48,id:'F',K:[[468.4,[mar[0]-6,mar[1]+7],47,-6,38,30],[471.6,[mar[0]+.5,mar[1]+1.5],37,0,37,30]]},
- {van:471.48,id:'G',K:[[471.4,['BK',.47,.66],47,8,14,28],[475.5,['BK',.49,.60],39,1,13,28]],ap:1.4,scherp:[[471.4,['BK',.5,.5]]]},
+ {van:463.98,id:'E2',K:[[463.9,['ST',-.02,-.04],25,4,28,30],[467.6,['ST',.05,-.06],19.4,-2,28,30]]},
+ {van:467.36,id:'D2',K:[[467.3,['CA',-.02,.03],50,-4,60],[469.9,['CA',.20,.05],27,1,58]]},
+ {van:469.68,id:'F',K:[[469.6,[mar[0]-6,mar[1]+7],47,-6,38,30],[472.5,[mar[0]+.5,mar[1]+1.5],37,0,37,30]]},
+ {van:472.27,id:'G',K:[[472.2,['BK',.47,.66],47,8,14,28],[475.5,['BK',.49,.60],39,1,13,28]],ap:1.4,scherp:[[472.2,['BK',.5,.5]]]},
  {van:475.35,id:'H',K:[[475.3,[20,-4.6,1],38,-20,28,30],[478.2,[19,-4,1],34,-10,27,30],[480.4,[16.5,-1.2,1],33,-4,28,30]],lmin:14},
  {van:480.19,id:'I',K:[[480.1,EN(-60,-420,12),2.6,N0-24,6.2,27],[483.0,EN(-80,-360,8),1.7,N0-34,7.0,27],[485.5,EN(-86,-340,7),1.25,N0-40,7.6,27]],rol:0,lmin:1.6,hand:1.5},
  {van:485.35,id:'J',K:[[485.3,['PL',-.10,.0],38,-4,59],[488.0,['PL',-.225,-.07],19,1,57],[490.0,['PL',-.235,-.078],15,3,57]]},
@@ -41,10 +42,10 @@ const X=await wereld({stukken:[
  {van:521.27,id:'T',K:[[521.2,['AL',.135,.345],27,-3,57],[523.0,['AL',.15,.355],21,1,56]]},
  {van:522.94,id:'U',K:[[522.9,[1.6,-2.9,.6],13,-9,30,32],[525.9,[1.6,-3.8,.6],9.4,1,31,32]],lmin:8}],
  extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'EN']],su:[[-9,'NL']]},bord:()=>[0,0],metZee:0});JT=await jaarteller({b:13});JT.position.copy(pl(27.4,8,.1));X.dorp=await stadje(X,{zonder:[0,1,2,4],molen:0});X.naam=await naambord('NEW YORK','NEW ORANGE');HE=await hemel({draai:.072,top:9.5});DK=await geschut();
-  const B=bord(X),N=[B(['LOUIS XIV','King of France'],11.5,[33,8.6],{t0:442.9,shots:['B'],hoek:-.35}),B(['JACOB BENCKES','Amsterdam squadron'],12,[32.4,10.6],{t0:471.0,shots:['G'],hoek:-.35,draai:2}),B(['MARTINIQUE'],10,[mar[0]+1,mar[1]-6.4],{t0:469.4,shots:['F'],hoek:-.8}),B(['CHESAPEAKE BAY'],12,[21.5,-13.6],{t0:475.8,shots:['H'],hoek:-.7}),B(['CORNELIS EVERTSEN'],11,[20,-2.6],{t0:489.0,shots:['K'],hoek:-.5}),B(['JACOB BENCKES'],11,[46,8.6],{t0:489.0,shots:['K'],hoek:-.4})];
+  const B=bord(X),N=[B(['LOUIS XIV','King of France'],11.5,[33,8.6],{t0:442.9,shots:['B'],hoek:-.35}),B(['JACOB BENCKES','Amsterdam squadron'],12,[32.4,10.6],{t0:471.75,shots:['G'],hoek:-.35,draai:2}),B(['SOUTH ATLANTIC'],14,[117,35.5],{t0:459.85,shots:['D'],hoek:-.8}),B(['MARTINIQUE'],10,[mar[0]+1,mar[1]-6.4],{t0:470.05,shots:['F'],hoek:-.8}),B(['CHESAPEAKE BAY'],12,[21.5,-13.6],{t0:475.8,shots:['H'],hoek:-.7}),B(['CORNELIS EVERTSEN'],11,[20,-2.6],{t0:489.0,shots:['K'],hoek:-.5}),B(['JACOB BENCKES'],11,[46,8.6],{t0:489.0,shots:['K'],hoek:-.4})];
   const R1=ring(X.PL,-.238,-.082,.082,.105);
   // Martinique en Chesapeake Bay op de kaart
-  const zf=(r,f,i)=>[r+SQ[i%4][0]*1.6,f+SQ[i%4][1]*1.5],v=await vloot([...[0,1,2].map(i=>({vlag:'NL',weg:475.4,baan:[[466,...zf(mar[0]-16,mar[1]+17,i),4.4],[472,...zf(mar[0]-2.6,mar[1]+4.6,i),4.4]]})),...[0,1,2].map(i=>({vlag:'NL',weg:475.4,baan:[[466,...zf(mar[0]+17,mar[1]+15,i),4.4],[472,...zf(mar[0]+5.4,mar[1]+6,i),4.4]]})),
+  const zf=(r,f,i)=>[r+SQ[i%4][0]*1.6,f+SQ[i%4][1]*1.5],v=await vloot([...[[0,0],[4.2,1.5],[-4.0,1.9]].map(o=>({vlag:'NL',weg:462,baan:[[452.6,37.4+o[0]*.08,104.6+o[1]*.1,.9],[454.0,36.4+o[0]*.2,99.5+o[1]*.3,1.5],[455.6,37.4+o[0]*.6,86+o[1]*.8,2.9],[457.3,52.5+o[0]*.9,61.5+o[1],3.9],[458.9,78+o[0],39.5+o[1],4.2],[460.4,101+o[0],41+o[1],4.2],[462.4,113+o[0],47.5+o[1],4.2]]})),...[[0,0],[4.4,-1.2],[3.4,4.0],[8.2,2.6],[-1.6,-4.4]].map(o=>({vlag:'EN',weg:462,baan:[[455,129+o[0],61+o[1],3.7],[462.4,125.4+o[0],58+o[1],3.7]]})),...[0,1,2].map(i=>({vlag:'NL',weg:475.4,baan:[[467,...zf(mar[0]-16,mar[1]+17,i),4.4],[473,...zf(mar[0]-2.6,mar[1]+4.6,i),4.4]]})),...[0,1,2].map(i=>({vlag:'NL',weg:475.4,baan:[[467,...zf(mar[0]+17,mar[1]+15,i),4.4],[473,...zf(mar[0]+5.4,mar[1]+6,i),4.4]]})),
    ...[0,1,2,3].map(i=>({vlag:'NL',weg:481,baan:[[474.6,...[[24,2.6],[28.4,.6],[20.4,4.8],[25.4,6.4]][i],4.2],[477.6,...[[21.2,1.6],[25.6,-.2],[17.6,4.2],[22.6,5.8]][i],4.2],[481.5,...[[13.4,5.6],[17.4,3.6],[10.6,9.4],[15.0,10.6]][i],4.2]]})),...[0,1,2,3].map(i=>({vlag:'EN',weg:481,baan:[[474.6,...[[16.6,-6.4],[20.4,-8.6],[24.4,-6.6],[21.0,-4.4]][i],3.4],[481.5,...[[16.2,-7.0],[20.0,-9.4],[24.2,-7.4],[20.6,-5.0]][i],3.4]]}))]);
   const LC=[];for(let i=0;i<9;i++){const p=pl(18.5+rnd(i)*6.4,.6-rnd(i*3)*1.8,1.1),d=pl(-1,-1,.1).normalize();LC.push({t:475.7+i*.24,p,d,s:1.2})}const scC=schoten(LC,{wind:[.4,.4]});
   // de haven: hetzelfde eskader als in de opening
@@ -58,7 +59,7 @@ const X=await wereld({stukken:[
   X.nabij=(t,d)=>Math.max(.0016,cl(d*.02,.0016,1.2));X.zeeaan=()=>0;X.minN=t=>JT.rol(t,JL)>.8?4:1;const ZEE=['I','M','O','P','Q','R'];
   X.per=(t,c)=>{const s=X.shot(t).id,zee=ZEE.includes(s),st=zee||s=='U';X.st(t);X.A.G.visible=!zee;HE.zet(zee);X.F.NY.visible=X.F.SU.visible=false;for(const o of Object.values(X.A.lab))o.visible=false;JT.visible=s=='A';JT.zet(t,JL);
    X.dorp(t,{aan:[-9,-8],groei:[-7,-6],vlaggen:[[-9,'EN'],[512.0,'NL']]});if(!st)X.dorp.W.G.visible=X.dorp.W.FG.visible=false;for(const k of ['NL','EN'])X.dorp.L.vl[k].scale.multiplyScalar(zee?1.9:1.3);if(X.dorp.L.bos)for(const b of X.dorp.L.bos)b.visible=zee;X.naam(s=='U'?1:0,ss(t,523.6,524.6));
-   v(t,s=='F'||s=='H'?1:0);vh(t,zee?1:0);DK.zet(s=='M',t,[1,1,1]);PR.visible=L_.visible=s=='M';scC(s=='H'?t:-99);sc(zee?t:-99);N.forEach(f=>f(t));R1(ss(t,487.2,488.5));
+   v(t,['D','F','H'].includes(s)?1:0);vh(t,zee?1:0);DK.zet(s=='M',t,[1,1,1]);PR.visible=L_.visible=s=='M';scC(s=='H'?t:-99);sc(zee?t:-99);N.forEach(f=>f(t));R1(ss(t,487.2,488.5));
    SL.visible=s=='I';if(SL.visible){const u=cl((t-479)/7.2),p=bp.getPoint(u),d=bp.getTangent(cl(u,.01,.99));SL.position.copy(p);SL.position.y=.002+.0012*Math.sin(t*2.1);SL.rotation.set(.03*Math.sin(t*1.7),Math.atan2(-d.z,d.x),.02*Math.sin(t*2.3));SL.roei(t)}
    const ld=s=='Q'||s=='R';for(const [i,o] of LB.entries()){o.visible=ld;const k=s5(t,505.6+i*.05,506.7+i*.05);o.position.copy(o.userData.q).lerp(o.userData.p,k);o.roei(k<1?t+i:0)}SR.zet(t,ld||s=='P'?1:0);MN(ld?t:-99,506.1,1.9,X.dorp.W.hoogte)}}});
 window.klaar=true;
