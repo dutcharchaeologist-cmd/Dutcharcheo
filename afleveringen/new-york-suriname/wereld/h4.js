@@ -14,7 +14,7 @@ const X=await wereld({stukken:[{id:'PS',s:'schilderij',n:'waterlant',b:25,verte:
  extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'WIC']],su:[[-9,'EN']]},bord:t=>[0,1]});X.F.NY.visible=false;X.dorp=await stadje(X,{zonder:[0,1,2]});X.bord=await naambord('NEW AMSTERDAM','NEW YORK');KM=await kamer();
   // echte stukken in de kamer: portret en schilderij aan de muur, kruithoorn en musket op tafel, papieren
   ST=await schilderij('stuyvesant',{b:37,glad:1.14,helder:1.22,leun:0,rand:2.6});const LS=await schilderij('straatje',{b:36,glad:1.14,helder:1.1,leun:0,rand:2.4});for(const [o,x,y] of [[ST,86,61],[LS,-84,57]]){KM.MU.add(o);o.position.set(x,y-o.h/2-2.6+6,1.2)}
-  const KH=await stuk('kruithoorn',{b:19,diep:1.2,licht:.4}),MK=await stuk('musket',{b:86,diep:.9,licht:.35});KM.TA.add(KH,MK);KH.position.set(40,.12,14);KH.rotation.set(-1.46,.0,.35);MK.position.set(66,.16,34);MK.rotation.set(-1.50,.06,0);
+  const KH=await stuk('kruithoorn',{b:19,diep:1.2,licht:.4,slag:[.035,-.045,.62,.022]}),MK=await stuk('musket',{b:86,diep:.9,licht:.35,slag:[.006,-.011,.62,.0055]});KM.TA.add(KH,MK);KH.position.set(40,.12,14);KH.rotation.set(-1.46,.0,.35);MK.position.set(66,.16,34);MK.rotation.set(-1.50,.06,0);
   PT=await papier('p_scheur',{b:46,krul:.35});PE=await papier('p_petitie',{b:64,krul:.35});const BR=scheurbrief({b:38,h:28});KM.TA.add(PT,PE,BR);PT.position.set(-30,.3,14);PT.rotation.y=.05;PE.position.set(2,1.5,20);PE.rotation.y=-.03;BR.position.set(24,.3,13);BR.rotation.y=-.07;
   const U1=onder(PT,[.68,.4625,.991,.463],{b:.16}),U2=onder(PT,[.572,.283,.913,.286],{b:.16}),U3=onder(PE,FC.p_petitie[0],{b:.16});
   const v=await vloot(engelseVloot(z));

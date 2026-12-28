@@ -47,6 +47,7 @@ R=[
  (z(63)+1.6,e(65)-.2,['Slave register of Suriname, 1830s',NA]),
  (z(66)+1.0,z(66)+2.5,['Sugar pot from a Rotterdam refinery, 1700 to 1841',RM]),
  (z(67)+.3,z(67)+2.2,['Fire at an Amsterdam sugar refinery, 1669','Attributed to Jan van der Heyden, by 1690, Rijksmuseum']),
+ (z(67)+2.4,z(68)+.75,['Fifty sugar loaves, one for each refinery: reconstruction']),
  (z(68)+1.2,e(68)+.6,['Auction ledger, Berbice, 21 and 22 July 1762','Middelburg Commercial Company, Zeeuws Archief']),
  # 6: Evertsen en Zeeland
  (z(69)+2.9,e(69)+.8,["The Four Days' Battle, June 1666",'Attributed to Willem van de Velde I, Rijksmuseum']),

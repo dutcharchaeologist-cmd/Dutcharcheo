@@ -1,6 +1,7 @@
 # maakt van het stadsmodel een drager voor de luchtfoto: driehoeken, middelpunt per gebouw, kleur per gebouw; en de foto zelf (ontgrauwd) met watermasker
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import pickle,numpy as np,cv2,json,time,mapbox_earcut as ec
-N='/tmp/claude-0/s/482401277063/scratchpad/nyc/';U='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';t0=time.time()
+N=WERK+'nyc/';U=WERK+'ny/film/';t0=time.time()
 p=np.load(N+'data/uit_pose1.npy');im=cv2.imread(N+'foto/battery.jpg');H0,W0=im.shape[:2]
 def Rm(yaw,pit,rol):
     cy,sy,cp,sp,cr,sr=np.cos(yaw),np.sin(yaw),np.cos(pit),np.sin(pit),np.cos(rol),np.sin(rol);f=np.array([sy*cp,cy*cp,sp]);r=np.array([cy,-sy,0.]);u=np.cross(r,f);return np.stack([r*cr+u*sr,-r*sr+u*cr,f])

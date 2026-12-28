@@ -19,9 +19,9 @@ const X=await wereld({stukken:[
  {id:'PW',s:'papier',n:'p_west',b:33,krul:.35,r:40,f:99,draai:-1,op:z(171)+.6,af:z(175)+1},
  {id:'BZ',s:'papier',n:'p_breda_zegels',b:40,krul:.4,r:84,f:99,draai:2,op:z(171)+.9,af:z(175)+1},
  {id:'HV',s:'film',n:'haven2012',b:17,leun:.45,r:1.7,f:-7.6,op:z(173)+1,af:z(176)+.75},
- {id:'B7',s:'papier',n:'p_1757',b:26,krul:.35,r:31,f:-38,draai:-2,op:z(177)+3,af:z(179)+2.3},
- {id:'K7',s:'papier',n:'p_k_1757',b:25,krul:.12,ruw:.4,r:59,f:-33,draai:3,op:z(178)+3.6,af:z(179)+2.4},
- {id:'K8',s:'papier',n:'p_k_1757b',b:23.5,krul:.12,ruw:.4,r:59,f:-47.5,draai:-1,op:z(179)-.75,af:z(179)+2.5}],
+ {id:'B7',s:'papier',n:'p_1757',b:26,krul:.35,r:31,f:-38,draai:-2,op:z(177)+3},
+ {id:'K7',s:'papier',n:'p_k_1757',b:25,krul:.12,ruw:.4,r:59,f:-33,draai:3,op:z(178)+3.6},
+ {id:'K8',s:'papier',n:'p_k_1757b',b:23.5,krul:.12,ruw:.4,r:59,f:-47.5,draai:-1,op:z(178)+.6,schuif:[z(179)-.95,62]}],
  sleutels:X=>[[z(150)+1.5,[31,93],40,-3,45,32],[e(150)-.2,[31.5,94],32,0,44,32],[z(151)+1.5,[62,9],56,-2,42,33],[z(152)+.4,[63.3,9.5],43,2,37,33],[e(152)+.4,[63.5,10.5],38,0,35,33],
   [z(153)+1.5,['WP',.0,-.02],44,-3,26,31],[e(153)+.2,['WP',.0,.02],36,0,27,31],[z(154)+1.3,m('P4','p_vrede1674',1,-.02,.10),29,-1,54,31],[e(154)+.1,m('P4','p_vrede1674',0,.02,.10),24,0,55,31],
   [z(155)+1.0,['F7',0,.03],54,2,52,31],[e(155)+.1,['F7',0,.03],50,1,53,31],[z(156)+1.1,['F2',0,.02],53,-2,52,31],[e(156)+.1,['F2',0,.02],50,-1,53,31],
@@ -39,10 +39,10 @@ const X=await wereld({stukken:[
  extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'NL'],[z(164)+.6,'EN']],su:[[-9,'NL']]},bord:t=>[1-ss(t,z(162)+.4,z(162)+1.2)+ss(t,z(164)-.4,z(164)+.5)-ss(t,z(174)+1.4,z(175)+.2)+ss(t,z(178)-.8,z(178)+.2),1]});
   X.dorp=await stadje(X,{zonder:[0,1,2]});X.bord=await naambord('NEW ORANGE','NEW YORK');
   X.K6.position.y=X.P6.position.y+X.P6.hoogte((66-55)/X.P6.b,(101-93)/X.P6.h)+.30;
-  const F=X.F2,cir=(u,v,r)=>inkt(Array.from({length:34},(_,i)=>{const a=-1.8+i/33*6.7;return [u+Math.cos(a)*r,v+Math.sin(a)*r*F.b/F.h*.8]}),{op:F,b:.16}),c1=cir(-.300,-.050,.060),c2=cir(.322,-.034,.092);
+  const F=X.F2,cir=(u,v,r,pl_=.8)=>inkt(Array.from({length:34},(_,i)=>{const a=-1.8+i/33*6.7;return [u+Math.cos(a)*r,v+Math.sin(a)*r*F.b/F.h*pl_]}),{op:F,b:.16}),c1=cir(-.290,-.050,.080),c2=cir(.331,-.047,.107,.66);
   const U=[onder(X.P6,FC.p_west56[0],{b:.10}),onder(X.E8,FC.p_evertsen1688[0],{b:.13}),onder(X.B7,FC.p_1757[0],{b:.10}),onder(X.B7,FC.p_1757[2],{b:.10}),onder(X.P4,FC.p_vrede1674[1],{b:.12})];
   // het lijkt een ruil: twee pijlen, en weer weg
-  const boog=(a,b,h)=>Array.from({length:22},(_,i)=>{const k=i/21;return [mix(a[0],b[0],k),mix(a[1],b[1],k)+h*Math.sin(k*Math.PI)]}),kl='#7a1a10',p1=inkt(boog([11,12],[53,12],13),{b:.8,kl}),p2=inkt(boog([53,7],[11,7],-9),{b:.8,kl}),k1=inkt([[48.6,17.4],[53.6,11.6],[46.8,12.4]],{b:.8,glad:0,kl}),k2=inkt([[15.6,1.6],[10.4,7.4],[17.2,6.6]],{b:.8,glad:0,kl});
+  const boog=(a,b,h)=>Array.from({length:22},(_,i)=>{const k=i/21;return [mix(a[0],b[0],k),mix(a[1],b[1],k)+h*Math.sin(k*Math.PI)]}),kl='#7a1a10',p1=inkt(boog([11,12],[53,12],13),{b:.8,kl}),p2=inkt(boog([53,7],[11,7],-9),{b:.8,kl}),punt=(a,p,b)=>{const o={b:.8,glad:0,kl},q=[inkt([a,p],o),inkt([p,b],o)];return (k,w=0)=>{q[0](Math.min(1,k*2),w);q[1](Math.max(0,k*2-1),w)}},k1=punt([51.9,18.9],[53.5,11.5],[46.0,13.2]),k2=punt([13.4,.3],[10.5,7.4],[18.2,7.0]);
   // de haven die je moet verdedigen: drie Hollandse schepen, en aan de rand komen er steeds meer Engelse bij
   const B=L=>L.map(([t,a,b,l=.46])=>[t,...rf(a,b),l]),v=await vloot([{vlag:'NL',y:0,baan:B([[z(174),-150,-150],[z(178)+2,-128,-170]])},{vlag:'NL',y:0,baan:B([[z(174),-40,-262],[z(178)+2,-14,-262]])},{vlag:'NL',y:0,baan:B([[z(174),130,-236],[z(178)+2,150,-226]])},
    ...[0,1,2,3,4].map(i=>({vlag:'EN',y:0,baan:B([[z(177)-1,-330+i*46,-60-i*66,.44],[z(177)+4,-268+i*48,-60-i*62,.44],[z(178)+2,-236+i*50,-58-i*58,.44]])}))]);

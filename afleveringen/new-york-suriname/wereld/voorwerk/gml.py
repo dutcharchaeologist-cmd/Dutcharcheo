@@ -1,9 +1,10 @@
 # haalt gebouwen binnen een venster uit het stadsmodel (voeten, EPSG:2263) -> lokale meters rond Fort Amsterdam
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import zipfile,re,sys,numpy as np,pickle,time
 from pyproj import Transformer
 da,x0,x1,y0,y1,out=sys.argv[1],*map(float,sys.argv[2:6]),sys.argv[6]
 T=Transformer.from_crs(4326,2263,always_xy=True);OX,OY=T.transform(-74.01370,40.70415);F=.3048006096012192
-z=zipfile.ZipFile('/tmp/claude-0/s/482401277063/scratchpad/nyc/data/da.zip');f=z.open('DA_WISE_GMLs/%s_3D_Buildings_Merged.gml'%da)
+z=zipfile.ZipFile(WERK+'nyc/data/da.zip');f=z.open('DA_WISE_GMLs/%s_3D_Buildings_Merged.gml'%da)
 S=b'<bldg:Building ';E=b'</bldg:Building>';buf=b'';B=[];n=0;t=time.time()
 rp=re.compile(rb'<gml:posList>([^<]+)</gml:posList>');ff=re.compile(rb'<gml:posList>\s*([-\d.]+) ([-\d.]+)')
 sp=re.compile(rb'<bldg:(Ground|Roof|Wall)Surface (.*?)</bldg:\1Surface>',re.S);poly=re.compile(rb'<gml:Polygon>(.*?)</gml:Polygon>',re.S)

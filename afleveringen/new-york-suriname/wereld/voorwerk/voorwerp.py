@@ -1,7 +1,8 @@
 # voorwerp.py NAAM : knipt een echt museumstuk los uit de foto en meet het relief, zodat het als voorwerp op de kaart kan staan
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import sys,cv2,numpy as np,json,os
-cv2.setNumThreads(2);sys.path.insert(0,'/tmp/claude-0/s/482401277063/scratchpad/ny/echt');from diep import diepte
-E='/tmp/claude-0/s/482401277063/scratchpad/ny/echt/';F='/tmp/claude-0/s/482401277063/scratchpad/ny/film/'
+cv2.setNumThreads(2);sys.path.insert(0,WERK+'ny/echt');from diep import diepte
+E=WERK+'ny/echt/';F=WERK+'ny/film/'
 def _c(k):
     import glob
     d=json.load(open(E+k+'.json'))

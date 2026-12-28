@@ -1,9 +1,10 @@
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import json,numpy as np
 from pyproj import Transformer
 T=Transformer.from_crs(4326,2263,always_xy=True);OX,OY=T.transform(-74.01370,40.70415);F=.3048006096012192
 def L(lo,la):x,y=T.transform(np.asarray(lo),np.asarray(la));return np.stack([(x-OX)*F,(y-OY)*F],-1)
 S={}
-for d in json.load(open('/tmp/claude-0/s/482401277063/scratchpad/nyc/data/straten.json')):
+for d in json.load(open(WERK+'nyc/data/straten.json')):
     if 'the_geom' not in d:continue
     for c in d['the_geom']['coordinates']:
         c=np.array(c);S.setdefault(d.get('full_street_name','?').strip(),[]).append(L(c[:,0],c[:,1]))

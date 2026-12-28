@@ -1,6 +1,7 @@
 # blad.py MAP [kolommen] : overzichtsvel van een map met echte beelden
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import sys,os,cv2,numpy as np
-cv2.setNumThreads(1);D='/tmp/claude-0/s/482401277063/scratchpad/ny/echt/'+sys.argv[1]+'/';k=int(sys.argv[2]) if len(sys.argv)>2 else 6;V=[]
+cv2.setNumThreads(1);D=WERK+'ny/echt/'+sys.argv[1]+'/';k=int(sys.argv[2]) if len(sys.argv)>2 else 6;V=[]
 for f in sorted(os.listdir(D)):
     if not f.lower().endswith(('.jpg','.png','.jpeg')):continue
     im=cv2.imread(D+f,cv2.IMREAD_REDUCED_COLOR_8 if os.path.getsize(D+f)>1500000 else cv2.IMREAD_REDUCED_COLOR_2)

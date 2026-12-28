@@ -1,7 +1,8 @@
 # hele voice-over uit twaalf delen, met extra stilte op gekozen plekken -> film/vo.wav, film/woorden.json, film/delen.json, film/zinnen.json
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import json,subprocess,re,difflib,numpy as np
 from scipy.io import wavfile
-SR=48000;V0=.45;OUT='/tmp/claude-0/s/482401277063/scratchpad/ny/film/'
+SR=48000;V0=.45;OUT=WERK+'ny/film/'
 # deel: (stilte na het deel, [(laatste woorden voor de stilte, extra seconden)])
 P={1:(1.3,[('All of it.',2.3),('For Suriname.',.7),('of South America.',1.5),('about that trade.',.5),('sixteen seventy-three.',.7),('Dutch held both.',1.2),('trade at all?',1.7),('change three times.',.4)]),
 2:(1.0,[('Dutch ship arrived.',.5),('Dutch, a canal.',1.6),('New Amsterdam.',1.0),('clear the land.',.9),('want this place?',.4),('with a hat.',.9),('became felt hats.',.7)]),

@@ -1,5 +1,5 @@
 // wereld.js : de tafel met de echte zeekaart, en alles wat erop staat. een hoofdstuk is een lijst met echte stukken en camerasleutels
-import * as T from 'three';import {film,S,cam,G,ss,s5,mix,cl,rnd,tx,doek} from './kern.js';import {ZONE,ZON,TD,LK} from './stad64.js';import {kaart,R_,F_,HOEK} from './kaart.js';import {schilderij,lijst} from './relief.js';import {papier} from './papier.js';import {stuk} from './stuk.js';import {filmpje} from './filmpje.js';
+import * as T from 'three';import {film,S,cam,G,ss,s5,mix,cl,rnd,tx,doek,ZACHT,teller} from './kern.js';import {ZONE,ZON,TD,LK} from './stad64.js';import {kaart,R_,F_,HOEK} from './kaart.js';import {schilderij,lijst} from './relief.js';import {papier} from './papier.js';import {stuk} from './stuk.js';import {filmpje} from './filmpje.js';
 const rd=Math.PI/180;export const AZ=-62.8,pl=(r,f,y=0)=>new T.Vector3(0,y,0).addScaledVector(R_,r).addScaledVector(F_,f);
 export const pchip=K=>{const t=K.map(k=>k[0]),n=K.length,m=K[0].length-1,D=[];for(let c=0;c<m;c++){const y=K.map(k=>k[c+1]),d=[],h=[];for(let k=0;k<n-1;k++){h.push(t[k+1]-t[k]);d.push((y[k+1]-y[k])/h[k])}const s=[d[0]];for(let k=1;k<n-1;k++)s.push(d[k-1]*d[k]>0?3*(h[k-1]+h[k])/((2*h[k]+h[k-1])/d[k-1]+(h[k]+2*h[k-1])/d[k]):0);s.push(d[n-2]);D.push([y,s])}
  return q=>{q=cl(q,t[0],t[n-1]);let k=0;while(k<n-2&&q>t[k+1])k++;const h=t[k+1]-t[k],s=(q-t[k])/h;return D.map(([y,z])=>y[k]*(1+2*s)*(1-s)**2+z[k]*h*s*(1-s)**2+y[k+1]*s*s*(3-2*s)+z[k+1]*h*s*s*(s-1))}};
@@ -14,7 +14,7 @@ export async function wereld({stukken=[],sleutels,extra,lichtstukken}){
   if(q.s=='schilderij'){o=await schilderij(q.n,{b:q.b||25,verte:q.verte||3.2,helder:q.helder||1,contrast:q.contrast||1,golf:q.golf??1,wolk:q.wolk??1,leun:q.leun??.49,rand:q.rand||1.5,glad:q.glad??1.14});if(q.naam){const p=plaatje(q.naam,Math.min(9,(q.b||25)*.42));p.position.set(0,(q.rand||1.5)*.5,.55);o.children[0].add(p)}}
   else if(q.s=='papier')o=await papier(q.n,{b:q.b||24,zegel:q.zegel||0,krul:q.krul??.5});
   else if(q.s=='film')o=await filmpje(q.n,{b:q.b||22,leun:q.leun??.42,helder:q.helder||1.05});
-  else if(q.s=='stuk')o=await stuk(q.n,{b:q.b||12,diep:q.diep??5,licht:q.licht??.55,ruw:q.ruw??.6,leun:q.leun??0,voet:q.voet||0});
+  else if(q.s=='stuk')o=await stuk(q.n,{b:q.b||12,diep:q.diep??5,licht:q.licht??.55,ruw:q.ruw??.6,leun:q.leun??0,voet:q.voet||0,slag:q.slag||null});
   o.position.copy(pl(q.r,q.f,q.y??.02));o.rotation.y=HOEK+(q.draai||0)*rd;X[q.id]=o;o.q=q;
   // op de golvende kaart: net boven het hoogste punt onder het vel of voorwerp
   if(q.y==null&&A.hg){let m=-9;const bb=(q.s=='papier'?o.b:o.b*.8)/2,hh=q.s=='papier'?o.h/2:q.s=='stuk'?1.5:1.;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const p=pl(q.r+i/3*bb,q.f+j/3*hh);m=Math.max(m,A.hg(p.x,p.z))}o.position.y=Math.max(.02,m+(q.s=='papier'?-.02:-.05))}
@@ -23,7 +23,7 @@ export async function wereld({stukken=[],sleutels,extra,lichtstukken}){
  ZONE.forEach((z,i)=>{z.uK.value=i<2?0:1e5;z.uKb.value=.4});
  // licht: warme lamp van linksvoor, dezelfde richting als in de opening
  const zon=new T.DirectionalLight(new T.Color(1,.91,.78),2.9),lucht=new T.HemisphereLight(new T.Color(.95,.86,.72),new T.Color(.30,.24,.18),1.15);zon.castShadow=true;zon.shadow.mapSize.set(4096,4096);S.add(zon,zon.target,lucht);S.background=new T.Color(.045,.030,.020);S.fog=new T.Fog(new T.Color(.045,.030,.020),260,900);
- const licht=(p,h)=>{zon.target.position.set(p.x,0,p.z);zon.position.copy(ZON).multiplyScalar(h*4+12).add(zon.target.position);Object.assign(zon.shadow.camera,{left:-h,right:h,top:h*.9,bottom:-h*.9,near:h<3?Math.max(1,h*1.2+6):1,far:h<3?h*7+18:h*8+30});zon.shadow.camera.updateProjectionMatrix();zon.shadow.bias=-.00025*Math.sqrt(h);zon.shadow.radius=2;zon.shadow.intensity=h>30?.62:.85;zon.target.updateMatrixWorld()};
+ const licht=(p,h)=>{zon.target.position.set(p.x,0,p.z);zon.position.copy(ZON).multiplyScalar(h*4+12).add(zon.target.position);Object.assign(zon.shadow.camera,{left:-h,right:h,top:h*1.2,bottom:-h*.6,near:h<3?Math.max(1,h*1.2+6):1,far:h<3?h*7+18:h*8+30});zon.shadow.camera.updateProjectionMatrix();{const c=zon.shadow.camera;zon.shadow.radius=teller(ZACHT*(c.far-c.near)/(2*h),TD.value);zon.shadow.bias=-(.012+.0016*h)/(c.far-c.near)};zon.shadow.intensity=h>30?.62:.85;zon.target.updateMatrixWorld()};
  {const c=ZON.y*zon.intensity/Math.PI,h=lucht.intensity/Math.PI;LK.value.set(zon.color.r*c+lucht.color.r*h,zon.color.g*c+lucht.color.g*h,zon.color.b*c+lucht.color.b*h)}
  if(extra)await extra(X);
  // sleutels: [t, doel, afstand, draai t.o.v. vooraanzicht, hoogtehoek, beeldhoek]; doel = 'id' , ['id',u,v] of [r,f]
@@ -40,8 +40,8 @@ export async function wereld({stukken=[],sleutels,extra,lichtstukken}){
   for(const o of L){const q=o.q,t0=q.op??-9,t1=q.af??1e9;
    // schuif: [begin, afstand opzij, duur] : een kaartje komt rustig van opzij binnen, in plaats van vlak langs de camera te vallen
    if(q.schuif){const [a,dr,du=.95]=q.schuif;o.bas??=o.position.clone();o.position.copy(o.bas).addScaledVector(R_,dr*(1-s5(t,a,a+du)))}
-   // wat wegvliegt, gooit geen schaduw meer over de kaart
-   if((t>t1)!==!!o.weg){o.weg=t>t1;o.traverse(m=>{if(m.isMesh){m.userData.cs??=m.castShadow;m.castShadow=o.weg?false:m.userData.cs}})}
+   // wat nog hoog in de lucht hangt of wegvliegt, gooit geen schaduw over de rest van de tafel
+   const lucht_=t>t1||t0>-5&&t<t0+.59&&(q.s=='papier'||q.s=='stuk');if(lucht_!==!!o.weg){o.weg=lucht_;o.traverse(m=>{if(m.isMesh){m.userData.cs??=m.castShadow;m.castShadow=o.weg?false:m.userData.cs}})}
    if(q.s=='schilderij'||q.s=='film'){const k=s5(t,t0,t0+1.3)*(1-s5(t,t1,t1+1.1));o.klap(t0<-5?1-s5(t,t1,t1+1.1):k);if(o.visible&&o.lagen){const zi=inbeeld(o,c);for(const y of o.lagen)y.visible=zi}if(o.visible){const l=o.punt(0,0),z=c.p.distanceTo(l)/o.b;o.zet(c.p,mix(q.diep0??.05,1,1-ss(z,1.12,2.1)))}}
    else if(q.s=='papier'){o.val(t0<-5?9:t-t0,o.van??=boven(o,t0,o.b*.6));if(t>t1)o.visible=t<t1+.9,o.children[0].position.y=60*Math.pow(cl((t-t1)/.9),2);for(const [a,d,f] of o.strepen)f(ss(t,a,a+d))}
    else{const k=t0<-5?9:(t-t0)/.62;o.visible=k>0&&t<t1+.8;if(k>0){o.van??=boven(o,t0,o.h);const y=k<1?o.van*(1-Math.pow(k,2.1)):.5*Math.exp(-(k-1)*5)*Math.abs(Math.sin((k-1)*9));o.children[0].position.y=y+(t>t1?60*Math.pow(cl((t-t1)/.8),2):0)}}

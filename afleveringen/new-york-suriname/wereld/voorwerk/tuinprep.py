@@ -1,7 +1,8 @@
 # van de nagetekende kaart (1916) naar een grond voor de maquette: tuinen, straten, velden, plus de plek van elke boom en rots
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import numpy as np,cv2,json
 from scipy import ndimage as nd
-P='/tmp/claude-0/s/482401277063/scratchpad/ny/echt/plan1916/';F='/tmp/claude-0/s/482401277063/scratchpad/ny/film/tex/'
+P=WERK+'ny/echt/plan1916/';F=WERK+'ny/film/tex/'
 T=cv2.imread(P+'tuin_ruw.jpg');N=T.shape[0];s=N/1228.;D=json.load(open(F+'stad1660.json'));px=lambda e,n:((e+480)*s,(748-n)*s);W=lambda x,y:(x/s-480,748-y/s)
 z=np.load(P+'kaart.npz');mx,my=[cv2.resize(z[k].astype(np.float32),(N,N),interpolation=cv2.INTER_LINEAR) for k in('mx','my')];dek=((mx>62)&(mx<2184)&(my>66)&(my<1596)).astype(np.uint8);dek_=cv2.GaussianBlur(cv2.erode(dek,np.ones((25,25),np.uint8)).astype(np.float32),(0,0),9)
 pol=lambda L,m=None:cv2.fillPoly(np.zeros((N,N),np.uint8) if m is None else m,[np.array([px(*q) for q in p],np.int32) for p in L],255)

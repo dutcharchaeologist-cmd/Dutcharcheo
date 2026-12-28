@@ -7,16 +7,27 @@ import * as T from 'three';
   return material.specularColor*min(60.,a2/(12.566*d*d*max(.1,l2*.25)*(material.roughness+.5)));}
  `+s.slice(j)}
  {const n='shadowmap_pars_fragment',s=C[n],i=s.indexOf('float getShadow( sampler2D shadowMap'),m2=/#if\s+NUM_POINT_LIGHT_SHADOWS\s*>\s*0/.exec(s.slice(i)),e=m2?i+m2.index:s.lastIndexOf('#endif');if(i<0||e<0)throw new Error('getShadow '+i+' '+e+' '+s.slice(i,i+80));C[n]=s.slice(0,i)+`float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowIntensity, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
-  shadowCoord.xyz/=shadowCoord.w;shadowCoord.z+=shadowBias;if(shadowCoord.x<0.||shadowCoord.x>1.||shadowCoord.y<0.||shadowCoord.y>1.||shadowCoord.z>1.)return 1.;
-  vec2 tx=shadowRadius/shadowMapSize,u=shadowCoord.xy;float z=shadowCoord.z;
-  float s=texture2DCompare(shadowMap,u,z)+texture2DCompare(shadowMap,u+tx*vec2(-.72,-.66),z)+texture2DCompare(shadowMap,u+tx*vec2(.70,-.70),z)+texture2DCompare(shadowMap,u+tx*vec2(-.68,.72),z)+texture2DCompare(shadowMap,u+tx*vec2(.72,.68),z);
-  if(shadowRadius>8.||s>.5&&s<4.5){float h=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;vec2 r=vec2(cos(h),sin(h));s=0.;for(int i=0;i<18;i++){float q=sqrt((float(i)+.5)/18.);s+=texture2DCompare(shadowMap,u+tx*r*q,z);r=mat2(-.73736888,.67549029,-.67549029,-.73736888)*r;}s/=18.;}else s=step(2.5,s);
-  return mix(1.,s,shadowIntensity);}
+  // zachte schaduw zoals van een echt raam: scherp waar iets de grond raakt, steeds zachter naarmate het hoger zit. shadowRadius = halve schaduwbreedte per stukje afstand
+  shadowCoord.xyz/=shadowCoord.w;vec3 ax=dFdx(shadowCoord.xyz),ay=dFdy(shadowCoord.xyz);shadowCoord.z+=shadowBias;if(shadowCoord.x<0.||shadowCoord.x>1.||shadowCoord.y<0.||shadowCoord.y>1.||shadowCoord.z>1.)return 1.;
+  float dt=ax.x*ay.y-ax.y*ay.x;vec2 g=abs(dt)<1e-16?vec2(1e3):vec2(ay.y*ax.z-ax.y*ay.z,ax.x*ay.z-ay.x*ax.z)/dt;float gs=max(length(g),1e-6),gx=max(0.,gs-.45);g*=min(1.,.45/gs); // gx: vlak dat het licht bijna langs zich heen krijgt
+  // de laatste cijfers van shadowRadius tellen de beeldjes, zodat de korrel in de schaduwrand elk beeld anders valt en uitmiddelt
+  float ii=floor(fract(shadowRadius*1000.+.002)*16.);vec2 u=shadowCoord.xy;float z=shadowCoord.z,h=fract(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))+ii*.61803)*6.2832,sr=min(.034,.004+.045*shadowRadius),zb=0.,n=0.;vec2 r=vec2(cos(h),sin(h)),r0=r;const mat2 g1=mat2(-0.73736888,0.67549029,-0.67549029,-0.73736888),g2=mat2(0.08742572,-0.99617104,0.99617104,0.08742572),g3=mat2(0.60843886,0.79360075,-0.79360075,0.60843886);
+  for(int i=0;i<12;i++){vec2 o=r*sr*(float(i)+.3)/12.;float d=unpackRGBAToDepth(texture2D(shadowMap,u+o));if(d<z+dot(o,g)+shadowBias-gx*length(o)){zb+=d;n+=1.;}r=g1*r;}
+  if(n<.5)return 1.;
+  float w=clamp((z-zb/n)*shadowRadius+2.2/shadowMapSize.x,4./shadowMapSize.x,.055),s=0.;r=g1*r0;
+  for(int i=0;i<12;i++){vec2 o=r*w*sqrt((3.*float(i)+1.5)/36.);s+=texture2DCompare(shadowMap,u+o,z+dot(o,g)-gx*length(o));r=g3*r;}
+  float rand_=smoothstep(0.,.075,min(min(u.x,1.-u.x),min(u.y,1.-u.y)))*shadowIntensity; // aan de rand van het schaduwgebied loopt alles zacht uit
+  if(n>11.5&&s<.5)return 1.-rand_;
+  vec2 ra=r0,rb=g2*r0;for(int i=0;i<12;i++){vec2 o=ra*w*sqrt((3.*float(i)+.5)/36.);s+=texture2DCompare(shadowMap,u+o,z+dot(o,g)-gx*length(o));o=rb*w*sqrt((3.*float(i)+2.5)/36.);s+=texture2DCompare(shadowMap,u+o,z+dot(o,g)-gx*length(o));ra=g3*ra;rb=g3*rb;}
+  return mix(1.,s/36.,rand_);}
  `+s.slice(e)}
  // vlakken die je precies van opzij ziet gaven soms een deling door nul: witte spatten. dat vangen we hier op
  ver('bumpmap_pars_fragment','return normalize( abs( fDet ) * surf_norm - vGrad );','vec3 pn_=abs(fDet)*surf_norm-vGrad;float pm_=max(max(abs(pn_.x),abs(pn_.y)),abs(pn_.z));return pm_>0.&&pm_<1e30?normalize(pn_/pm_):normalize(surf_norm);');
  C.opaque_fragment='if(any(isnan(outgoingLight))||any(isinf(outgoingLight)))outgoingLight=diffuseColor.rgb*.25;outgoingLight=clamp(outgoingLight,vec3(0.),vec3(60.));\n'+C.opaque_fragment;
  ver('lights_fragment_begin','( directLight.visible && receiveShadow )','( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0.0 )')}
+// het licht valt door een groot raam: hoe hoger iets boven de tafel zit, hoe zachter en lichter zijn schaduw
+export const teller=(r,t)=>Math.round(r*1000)/1000+(((Math.round(t*96)%16)+16)%16)/16*.001;
+export const ZACHT=+(globalThis.VRAAG?.get('zacht')??.11);
 export const W=window.BR||1280,H=Math.round(W*9/16),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 export const ss=(x,a,b)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},s5=(x,a,b)=>{x=cl((x-a)/(b-a));return x*x*x*(x*(6*x-15)+10)},mix=(a,b,k)=>a+(b-a)*k,rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 export const ren=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});ren.setSize(W,H,false);document.body.append(ren.domElement);

@@ -1,7 +1,8 @@
 # land, water en grondschildering van 1660: hoogte en kustafstand (binnen fijn, buiten grof), grondkaart 4096, bomen
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import json,numpy as np,cv2,time
 from pyproj import Transformer
-t0=time.time();N='/tmp/claude-0/s/482401277063/scratchpad/nyc/';U='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';S=json.load(open(N+'data/stad1660.json'))
+t0=time.time();N=WERK+'nyc/';U=WERK+'ny/film/';S=json.load(open(N+'data/stad1660.json'))
 T=Transformer.from_crs(4326,2263,always_xy=True);OX,OY=T.transform(-74.01370,40.70415);F=.3048006096012192
 LL=lambda L:np.stack([(lambda x,y:((x-OX)*F,(y-OY)*F))(*T.transform(lo,la)) for la,lo in L])
 k=np.array(S['kust']);NW=np.array([(330,1600),(560,2700),(760,4200),(1200,9000)]);NO=np.array([(9000,12000),(2900,5200),(2450,3300),(2420,2100),(2380,1200),(2180,880),(1700,870),(1250,820),(900,640),(720,470),(600,300)])

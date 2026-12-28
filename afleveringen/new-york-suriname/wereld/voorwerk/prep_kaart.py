@@ -1,7 +1,8 @@
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import numpy as np,cv2
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
-U='/tmp/claude-0/s/482401277063/scratchpad/ny/film/tex/';im=np.array(Image.open('/tmp/claude-0/s/482401277063/scratchpad/ny/kaart/chart2.jpg').convert('RGB'))
+U=WERK+'ny/film/tex/';im=np.array(Image.open(WERK+'ny/kaart/chart2.jpg').convert('RGB'))
 k=8192/im.shape[1];im=cv2.resize(im,(8192,int(round(im.shape[0]*k))),interpolation=cv2.INTER_AREA);H,W=im.shape[:2]
 # papier los van de zwarte achtergrond
 s=cv2.resize(im,(2048,int(H/4)),interpolation=cv2.INTER_AREA);g=s.max(2);d=(g<62).astype(np.uint8);d=cv2.morphologyEx(d,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));f=np.pad(d,1,constant_values=1);n,l,st,_=cv2.connectedComponentsWithStats(f);bg=(l==l[0,0])[1:-1,1:-1].astype(np.uint8);bg=cv2.dilate(bg,np.ones((5,5),np.uint8));a=cv2.GaussianBlur((1-bg)*255,(0,0),1.2);cv2.imwrite(U+'kaart_a.png',a)

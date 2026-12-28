@@ -1,7 +1,8 @@
 # knipt het verzegelde stuk los van de witte achtergrond en meet het relief van het waszegel; aan de kleuren verandert niets
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import cv2,numpy as np,json,sys
-sys.path.insert(0,'/tmp/claude-0/s/482401277063/scratchpad/ny/echt');from diep import diepte
-E='/tmp/claude-0/s/482401277063/scratchpad/ny/echt/';F='/tmp/claude-0/s/482401277063/scratchpad/ny/film/'
+sys.path.insert(0,WERK+'ny/echt');from diep import diepte
+E=WERK+'ny/echt/';F=WERK+'ny/film/'
 i=cv2.imread(E+'bron/breda.jpg');i=i[60:2888,60:3560];H,W=i.shape[:2];m=i.min(2)
 bg=(m>247).astype(np.uint8);k=cv2.copyMakeBorder(bg,1,1,1,1,cv2.BORDER_CONSTANT,value=1);n,l,s,_=cv2.connectedComponentsWithStats(k,connectivity=4);gr=[q for q in range(1,n) if s[q,4]>1200 and k[l==q][0]==1];bg=np.isin(l,gr+[l[0,0]])[1:-1,1:-1]
 vast=cv2.morphologyEx((~bg).astype(np.uint8),cv2.MORPH_OPEN,np.ones((61,61),np.uint8));vast=cv2.copyMakeBorder(vast,60,60,60,60,cv2.BORDER_CONSTANT,value=0);vast=cv2.morphologyEx(vast,cv2.MORPH_CLOSE,np.ones((21,21),np.uint8))[60:-60,60:-60]

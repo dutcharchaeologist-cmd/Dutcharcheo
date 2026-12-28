@@ -1,7 +1,8 @@
 # maakt de stad van 1660 uit de Castello-kaart: blokken, huizen, tuinen, gracht, wal, kustlijn, in meters rond het fort
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import numpy as np,json
 from scipy.interpolate import RBFInterpolator
-N='/tmp/claude-0/s/482401277063/scratchpad/nyc/';k=3000/2284
+N=WERK+'nyc/';k=3000/2284
 # kaartpunt (getoond) -> echte plek (m)
 P=np.array([(1735,478,168.8,401.3),(1735,1350,486,155.9),(1735,1003,354.6,248.4),(1735,718,255.5,330.3),(1485,725,212,237.3),(1183,840,181.6,89.8),(1015,1017,179.4,-13.6),(945,1088,177.6,-77.2),(690,985,59.2,-115.7),(820,832,43.2,-11),(985,640,31.5,98.7),(1468,500,100.7,291.5),(545,770,-61.8,-110.1),(770,890,49.4,-61.6),(1365,1200,334,70.3),(1360,1245,358.7,42.8),(760,645,-2,-6)],float)
 F=RBFInterpolator(P[:,:2]*k,P[:,2:],kernel='thin_plate_spline',smoothing=60000.,degree=1)

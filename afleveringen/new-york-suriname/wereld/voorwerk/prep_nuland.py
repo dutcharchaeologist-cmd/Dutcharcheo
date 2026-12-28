@@ -1,7 +1,8 @@
 # landmasker van nu: gebouwen en straten, opgeblazen en gesloten (10 m per punt), voor plekken die de foto niet zag
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import pickle,numpy as np,cv2,json,sys
-sys.path.insert(0,'/tmp/claude-0/s/482401277063/scratchpad/nyc');from geo import S
-N='/tmp/claude-0/s/482401277063/scratchpad/nyc/';U='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';x0,y0,st,n=-700,-2600,8.,640
+sys.path.insert(0,WERK+'nyc');from geo import S
+N=WERK+'nyc/';U=WERK+'ny/film/';x0,y0,st,n=-700,-2600,8.,640
 M=np.zeros((n,n),np.uint8);P=lambda q:np.round(((np.asarray(q,float)[:,:2]-[x0,y0])/st*[1,-1]+[0,n])*16).astype(np.int32)
 for f in('man.pkl','bkl.pkl'):
     for b,g in pickle.load(open(N+'data/'+f,'rb'))['geb']:

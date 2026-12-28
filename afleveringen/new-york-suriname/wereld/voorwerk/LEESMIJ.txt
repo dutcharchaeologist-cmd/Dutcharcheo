@@ -1,0 +1,4 @@
+Voorwerk: scripts waarmee de scans, kaarten, uitsneden en 3D-gegevens zijn klaargemaakt.
+Ze lezen de gedownloade bronbeelden uit een werkmap die niet in deze openbare map staat (scans, stem en geluiden horen daar niet thuis).
+Zet die map als "werkmap" naast de map "afleveringen", of geef de plek door met:  export NY_WERK=/pad/naar/werkmap/
+Welke scan waar vandaan komt staat in ../../bronnen.csv.

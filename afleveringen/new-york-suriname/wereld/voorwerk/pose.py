@@ -1,6 +1,7 @@
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import pickle,numpy as np,json
 from scipy.optimize import least_squares
-d=pickle.load(open('/tmp/claude-0/s/482401277063/scratchpad/nyc/data/man.pkl','rb'));D={b:P for b,P in d['geb']}
+d=pickle.load(open(WERK+'nyc/data/man.pkl','rb'));D={b:P for b,P in d['geb']}
 def dak(b,mn=100):
     def opp(a):x,y=a[:,0],a[:,1];return abs(np.dot(x,np.roll(y,1))-np.dot(y,np.roll(x,1)))/2
     return sorted([a[0] for a in D[b]['Roof'] if opp(a[0])>mn],key=lambda a:-a[:,2].mean())
@@ -27,4 +28,4 @@ if __name__=='__main__':
             a=np.radians(az);p0=np.array([-dist*np.sin(a),-100-dist*np.cos(a),400,a,-.25,0,3300.]);p,e=fit(C,p0);s=np.sqrt((e**2).sum(1))
             if best is None or np.median(s)<best[0]:best=(np.median(s),p,s)
     print('mediaan fout px',best[0]);print('pos %.0f %.0f %.0f yaw %.2f pitch %.2f roll %.2f f %.0f'%(*best[1][:3],*np.degrees(best[1][3:6]),best[1][6]));print(np.round(best[2],1))
-    np.save('/tmp/claude-0/s/482401277063/scratchpad/nyc/data/pose0.npy',best[1])
+    np.save(WERK+'nyc/data/pose0.npy',best[1])

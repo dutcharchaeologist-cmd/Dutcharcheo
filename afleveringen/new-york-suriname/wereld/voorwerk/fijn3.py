@@ -1,5 +1,6 @@
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import sys,numpy as np,cv2,time
-exec(open('/tmp/claude-0/s/482401277063/scratchpad/nyc/fijn.py').read().split("if __name__=='__main__':")[0])
+exec(open(WERK+'nyc/fijn.py').read().split("if __name__=='__main__':")[0])
 def proj(p,X):
     Q=(R(*p[3:6])@(X-p[:3]).T).T;x=Q[:,0]/Q[:,2];y=Q[:,1]/Q[:,2];r2=x*x+y*y;s=1+(p[7] if len(p)>7 else 0)*r2;c=p[8:10] if len(p)>9 else (0,0)
     return np.stack([1920+c[0]+p[6]*x*s,1280+c[1]-p[6]*y*s],1)

@@ -1,12 +1,13 @@
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import numpy as np,cv2,json,sys
-sys.argv=['x'];exec(open('/tmp/claude-0/s/482401277063/scratchpad/ny/echt/plan1916/pas.py').read())
+sys.argv=['x'];exec(open(WERK+'ny/echt/plan1916/pas.py').read())
 IM=cv2.imread('/root/.claude/uploads/b2300da6-395c-515e-9ab1-1469cbc03f38/a96744a8-image.jpg')
 N=4096;K=256;f=F(None,.25);g=(np.arange(K+1)/K*1228-480);X,Y=np.meshgrid(g,268-g);q=f(np.c_[X.ravel(),Y.ravel()]).reshape(K+1,K+1,2).astype(np.float32)
 # van grof raster naar vol (bikubisch)
 def groot(a):
     u=(np.arange(N)+.5)/N*K;mx,my=np.meshgrid(u.astype(np.float32),u.astype(np.float32));return cv2.remap(a,mx,my,cv2.INTER_CUBIC)
 mx,my=groot(q[...,0]),groot(q[...,1]);T=cv2.remap(IM,mx,my,cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_CONSTANT,borderValue=(0,0,0))
-np.savez_compressed('kaart.npz',mx=mx[::4,::4],my=my[::4,::4]);cv2.imwrite('tuin_ruw.jpg',T,[1,93]);D=json.load(open('/tmp/claude-0/s/482401277063/scratchpad/ny/film/tex/stad1660.json'))
+np.savez_compressed('kaart.npz',mx=mx[::4,::4],my=my[::4,::4]);cv2.imwrite('tuin_ruw.jpg',T,[1,93]);D=json.load(open(WERK+'ny/film/tex/stad1660.json'))
 v=T.copy();s=N/1228.;px=lambda e,n:(int((e+480)*s),int((748-n)*s))
 for b in D['blokken']:cv2.polylines(v,[np.array([px(*p) for p in b['p']],np.int32)],True,(255,0,0),2,cv2.LINE_AA)
 for h in D['huizen']:

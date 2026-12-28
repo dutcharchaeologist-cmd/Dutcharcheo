@@ -1,7 +1,8 @@
 # legt de echte kustlijn (Natural Earth, publiek domein) op de zeekaart van 1659, met ijkpunten
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import json,numpy as np,cv2,sys
 from scipy.interpolate import RBFInterpolator
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/echt/zee/';P=json.load(open(D+'ijk.json'))
+D=WERK+'ny/echt/zee/';P=json.load(open(D+'ijk.json'))
 m=lambda la:np.degrees(np.log(np.tan(np.pi/4+np.radians(la)/2)))
 A=np.array([[lo,m(la),1] for la,lo,_,_ in P.values()]);B=np.array([[x,y] for _,_,x,y in P.values()],float)
 M,_,_,_=np.linalg.lstsq(A,B,rcond=None);r=B-A@M
@@ -24,7 +25,7 @@ def kaartland(W,H,s):
         a=np.c_[np.clip(a[:,0],-125,50),np.clip(a[:,1],-40,72)];n=max(1,1);d=np.r_[0,np.cumsum(np.hypot(*np.diff(a,axis=0).T))];t=np.unique(np.r_[d,np.arange(0,d[-1],1.)]);b=np.c_[np.interp(t,d,a[:,0]),np.interp(t,d,a[:,1])];p=F(b[:,0],b[:,1])*s;lijn.append(p);cv2.fillPoly(L,[np.round(p).astype(np.int32)],0 if k else 255)
     return L,lijn
 if __name__=='__main__':
-    im=cv2.imread('/tmp/claude-0/s/482401277063/scratchpad/ny/film/tex/kaart.jpg');s=.25;im=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA);H,W=im.shape[:2];L,l=kaartland(W,H,s*8192/8560)
+    im=cv2.imread(WERK+'ny/film/tex/kaart.jpg');s=.25;im=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA);H,W=im.shape[:2];L,l=kaartland(W,H,s*8192/8560)
     v=im.copy();sea=L==0;v[sea]=(v[sea]*np.array([1.,.86,.66])).astype(np.uint8)
     for p in l:cv2.polylines(v,[np.round(p).astype(np.int32)],True,(0,0,255),1,cv2.LINE_AA)
     cv2.imwrite(D+'over.jpg',v,[1,88]);print(v.shape)

@@ -1,6 +1,7 @@
 # Suriname: rivier, oever, open plekken, suikerrietvelden en bos rond het fort, in meters (schaalmodel, illustratief)
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import numpy as np,cv2,json
-U='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';n=700;st=6.;x0=y0=-2100
+U=WERK+'ny/film/';n=700;st=6.;x0=y0=-2100
 R=np.array([(1500,-2600),(1010,-1750),(690,-1120),(520,-560),(470,-60),(520,420),(740,940),(1060,1480),(1500,2300)],float)
 from scipy.interpolate import CubicSpline
 t=np.arange(len(R));q=np.linspace(0,len(R)-1,400);C=np.stack([CubicSpline(t,R[:,0])(q),CubicSpline(t,R[:,1])(q)],1);X,Y=np.meshgrid(x0+np.arange(n)*st,y0+(n-1-np.arange(n))*st)

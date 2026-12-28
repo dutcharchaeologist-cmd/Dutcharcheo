@@ -1,6 +1,7 @@
 # haalt grote foto's van het Rijksmuseum op via de open gegevens (CC0/publiek domein), rustig achter elkaar
+import os as _os;WERK=_os.environ.get('NY_WERK',_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..','..','werkmap',''))
 import sys,json,subprocess,time,os,re
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/echt/rm/';UA='HistoryDocumentaryResearch/1.0'
+D=WERK+'ny/echt/rm/';UA='HistoryDocumentaryResearch/1.0'
 def j(u):
     for k in range(3):
         r=subprocess.run(['curl','-sL','-m','25','-H','Accept: application/ld+json','-A',UA,u],capture_output=True,text=True).stdout
