@@ -1,10 +1,10 @@
 # bronregels.py : alle bronregels in beeld, op tijd van de opgenomen stem. schrijft teksten.json en bronregels.csv
-import json,csv
+import json,csv,os
 D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');Z=json.load(open(D+'zinnen.json'));z=lambda i:Z[i]['van'];e=lambda i:Z[i]['tot']
 RM='Rijksmuseum, Amsterdam';NA='Nationaal Archief, The Hague';NY='New York State Archives';JCB='John Carter Brown Library, CC BY 4.0';BG='Netherlands Institute for Sound and Vision'
 HOED=['Hat of Hendrik Casimir I, 1612 to 1640',RM]
 # de datumregels bij de forten komen uit forten.json, zodat vlaggen, labels en jaartallen een bron hebben
-MO={m['id']:m['regel_in_beeld'] for m in json.load(open(D+'forten.json'))['momenten']}
+MO={m['id']:m['regel_in_beeld'] for m in json.load(open(next(p for p in (D+'forten.json',D+'../forten.json') if os.path.exists(p))))['momenten']}
 R=[
  # opening
  (.6,3.3,['Lower Manhattan from the air, 2014','Photo: Jon Flobrant']),
