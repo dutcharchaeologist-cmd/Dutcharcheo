@@ -11,7 +11,7 @@ const X=await wereld({stukken:[
  {id:'P6',s:'papier',n:'p_west56',b:36,krul:.35,r:55,f:101,draai:1,op:z(155),af:z(164)},
  {id:'K6',s:'papier',n:'p_k_art6',b:24,krul:.12,ruw:.4,r:66,f:93,y:1.6,draai:3,op:z(156)+.4,schuif:[z(157)+1.5,46],af:z(163)-.4},
  {id:'EV',s:'schilderij',n:'evertsen',b:26,verte:1.8,golf:0,wolk:0,helder:1.12,r:2,f:109,op:z(162)+1,naam:['CORNELIS EVERTSEN']},
- {id:'HD',s:'stuk',n:'hoed',b:12,diep:5,r:17,f:97,licht:.75,op:z(163)+1.5},
+ {id:'HD',s:'stuk',n:'hoed',b:12,diep:5,r:17,f:97,licht:.75,voet:.60,op:z(163)+1.5},
  {id:'E8',s:'papier',n:'p_evertsen1688',b:52,krul:.35,r:57,f:100,draai:1,op:z(164)+1,af:z(169)+1},
  {id:'WR',s:'film',n:'williamrex',b:24,leun:.5,r:99,f:107,op:z(164)+1.3,af:z(169)+1},
  {id:'MJ',s:'stuk',n:'medaljames',b:13,diep:1.2,r:117,f:96,licht:.6,op:z(167)-.1,af:z(169)+1},

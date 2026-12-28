@@ -14,7 +14,7 @@ export async function wereld({stukken=[],sleutels,extra,lichtstukken}){
   if(q.s=='schilderij'){o=await schilderij(q.n,{b:q.b||25,verte:q.verte||3.2,helder:q.helder||1,contrast:q.contrast||1,golf:q.golf??1,wolk:q.wolk??1,leun:q.leun??.49,rand:q.rand||1.5,glad:q.glad??1.14});if(q.naam){const p=plaatje(q.naam,Math.min(9,(q.b||25)*.42));p.position.set(0,(q.rand||1.5)*.5,.55);o.children[0].add(p)}}
   else if(q.s=='papier')o=await papier(q.n,{b:q.b||24,zegel:q.zegel||0,krul:q.krul??.5});
   else if(q.s=='film')o=await filmpje(q.n,{b:q.b||22,leun:q.leun??.42,helder:q.helder||1.05});
-  else if(q.s=='stuk')o=await stuk(q.n,{b:q.b||12,diep:q.diep??5,licht:q.licht??.55,ruw:q.ruw??.6,leun:q.leun??0});
+  else if(q.s=='stuk')o=await stuk(q.n,{b:q.b||12,diep:q.diep??5,licht:q.licht??.55,ruw:q.ruw??.6,leun:q.leun??0,voet:q.voet||0});
   o.position.copy(pl(q.r,q.f,q.y??.02));o.rotation.y=HOEK+(q.draai||0)*rd;X[q.id]=o;o.q=q;
   // op de golvende kaart: net boven het hoogste punt onder het vel of voorwerp
   if(q.y==null&&A.hg){let m=-9;const bb=(q.s=='papier'?o.b:o.b*.8)/2,hh=q.s=='papier'?o.h/2:q.s=='stuk'?1.5:1.;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const p=pl(q.r+i/3*bb,q.f+j/3*hh);m=Math.max(m,A.hg(p.x,p.z))}o.position.y=Math.max(.02,m+(q.s=='papier'?-.02:-.05))}
