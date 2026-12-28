@@ -18,8 +18,8 @@ def rest():
     for i,n in((11,'hekken'),(24,'poort'),(25,'poort2'),(26,'kade'),(27,'brug'),(28,'brug'),(29,'brug'),(30,'steiger')):bouwdeel(A[i],n)
     r=A[23];P_=punten(r,0);F=pak(r,'ix',np.uint32).reshape(-1,3);o0=netje('paal',P_,F,foto('paal',('rough_wood_diff_4k.jpg','rough_wood_nor_gl_4k.jpg','rough_wood_rough_4k.jpg'),(.4,2.),(1.0,.86,.66),(.6,1),1.,hel=1.5,verz=.7),None,1);me=o0.data;C().unlink(o0)
     for m in exemplaren(r):o=bpy.data.objects.new('paal',me);o.matrix_world=Matrix(m);C().link(o)
-def alles(vl='WIC',t=0.,ver=1,planten_=26000,fort=1,wind=(.88,.47)):
-    G=Grond();B=bomen.soorten();terrein();n=huizen_neer(G);rest();fort and fortdelen(vl,t,1.,wind);b=bos(G,B,ver);b+=ver_bos(G,B) if ver else 0;x,y=tuinen(B,planten_);p=planten(G,x,y,B['struik'][1],.22,.62) if planten_ else 0;mn=mensen();print('huizen',n,'mensen',mn,'bomen',b,'planten',p,flush=True);return G,B
+def alles(vl='WIC',t=0.,ver=1,planten_=26000,fort=1,wind=(.88,.47),hoogte=1.):
+    G=Grond();B=bomen.soorten();terrein();n=huizen_neer(G);rest();fort and fortdelen(vl,t,hoogte,wind);b=bos(G,B,ver);b+=ver_bos(G,B) if ver else 0;x,y=tuinen(B,planten_);p=planten(G,x,y,B['struik'][1],.22,.62) if planten_ else 0;mn=mensen();print('huizen',n,'mensen',mn,'bomen',b,'planten',p,flush=True);return G,B
 STAND={'haven':((-95,-395,46),(95,20,8),35,'WIC'),'fort':((-215,-150,78),(-5,20,6),38,'UNIE'),'straat':((150,-150,46),(60,120,6),32,'WIC')}
 if __name__=='__main__':
     U_=sys.argv[1];W=int(sys.argv[2]);SP=int(sys.argv[3]);st=sys.argv[4];p,q,l,vl=STAND[st];T=0.

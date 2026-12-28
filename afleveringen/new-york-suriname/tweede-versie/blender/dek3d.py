@@ -132,7 +132,7 @@ def walstuk(poorten=(-3.9,0,3.9),lengte=8.):
         while y<1.05:vl.doos((q+random.uniform(-.06,.06),y+.11,.02),(1.25+.08*random.random(),.105,.035),None,Matrix.Rotation(random.uniform(-.01,.01),3,'Z'),0,.01);y+=.225
     vl.maak('bedding',don)
     def h_(x,y):# hoogte van de wal
-        q=min(poorten,key=lambda p:abs(p-x));open_=.40+max(0,(y-1.2))*.26;t=min(1,max(0,(abs(x-q)-open_)/.22));t=t*t*(3-2*t);top=1.42-.10*max(0,y-1.4)*.35+.07*noise.noise(V((x*.8,y*.8,0)))+.03*noise.noise(V((x*3,y*3,5)));zool=.40-.05*max(0,y-1.2);return zool+(top-zool)*t
+        q=min(poorten,key=lambda p:abs(p-x));open_=.40+max(0,(y-1.2))*.26;t=min(1,max(0,(abs(x-q)-open_)/.22));t=t*t*(3-2*t);top=1.14-.10*max(0,y-1.4)*.55+.07*noise.noise(V((x*.8,y*.8,0)))+.03*noise.noise(V((x*3,y*3,5)));zool=.40-.05*max(0,y-1.2);return zool+(top-zool)*t
     v,f=[],[];nx,ny=420,90;ys=[1.16+(y/ny)**1.15*3.6 for y in range(ny+1)]
     for i in range(nx+1):
         x=-lengte+2*lengte*i/nx
@@ -144,15 +144,15 @@ def walstuk(poorten=(-3.9,0,3.9),lengte=8.):
     maas('wal',v,f,zode,1)
     # binnenkant: vlechtwerk van takken tussen palen
     tw=Hout();n=0
-    for z in np.arange(.03,1.34,.050):
+    for z in np.arange(.11,1.06,.2035):
         for q0,q1 in [(-lengte,poorten[0]-.44)]+[(a+.44,b-.44) for a,b in zip(poorten,poorten[1:])]+[(poorten[-1]+.44,lengte)]:
             st=[(q0,q1)]
-            for a,b in st:tw.doos(((a+b)/2,1.13+.018*(-1)**n,z),((b-a)/2,.021,.026),(lambda k:(k,k*.93,k*.85))(random.uniform(.55,1.1)),Matrix.Rotation(random.uniform(-.004,.004),3,'Y'),0,.012)
+            for a,b in st:tw.doos(((a+b)/2,1.13+random.uniform(-.006,.006),z),((b-a)/2,.028,.1005),(lambda k:(k,k*.95,k*.88))(random.uniform(.60,1.1)),Matrix.Rotation(random.uniform(-.002,.002),3,'Y'),0,.012)
         n+=1
-    for x in np.arange(-lengte,lengte,.46):
-        if min(abs(x-q) for q in poorten)>.46:tw.doos((x,1.08,.70),(.026,.026,.72),(.8,.72,.62),Matrix.Rotation(random.uniform(-.03,.03),3,'Y'),2,.014)
+    for x in np.arange(-lengte,lengte,1.02):
+        if min(abs(x-q) for q in poorten)>.50:tw.doos((x,1.06,.58),(.055,.045,.62),(.8,.72,.62),Matrix.Rotation(random.uniform(-.03,.03),3,'Y'),2,.014)
     for q in poorten:
-        for z in np.arange(.03,.38,.05):tw.doos((q,1.13,z),(.46,.021,.026),(lambda k:(k,k*.93,k*.85))(random.uniform(.55,1.1)),None,0,.012)
+        for z in(.10,.30):tw.doos((q,1.13,z),(.46,.028,.095),(lambda k:(k,k*.93,k*.85))(random.uniform(.55,1.1)),None,0,.012)
     tw.maak('vlechtwerk',mat_('takken',(.78,.58,.40),1.2,(.6,1.),1.2,.8))
     v,f=[],[]
     for i in range(61):

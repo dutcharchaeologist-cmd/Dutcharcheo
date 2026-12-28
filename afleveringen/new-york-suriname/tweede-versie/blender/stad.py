@@ -63,7 +63,7 @@ def grondmat(vlak=0):
     def trap(x,a,c):q=N.new('ShaderNodeMapRange');q.interpolation_type='SMOOTHSTEP';q.inputs[1].default_value=a;q.inputs[2].default_value=c;L.new(x,q.inputs[0]);return q.outputs[0]
     def hel(x,v,s=1.):q=N.new('ShaderNodeHueSaturation');q.inputs['Value'].default_value=v;q.inputs['Saturation'].default_value=s;L.new(x,q.inputs['Color']);return q.outputs[0]
     at=N.new('ShaderNodeAttribute');at.attribute_name='kust';kd=at.outputs['Fac'];P_=P+'tex/'
-    gras=mix(trap(ruis(.05,5),.35,.65),mix(1.,hel(T(P_+'leafy_grass_diff_2k.jpg',.31),1.0,1.1),(.62,.74,.36),'MULTIPLY'),mix(1.,hel(T(P_+'aerial_grass_rock_diff_2k.jpg',.053,0,.6),1.3,.9),(.95,.92,.60),'MULTIPLY'))
+    gras=mix(trap(ruis(.05,5),.35,.65),mix(1.,hel(T(P_+'leafy_grass_diff_2k.jpg',.31),1.0,1.1),(.62,.74,.36),'MULTIPLY'),mix(1.,hel(T(P_+'aerial_grass_rock_diff_2k.jpg',.053,0,.6),1.3,.9),((.95,.92,.60) if not vlak else (.50,.66,.30)),'MULTIPLY'))
     zand=mix(trap(ruis(.11,5),.3,.7),mix(1.,hel(T(P_+'coast_sand_01_diff_2k.jpg',.071),1.55,.9),(1.0,.88,.68),'MULTIPLY'),mix(1.,hel(T(P_+'grass_path_2_diff_2k.jpg',.61),1.25,.8),(1.0,.86,.64),'MULTIPLY'))
     k=mix(trap(ruis(.012,5),.44,.56),gras,mix(1.,hel(T(P_+'forrest_ground_01_diff_2k.jpg',.21),.75,.9),(.70,.72,.45),'MULTIPLY'))
     if not vlak:
@@ -162,20 +162,34 @@ def ver_bos(G,B,aantal=26000,R=3600,zaad=5,mid=(200,300)):
     for i in range(3):n+=planten(G,x[i*h:(i+1)*h],y[i*h:(i+1)*h],B['ver'][i],.7,1.35,zaad+i)
     return n
 
-def mensen(aandeel=1.):
-    """stadsvolk op straat, op de plek uit de film (eenvoudige gekleurde figuurtjes, alleen voor van veraf)"""
-    n=0
-    for i in(681,682):
-        r=lijst()[i];P_=punten(r,0);K=pak(r,'color').reshape(-1,3);m=bpy.data.materials.get('volk')
-        if not m:m=bpy.data.materials.new('volk');N,L,b=knopen(m);a=N.new('ShaderNodeAttribute');a.attribute_name='kleur';L.new(a.outputs['Color'],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.9
-        o0=netje('volk%d'%i,P_,np.arange(len(P_)).reshape(-1,3),m,None,1);me=o0.data;C().unlink(o0);me.color_attributes.new('kleur','FLOAT_COLOR','POINT').data.foreach_set('color',np.concatenate([K,np.ones((len(K),1),np.float32)],1).ravel())
-        for q in exemplaren(r):
-            if np.linalg.norm(q[:3,0])<.3:continue
-            o=bpy.data.objects.new('volk',me);o.matrix_world=Matrix(q);C().link(o);n+=1
+def volkmat():
+    m=bpy.data.materials.get('volk')
+    if not m:m=bpy.data.materials.new('volk');N,L,b=knopen(m);a=N.new('ShaderNodeAttribute');a.attribute_name='kleur';oi=N.new('ShaderNodeObjectInfo');mx=N.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1.;L.new(a.outputs['Color'],mx.inputs[6]);L.new(oi.outputs['Color'],mx.inputs[7]);L.new(mx.outputs[2],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.9
+    return m
+def figuren(r,naam='volk',schuif=(0,0,0)):
+    """figuurtjes uit de film op hun eigen plek, elk met zijn eigen kleur"""
+    P_=punten(r,0);K=pak(r,'color').reshape(-1,3) if 'color' in r['pl'] else np.ones((len(P_),3),np.float32);o0=netje(naam,P_,np.arange(len(P_)).reshape(-1,3),volkmat(),None,1);me=o0.data;C().unlink(o0);me.color_attributes.new('kleur','FLOAT_COLOR','POINT').data.foreach_set('color',np.concatenate([K,np.ones((len(K),1),np.float32)],1).ravel());ic=pak(r,'ic').reshape(-1,3) if 'ic' in r['pl'] else None;n=0
+    for j,q in enumerate(exemplaren(r)):
+        if np.linalg.norm(q[:3,0])<.3:continue
+        o=bpy.data.objects.new(naam,me);o.matrix_world=Matrix.Translation(schuif)@Matrix(q);o.color=(*(ic[j] if ic is not None else (1,1,1)),1);C().link(o);n+=1
     return n
+def mensen(aandeel=1.):
+    """stadsvolk op straat, op de plek uit de film (eenvoudige figuurtjes, alleen voor van veraf)"""
+    return sum(figuren(lijst()[i]) for i in(681,682))
 def schoorstenen(aantal=60,zaad=2):
     """plekken voor rook: willekeurige huizen"""
     r=random.Random(zaad);A=[]
     for k in range(6):
         for m in exemplaren(lijst()[3+k]):p=Matrix(m)@V((0,3.4,0));s=np.linalg.norm(m[:3,2]);A.append((p.x,p.y,m[2,3]+10.0*s))
     return r.sample(A,min(aantal,len(A)))
+
+def kronendak(naam,gx,gy,goed,hoogte,grond=None,tegel=230.,hel=1.25,verz=1.,tint=(1,1,1)):
+    """gesloten bos van boven voor veraf: een golvend dak van kruinen met een luchtfoto van bos erop (HF-afbeelding)"""
+    M=gx.shape[0];N2=gx.shape[1];a=(np.arange(M-1)[:,None]*N2+np.arange(N2-1)[None]).ravel();F=np.stack([a,a+1,a+N2+1,a+N2],1);ok=goed.ravel()[F].all(1);kr=bpy.data.materials.get('kronendak_'+naam)
+    if not kr:
+        kr=bpy.data.materials.new('kronendak_'+naam);N1,L1,b1=knopen(kr);geo=N1.new('ShaderNodeNewGeometry');mp=N1.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/tegel,)*3;L1.new(geo.outputs['Position'],mp.inputs[0]);t=N1.new('ShaderNodeTexImage');t.image=img(D+'hf/bos_boven.jpg');L1.new(mp.outputs[0],t.inputs[0]);hs=N1.new('ShaderNodeHueSaturation');hs.inputs['Value'].default_value=hel;hs.inputs['Saturation'].default_value=verz;L1.new(t.outputs[0],hs.inputs['Color']);mx=N1.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1.;L1.new(hs.outputs[0],mx.inputs[6]);mx.inputs[7].default_value=(*tint,1);L1.new(mx.outputs[2],b1.inputs['Base Color']);b1.inputs['Roughness'].default_value=.95;b1.inputs['Specular IOR Level'].default_value=.1;bw=N1.new('ShaderNodeRGBToBW');L1.new(t.outputs[0],bw.inputs[0]);bp=N1.new('ShaderNodeBump');bp.inputs['Strength'].default_value=1.;bp.inputs['Distance'].default_value=4.;L1.new(bw.outputs[0],bp.inputs['Height']);L1.new(bp.outputs[0],b1.inputs['Normal'])
+    return netje('kronendak_'+naam,np.stack([gx.ravel(),gy.ravel(),hoogte.ravel()],1),F[ok],kr,None,1)
+def ver_dak(G,R=6500.,stap=32.,mid=(600,900),zaad=1.7):
+    """het bos rond New York tot aan de einder (vanaf een paar honderd meter buiten de stad)"""
+    import cv2
+    g=np.arange(-R,R+1,stap);gx,gy=np.meshgrid(mid[0]+g,mid[1]+g);kd=G.kust(gx,gy);h0=G.hoogte(gx,gy);n=np.array([noise.noise(V((a*.0032,b*.0032,zaad))) for a,b in zip(gx.ravel()[::1],gy.ravel()[::1])]).reshape(gx.shape);stad_=(gx>-260)&(gx<760)&(gy>-330)&(gy<760);goed=(kd>16)&(n>-.38)&~stad_;zacht=cv2.GaussianBlur(goed.astype(np.float32),(0,0),1.6);hb=np.array([noise.noise(V((a*.013,b*.013,3.))) for a,b in zip(gx.ravel(),gy.ravel())]).reshape(gx.shape)*3.5+13.;hoog=h0+hb*np.clip((zacht-.35)*2.2,0,1);return kronendak('ny',gx,gy,goed&(zacht>.42),hoog,tegel=260.,hel=1.05,verz=.82,tint=(.92,.95,.80))

@@ -63,7 +63,7 @@ PO=[-9.4,-6.2,-3.0,0.,3.0,6.2];HB,Z0,Z1=.47,.36,1.16
 huid,berg=G(),G();z=-3.6;j=0
 while z<3.6:
     h=.25+.02*random.random();wale=(-.62<z+h/2<-.10) or (1.62<z+h/2<2.02);doel=berg if wale else huid;x=-15.;rijen=[]
-    while x<12:l=random.uniform(4.2,7.2);rijen.append((x,min(12,x+l)));x+=l
+    while x<24:l=random.uniform(4.2,7.2);rijen.append((x,min(24,x+l)));x+=l
     for a,b in rijen:
         st=[(a,b)]
         if z+h>Z0+.01 and z<Z1-.01:
@@ -79,7 +79,7 @@ while z<3.6:
     z+=h;j+=1
 huid.maak('huid',EIK,35);berg.maak('berghout',BERG,35)
 # naden: donker pek achter de planken
-ach=G();ach.plank(-15,12,-3.6,3.6,dik=.05,uit=0,af=.001,stap=.3,kl=(.03,.027,.024));PEK,_,_=mat('pek',None,tint=(.012,.010,.009),ruw=(.55,0));o=ach.maak('pek',PEK)
+ach=G();ach.plank(-15,24,-3.6,3.6,dik=.05,uit=0,af=.001,stap=.3,kl=(.03,.027,.024));PEK,_,_=mat('pek',None,tint=(.012,.010,.009),ruw=(.55,0));o=ach.maak('pek',PEK)
 import bmesh
 def gat(o):
     for p in PO:
@@ -103,8 +103,8 @@ for p in PO:
 lijst_.maak('lijst',EIK,30,.008);luik.maak('luik',EIK,30,.007);rood.maak('rood',ROOD,30,.004);yz.maak('ijzer',IJZ,30,.003)
 # bouten in de huid
 bt=G()
-for i in range(420):
-    x=random.uniform(-12,9);z=random.choice([-2.9,-2.35,-1.8,-1.25,-.72,-.47,.1,1.45,1.72,1.92,2.4,2.9])+random.uniform(-.03,.03)
+for i in range(640):
+    x=random.uniform(-12,20);z=random.choice([-2.9,-2.35,-1.8,-1.25,-.72,-.47,.1,1.45,1.72,1.92,2.4,2.9])+random.uniform(-.03,.03)
     if any(abs(x-p)<HB+.14 for p in PO) and Z0-.1<z<Z1+.1:continue
     u=.055 if (-.62<z<-.10 or 1.62<z<2.02) else 0;bt.doos((x,wand(x,z)-.092-u,z),(.013,.007,.013),rot=Matrix.Rotation(random.random()*1.5,3,'Y'))
 bt.maak('bouten',IJZ,30,.005)

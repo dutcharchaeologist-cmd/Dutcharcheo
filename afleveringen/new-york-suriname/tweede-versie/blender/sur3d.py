@@ -92,13 +92,41 @@ def woud(G,W,zaad=3):
     for i,me in enumerate(L_):n+=planten(G,p[i*h:(i+1)*h],q[i*h:(i+1)*h],me,.7,1.35,zaad+30+i)
     # kronendak veraf: gesloten bos van boven gezien
     s_=3;ii,jj=np.meshgrid(np.arange(0,N_,s_),np.arange(0,N_,s_),indexing='xy');mk=(SK>60)&(SO<.2);R3=2.4;g=np.linspace(-R3,R3,260);gx,gy=np.meshgrid(g*2100,g*2100);kd=G.kust(gx,gy);op=G._p(SO,gx,gy,0.);buiten=(np.abs(gx)>2090)|(np.abs(gy)>2090);hoog=np.array([noise.noise(V((a*.011,b*.011,3.))) for a,b in zip(gx.ravel(),gy.ravel())]).reshape(gx.shape)*4.5+13.5;goed=(kd>70)&(op<.12)&(np.hypot(gx-FC.x,gy-FC.y)>230);hoog=np.where(goed,hoog,-30.);M=gx.shape[0];a=(np.arange(M-1)[:,None]*M+np.arange(M-1)[None]).ravel();F=np.stack([a,a+1,a+M+1,a+M],1);ok=goed.ravel()[F].all(1);kr=bpy.data.materials.new('kronendak');N1,L1,b1=knopen(kr);tc=N1.new('ShaderNodeTexCoord');mp=N1.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(1/230,)*3;L1.new(tc.outputs['Object'],mp.inputs[0]);t=N1.new('ShaderNodeTexImage');t.image=img(HFM+'bos_boven.jpg');L1.new(mp.outputs[0],t.inputs[0]);hs=N1.new('ShaderNodeHueSaturation');hs.inputs['Value'].default_value=1.25;L1.new(t.outputs[0],hs.inputs['Color']);L1.new(hs.outputs[0],b1.inputs['Base Color']);b1.inputs['Roughness'].default_value=.95;b1.inputs['Specular IOR Level'].default_value=.1;bw=N1.new('ShaderNodeRGBToBW');L1.new(t.outputs[0],bw.inputs[0]);bp=N1.new('ShaderNodeBump');bp.inputs['Strength'].default_value=1.;bp.inputs['Distance'].default_value=4.;L1.new(bw.outputs[0],bp.inputs['Height']);L1.new(bp.outputs[0],b1.inputs['Normal']);netje('kronendak',np.stack([gx.ravel(),gy.ravel(),hoog.ravel()],1),F[ok],kr,None,1);return n,KB,KP
+def plantage(G,rook_=1,wind=(-.86,-.45)):
+    """suikerwerk tussen de rietvelden: molen onder een rond rieten dak, kookhuis met schoorstenen, opslag en het huis van de planter. Zonder mensen in beeld."""
+    H=huizen;mt=H.mats('rood','riet','bruin');z=lambda x,y:float(G.hoogte(x,y))
+    # molen: rond dak op palen
+    b=H.Vorm();cx,cy=-38.,-372.;R_=9.5;n=18
+    for i in range(n):
+        a0,a1=i/n*tau,(i+1)/n*tau;p0=(cx+cos(a0)*R_,cy+sin(a0)*R_,4.0);p1=(cx+cos(a1)*R_,cy+sin(a1)*R_,4.0);t=(cx,cy,10.4);b.veel([p0,p1,t],H.DAK,1.,(cos((a0+a1)/2+pi/2),sin((a0+a1)/2+pi/2),0),(0,0,1.6));b.veel([p1,p0,(cx,cy,10.1)],H.HOU,.6);x,y=cx+cos(a0)*8.7,cy+sin(a0)*8.7;b.doos(x-.16,x+.16,y-.16,y+.16,0,4.3,H.HOU,.75)
+    for dx in(-1.1,0,1.1):b.doos(cx+dx-.42,cx+dx+.42,cy-.42,cy+.42,.5,2.5,H.HOU,.55)
+    b.doos(cx-2.2,cx+2.2,cy-.9,cy+.9,0,.5,H.HOU,.7);o=bpy.data.objects.new('molen',b.maak('molen',mt));o.location=(0,0,z(cx,cy)-.05);C().link(o)
+    # kookhuis
+    me=H.huis(w=10,d=30,h=4.2,soort='hout',trap=0,verd=0,luik=H.BRUIN,zaad=71,stoep=0,schoor=0).maak('kookhuis',H.mats('rood','riet','grijs'));o=bpy.data.objects.new('kookhuis',me);kx,ky=-20.,-418.;o.location=(kx,ky,z(kx,ky)-.05);o.rotation_euler=(0,0,pi/2+.12);C().link(o);b=H.Vorm();P_=[]
+    for dx in(-9,-3,3):
+        x,y=kx+dx*cos(.12),ky+dx*sin(.12)-1.2;b.doos(x-.7,x+.7,y-.7,y+.7,3.,11.4,H.BAK,(.62,.56,.54));b.doos(x-.82,x+.82,y-.82,y+.82,11.4,11.6,H.STE,.8,ond=1);P_.append((x,y,z(kx,ky)+11.5))
+    o=bpy.data.objects.new('schoorstenen',b.maak('schoorstenen',mt));o.location=(0,0,z(kx,ky)-.05);C().link(o)
+    for i,(x,y,a,w,d,h,q) in enumerate(((-66,-404,.2,6,12,3.2,'grijs'),(-64,-352,1.7,6,9,3.0,'bruin'),(6,-352,.1,7,14,4.6,'licht'),(-8,-456,1.5,5,8,2.8,'grijs'))):
+        o=bpy.data.objects.new('opslag',H.huis(w=w,d=d,h=h,soort='hout',trap=0,verd=1 if h>4 else 0,luik=H.BRUIN,zaad=80+i,stoep=0,schoor=1 if h>4 else 0).maak('opslag%d'%i,H.mats('rood','riet',q)));o.location=(x,y,z(x,y)-.05);o.rotation_euler=(0,0,a);C().link(o)
+    return P_
+def riet_dak(G):
+    """de bovenkant van elk rietveld: een onregelmatig bladerdek met rijen en donkere plekken, en losse pluimen erbovenuit"""
+    J=json.load(open(TX+'sur.json'));U=json.load(open(HFM+'knip.json'))['riet'];m=bpy.data.materials.new('rietdak');N,L,b=knopen(m);geo=N.new('ShaderNodeNewGeometry');mp=N.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(.19,.19,.19);mp.inputs['Rotation'].default_value=(0,0,.5);L.new(geo.outputs['Position'],mp.inputs[0]);t=N.new('ShaderNodeTexImage');t.image=img(P+'tex/leafy_grass_diff_2k.jpg');L.new(mp.outputs[0],t.inputs[0]);bw=N.new('ShaderNodeRGBToBW');L.new(t.outputs[0],bw.inputs[0]);at=N.new('ShaderNodeAttribute');at.attribute_name='rij';ad=N.new('ShaderNodeMath');ad.operation='MULTIPLY';L.new(bw.outputs[0],ad.inputs[0]);ad.inputs[1].default_value=1.6;a2=N.new('ShaderNodeMath');a2.operation='MULTIPLY';L.new(ad.outputs[0],a2.inputs[0]);L.new(at.outputs['Fac'],a2.inputs[1]);cr=N.new('ShaderNodeValToRGB');e=cr.color_ramp.elements;e[0].position=.05;e[0].color=(.010,.030,.006,1);e[1].position=.62;e[1].color=(.150,.300,.040,1);q=cr.color_ramp.elements.new(.34);q.color=(.060,.150,.020,1);L.new(a2.outputs[0],cr.inputs[0]);L.new(cr.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.6;b.inputs['Specular IOR Level'].default_value=.3;bp=N.new('ShaderNodeBump');bp.inputs['Strength'].default_value=1.;bp.inputs['Distance'].default_value=.5;L.new(a2.outputs[0],bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
+    pl=kaartboom('rietpluim','riet_strook.png',3.3,U['b']*.16,U['h'],2,hel=1.25,verz=1.,licht=.4);me_=pl;uv=me_.uv_layers[0].data
+    for l in uv:l.uv=(l.uv[0]*.16+.3,l.uv[1])
+    r=np.random.default_rng(3);X_,Y_=[],[]
+    for i,(a,b_,c,d) in enumerate(J['velden']):
+        h=(2.45,2.7,1.15,2.55)[i%4];nx=int((c-a)/.40);ny=int((d-b_)/.9);x,y=np.meshgrid(np.linspace(a,c,nx),np.linspace(b_,d,ny));n1=lambda f,z_:np.array([noise.noise(V((p*f,q*f,z_))) for p,q in zip(x.ravel(),y.ravel())]).reshape(x.shape);g=n1(.045,i);g2=n1(.35,i+9.);kr=1.6*np.sin(y*.07+i)+2.2*n1(.02,i+4.);rij=.5+.5*np.sin((x+.6*g2)*2*pi/1.5);rand=np.minimum(np.minimum(x-a+kr*.5,c-x-kr*.5),np.minimum(y-b_+kr*.4,d-y-kr*.4));vol=np.clip(rand/2.6,0,1)**.6;z=G.hoogte(x,y)+(h+.42*rij+.30*g+.34*g2)*vol-.25;k=(np.arange(ny-1)[:,None]*nx+np.arange(nx-1)[None]).ravel();F=np.stack([k,k+1,k+nx+1,k+nx],1);ok=(rand.ravel()[F]>-.4).all(1);netje('rietdak%d'%i,np.stack([x.ravel(),y.ravel(),z.ravel()],1),F[ok],m,None,1,{'rij':(.30+.50*rij+.30*(g*.5+.5)+.25*g2).ravel()*np.clip(.35+.65*vol.ravel(),0,1)})
+        if h>2:
+            n_=1500;px=r.uniform(a+1,c-1,n_);py=r.uniform(b_+1,d-1,n_);X_.append(px);Y_.append(py)
+    planten(G,np.concatenate(X_),np.concatenate(Y_),pl,.55,.95,77)
 def riet(G):
     """suikerrietvelden: randen van echt riet, rijen erboven op"""
     J=json.load(open(TX+'sur.json'));U=json.load(open(HFM+'knip.json'))['riet'];v=lambda x,y:max(.5,float(G.hoogte(x,y)));k=0
     for i,(a,b,c,d) in enumerate(J['velden']):
         h=(3.1,3.4,1.6,3.2)[i%4];kw=dict(plaat='riet_strook.png',hel=(1.25,1.1,1.4,1.2)[i%4],verz=1.,licht=.4)
-        for q in np.arange(b,d+.1,3.4):strook('riet%d'%k,[(a+j*(c-a)/14,q+.5*sin(j*1.3+k)) for j in range(15)],h,U['b'],U['h'],v,start=k*.31,**kw);k+=1
-        for q in(a,c):strook('riet%d'%k,[(q,b+j*(d-b)/14) for j in range(15)],h,U['b'],U['h'],v,start=k*.31,**kw);k+=1
+        for q in(b+1.2,d-1.2):strook('riet%d'%k,[(a+j*(c-a)/14,q+.7*sin(j*1.3+k)) for j in range(15)],h,U['b'],U['h'],v,start=k*.31,**kw);k+=1
+        for q in(a+1.2,c-1.2):strook('riet%d'%k,[(q+.7*sin(j*1.1+k),b+j*(d-b)/14) for j in range(15)],h,U['b'],U['h'],v,start=k*.31,**kw);k+=1
 def surfort(G,half=1,vl='UNIE',t=0.,hoogte=1.):
     """vijfhoekig fort van aarde en steen aan het water; in februari 1667 nog half af (nagebouwd, naar latere plattegronden)"""
     F=[]

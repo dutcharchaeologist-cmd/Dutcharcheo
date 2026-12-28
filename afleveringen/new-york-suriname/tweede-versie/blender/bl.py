@@ -146,11 +146,13 @@ def pinas_vast(naam='pinas',zeil=1.,poort=1.,ring=None,kanon=1):
 def zet(col,plek,koers=0.,hel=0.,stamp=0.,schaal=1.,naam='s'):
     """koers in graden: 0 = boeg naar +x"""
     e=bpy.data.objects.new(naam,None);e.instance_type='COLLECTION';e.instance_collection=col;C().link(e);M=Matrix.Translation(plek)@Matrix.Rotation(radians(koers),4,'Z')@Matrix.Rotation(radians(stamp),4,'Y')@Matrix.Rotation(radians(hel),4,'X')@Matrix.Rotation(pi/2,4,'Z')@Matrix.Scale(schaal,4);e.matrix_world=M;return M
-def vlaggen(M,U,soort='EN',wind=(1,.3),t=0.,fase=0.,maat=1.):
-    """vaandel aan de stok achterop, wimpel aan de grote mast, geus voorop. wind = richting waarheen het waait (wereld)"""
+def vlaggen(M,U,soort='EN',wind=(1,.3),t=0.,fase=0.,maat=1.,oorlog=1,vlagschip=0):
+    """vaandel aan de stok achterop. Oorlogsschip: ook een geus op de boeg en een wimpel aan de grote mast; alleen het vlaggenschip voert een vlag in de grote top. wind = richting waarheen het waait (wereld)"""
     a=atan2(wind[1],wind[0]);R=Matrix.Rotation(a,4,'Z');s='WIMPEL_EN' if soort=='EN' else 'NL'
     def z(p,s_,l,h,w=0,dz=0,f=0):o=vlag(s_,l*maat,h*maat,t,fase+f,w);o.matrix_world=Matrix.Translation(M@p+V((0,0,dz)))@R;return o
-    return [z(U['stok'],soort,5.6,3.5,0,-.15),z(U['groot'],s,8.5,.62,1,-.1,2.),z(U['fok'],soort,2.5,1.6,0,-.1,1.),z(U['bezaan'],soort,2.2,1.4,0,-.1,4.),z(U['boeg'],'JACK' if soort=='EN' else soort,2.2,1.5,0,-.1,3.)]
+    L=[z(U['stok'],soort,5.6,3.5,0,-.15)]
+    if oorlog:L+=[z(U['boeg'],'UNIE' if soort=='EN' else soort,2.3,1.5,0,-.1,3.),z(U['groot'],soort,3.6,2.3,0,-.1,2.) if vlagschip else z(U['groot'],s,8.5,.62,1,-.1,2.)]
+    return L
 def zeildoek(licht=.46,warm=(1.75,1.58,1.30)):
     """zeildoek laat wat licht door"""
     for m in bpy.data.materials:
@@ -218,7 +220,7 @@ def zeemat(kl=(.010,.040,.062),ruw=.05,bump=.4,ver=(120.,2600.,.22),schaal=1.):
 def zee(co,Z,t,W=1920,H=1080,mat=None,nx=1100,ny=640,z0=0.,grens=.62,demp=None,rand=1.25,ver=26000.,kust=None,kustschuim=1.):
     """wateroppervlak voor deze camera op tijd t"""
     M=co.matrix_world if co.matrix_world.translation.length>1e-6 else co.matrix_basis;bpy.context.view_layer.update();M=co.matrix_world;R=M.to_3x3();cd=co.data;tx=cd.sensor_width/2/cd.lens;ty=tx*H/W;X,Y,mz=golven.netvlak(M.translation,-R.col[2],R.col[0],R.col[1],tx,ty,z0,nx,ny,rand,ver);kd=-kust(X,Y) if kust else None;dm=demp(X,Y).astype(np.float32) if demp else (np.clip(kd/70.,.12,1.).astype(np.float32) if kust else None);z,dx,dy,J=Z.op(X,Y,t,mz,dm);n0,n1=X.shape;P=np.empty((n0*n1,3),np.float32);P[:,0]=(X+dx).ravel();P[:,1]=(Y+dy).ravel();P[:,2]=(z0+z).ravel();me=bpy.data.meshes.new('zee');me.vertices.add(n0*n1);me.vertices.foreach_set('co',P.ravel());i,j=np.meshgrid(np.arange(n0-1),np.arange(n1-1),indexing='ij');a=(i*n1+j).ravel();F=np.stack([a,a+n1,a+n1+1,a+1],1).astype(np.int32);k=len(F);me.loops.add(4*k);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(k);me.polygons.foreach_set('loop_start',np.arange(0,4*k,4,dtype=np.int32));me.polygons.foreach_set('use_smooth',np.ones(k,bool));me.update();me.validate()
-    A=me.attributes.new('schuim','FLOAT','POINT');sf=np.clip((grens-J)/.35,0,1);sf=np.maximum(sf,np.clip(1.15-np.abs(kd-1.2-2.2*np.sin(X*.05+1.3*np.sin(Y*.031)+t*.5))/2.6,0,1)*np.clip((kd+3)/2,0,1)*kustschuim) if kust else sf;A.data.foreach_set('value',sf.astype(np.float32).ravel());dp=me.attributes.new('diep','FLOAT','POINT');dp.data.foreach_set('value',(np.clip(kd/55.,0,1) if kust else np.ones_like(X)).astype(np.float32).ravel());mat=mat or zeemat();me.materials.append(mat);o=bpy.data.objects.new('zee',me);C().link(o)
+    A=me.attributes.new('schuim','FLOAT','POINT');sf=np.clip((grens-J)/.35,0,1);sf=np.maximum(sf,np.clip(1.1-np.abs(kd-3.4-1.5*np.sin(X*.05+1.3*np.sin(Y*.031)+t*.5))/2.1,0,1)*np.clip((kd-.6)/1.2,0,1)*kustschuim) if kust else sf;A.data.foreach_set('value',sf.astype(np.float32).ravel());dp=me.attributes.new('diep','FLOAT','POINT');dp.data.foreach_set('value',(np.clip(kd/55.,0,1) if kust else np.ones_like(X)).astype(np.float32).ravel());mat=mat or zeemat();me.materials.append(mat);o=bpy.data.objects.new('zee',me);C().link(o)
     for q,v in(('rimpel',.35),('rimpel2',.9)):
         r=mat.node_tree.nodes.get(q)
         if r:r.inputs['W'].default_value=t*v
@@ -275,3 +277,24 @@ def strook(naam,pad,hoog,b,h,voet,uit=0.,start=0.,**kw):
     me=bpy.data.meshes.new(naam);me.from_pydata(v,[],f);u=me.uv_layers.new(name='UVMap')
     for q in me.loops:u.data[q.index].uv=uv[q.vertex_index]
     me.materials.append(alfamat('km_'+naam,**kw));o=bpy.data.objects.new(naam,me);C().link(o);return o
+
+def wolkbeeld(n):
+    """bol wolkje kruitdamp met licht en schaduw (berekend, geen foto)"""
+    k='wolk%d'%n
+    if k in bpy.data.images:return bpy.data.images[k]
+    import cv2
+    H=W=512;r=np.random.default_rng(40+n);y,x=np.mgrid[0:H,0:W].astype(np.float32)/H-.5;fb=lambda g,o0,o1:sum(cv2.resize(r.standard_normal((g*2**o,g*2**o)).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC)*.56**(o-o0) for o in range(o0,o1));N1=fb(3,0,6);N1/=N1.std();h=np.full((H,W),-9.,np.float32)
+    for i in range(26):# stapel bollen
+        a=r.random()*tau;d=.24*r.random()**.6;cx,cy=np.cos(a)*d*1.15,np.sin(a)*d*.85;R_=r.uniform(.07,.17);q=R_**2-(x-cx)**2-(y-cy)**2;h=np.maximum(h,np.where(q>0,np.sqrt(np.maximum(q,0))+.02*r.random(),-9))
+    m=h>-1;h=(np.where(m,h,0)+.012*N1*m).astype(np.float32);x=x.astype(np.float32);y=y.astype(np.float32);h=cv2.GaussianBlur(h,(0,0),3);gx=cv2.Sobel(h,cv2.CV_32F,1,0,ksize=5)*3;gy=cv2.Sobel(h,cv2.CV_32F,0,1,ksize=5)*3;nz=1/np.sqrt(1+gx**2+gy**2);L=np.clip((-gx*-.55-gy*.62)*nz+nz*.55,0,1.2);L=.50+.50*cv2.GaussianBlur(L,(0,0),1.5);a=cv2.GaussianBlur(m.astype(np.float32),(0,0),13);L=L.astype(np.float32);a=np.clip((a-.10)*1.35+.10*N1*np.clip(a*3,0,1)*np.clip((1-a)*2,0,1),0,1);a*=np.clip((.5-np.maximum(np.abs(x),np.abs(y)))/.06,0,1);px=np.ones((H,W,4),np.float32);px[...,:3]=np.clip(L,0,1)[::-1,:,None];px[...,3]=a[::-1];i=bpy.data.images.new(k,W,H,alpha=True,float_buffer=True);i.colorspace_settings.name='Non-Color';i.alpha_mode='CHANNEL_PACKED';i.pixels.foreach_set(px.ravel());i.pack();return i
+def kruitdamp(schoten,dicht=.92,kl=(.90,.88,.84),wind=(1,.3),oud=.5,zaad=1):
+    """schoten = [(plek, richting, maat)]; oud 0..1 = hoe ver de rook al is uitgewaaid. eerst dicht bij de mond, daarna groter en ijler"""
+    co=bpy.context.scene.camera;P_=co.matrix_world.translation;r=random.Random(zaad);M=[];we=V((wind[0],wind[1],0)).normalized()
+    for n in range(4):
+        m=bpy.data.materials.new('damp%d'%n);N,L,b=knopen(m);t=N.new('ShaderNodeTexImage');t.image=wolkbeeld(n);t.extension='CLIP';oi=N.new('ShaderNodeObjectInfo');mu=N.new('ShaderNodeMath');mu.operation='MULTIPLY';L.new(t.outputs['Alpha'],mu.inputs[0]);L.new(oi.outputs['Alpha'],mu.inputs[1]);mx=N.new('ShaderNodeMix');mx.data_type='RGBA';mx.blend_type='MULTIPLY';mx.inputs[0].default_value=1.;L.new(t.outputs['Color'],mx.inputs[6]);mx.inputs[7].default_value=(*kl,1);df=N.new('ShaderNodeBsdfDiffuse');L.new(mx.outputs[2],df.inputs[0]);em=N.new('ShaderNodeEmission');L.new(mx.outputs[2],em.inputs[0]);em.inputs[1].default_value=.62;ms=N.new('ShaderNodeMixShader');ms.inputs[0].default_value=.66;L.new(df.outputs[0],ms.inputs[1]);L.new(em.outputs[0],ms.inputs[2]);tr=N.new('ShaderNodeBsdfTransparent');m2=N.new('ShaderNodeMixShader');L.new(mu.outputs[0],m2.inputs[0]);L.new(tr.outputs[0],m2.inputs[1]);L.new(ms.outputs[0],m2.inputs[2]);o=next(x for x in N if x.type=='OUTPUT_MATERIAL');L.new(m2.outputs[0],o.inputs[0]);m['alfa']=m2.name;M.append(m)
+    n=0
+    for p,d,g in schoten:
+        p=V(p);d=V(d).normalized();e=min(1,max(.05,oud+r.uniform(-.22,.22)))
+        for j in range(4):
+            f=j/3;s=g*(.55+1.15*f)*(.55+.75*e);q=p+d*g*(.25+1.05*f)*(.6+.5*e)+we*g*e*(.35+.8*f)+V((r.uniform(-.15,.15),r.uniform(-.15,.15),.10+.40*f*e+r.uniform(-.05,.12)))*g;k=(P_-q).normalized();u=V((0,0,1)).cross(k).normalized();v=k.cross(u);a=r.random()*.9-.45;u,v=u*cos(a)+v*sin(a),v*cos(a)-u*sin(a);A=[q-u*s/2-v*s/2,q+u*s/2-v*s/2,q+u*s/2+v*s/2,q-u*s/2+v*s/2];me=bpy.data.meshes.new('damp');me.from_pydata([tuple(z) for z in A],[],[(0,1,2,3)]);me.uv_layers.new(name='UVMap').data.foreach_set('uv',[0,0,1,0,1,1,0,1]);me.materials.append(M[n%4]);n+=1;o=bpy.data.objects.new('damp',me);o.color=(1,1,1,dicht*(1-.45*f)*(1-.45*e));C().link(o)
+    return n

@@ -43,4 +43,7 @@ SH.update({
 '11F2':[(682.0,683.9,X_('Charter for Suriname, 1682','Nationaal Archief, The Hague')),(684.4,685.8,X_('Sale of Suriname, 1682, as printed in 1770','J. J. Hartsinck, John Carter Brown Library, CC BY 4.0'))],'11G':[(686.4,688.6,T['le13'])],
 '12C':[(713.8,715.55,T['ld14']+['R'])],'12D':[(716.25,718.15,X_('Maroon fighter in Suriname, engraving of 1794 (detail)','Francesco Bartolozzi after J. G. Stedman'))],
 '12L':[(750.45,752.9,X_('Tent boat with rowers on the Suriname River, 1839','P. J. Benoit, John Carter Brown Library, CC BY 4.0'))],
-'12P':[(775.7,777.35,X_('Fort Zeelandia, Paramaribo, 2016','Photo: -JvL-, Flickr, CC BY 2.0'))]})
+'12P':[(775.7,777.35,X_('Fort Zeelandia, Paramaribo, 2016','Photo: -JvL-, Flickr, CC BY 2.0'))],
+'6B':[(258.8,263.4,X_('Sugar works and cane fields on the Suriname River','Reconstruction, layout approximate'))],
+'6N2':[(313.4,315.8,X_('Fort Willoughby, still unfinished in 1667','Reconstruction after later plans of the fort'))],
+'6R2':[(330.6,333.1,X_('The fort under the Dutch flag, 1667: reconstruction'))]})
