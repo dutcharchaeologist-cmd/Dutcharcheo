@@ -26,4 +26,4 @@ if __name__=='__main__':
     kaart('p_k_teneat',['“let each side keep','and possess”'],'Peace of Breda, 1667, article 3, translated')
     kaart('p_n_lenape',['Lenape'],pad=90);kaart('p_n_kalina',['Kali’na'],pad=90);kaart('p_n_lokono',['Lokono'],pad=90)
     kaart('p_k_260',['“two hundred and sixty','thousand guilders”'],'Sale of Suriname, 1682, as printed in 1770, translated')
-    kaart('p_k_200',['Each mark: 1,000 people'],'About 213,000 in total, 1668 to 1830',fs=130,f2=.70);kaart('p_k_300',['“three hundred guilders”'],'Bill from the abolition payments, 1863, translated',f2=.56)
+    kaart('p_k_200',['Each mark: 1,000 people'],'About 213,000 in total, 1668 to 1830',fs=130,f2=.70);kaart('p_k_300',['“three hundred guilders”'],'Bill of exchange, abolition payments, 1863, translated',f2=.56)

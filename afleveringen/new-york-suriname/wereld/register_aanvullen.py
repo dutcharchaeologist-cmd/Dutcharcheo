@@ -19,6 +19,15 @@ if not any(r['asset']=='luchtfoto 2014' for r in L):
      ('letters','IM Fell (kaarten en borden) en Libre Caslon (bronregels)','Igino Marini; Impallari Type','','Google Fonts','https://fonts.google.com/specimen/Libre+Caslon+Text','SIL Open Font License','','vrij te gebruiken','hele film'),
      ('geluiden','Alle geluidseffecten, titels staan in Geluidslijst.csv','Epidemic Sound','','Epidemic Sound','https://www.epidemicsound.com','abonnement van de maker','Sound effects: Epidemic Sound','NOG DOEN: controleer of je abonnement dit YouTube-kanaal dekt','hele film'),
      ('stem','Voice-over in de eigen stem van de maker (Higgsfield)','eigen werk','2026','','','eigen werk','','eigen werk','hele film'))]
+# tijden: elk shot uit de shotlijst waarin het beeld voorkomt
+SL={}
+for s in csv.DictReader(open(D+'Shotlist.csv')):
+    for a in s['asset'].split(','):SL.setdefault(a.strip(),[]).append(s['start'][:-3]+' tot '+s['end'][:-3])
+for r in L:
+    if r['asset'] in SL and r['asset']!='kaart (Doncker)':r['on screen around']=', '.join(SL[r['asset']])
+    if r['asset']=='beverprent':r['on screen around']='2:21 tot 2:24'
+    if r['asset']=='pepys':r['date']='Diary 1665, printed 1894 (volume IV)';r['credit']='The Diary of Samuel Pepys, ed. H.B. Wheatley, vol. IV, 1894, via Internet Archive'
+    if r['asset']=='kwakoe':r['independent rights check']='foto vrij (CC0); op het beeld zelf rust nog auteursrecht, zie het controlerapport'
 L.sort(key=lambda r:r['asset'])
 with open(D+'rechtenregister.csv','w',newline='') as f:w=csv.DictWriter(f,kop);w.writeheader();w.writerows(L)
 print(len(L),'rijen; leeg:',{k:[r['asset'] for r in L if not r[k]][:8] for k in ('title','maker','date','link','licence as stated','on screen around')})

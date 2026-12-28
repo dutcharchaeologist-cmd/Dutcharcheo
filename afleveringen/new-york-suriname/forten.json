@@ -7,8 +7,7 @@
    "manhattan": "NL",
    "suriname": "EN",
    "tm": "1664-09-07",
-   "vlag_manhattan": "WIC",
-   "regel_in_beeld": "Early 1664: Manhattan Dutch, Suriname English"
+   "vlag_manhattan": "WIC"
   },
   {
    "id": "m2",
@@ -26,7 +25,7 @@
    "suriname": "NL",
    "vanaf": "1667-02-27",
    "tm": "1667-10-16",
-   "regel_in_beeld": "February 1667: Suriname Dutch, New York English"
+   "regel_in_beeld": "February 1667: Suriname is Dutch, New York is English"
   },
   {
    "id": "m4",
@@ -43,7 +42,7 @@
    "suriname": "EN",
    "vanaf": "1667-10-17",
    "tm": "1668-04-30",
-   "regel_in_beeld": "October 1667: both forts English"
+   "regel_in_beeld": "October 1667: both forts are English"
   },
   {
    "id": "m6",
@@ -52,7 +51,7 @@
    "suriname": "NL",
    "vanaf": "1668-05-01",
    "tm": "1673-08-08",
-   "regel_in_beeld": "Spring 1668: Suriname Dutch again"
+   "regel_in_beeld": "Spring 1668: Suriname is Dutch again"
   },
   {
    "id": "m7",
@@ -77,7 +76,7 @@
    "manhattan": "EN",
    "suriname": "NL",
    "vanaf": "1674-11-10",
-   "regel_in_beeld": "November 1674: New York English again"
+   "regel_in_beeld": "November 1674: New York is English again"
   }
  ],
  "vlaggen": {

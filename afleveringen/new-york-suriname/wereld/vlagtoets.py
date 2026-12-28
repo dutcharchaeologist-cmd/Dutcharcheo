@@ -6,7 +6,7 @@ def lijst(m):
 def op(t):
     m=next(m for m,a,b in S if a/24<=t<b/24);n,s=lijst(m);w=lambda L:[v for a,v in L if a<=t][-1];return m,w(n),w(s)
 # filmtijd waarop elk moment te zien is (kaart of maquette), gekozen op de rustige beelden
-T={'m1':[(108.5,'coast and two flags')],'m2':[(228.5,'whole sea chart')],'m3':[(339.5,'Fort Zeelandia')],'m4':[(349.5,'the famous trade?')],'m5':[(404.0,'October 1667')],'m6':[(418.6,'spring 1668')],'m7':[(431.0,'before the war')],'m8':[(521.0,'both Dutch')],'m9':[(626.5,'after November 1674')]}
+T={'m1':[(108.5,'coast and two flags')],'m2':[(228.5,'whole sea chart')],'m3':[(339.5,'Fort Zeelandia')],'m4':[(349.5,'the famous trade?')],'m5':[(404.0,'October 1667')],'m6':[(418.6,'spring 1668')],'m7':[(437.5,'map of early 1672')],'m8':[(521.0,'both Dutch')],'m9':[(626.5,'after November 1674')]}
 if __name__=='__main__':
     R=[];ok=True
     for q in F:
