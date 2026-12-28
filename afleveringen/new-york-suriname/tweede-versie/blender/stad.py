@@ -26,11 +26,15 @@ def netje(naam,P,F,mat=None,uv=None,glad=1,at=None):
     if mat:me.materials.append(mat)
     o=bpy.data.objects.new(naam,me);C().link(o);return o
 # ---- hoogte en afstand tot de kust als rooster (voor bomen, golven en schuim)
+def kustglad(H,D,X):
+    """geeft hoogte en kustafstand terug met een vloeiende waterlijn en een zachte strandhelling (de afstand sprong per roosterstap van -3 naar +3 m)"""
+    import cv2
+    st=lambda a:np.clip(a,0,1)**2*(3-2*np.clip(a,0,1));g=lambda a,s_=3.:cv2.GaussianBlur(a.astype(np.float32),(0,0),s_);D0=D;D=g(D,1.7);m=(D>15).astype(np.float32);gm=g(m);zs=np.where(gm>.002,g(H*m)/np.maximum(gm,1e-3),np.maximum(H,0));t=st((D-3)/14);zn=.15*D*(1-t)+zs*t;zn=np.where(D<0,.15*D+(H-.15*D)*st((-D-5)/9),np.where(D>20,H,np.where(D>17,zs+(H-zs)*(D-17)/3,zn)));wx=1-st((X-20)/25);return H*(1-wx)+zn*wx,D0*(1-wx)+D*wx
 class Grond:
     def __init__(s):
         A=lijst();s.R=[]
         for i,(x0,y0,st,nx,ny) in enumerate(((-760,-760,3.,601,667),(-1400,-2600,12.,500,460),(-7000,-9000,60.,300,330))):
-            r=A[i];P=pak(r,'position').reshape(-1,3);H=P[:,1].reshape(ny,nx)*100;Dd=pak(r,'aD').reshape(ny,nx);s.R.append((x0,y0,st,nx,ny,H[::-1],Dd[::-1]))
+            r=A[i];P=pak(r,'position').reshape(-1,3);H=P[:,1].reshape(ny,nx)*100;Dd=pak(r,'aD').reshape(ny,nx);H,Dd=kustglad(H,Dd,P[:,0].reshape(ny,nx)*100) if i==0 else (H,Dd);s.R.append((x0,y0,st,nx,ny,H[::-1],Dd[::-1]))
     def _p(s,x,y,w):
         x=np.asarray(x,float);y=np.asarray(y,float);uit=np.full(x.shape,-200. if w==6 else -6.);
         for x0,y0,st,nx,ny,H,Dd in s.R[::-1]:
@@ -78,7 +82,10 @@ def grondmat(vlak=0):
 def terrein():
     A=lijst()
     for i in range(3):
-        r=A[i];P_=punten(r);F=pak(r,'ix',np.uint32).reshape(-1,3).astype(np.int64);netje('land%d'%i,P_,F,grondmat(1 if i else 0),None,1,{'kust':pak(r,'aD')})
+        r=A[i];P_=punten(r).copy();F=pak(r,'ix',np.uint32).reshape(-1,3).astype(np.int64);Dd=pak(r,'aD')
+        if i==0:h_,Dd=kustglad(P_[:,2].reshape(667,601),Dd.reshape(667,601),P_[:,0].reshape(667,601));P_[:,2]=h_.ravel();Dd=Dd.ravel()
+        else:x0,x1,y0,y1=((-742,1022,-742,1220),(-1376,4570,-2576,2890))[i-1];bi=(P_[:,0]>x0)&(P_[:,0]<x1)&(P_[:,1]>y0)&(P_[:,1]<y1);F=F[~bi[F].all(1)]      # het grove land alleen buiten het fijne
+        netje('land%d'%i,P_,F,grondmat(1 if i else 0),None,1,{'kust':Dd})
 def soortmats():
     """materiaal per soort vlak (steen, planken, pannen, hout, glas, natuursteen, kalk, spanen) voor losse bouwdelen uit de film"""
     k=lambda n,t,s,ti,h,z=1.,ruw=(.55,1),nor=1.2:foto(n,t,(s,s),ti,ruw,nor,rand=1.,hel=h,verz=z);RW=('rough_wood_diff_4k.jpg','rough_wood_nor_gl_4k.jpg','rough_wood_rough_4k.jpg')
@@ -116,13 +123,30 @@ def tuinen(B,aantal=26000,zaad=8):
     """lage planten in de bedden: overal waar de ingekleurde kaart donkergroen is"""
     import cv2
     t=cv2.imread(TX+'tuin.jpg');a=cv2.imread(TX+'tuin_a.png',0);h=cv2.cvtColor(t,cv2.COLOR_BGR2HSV);n=t.shape[0];mk=(h[...,2]<118)&(h[...,1]>60);mk&=cv2.resize(a,(n,n))>200;ys,xs=np.nonzero(mk);r=np.random.default_rng(zaad);i=r.integers(0,len(xs),aantal);x=xs[i]/n*1228.8-480+r.uniform(-.15,.15,aantal);y=(1-ys[i]/n)*1228.8-480+r.uniform(-.15,.15,aantal);return x,y
-def planten(G,x,y,me,s0=.35,s1=.9,zaad=3,op=None):
+def planten(G,x,y,me,s0=.35,s1=.9,zaad=3,op=None,z_=None):
     """veel kleine planten als exemplaren op punten (geometrie-knopen, weinig geheugen)"""
-    r=np.random.default_rng(zaad);z=G.hoogte(x,y);k=G.kust(x,y)>4;x,y,z=x[k],y[k],z[k];pm=bpy.data.meshes.new('plantpunten');pm.vertices.add(len(x));pm.vertices.foreach_set('co',np.stack([x,y,z-.05],1).astype(np.float32).ravel());pm.attributes.new('maat','FLOAT','POINT').data.foreach_set('value',r.uniform(s0,s1,len(x)).astype(np.float32));pm.attributes.new('draai','FLOAT','POINT').data.foreach_set('value',(r.random(len(x))*tau).astype(np.float32));o=bpy.data.objects.new('planten',pm);C().link(o);bron_=bpy.data.objects.new('plantbron',me);C().link(bron_);bron_.hide_render=True;bron_.location=(0,0,-500)
+    r=np.random.default_rng(zaad);z=G.hoogte(x,y) if z_ is None else z_;k=(G.kust(x,y)>4) if z_ is None else np.ones(len(x),bool);x,y,z=x[k],y[k],z[k];pm=bpy.data.meshes.new('plantpunten');pm.vertices.add(len(x));pm.vertices.foreach_set('co',np.stack([x,y,z-.05],1).astype(np.float32).ravel());pm.attributes.new('maat','FLOAT','POINT').data.foreach_set('value',r.uniform(s0,s1,len(x)).astype(np.float32));pm.attributes.new('draai','FLOAT','POINT').data.foreach_set('value',(r.random(len(x))*tau).astype(np.float32));o=bpy.data.objects.new('planten',pm);C().link(o);bron_=bpy.data.objects.new('plantbron',me);C().link(bron_);bron_.hide_render=True;bron_.location=(0,0,-500)
     g=bpy.data.node_groups.new('strooi','GeometryNodeTree');g.interface.new_socket('Geometry',in_out='INPUT',socket_type='NodeSocketGeometry');g.interface.new_socket('Geometry',in_out='OUTPUT',socket_type='NodeSocketGeometry');N,L=g.nodes,g.links;i,u=N.new('NodeGroupInput'),N.new('NodeGroupOutput');mp=N.new('GeometryNodeMeshToPoints');ip=N.new('GeometryNodeInstanceOnPoints');oi=N.new('GeometryNodeObjectInfo');oi.inputs[0].default_value=bron_;oi.inputs['As Instance'].default_value=True;L.new(i.outputs[0],mp.inputs[0]);L.new(mp.outputs[0],ip.inputs['Points']);L.new(oi.outputs['Geometry'],ip.inputs['Instance'])
     def at(n):q=N.new('GeometryNodeInputNamedAttribute');q.data_type='FLOAT';q.inputs[0].default_value=n;return q.outputs[0]
     cx=N.new('ShaderNodeCombineXYZ');L.new(at('draai'),cx.inputs[2]);e=N.new('FunctionNodeEulerToRotation');L.new(cx.outputs[0],e.inputs[0]);L.new(e.outputs[0],ip.inputs['Rotation']);L.new(at('maat'),ip.inputs['Scale']);L.new(ip.outputs[0],u.inputs[0]);md=o.modifiers.new('strooi','NODES');md.node_group=g;return len(x)
 
+def graspol(zaad=1,n=30):
+    """pol hoog gras"""
+    r=random.Random(zaad);v,f,tt=[],[],[]
+    for s in range(n):
+        a=r.random()*tau;d=.34*sqrt(r.random());pr=V((cos(a)*d,sin(a)*d,-.03));h=r.uniform(.28,.78);az=r.random()*tau;hk=r.uniform(1.12,1.52);ri=V((cos(az),sin(az),0));zij=V((-sin(az),cos(az),0));b=r.uniform(.009,.016);K=4;t=r.uniform(-.2,.25)
+        for j in range(K):hk-=.14+.13*j;nx=pr+(ri*cos(hk)+V((0,0,sin(hk))))*(h/K);b0,b1=b*(1-j/K),b*(1-(j+1)/K)+.001;k=len(v);v+=[tuple(pr-zij*b0),tuple(pr+zij*b0),tuple(nx+zij*b1),tuple(nx-zij*b1)];f.append((k,k+1,k+2,k+3));tt.append(min(1,max(0,.25+.6*j/K+t)));pr=nx
+    me=bpy.data.meshes.new('gras%d'%zaad);me.from_pydata(v,[],f);me.attributes.new('tint','FLOAT','FACE').data.foreach_set('value',tt);me.update();me.materials.append(bpy.data.materials.get('grasblad') or bomen.bladmat('grasblad',(.070,.085,.020),(.270,.270,.080),licht=.45));return me
+def gras_op(o,n,mat_i=0,s0=.35,s1=.75,zaad=5):
+    """korte graspollen op de zoden van een wal, naar oppervlakte verdeeld"""
+    me=o.data;nv=len(me.vertices);v=np.empty(nv*3,np.float32);me.vertices.foreach_get('co',v);v=v.reshape(-1,3);np_=len(me.polygons);mi=np.empty(np_,np.int32);me.polygons.foreach_get('material_index',mi);f=np.empty(np_*4,np.int32);me.loops.foreach_get('vertex_index',f);f=f.reshape(-1,4)[mi==mat_i];T=np.concatenate([f[:,[0,1,2]],f[:,[0,2,3]]]);A,B_,C_=v[T[:,0]],v[T[:,1]],v[T[:,2]];nn=np.cross(B_-A,C_-A);op=np.linalg.norm(nn,axis=1)/2;r=np.random.default_rng(zaad);i=r.choice(len(T),n,p=op/op.sum());a=r.random(n);b=r.random(n);k=a+b>1;a[k],b[k]=1-a[k],1-b[k];P_=A[i]+(B_[i]-A[i])*a[:,None]+(C_[i]-A[i])*b[:,None]
+    for j in range(3):planten(None,P_[j::3,0],P_[j::3,1],graspol(311+j,22),s0,s1,zaad+j,z_=P_[j::3,2])
+    return n
+def gras_rond(G,n=26000,zaad=9):
+    """losse pollen gras en onkruid op het zand en de weide rond het fort"""
+    J=json.load(open(TX+'stad1660.json'));F=np.array(J['fort']);c=F.mean(0);r=np.random.default_rng(zaad);x=r.uniform(-112,120,n*2);y=r.uniform(-165,170,n*2);import cv2;bin_=np.array([cv2.pointPolygonTest(((F-c)*1.10+c).astype(np.float32).reshape(-1,1,2),(float(p),float(q)),True) for p,q in zip(x,y)]);ru=np.array([noise.noise(V((p*.045,q*.045,1.)))+.5*noise.noise(V((p*.17,q*.17,6.))) for p,q in zip(x,y)]);k=(bin_<-1.)&(G.kust(x,y)>13)&(ru>.02+.35*r.random(len(x)));x,y=x[k][:n],y[k][:n]
+    for j in range(3):planten(G,x[j::3],y[j::3],graspol(321+j,20),.45,1.15,zaad+j)
+    return len(x)
 def fort_bouw(vloer=1):
     """aarden fort met graszoden naar de omtrek op de plattegrond: schuine buitenkant met stenen voet, borstwering, wandelgang, helling naar binnen (nagebouwd)"""
     import mathutils
@@ -142,8 +166,8 @@ def fort_bouw(vloer=1):
             p=RI[j][i].lerp(RI[j][(i+1)%n],a);q=V((p.x*.33,p.y*.33,h));r=noise.noise(q)*.32+noise.noise(q*3.1)*.13;d=1. if 0<j<boven-1 else .3;v.append((p.x+r*d*.7,p.y+noise.noise(q+V((9,3,1)))*.3*d,h0+h+r*d*(.55 if j in(4,5,8,9) else .8)));uv.append((ci*st,j*1.1))
     for ci in range(M):
         for j in range(boven-1):a,b=ci*boven+j,((ci+1)%M)*boven+j;f.append((a,b,b+1,a+1));ma_.append(1 if j<1 else 2 if j in(8,9) else 0)
-    zode=foto('zode',fm('leafy_grass'),(.42,.42),(.60,.74,.34),(.85,1),1.4,gen=1,hel=.95,verz=1.15);voet=foto('voet',fm('old_stone_wall'),(.45,.45),(1.0,.95,.86),(.7,1),1.4,gen=1,hel=1.0,verz=.7);pad=foto('pad',fm('grass_path_2'),(.6,.6),(.98,.86,.66),(.8,1),1.2,gen=1,hel=1.05,verz=.8)
-    o=maas('fortwal',v,f,None,1);[o.data.materials.append(x) for x in(zode,voet,pad)];o.data.polygons.foreach_set('material_index',ma_)
+    zode=foto('zode',fm('leafy_grass'),(.42,.42),(.60,.74,.34),(.85,1),1.4,gen=1,hel=.95,verz=1.15);voet=foto('voet',fm('old_stone_wall'),(.45,.45),(1.0,.95,.86),(.7,1),1.4,gen=1,hel=1.0,verz=.7);pad=foto('pad',fm('grass_path_2'),(.16,.16),(1.02,.86,.64),(.8,1),1.0,gen=1,hel=1.05,verz=.8)
+    o=maas('fortwal',v,f,None,1);[o.data.materials.append(x) for x in(zode,voet,pad)];o.data.polygons.foreach_set('material_index',ma_);gras_op(o,60000)
     # bastions: aangestampte vloer met een paar planken onder de stukken
     for D4 in ([14,15,0,1],[2,3,4,5],[6,7,8,9],[10,11,12,13]):
         P4=[V(J['fort'][q]) for q in D4];m=sum(P4,V((0,0)))/4;q=[m+(p-m)*.86 for p in P4];nx=16;vv=[];ff=[]

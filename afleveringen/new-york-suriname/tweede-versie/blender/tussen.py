@@ -2,15 +2,15 @@
 import os;os.environ['OPENCV_IO_ENABLE_OPENEXR']='1'
 import cv2,json,sys,numpy as np
 cv2.setNumThreads(2)
-M,U=sys.argv[1].rstrip('/')+'/',sys.argv[2].rstrip('/')+'/';k,n=map(int,(sys.argv[3] if len(sys.argv)>3 else '0/1').split('/'));J=json.load(open(M+'cam.json'));W,H=J['W'],J['H'];K=sorted(J['sleutels']);C={int(f):v for f,v in J['cam'].items()};os.makedirs(U,exist_ok=True)
+M,U=sys.argv[1].rstrip('/')+'/',sys.argv[2].rstrip('/')+'/';k,n=map(int,(sys.argv[3] if len(sys.argv)>3 and '/' in sys.argv[3] else '0/1').split('/'));J=json.load(open(M+'cam.json'));W,H=J['W'],J['H'];K=sorted(J['sleutels']);C={int(f):v for f,v in J['cam'].items()};os.makedirs(U,exist_ok=True)
 xx,yy=np.meshgrid(np.arange(W,dtype=np.float32)+.5,np.arange(H,dtype=np.float32)+.5);Q={}
 def diepte(f):
     """diepte langs de kijkas in meters; het EXR-bestand wordt een keer omgezet"""
     n=M+'d%05d.npy'%f
     if not os.path.exists(n):
         import bpy
-        i=bpy.data.images.load(M+'d%05d.exr'%f);a=np.empty(i.size[0]*i.size[1]*4,np.float32);i.pixels.foreach_get(a);np.save(n,np.minimum(a.reshape(i.size[1],i.size[0],4)[::-1,:,0],5e4).copy());bpy.data.images.remove(i)
-    return np.load(n)
+        i=bpy.data.images.load(M+'d%05d.exr'%f);a=np.empty(i.size[0]*i.size[1]*4,np.float32);i.pixels.foreach_get(a);np.save(n+'.%d.tmp.npy'%os.getpid(),np.minimum(a.reshape(i.size[1],i.size[0],4)[::-1,:,0],5e4).copy());os.replace(n+'.%d.tmp.npy'%os.getpid(),n);bpy.data.images.remove(i)
+    d=np.load(n);return np.where(d<.02,3000.,d).astype(np.float32)      # lucht heeft geen diepte: heel ver weg
 def mat(c):R=np.array(c['m']).reshape(4,4);return R[:3,:3],R[:3,3],c['f']
 def sleutel(f):
     if f not in Q:
