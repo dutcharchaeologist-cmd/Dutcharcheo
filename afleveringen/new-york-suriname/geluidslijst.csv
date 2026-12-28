@@ -279,8 +279,8 @@ start,duur (s),spoor,geluid,titel in Epidemic Sound,niveau (dB)
 4:37.97,2.88,sfeer,schip,"Ambience, Nautical, Interior, Sail, Boat, Cabin, Creak, Squeak, Ocean, Water, Waves",-37
 4:48.46,0.5,effect,bons,"Wood, Impact, Wooden Object, Heavy, Drop On Floor 02",-23
 4:51.99,1.3,effect,papval,"Paper, Flutter, Laminated, Large Sheet, Drop 02",-23
-4:54.31,1.0,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-25
-4:55.41,1.0,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-25
+4:54.56,0.9,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-25
+4:55.51,0.95,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-25
 4:56.51,1.2,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-25
 5:01.12,1.6,effect,munten,"Objects, Coin, Money, Coins, Handful, Drop Onto Wood",-17
 5:01.47,1.6,effect,munten,"Objects, Coin, Money, Coins, Handful, Drop Onto Wood",-18
@@ -444,7 +444,7 @@ start,duur (s),spoor,geluid,titel in Epidemic Sound,niveau (dB)
 9:39.96,2.2,effect,boek,"Objects, Book, Book, Large, Page, Rub",-24
 9:40.51,0.9,effect,blad,"Objects, Book, Page Turn",-17
 9:40.76,0.9,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-25
-9:41.81,1.3,effect,papval,"Paper, Flutter, Laminated, Large Sheet, Drop 02",-20
+9:42.21,1.3,effect,papval,"Paper, Flutter, Laminated, Large Sheet, Drop 02",-20
 9:48.00,110,sfeer,kamer,"Ambience, Room Tone, Library 03",-47
 9:50.86,0.9,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-24
 9:54.70,0.9,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-24
@@ -456,7 +456,7 @@ start,duur (s),spoor,geluid,titel in Epidemic Sound,niveau (dB)
 10:00.81,0.5,effect,bons,"Wood, Impact, Wooden Object, Heavy, Drop On Floor 02",-17
 10:09.26,4.9,sfeer,haven,"Ambience, Historical, Busy Harbor, Nature Layer 01",-33
 10:09.36,4.34,sfeer,meeuw,"Birds, Sea, Seagulls, Large Flock, Pier 01",-37
-10:11.06,1.1,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-25
+10:10.81,0.95,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-25
 10:12.90,2.16,sfeer,schip,"Ambience, Nautical, Interior, Sail, Boat, Cabin, Creak, Squeak, Ocean, Water, Waves",-32
 10:14.51,1.77,effect,munt,"Objects, Coin, Money, Single, Down On Table, Spin 02",-15
 10:15.61,1.3,effect,papval,"Paper, Flutter, Laminated, Large Sheet, Drop 02",-22
@@ -487,10 +487,10 @@ start,duur (s),spoor,geluid,titel in Epidemic Sound,niveau (dB)
 11:05.16,2.88,sfeer,woud,"Ambience, Tropical, Dawn, Amazonian Rainforest 01",-35
 11:07.94,2.5,sfeer,haven,"Ambience, Historical, Busy Harbor, Nature Layer 01",-32
 11:07.94,2.5,sfeer,meeuw,"Birds, Sea, Seagulls, Large Flock, Pier 01",-36
-11:10.44,0.9,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-26
-11:11.44,0.5,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-26
-11:12.64,1.0,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-26
-11:13.29,1.3,effect,papval,"Paper, Flutter, Laminated, Large Sheet, Drop 02",-20
+11:10.09,0.75,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-26
+11:10.84,0.5,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-26
+11:12.34,1.0,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-26
+11:13.94,1.3,effect,papval,"Paper, Flutter, Laminated, Large Sheet, Drop 02",-20
 11:16.37,1.5,effect,munten,"Objects, Coin, Money, Coins, Handful, Drop Onto Wood",-18
 11:16.72,1.5,effect,munten,"Objects, Coin, Money, Coins, Handful, Drop Onto Wood",-18
 11:17.07,1.5,effect,munten,"Objects, Coin, Money, Coins, Handful, Drop Onto Wood",-19
