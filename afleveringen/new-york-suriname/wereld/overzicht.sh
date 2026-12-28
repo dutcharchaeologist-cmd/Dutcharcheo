@@ -10,5 +10,5 @@ for m,a,b in json.load(open('/tmp/claude-0/s/482401277063/scratchpad/ny/film/stu
     k=60
     for i in range(0,len(F),k):print(m,','.join(map(str,F[i:i+k])))
 PY
-cat $1.lijst | xargs -P 4 -L 1 bash -c 'for r in 1 2; do node render.js $0 '$1' $1 '$3' > '$1'_$0.log 2>&1 && break; done'
+cat $1.lijst | xargs -P ${NP:-4} -L 1 bash -c 'for r in 1 2; do node render.js $0 '$1' $1 '$3' > '$1'_$0.log 2>&1 && break; done'
 echo KLAAR $(ls $1 | wc -l)

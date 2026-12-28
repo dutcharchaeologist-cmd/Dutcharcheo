@@ -2,7 +2,7 @@ start,end,line 1,line 2,line 3
 0:00.60,0:03.30,"Lower Manhattan from the air, 2014",Photo: Jon Flobrant
 0:05.50,0:09.80,"New Amsterdam in 1660, after the Castello Plan",Gardens after the 1916 redraft by Adams and Stokes,"Houses, trees and fort: reconstruction"
 0:10.70,0:12.60,"Sea chart, c. 1659, colour added","Hendrick Doncker, Boston Public Library"
-0:13.60,0:18.40,"Waterland sugar plantation, Suriname, c. 1708","Dirk Valkenburg, Amsterdam Museum",Depth and motion added
+0:13.60,0:18.40,"Waterland sugar plantation, Suriname, c. 1708","Dirk Valkenburg, Amsterdam Museum"
 0:21.60,0:24.40,"Left: New Amsterdam, c. 1664","Johannes Vingboons, Nationaal Archief, The Hague"
 0:27.30,0:31.00,"Document sealed by King Charles II, 1667","Nationaal Archief, The Hague"
 0:51.33,0:54.63,"Map of New Netherland, c. 1655 to 1684","Published by Nicolaes Visscher, Rijksmuseum"
@@ -45,7 +45,9 @@ start,end,line 1,line 2,line 3
 4:54.11,4:59.11,"Diary of Samuel Pepys, 17 April 1665","Edition by H.B. Wheatley, 1893"
 5:01.07,5:04.01,"Gold coin of King Charles II, 1661 to 1662",The Metropolitan Museum of Art,Repeated fifty times
 5:06.01,5:09.75,"Harbor of Middelburg, Zeeland, 1615","Adriaen van de Venne, Rijksmuseum"
-5:11.31,5:17.09,Commander of the seven ships: Abraham Crijnssen,Ships and forts: reconstruction
+5:11.31,5:17.09,Commander of the seven ships: Abraham Crijnssen,"Ships and forts: reconstruction, route approximate"
+5:18.19,5:22.91,Fort and building site: reconstruction
+5:23.29,5:29.71,"Ships, fort and gunfire: reconstruction"
 5:30.21,5:35.51,"Mangrove, Commewijne, Suriname, 2016","Photo: -JvL-, Flickr, CC BY 2.0"
 5:37.19,5:39.73,"Fort Zeelandia, Paramaribo, 2016","Photo: -JvL-, Flickr, CC BY 2.0"
 5:53.74,5:55.94,"Swearing to the Peace of Breda, 1667","Print (detail) by Romeyn de Hooghe, Rijksmuseum"
@@ -53,8 +55,8 @@ start,end,line 1,line 2,line 3
 5:59.58,6:06.88,"Treaty of Breda, 1667, article 3, in Latin","Nationaal Archief, The Hague"
 6:31.23,6:37.69,Ships and forts: reconstruction
 7:00.07,7:08.59,"The Dutch claim, repeated by King Charles II, 8 July 1668","Later printed summary, Calendar of State Papers, no. 1785"
-7:19.80,7:21.40,"Battle of Solebay, 1672, painted in 1691","Willem van de Velde II, Rijksmuseum"
-7:21.55,7:23.44,"Charles II, 1665, Samuel Cooper","Louis XIV, 1665 to 1675, Jean Petitot","Miniatures, Rijksmuseum"
+7:19.65,7:21.20,"Battle of Solebay, 1672, painted in 1691","Willem van de Velde II, Rijksmuseum"
+7:21.35,7:23.54,"Charles II, 1665, Samuel Cooper","Louis XIV, 1665 to 1675, Jean Petitot","Miniatures, Rijksmuseum"
 7:24.20,7:26.40,"The French army crosses the Rhine at Lobith, 12 June 1672","Adam Frans van der Meulen, 1672 to 1690, Rijksmuseum"
 7:26.80,7:29.66,"Flooded Dutch land, newsreel, December 1939","Polygoon-Profilti, Sound and Vision"
 7:36.84,7:39.06,Room and ships: reconstruction
@@ -78,8 +80,8 @@ start,end,line 1,line 2,line 3
 9:33.72,9:36.00,"Printed news of the peace, 1674","Marcus Doornick, Rijksmuseum"
 9:40.46,9:42.26,"Treaty of Westminster, 1674, article 6, in Latin","Nationaal Archief, The Hague"
 9:58.16,10:00.56,New York in miniature: reconstruction
-10:02.48,10:05.72,"Cornelis Evertsen, painted in 1680","Nicolaes Maes, Rijksmuseum"
-10:06.22,10:07.86,"Hat of Hendrik Casimir I, 1612 to 1640","Rijksmuseum, Amsterdam",Shown in place of Evertsen's own hat
+10:02.48,10:05.22,"Cornelis Evertsen, painted in 1680","Nicolaes Maes, Rijksmuseum"
+10:05.67,10:08.26,"Hat of Hendrik Casimir I, 1612 to 1640","Rijksmuseum, Amsterdam",Shown in place of Evertsen's own hat
 10:08.56,10:13.00,"The fleet of William III at Hellevoetsluis, 1688","Drawing by Daniel Marot, Rijksmuseum"
 10:13.30,10:14.76,"Model of a Dutch warship, 'William Rex', 1698","Rijksmuseum, Amsterdam"
 10:14.96,10:16.46,"King James II, medal, 1685","Regnier Arondeaux, National Gallery of Art"
@@ -93,7 +95,7 @@ start,end,line 1,line 2,line 3
 11:12.64,11:15.32,"Sale of Suriname, 1682, as printed in 1770","J.J. Hartsinck, John Carter Brown Library, CC BY 4.0"
 11:16.82,11:20.08,"Left: West India House, print, 1663","Published by Jacob van Meurs, Rijksmuseum"
 11:20.38,11:22.24,"Cornelis van Aerssen van Sommelsdijck, c. 1680","Unknown painter, Rijksmuseum"
-11:24.54,11:26.74,"Club from New Sweden, c. 1643 to 1654",Lenape or Susquehannock maker,"Skokloster Castle, Sweden, CC BY"
+11:24.54,11:26.64,"Land deed for Staten Island, 1657","Copy from the time, with the signers' marks",New York State Archives
 11:29.70,11:40.46,"Treaty of Westminster, English edition, 1674","Early English Books, microfilm"
 11:43.34,11:48.46,"Total: Alex van Stipriaan, 1993","Ship model 'De Witte Oliphant', 1755","Probably modelled on a slave ship, Rijksmuseum"
 11:50.04,11:52.24,"Suriname River near Gunsi, 2016","Photo: -JvL-, Wikimedia Commons, CC BY 2.0"
@@ -101,11 +103,11 @@ start,end,line 1,line 2,line 3
 11:57.06,12:00.16,"Map of Ndyuka villages, 18th century","Nationaal Archief, The Hague"
 12:00.76,12:03.54,"Proposed peace articles, 1759, as printed in 1770","J.J. Hartsinck, John Carter Brown Library, CC BY 4.0"
 12:04.46,12:07.26,"Proposed peace articles, 1759, as printed in 1770","J.J. Hartsinck, John Carter Brown Library, CC BY 4.0"
-12:09.02,12:11.94,"Kwakoe, monument to the abolition of slavery","Photo, 1975: Henk Hovinga, Nationaal Archief, The Hague"
-12:12.54,12:14.26,"Bill from the abolition payments, 23 July 1863","Rijksmuseum, Amsterdam"
-12:14.86,12:18.42,"Sugar cane field, Suriname, newsreel, 1948","Polygoon-Profilti, Sound and Vision"
+12:09.02,12:11.82,"Kwakoe, monument to the abolition of slavery","Photo, 1975: Henk Hovinga, Nationaal Archief, The Hague"
+12:11.94,12:13.91,"Bill from the abolition payments, 23 July 1863","Rijksmuseum, Amsterdam"
+12:15.46,12:18.42,"Sugar cane field, Suriname, newsreel, 1948","Polygoon-Profilti, Sound and Vision"
 12:19.56,12:21.66,"Independence of Suriname, 25 November 1975","Photo: Bert Verhoeff, Anefo, Nationaal Archief, The Hague"
 12:21.96,12:24.42,"Independence days in Suriname, November 1975","Photo: Bert Verhoeff, Anefo, Nationaal Archief, The Hague"
 12:29.70,12:31.70,"The Town Hall on Dam Square, 1672","Gerrit Berckheyde, Rijksmuseum"
 12:32.72,12:34.78,New Amsterdam: reconstruction after the Castello Plan
-12:37.84,12:42.94,"The Golden Bend in the Herengracht, 1671 to 1672","Gerrit Berckheyde, Rijksmuseum",Depth and motion added
+12:37.84,12:42.94,"The Golden Bend in the Herengracht, 1671 to 1672","Gerrit Berckheyde, Rijksmuseum"

@@ -5,11 +5,11 @@ const m=(id,n,i,dx=0,dy=0)=>{const q=FC[n][i];return [id,(q[0]+q[2])/2-.5+dx,(q[
 const X=await wereld({stukken:[
  {id:'F7',s:'papier',n:'p_foto1667',b:40,krul:.14,ruw:.42,r:86,f:61.5,draai:3},
  {id:'F2',s:'papier',n:'p_foto1672',b:40,krul:.14,ruw:.42,r:41,f:63,draai:-3},
- {id:'RC',s:'schilderij',n:'royalcharles',b:42,verte:2.4,golf:1,helder:1.18,r:24,f:123,op:z(141)+1.2,af:z(145)+1},
+ {id:'RC',s:'schilderij',n:'royalcharles',b:42,glad:1.14,helder:1.18,r:24,f:123,op:z(141)+1.2,af:z(145)+1},
  {id:'MK',s:'stuk',n:'musket',b:27,diep:1.6,licht:.4,leun:1.2,r:17,f:-7,op:z(144)-.1,af:z(146)+1},
  {id:'KH',s:'stuk',n:'kruithoorn',b:11,diep:2.6,licht:.45,leun:.9,r:41,f:-8,op:z(144)+1.7,af:z(146)+1},
- {id:'NA',s:'schilderij',n:'naarden',b:42,verte:2.4,golf:0,helder:1.14,r:80,f:123,op:z(143)},
- {id:'RZ',s:'schilderij',n:'raadzaal',b:38,verte:2.0,golf:0,wolk:0,helder:1.12,r:24,f:124,op:z(146)+.8},
+ {id:'NA',s:'schilderij',n:'naarden',b:42,glad:1.14,helder:1.14,r:80,f:123,op:z(143)},
+ {id:'RZ',s:'schilderij',n:'raadzaal',b:38,glad:1.14,helder:1.12,r:24,f:124,op:z(146)+.8},
  {id:'BF',s:'papier',n:'p_brief74',b:46,krul:.4,r:82,f:99,draai:-2,op:z(147)+.6},
  {id:'KB',s:'papier',n:'p_k_brief74',b:28,krul:.12,ruw:.4,r:91,f:90.5,y:1.25,draai:3,op:z(149)+2.2}],
  sleutels:X=>[[z(138)-1.0,[12,2],48,0,42,34],[z(139)+.2,[40,20],172,0,57,33],[z(140)+.5,[38,15],158,0,53,33],[e(140)+.7,[35,8],124,0,48,33],[z(141)+2.4,[32,4],97,0,45,33],
@@ -20,7 +20,7 @@ const X=await wereld({stukken:[
   [z(147)+.9,[37.6,106],34,-2,49,32],[e(147)+.1,[37.8,106.4],29,1,50,32],
   [z(148)+1.0,['RZ',0,-.10],40,-3,26,31],[z(148)+2.7,['RZ',.0,-.24],25,1,27,31],[e(148)+.1,m('BF','p_brief74',1,-.12,.20),44,0,54,31],
   [z(149)+1.4,m('BF','p_brief74',1,-.03,.04),21,1,57,31],[z(149)+2.9,m('BF','p_brief74',0,.0,.012),12.5,0,59,31],[z(149)+4.6,['KB',0,-.02],30,1,54,31],[e(149)+.2,['KB',0,0],26,0,55,31],
-  [z(150)+1.5,[31,93],40,-3,45,32],[e(150)-.2,[31.5,94],32,0,44,32],[z(151)+1.5,[62,9],56,-2,42,33],[z(152)+.4,[63.4,5.5],36,2,38,33],[e(152)+.4,[63.5,5],31,0,37,33],[z(153)+1.4,[22,92],46,-2,49,32],[z(154)-.2,[21.5,88],27,1,53,32]],
+  [z(150)+1.5,[31,93],40,-3,45,32],[e(150)-.2,[31.5,94],32,0,44,32],[z(151)+1.5,[62,9],56,-2,42,33],[z(152)+.4,[63.3,9.5],43,2,37,33],[e(152)+.4,[63.5,10.5],38,0,35,33],[z(153)+1.4,[22,92],46,-2,49,32],[z(154)-.2,[21.5,88],27,1,53,32]],
  extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'NL']],su:[[-9,'NL']]},bord:t=>[1,1]});
   const J=X.A.jaar('1673');J.visible=true;
   // geld: veertig munten bij het buitgemaakte schip; bij de stad verdwijnen ze weer

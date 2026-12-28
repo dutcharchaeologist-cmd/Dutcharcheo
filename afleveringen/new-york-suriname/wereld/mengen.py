@@ -17,10 +17,12 @@ def zet(n,t,dur,db,fi=.05,fo=.4,van=0,lp=0,hp=0,pan=0,snel=1.,piek=False):
     if lp:x=sosfilt(butter(2,lp,'low',fs=SR,output='sos'),x,axis=0).astype(np.float32)
     if hp:x=sosfilt(butter(2,hp,'high',fs=SR,output='sos'),x,axis=0).astype(np.float32)
     g=10**((db-(20*np.log10(np.abs(x).max()+1e-9) if piek else luid(x)))/20);e=np.ones(len(x),np.float32);a,b=int(fi*SR),int(fo*SR);e[:a]=np.sin(np.linspace(0,np.pi/2,max(a,1)))[:len(e[:a])];b=min(b,len(e));e[len(e)-b:]*=np.cos(np.linspace(0,np.pi/2,b))
+    if not piek:
+        c=10**((db+12)/20)/g;x=c*np.tanh(x/c)
     x=x*(g*e)[:,None]*np.array([np.cos((pan+1)*np.pi/4),np.sin((pan+1)*np.pi/4)],np.float32)*1.414;i=int(t*SR);j=min(len(M),i+len(x));M[i:j]+=x[:j-i]
 h,s,v,j,b,q,o=Z['horizon'],Z['suriname'],Z['verhaal'],Z['jaar'],Z['beide'],Z['vraag'],Z['ogen']
 zet('stad',0,5.6,-27,.03,2.2,van=20);zet('hoorn',.9,5.5,-33,.1,2.5,lp=1100,pan=.35)
-zet('rommel',h-.45,4.6,-13,.9,2.0,van=4,lp=260,piek=True);zet('papier1',h+.25,3.5,-16,.1,.8,pan=-.25,piek=True);zet('papier2',h+1.0,4.3,-17,.2,1.2,pan=.25,piek=True)
+zet('rommel',h-.45,4.6,-17,.9,2.0,van=4,lp=260,piek=True);zet('papier1',h+.25,3.5,-16,.1,.8,pan=-.25,piek=True);zet('papier2',h+1.0,4.3,-17,.2,1.2,pan=.25,piek=True)
 rg=np.random.default_rng(1660)
 for i in range(34):zet('blok',h+1.35+2.1*(i/34)**.8+rg.uniform(0,.05),.45,rg.uniform(-35,-25),.002,.12,snel=rg.uniform(.85,1.7),hp=220,pan=rg.uniform(-.7,.7),piek=True)
 zet('haven',h+1.9,s-h-.9,-29,1.4,1.2,van=31);zet('dorp',h+2.5,s-h-1.3,-29,1.0,1.2,van=44)
@@ -30,10 +32,10 @@ zet('woud',s+3.0,v-s-.6,-24,1.3,1.7,van=62);zet('roei',s+3.4,v-s-1.6,-27,1.2,1.5
 zet('papier1',v+2.1,3.4,-26,.3,1.,pan=-.3,piek=True);zet('kamer',v+1.6,DUUR-v-1.6+2,-47,1.5,2)
 zet('lijst',v+2.95,1.2,-19,.01,.3,pan=-.5,piek=True);zet('bons',v+3.32,.5,-21,.003,.25,lp=1400,pan=-.5,piek=True)
 zet('pen',v+3.1,1.7,-22,.08,.3,van=2.2,piek=True);zet('bons',v+3.55,.5,-27,.004,.2,lp=900,pan=.5,piek=True);zet('bons',v+3.75,.5,-27,.004,.2,lp=900,pan=-.5,piek=True)
-zet('bons',j+.40,.55,-7,.002,.25,lp=2600,piek=True);zet('stempel',j+.40,1.0,-13,.002,.4,piek=True);zet('rommel',j+.41,1.1,-15,.004,.9,van=12,lp=130,piek=True);zet('papier1',j+.86,1.2,-38,.05,.5,van=.6)
+zet('bons',j+.40,.55,-13,.002,.25,lp=2600,piek=True);zet('stempel',j+.40,1.0,-17,.002,.4,piek=True);zet('rommel',j+.41,1.1,-20,.004,.9,van=12,lp=130,piek=True);zet('papier1',j+.86,1.2,-38,.05,.5,van=.6)
 zet('touw',b-1.25,1.5,-20,.1,.4,pan=-.45,van=.5,piek=True);zet('touw',b-.80,1.6,-20,.1,.5,pan=.45,van=2.2,piek=True)
 zet('vlag',b-.7,2.4,-29,.3,1.6,pan=-.35,van=3);zet('vlag',b-.3,2.2,-29,.3,1.6,pan=.35,van=9);zet('vlag',b+1.6,DUUR-b,-41,1.2,2,van=1,lp=2600)
-x=Z['stuk'];zet('papier1',x+.05,1.0,-24,.1,.3,van=1.2,piek=True);zet('papval',x+.45,1.3,-12,.01,.4,piek=True);zet('bons',x+.64,.55,-13,.002,.3,lp=1100,pan=-.12,piek=True);zet('papier1',x+.80,2.0,-27,.05,.9,van=.5,piek=True);zet('pen',q+.35,1.7,-23,.08,.3,van=6.2,piek=True)
+x=Z['stuk'];zet('papier1',x+.05,1.0,-24,.1,.3,van=1.2,piek=True);zet('papval',x+.45,1.3,-17,.01,.4,piek=True);zet('bons',x+.64,.55,-19,.002,.3,lp=1100,pan=-.12,piek=True);zet('papier1',x+.80,2.0,-27,.05,.9,van=.5,piek=True);zet('pen',q+.35,1.7,-23,.08,.3,van=6.2,piek=True)
 zet('wind',o,DUUR-o+1,-43,1.5,1.5,van=80)
 n=int(DUUR*SR);M=M[:n];f=int(.6*SR);M[-f:]*=np.linspace(1,0,f)[:,None];p=np.abs(M).max();print('piek',round(20*np.log10(p),1),'dB');M*=min(1,10**(-2/20)/p)
 subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s16le',D+sys.argv[1]],input=M.astype(np.float32).tobytes())

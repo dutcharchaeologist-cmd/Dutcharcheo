@@ -53,7 +53,6 @@ Rijksmuseum, Amsterdam (paintings, prints and objects, public domain)
 Amsterdam Museum (Dirk Valkenburg, Waterland plantation)
 New York State Archives; New-York Historical Society; Zeeuws Archief, Middelburg; The Metropolitan Museum of Art; National Gallery of Art, Washington
 John Carter Brown Library, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
-Photo: Skokloster Castle/SHM (CC BY), club from New Sweden: https://skoklostersslott.se/en/the-history-of-skokloster-castle/skokloster-castles-collections/from-new-sweden/
 -JvL- / Flickr, CC BY 2.0 (mangrove, Fort Zeelandia, Suriname River): https://creativecommons.org/licenses/by/2.0/
 Jon Flobrant (Manhattan from the air, 2014); NASA / Robert Markowitz (New York Harbor, 2012)
 Netherlands Institute for Sound and Vision / Open Images (Polygoon-Profilti and Haghefilm)

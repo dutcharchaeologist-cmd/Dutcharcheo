@@ -7,13 +7,13 @@ const X=await wereld({stukken:[
  {id:'F7',s:'papier',n:'p_foto1667',b:40,krul:.14,ruw:.42,r:86,f:61.5,draai:3},
  {id:'F2',s:'papier',n:'p_foto1672',b:40,krul:.14,ruw:.42,r:41,f:63,draai:-3,op:z(115)+.2},
  {id:'LG',s:'papier',n:'p_leeg',b:41,krul:.2,r:46,f:-46,draai:-1},
- {id:'SB',s:'schilderij',n:'solebay',b:40,verte:2.4,golf:1,helder:1.22,r:27,f:122},
- {id:'KC',s:'stuk',n:'charles2',b:9.5,diep:1.6,licht:.6,r:20,f:109,op:z(116)-.6},
- {id:'KL',s:'stuk',n:'louis',b:9.5,diep:1.6,licht:.6,r:35,f:109,op:z(116)+1.5},
- {id:'LO',s:'schilderij',n:'lobith',b:38,verte:2.2,golf:0,helder:1.14,r:72,f:122},
+ {id:'SB',s:'schilderij',n:'solebay',b:40,glad:1.14,helder:1.22,r:27,f:122},
+ {id:'KC',s:'stuk',n:'charles2',b:9.5,diep:1.2,licht:.22,r:20,f:100,op:z(116)-.1},
+ {id:'KL',s:'stuk',n:'louis',b:10.5,diep:1.2,licht:.5,r:34.5,f:100,op:z(116)+1.6},
+ {id:'LO',s:'schilderij',n:'lobith',b:38,glad:1.14,helder:1.14,r:72,f:122},
  {id:'IN',s:'film',n:'inundatie',b:24,leun:.55,helder:1.15,r:104,f:108,op:z(116)+3,start:z(117)+2.6,van:4.67}],
  sleutels:X=>{const q=KM.Q;return [[z(114)+.4,[58,-42],70,0,54],[z(115)-.45,[56,-43],64,0,55],[z(115)+1.75,['F2',0,.07],56,0,52],[z(115)+3.35,['F2',0,.13],43,1,53],
-  [z(116)+1.3,[25,109,9],37,-6,22],[z(116)+2.5,[29,109,8],31,-2,22],[e(116)+.0,[34.4,109,7],22,3,21],
+  [z(116)+1.35,['SB',.0,-.05],45,-5,26],[z(116)+2.5,[26.5,110,7.6],42,-2,25],[e(116)+.0,[28,101.5,6.0],33,3,23],
   [z(117)+1.1,['LO',.03,-.06],40,0,26],[z(117)+2.5,['LO',.13,-.13],25,-2,27],[z(117)+3.8,['IN',0,.09],35,2,32],[e(117)+.2,['IN',0,.12],28.5,-1,33],
   [z(118)+.8,[60,60],98,0,46],[z(118)+2.0,[9,7],40,0,44],[z(119)-.1,[1.6,-.4],12,-18,36],[z(119)+1.1,EN(148,-116,6),4.1,-62,24,33],[z(119)+2.5,kp(-6,74,-420),150*q,A+4,7,42],[z(120)+.7,kp(1,58,-130),128*q,A+1,5,41],
   [z(120)+1.7,kp(3,55,-45),142*q,A,4.5,40],[z(121)+.2,kp(6,56,-45),112*q,A,3,41],[e(121)+.0,kp(9,64,-45),66*q,A+1,1,42],
@@ -27,9 +27,9 @@ const X=await wereld({stukken:[
   [z(132)+1.4,EN(-20,-105,8),2.5,34,13,37],[z(133)+.7,EN(-72,-8,3),1.45,16,21,34],[e(133)+.15,EN(-66,0,3),.92,2,23,33],
   [z(134)+1.7,EN(-20,-2,11),1.9,-6,21,33],[e(134)+.1,EN(-38,-30,17),1.75,1,20,33],
   [z(135)+.1,[1.5,-3.6],10.4,0,35,34],[z(135)+1.7,[1.6,-3.9],9.2,1,34,34],[e(135)+.1,[1.6,-3.8],8.6,-3,31,34],
-  [z(136)+1.6,[sr[0],sr[1],.22],4.2,-8,25,34],[z(137)-.3,[sr[0],sr[1]-.12,.16],2.7,-2,22,34],[e(137)+.1,[sr[0],sr[1]-.14,.15],2.3,3,22,34],
+  [z(136)+1.6,[sr[0],sr[1]-.05,.20],4.2,-8,26,34],[z(137)-.3,[sr[0],sr[1]-.44,.17],3.1,-2,25,34],[e(137)+.1,[sr[0],sr[1]-.48,.16],2.7,3,25,34],
   [z(138)-1.0,[12,2],48,0,42,34],[z(139)+.2,[40,20],172,0,57,33],[z(140)+.5,[38,15],158,0,53,33],[e(140)+.7,[35,8],124,0,48,33],[z(141)+2.4,[32,4],97,0,45,33]]},
- extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'EN'],[z(134)+1,'NL']],su:[[-9,'NL']]},bord:t=>[ss(t,z(138)-1.2,z(138)-.2)+(1-ss(t,z(118)+.9,z(118)+1.6)),1]});X.dorp=await stadje(X,{zonder:[0,1,2]});X.bord=await naambord('NEW YORK','NEW ORANGE');KM=await kamer();DK=await dek();
+ extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'EN'],[z(134)+1,'NL']],su:[[-9,'NL']]},bord:t=>[ss(t,z(138)-1.2,z(138)-.2)+(1-ss(t,z(118)+.9,z(118)+1.6)),1]});X.dorp=await stadje(X,{zonder:[0,1,2,4]});X.bord=await naambord('NEW YORK','NEW ORANGE');KM=await kamer();DK=await dek();
   // aan de muur: rechts Evertsen en zijn hoed aan een houten pen, links Benckes. op tafel de echte kaart met zijn vloot
   EV=await schilderij('evertsen',{b:36,verte:1.6,helder:1.16,leun:0,rand:2.6,golf:0,wolk:0});KM.MU.add(EV);EV.position.set(88,64-EV.h/2-2.6+6,1.2);
   BK=await stuk('binkes',{b:44,diep:3,licht:.5});KM.MU.add(BK);BK.position.set(-85,60-BK.h/2+6,2.0);HO=await stuk('hoed',{b:21,diep:6,licht:.8});KM.MU.add(HO);HO.position.set(57,47+6,6.0);{const m=new T.MeshStandardMaterial({color:0x4f3623,roughness:.6}),o=new T.Mesh(new T.BoxGeometry(27,1.5,13),m),b1=new T.Mesh(new T.BoxGeometry(1.6,8,8),m),b2=b1.clone();o.position.set(57,46+6,6.2);b1.position.set(47,41.5+6,4);b2.position.set(67,41.5+6,4);for(const q of [o,b1,b2]){q.castShadow=q.receiveShadow=true;KM.MU.add(q)}}
@@ -41,7 +41,7 @@ const X=await wereld({stukken:[
    {vlag:'NL',y:0,baan:B([[z(118)-1,110,-470],[z(119)-.4,160,-410],[z(119)+1.6,226,-322],[z(120)+1.2,280,-268],[z(121)+.6,322,-226],[z(121)+9,332,-210],[z(128),300,-168],[z(132),262,-150],[600,264,-148]])},
    {vlag:'NL',y:0,weg:z(129),baan:B([[z(118)-1,240,-520],[z(119)+1,316,-404],[z(121)+1,392,-330],[z(121)+12,420,-306],[600,424,-303]])},
    {vlag:'NL',y:0,baan:B([[z(118),60,-520],[z(120)+2,150,-330],[z(122)+3,156,-206],[600,157,-200]])},
-   {vlag:'NL',y:0,baan:B([[z(118),-260,-430],[z(127),-222,-338],[z(128)+1.5,-190,-290],[z(129)+2.4,-62,-214],[600,-56,-213]])},
+   {vlag:'NL',y:0,baan:B([[z(118),-260,-430],[z(127),-222,-338],[z(128)+1.5,-190,-290],[z(129)+2.4,-62,-214],[z(134)+.6,-60,-214],[z(135)+3.2,-172,-128],[600,-180,-104]])},
    {vlag:'NL',y:0,baan:[[z(118),sr[0]-1.7,sr[1]-.12,.46],[z(121),sr[0]-.1,sr[1]-.01,.46],[600,sr[0]+.03,sr[1]+.01,.46]]}]);
   // het bootje van het fort naar de vloot
   const SL=sloep({len:.115}),bp=new T.CatmullRomCurve3([[-4,-148],[-10,-190],[-20,-262],[-26,-318],[-29,-352]].map(q=>EN(...q)),false,'centripetal');
@@ -51,7 +51,7 @@ const X=await wereld({stukken:[
   // schoten: eerst de schepen, dan het fort terug
   const L=[],doel=EN(-6,-8,8),sch=[[157,-201],[-58,-214],[233,-200],[-30,-372]];for(let i=0;i<24;i++){const s=sch[i%4],t=z(131)+.35+i*.155+rnd(i*3.1)*.10,p=EN(s[0]+(rnd(i)-.5)*30,s[1]+5,5+rnd(i*2)*2),d=doel.clone().sub(p).normalize();if(i%4==3){p.copy(EN(-62+rnd(i*5)*70,-368,5))}L.push({t,p,d,s:.17+.05*rnd(i*7)})}for(let i=0;i<16;i++){const b=[[-52,-30],[-34,-58],[8,-52],[30,-20]][i%4],p=EN(b[0],b[1],9),s=sch[(i+1)%3],d=EN(s[0],s[1],6).sub(p).normalize();L.push({t:z(132)+.15+i*.17+rnd(i*9)*.08,p,d,s:.13+.04*rnd(i*3)})}const sc=schoten(L,{wind:[.45,-.25]});
   // koperen naamplaatje bij het schip
-  const np=plaatje(['SURINAME'],1.25),NP=new T.Group();NP.add(np);np.position.y=np.userData.h*.55;NP.rotation.y=HOEK;NP.position.copy(pl(sr[0],sr[1]-.74,.03));S.add(NP);
+  const np=plaatje(['SURINAME','ship, 1673'],1.02),NP=new T.Group();NP.add(np);np.position.y=np.userData.h*.55;NP.rotation.y=HOEK;NP.position.copy(pl(sr[0]+.05,sr[1]-1.42,.03));S.add(NP);
   X.zeeaan=t=>t<z(119)+.4||t>z(138)-1.2?1:0;
   X.lmin=t=>t<z(119)+1?mix(16,2.6,ss(t,z(118)+2,z(119)+.8)):t<z(119)+2.4?mix(2.6,.52,ss(t,z(119)+1.0,z(119)+2.2)):t<z(127)-.6?.52:t<z(128)+2?mix(.52,1.7,ss(t,z(127)-.6,z(127)+.6)):t<z(131)?mix(1.7,.62,ss(t,z(128)+2,z(129)+.6)):t<z(135)?mix(.62,1.9,ss(t,z(131),z(132)+.6)):t<z(138)-1.4?1.9:mix(1.9,16,ss(t,z(138)-1.6,z(138)-.1));
   X.nabij=(t,d)=>Math.max(.0016,cl(d*.02,.0016,1.2));X.rol=t=>(1-ss(t,z(118)+2.0,z(119)+.8))+ss(t,z(138)-1.2,z(138)-.1);X.ap=(t,d)=>d>16?0:t<z(119)+1||t>z(127)?(t>z(129)-.2&&t<z(131)+.3?2.6:2.0)*(1-ss(d,8,16)):1.6;
