@@ -194,15 +194,9 @@
 "kim": 0.5
 },
 "ld7": {
-"bron": "../langston/orig/d7.jpg",
-"uit": [
-285,
-64,
-2092,
-1171
-],
+"bron": "lang/d7k.jpg",
 "soort": "zee",
-"kim": 0.66
+"kim": 0.72
 },
 "la11": {
 "bron": "../langston/orig/a11_alt.jpg",
@@ -293,12 +287,12 @@
 "kim": 0.5
 },
 "la3": {
-"bron": "../langston/orig/a3.jpg",
+"bron": "../langston/orig/a3_alt.jpg",
 "uit": [
-3,
-2,
-956,
-741
+15,
+145,
+3824,
+4762
 ],
 "soort": "zee",
 "kim": 0.8
@@ -315,23 +309,17 @@
 "kim": 0.72
 },
 "la8": {
-"bron": "../langston/orig/a8_alt.jpg",
-"uit": [
-72,
-40,
-5928,
-3369
-],
+"bron": "lang/a8k.jpg",
 "soort": "zee",
-"kim": 0.58
+"kim": 0.6
 },
 "la9": {
-"bron": "../langston/orig/a9.jpg",
+"bron": "../langston/orig/a9_alt.jpg",
 "uit": [
-3,
-3,
-1276,
-1041
+20,
+16,
+5179,
+4166
 ],
 "soort": "zee",
 "kim": 0.72

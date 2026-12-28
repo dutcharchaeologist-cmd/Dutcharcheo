@@ -3,11 +3,11 @@ import numpy as np,subprocess,re
 from scipy.signal import butter,sosfilt,resample_poly
 from scipy.ndimage import minimum_filter1d,uniform_filter1d,maximum_filter1d
 W=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');SR=48000;rg=np.random.default_rng(1673)
-AMB={'schip','zee','kamer','wind','woud','vlag','lont','rol'};C={};LOG=[];SP={}
+GD='geluid/';AMB={'schip','zee','kamer','wind','woud','vlag','lont','rol'};C={};LOG=[];SP={}
 def begin(duur):
     n=int((duur+4)*SR);SP['sfeer']=np.zeros((n,2),np.float32);SP['effect']=np.zeros((n,2),np.float32)
 def lees(n):
-    r=subprocess.run(['ffmpeg','-v','error','-i',W+'geluid/'+n+'.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).reshape(-1,2).copy()
+    r=subprocess.run(['ffmpeg','-v','error','-i',W+GD+n+'.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).reshape(-1,2).copy()
 def luid(x):
     s=butter(2,[60,12000],'band',fs=SR,output='sos');y=sosfilt(s,x.mean(1));b=int(.2*SR);q=[np.sqrt((y[i:i+b]**2).mean()) for i in range(0,max(1,len(y)-b),b)] or [np.sqrt((y**2).mean())];return 20*np.log10(np.percentile(q,70)+1e-9)
 def zet(n,t,dur,db,fi=.05,fo=.4,van=0,lp=0,hp=0,pan=0,snel=1.,piek=False,om=False):
@@ -30,7 +30,7 @@ def sfeer(n,a,b,db,fi=.35,fo=.35,**k):zet(n,a,b-a,db,fi=fi,fo=fo,**k)
 def mix(uit,vo,A,B,db_sfeer=6.,db_effect=4.5):
     n=int((B-A)*SR);r=subprocess.run(['ffmpeg','-v','error','-ss',str(A),'-t',str(B-A),'-i',W+vo,'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout;v=np.frombuffer(r,np.float32).copy()[:n];v=np.pad(v,(0,n-len(v)))
     # stem: heel licht gelijkmatig, een klein beetje warmte weg onder de 110 Hz
-    e=np.sqrt(np.maximum(0,uniform_filter1d(v.astype(np.float64)**2,int(.05*SR))));dB=20*np.log10(e+1e-9);over=np.maximum(0,dB+24)*.35;v=v*10**(-uniform_filter1d(over,int(.03*SR))/20)
+    e=np.sqrt(np.maximum(0,uniform_filter1d(v.astype(np.float64)**2,int(.05*SR)))).astype(np.float32);over=np.maximum(0,20*np.log10(e+1e-9)+24)*.35;v=(v*10**(-uniform_filter1d(over,int(.03*SR))/20)).astype(np.float32);del e,over
     act=np.percentile(20*np.log10(np.sqrt(np.maximum(0,uniform_filter1d(v.astype(np.float64)**2,int(.4*SR))))+1e-9),80);v=(v*10**((-19.5-act)/20)).astype(np.float32)[:,None]
     s,f=(SP[k][int(A*SR):int(A*SR)+n] for k in('sfeer','effect'));e=np.sqrt(np.maximum(0,uniform_filter1d(v[:,0].astype(np.float64)**2,int(.03*SR))));aan=maximum_filter1d((e>10**(-40/20)).astype(np.float32),int(.24*SR));st=SR//200;y=0.;L=[]
     for a in aan[::st]:y+=(a-y)*(1-np.exp(-1/(200*(.06 if a>y else .30))));L.append(y)
@@ -41,8 +41,12 @@ def mix(uit,vo,A,B,db_sfeer=6.,db_effect=4.5):
     def meet(x):
         r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','ebur128=peak=true','-f','null','-'],input=x.astype(np.float32).tobytes(),capture_output=True).stderr.decode();q=r[r.rfind('Summary'):];return float(re.search(r'I:\s*(-?[\d.]+)',q)[1]),float(re.search(r'Peak:\s*(-?[\d.]+)',q)[1])
     def grens(x,db=-2.4):
-        c=10**(db/20);w=int(.005*SR);p=np.abs(resample_poly(x,4,1,axis=0)).max(1);p=p[:len(x)*4].reshape(-1,4).max(1);r=np.minimum(1,c/np.maximum(p,1e-9));r=uniform_filter1d(minimum_filter1d(r,2*w+1),2*w+1);return x*r[:,None]
-    x=m
+        # piekgrens in blokken van 20 s, met overlap, zodat het in het geheugen past
+        c=10**(db/20);w=int(.005*SR);N=len(x);B_=20*SR;O=4096;p=np.empty(N,np.float32)
+        for i in range(0,N,B_):
+            i0=max(0,i-O);i1=min(N,i+B_+O);q=np.abs(resample_poly(x[i0:i1],4,1,axis=0)).max(1);q=q[:(i1-i0)*4].reshape(-1,4).max(1);j=min(N,i+B_);p[i:j]=q[i-i0:j-i0]
+        r=np.minimum(1,c/np.maximum(p,1e-9)).astype(np.float32);r=uniform_filter1d(minimum_filter1d(r,2*w+1),2*w+1);return (x*r[:,None]).astype(np.float32)
+    x=m;del m;C.clear()
     for _ in range(4):I,Pk=meet(x);x=grens(x*10**((-14-I)/20))
     print('mix: %.1f LUFS, ware piek %.1f dBTP'%meet(x));h=butter(2,[150,8000],'band',fs=SR,output='sos');vv,gg=sosfilt(h,v[:,0]),sosfilt(h,(s+f).mean(1));w=int(.5*SR);R=[]
     for i in range(0,n-w,w):
