@@ -18,4 +18,29 @@ SH={'3P':[(65.6,68.3,X_('New Amsterdam in 1660: reconstruction','After the Caste
 '11B':[(662.3,664.8,X_('Departure of William III, 1688','Style of Abraham Storck, National Maritime Museum, Greenwich'))],'11F2':[(682.0,683.9,X_('Charter for Suriname, 1682','Nationaal Archief, The Hague')),(684.3,685.8,X_('Sale of Suriname, 1682, as printed in 1770','J. J. Hartsinck, John Carter Brown Library, CC BY 4.0'))],
 '12G':[(728.9,730.15,X_('Proposed peace articles, 1759, as printed in 1770','J. J. Hartsinck, John Carter Brown Library, CC BY 4.0')),(730.6,732.6,X_('Proposed peace articles, 1759','Our translation from the Dutch'))],'12H2':[(735.5,737.8,X_('Proposed peace articles, 1759, as printed in 1770','J. J. Hartsinck, John Carter Brown Library, CC BY 4.0'))],
 '12M':[(761.6,763.5,X_('Independence of Suriname, 25 November 1975','Photo: Bert Verhoeff, Anefo, Nationaal Archief, The Hague')),(763.8,765.2,X_('Crowds at independence, Suriname, November 1975','Photo: Bert Verhoeff, Anefo, Nationaal Archief, The Hague'))],
-'12Q':[(778.2,783.6,X_('Seven ships of 1666: reconstruction, route approximate')),(784.6,789.0,X_('Fort Zeelandia: symbol made for this film'))]}
+'12Q':[(778.2,783.6,X_('Seven ships of 1666: reconstruction, route approximate')),(784.6,789.0,X_('Symbol made for this film'))]}
+
+# na de keuring: betere tijden, namen en plekken
+WVV='Willem van de Velde the Younger';NHA='Nationaal Archief, The Hague'
+SH.update({
+'3T':[(79.4,80.95,X_('Hat of Hendrik Casimir I, 1612 to 1640','Rijksmuseum, Amsterdam','Ships and route: illustration'))],
+'4C':[(120.15,121.45,X_('Map of New Netherland, c. 1655, edition of c. 1684','Published by Nicolaes Visscher, Rijksmuseum')),(122.0,125.5,X_('Charter to the Duke of York, 12 March 1664','New York State Archives'))],
+'4C2':[(126.0,127.6,X_('Forty beaver skins: illustration'))],
+'4F':[(137.9,142.4,X_('The English fleet in the Thames, 1672',WVV,'National Maritime Museum, Greenwich'))],
+'4K':[(165.6,167.1,X_('Townspeople, detail of a print of 1878','After Alfred Fredericks, imagined scene'))],
+'5A':[(214.6,216.2,X_('Later in this war: Dutch raid on the Medway, June 1667','Pieter van Soest, National Maritime Museum, Greenwich'))],
+'6A':[(254.9,258.0,X_('Zeeland and Suriname on the chart, route approximate','Hendrick Doncker, Boston Public Library, color added'))],
+'7P':[(431.7,437.0,X_('April 1668: Suriname is Dutch again'))],
+'8G':[(472.75,475.15,X_('Jacob Benckes (Binckes)','Nicolaes Maes','The Metropolitan Museum of Art','R'))],
+'8I':[(480.6,485.1,X_('Off New York Harbor, August 1673: reconstruction'))],
+'8N':[(501.05,502.3,X_('The Cannon Shot, c. 1680',WVV+', Rijksmuseum'))],
+'9F':[(556.9,560.8,X_('Musket, 1650 to 1675, powder horn, ship model of 1651','Rijksmuseum, Amsterdam','Barrels: reconstruction'))],
+'9J':[(574.1,575.9,X_('Letter to King Charles II, January 1674','Register copy, States General',NHA))],'9J1':[(576.6,579.2,X_('Letter to King Charles II, January 1674','English translation printed in 1858'))],
+'9J2':[(579.65,580.95,X_('Fort and scale: symbols made for this film','R'))],
+'9L':[(589.0,593.4,X_('Westminster from the river, 1647','Wenceslaus Hollar, The Metropolitan Museum of Art','R'))],
+'10A':[(596.1,597.4,X_('Treaty of Breda, 31 July 1667: signatures and seals',NHA)),(597.7,600.8,X_('From the Treaty of Breda, 1667, article 3','Our translation from the Latin'))],
+'10B':[(601.9,604.35,X_('Treaty of Westminster, 1674',NHA))],
+'11F2':[(682.0,683.9,X_('Charter for Suriname, 1682','Nationaal Archief, The Hague')),(684.4,685.8,X_('Sale of Suriname, 1682, as printed in 1770','J. J. Hartsinck, John Carter Brown Library, CC BY 4.0'))],'11G':[(686.4,688.6,T['le13'])],
+'12C':[(713.8,715.55,T['ld14']+['R'])],'12D':[(716.25,718.15,X_('Maroon fighter in Suriname, engraving of 1794 (detail)','Francesco Bartolozzi after J. G. Stedman'))],
+'12L':[(750.45,752.9,X_('Tent boat with rowers on the Suriname River, 1839','P. J. Benoit, John Carter Brown Library, CC BY 4.0'))],
+'12P':[(775.7,777.35,X_('Fort Zeelandia, Paramaribo, 2016','Photo: -JvL-, Flickr, CC BY 2.0'))]})
