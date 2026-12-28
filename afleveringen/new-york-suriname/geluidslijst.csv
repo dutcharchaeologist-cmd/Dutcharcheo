@@ -62,10 +62,10 @@ start,duur (s),spoor,geluid,titel in Epidemic Sound,niveau (dB)
 0:26.65,1.3,effect,papval,"Paper, Flutter, Laminated, Large Sheet, Drop 02",-17
 0:26.84,0.51,effect,bons,"Wood, Impact, Wooden Object, Heavy, Drop On Floor 02",-19
 0:27.00,2.0,effect,papier1,"Paper, Handle, Large, Old, Crispy, Movement 01",-27
-0:27.65,1.5,effect,touw,"Boats, Mechanism, Sailboat, Rope, Pull, Squeaks",-20
-0:28.10,1.6,effect,touw,"Boats, Mechanism, Sailboat, Rope, Pull, Squeaks",-20
-0:28.20,2.4,effect,vlag,"Cloth, Flap, Flag, Strong Wind, Medium",-29
-0:28.60,2.2,effect,vlag,"Cloth, Flap, Flag, Strong Wind, Medium",-29
+0:27.65,1.2,effect,touw,"Boats, Mechanism, Sailboat, Rope, Pull, Squeaks",-26
+0:28.10,1.1,effect,touw,"Boats, Mechanism, Sailboat, Rope, Pull, Squeaks",-27
+0:28.20,2.4,effect,vlag,"Cloth, Flap, Flag, Strong Wind, Medium",-37
+0:28.60,2.2,effect,vlag,"Cloth, Flap, Flag, Strong Wind, Medium",-37
 0:31.55,1.7,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-23
 0:43.27,1.9,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-25
 0:45.85,2.0,effect,pen,"Objects, Writing, Writing Letters, Pen 02",-26
@@ -198,7 +198,7 @@ start,duur (s),spoor,geluid,titel in Epidemic Sound,niveau (dB)
 2:52.43,2.0,effect,musket,"Guns, Antique, Musket, General Handling 02",-23
 3:00.30,1.3,effect,papval,"Paper, Flutter, Laminated, Large Sheet, Drop 02",-23
 3:00.70,1.3,effect,papval,"Paper, Flutter, Laminated, Large Sheet, Drop 02",-22
-3:03.88,1.5,effect,scheur,"Paper, Rip, Letter Paper Tear",-15
+3:03.88,1.5,effect,scheur,"Paper, Rip, Letter Paper Tear",-19
 3:05.00,19,sfeer,gracht,"Water, Lap, Waves, Lapping, Gentle",-36
 3:07.05,2.4,effect,papier1,"Paper, Handle, Large, Old, Crispy, Movement 01",-22
 3:11.08,10.07,sfeer,schip,"Ambience, Nautical, Interior, Sail, Boat, Cabin, Creak, Squeak, Ocean, Water, Waves",-31
@@ -374,7 +374,7 @@ start,duur (s),spoor,geluid,titel in Epidemic Sound,niveau (dB)
 8:06.06,10.28,sfeer,boeg,"Boats, Bow Wash, At Sea, Waves Lapping, Clashing Against Hull",-35
 8:06.06,10.88,sfeer,schip,"Ambience, Nautical, Interior, Sail, Boat, Cabin, Creak, Squeak, Ocean, Water, Waves",-28
 8:08.66,2.2,effect,papier1,"Paper, Handle, Large, Old, Crispy, Movement 01",-24
-8:11.98,3.0,effect,zand,"Dirt & Sand, Movement, Sand, Slide, Fine Sand, Glass, Hourglass, Pour",-20
+8:11.98,3.0,effect,zand,"Dirt & Sand, Movement, Sand, Slide, Fine Sand, Glass, Hourglass, Pour",-24
 8:14.35,6.35,sfeer,zeeslag,"Ambience, Warfare, Medieval, War, Naval Battle, Medium Bombardment, Cannons",-21
 8:14.46,4.6,effect,kanon_dicht,"Guns, Artillery, Cannon, Fire, Close",-9
 8:14.90,4.6,effect,kanon_ver,"Guns, Artillery, Cannon, Fire, Distant",-12

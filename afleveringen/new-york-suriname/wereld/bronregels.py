@@ -3,6 +3,8 @@ import json,csv
 D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');Z=json.load(open(D+'zinnen.json'));z=lambda i:Z[i]['van'];e=lambda i:Z[i]['tot']
 RM='Rijksmuseum, Amsterdam';NA='Nationaal Archief, The Hague';NY='New York State Archives';JCB='John Carter Brown Library, CC BY 4.0';BG='Netherlands Institute for Sound and Vision'
 HOED=['Hat of Hendrik Casimir I, 1612 to 1640',RM]
+# de datumregels bij de forten komen uit forten.json, zodat vlaggen, labels en jaartallen een bron hebben
+MO={m['id']:m['regel_in_beeld'] for m in json.load(open(D+'forten.json'))['momenten']}
 R=[
  # opening
  (.6,3.3,['Lower Manhattan from the air, 2014','Photo: Jon Flobrant']),
@@ -11,10 +13,11 @@ R=[
  (13.6,18.4,['Waterland sugar plantation, Suriname, c. 1708','Dirk Valkenburg, Amsterdam Museum']),
  (21.6,24.4,['Left: New Amsterdam, c. 1664','Johannes Vingboons, '+NA]),
  (27.3,31.0,['Document sealed by King Charles II, 1667',NA]),
+ (31.3,34.9,[MO['m8']]),
  # 2: het stadje
  (z(15)+.3,z(15)+3.6,['Map of New Netherland, c. 1655 to 1684','Published by Nicolaes Visscher, Rijksmuseum']),
  (z(15)+3.9,z(16)+1.0,['Land deed for Staten Island, 1657',"Copy from the time, with the signers' marks",NY]),
- (z(17)+.2,z(17)+4.6,['New Amsterdam in 1660, after the Castello Plan','Gardens after the 1916 redraft by Adams and Stokes','Houses, ships and people: reconstruction']),
+ (z(17)+.2,z(17)+4.6,['New Amsterdam, a town on Manhattan island, in New Netherland','After the Castello Plan, 1660, and the 1916 redraft by Adams and Stokes','Houses, ships and people: reconstruction']),
  (z(20)+4.2,z(21)+.2,['Council minutes, 25 February 1644','Names of Africans freed on conditions',NY]),
  (z(22)+.4,z(23)+.2,HOED),
  (z(23)+2.0,z(23)+5.4,['Map: Nicolaes Visscher, Rijksmuseum','Beaver in Oregon, 2017: U.S. Geological Survey']),
@@ -28,28 +31,32 @@ R=[
  (z(39)+1.3,e(39)+.2,['The West India House in Amsterdam, print, 1663','Published by Jacob van Meurs, Rijksmuseum']),
  (z(40)+1.0,e(40)+.4,['Company letter of 21 April 1664, copied in 1665',NA]),
  (z(41)+2.2,e(41)+.2,["Ship model 'De Witte Oliphant', 1755",'Probably modelled on a slave ship, Rijksmuseum']),
+ (z(42)+.2,163.9,['English fleet, August 1664','Reconstruction, route approximate']),
  # 4: de kamer aan het water
  (z(43)+.9,z(43)+3.6,['Room by the water: reconstruction']),
  (z(44)+2.0,z(44)+4.9,['Peter Stuyvesant, c. 1660','Attributed to Hendrick Couturier','New-York Historical Society']),
  (z(44)+5.4,z(45)+.7,['Powder flask, 1600 to 1625, and musket, 1650 to 1675',RM]),
  (z(46)+.6,z(47)+.0,['The Little Street, Delft, c. 1658','Johannes Vermeer, Rijksmuseum']),
- (z(47)+.7,z(48)+1.4,['Stuyvesant admits the letter was torn up, 1666',NA]),
+ (z(47)+.7,z(48)+1.4,['Stuyvesant admits the letter was torn up, 1666',NA,'Sealed letter: reconstruction']),
  (z(48)+1.8,z(49)+3.2,['Torn letter: reconstruction']),
- (z(52)+.7,e(53)+.8,["Petition to Stuyvesant, 5 September 1664","Clerk's copy, with the names of the signers",NA]),
+ (z(52)+.7,205.55,["Petition to Stuyvesant, 5 September 1664","Clerk's copy, with the names of the signers",NA]),
+ (205.75,e(53)+.8,['They feared \u201cmisery, sorrow, conflagration\u201d','From the petition, printed translation']),
  (z(50)+.3,z(51)+1.0,['Room, harbor and ships: reconstruction']),
- (z(55)+.5,z(56)+1.0,['New Amsterdam and ships: reconstruction']),
+ (z(55)+.5,z(56)+1.0,[MO['m2'],'Town and ships: reconstruction']),
  # 5: suiker
  (z(59)+.4,z(60)+1.2,['Sea chart, c. 1659, colour added','Hendrick Doncker, Boston Public Library']),
  (z(60)+4.4,e(60)+.6,["Kali'na (Carib) camp, Suriname, paper diorama, 1810 (detail)",'Gerrit Schouten, Rijksmuseum']),
  (z(61)+1.2,z(61)+4.4,['Sugar kettle from Suriname, 1800 to 1850',RM,'Brick hearth and fire: reconstruction']),
  (z(61)+5.0,e(61)+.9,['Sugar making in Europe, print (detail), c. 1593 to 1598','After Jan van der Straet, Rijksmuseum']),
  (z(62)+1.2,z(62)+4.2,['Sugar cane harvest, Suriname, newsreel, 1948','Polygoon-Profilti, Sound and Vision']),
+ (z(62)+4.9,e(62)+1.4,['Hearth and fire: reconstruction']),
  (z(63)+1.6,e(65)-.2,['Slave register of Suriname, 1830s',NA]),
  (z(66)+1.0,z(66)+2.5,['Sugar pot from a Rotterdam refinery, 1700 to 1841',RM]),
  (z(67)+.3,z(67)+2.2,['Fire at an Amsterdam sugar refinery, 1669','Attributed to Jan van der Heyden, by 1690, Rijksmuseum']),
  (z(67)+2.4,z(68)+.75,['Fifty sugar loaves, one for each refinery: reconstruction']),
  (z(68)+1.2,e(68)+.6,['Auction ledger, Berbice, 21 and 22 July 1762','Middelburg Commercial Company, Zeeuws Archief']),
  # 6: Evertsen en Zeeland
+ (z(69)+.15,z(69)+2.7,['England and the Dutch Republic','Rivals in trade and at sea']),
  (z(69)+2.9,e(69)+.8,["The Four Days' Battle, June 1666",'Attributed to Willem van de Velde I, Rijksmuseum']),
  (z(70)+1.7,e(71)-.1,['Cornelis Evertsen, painted in 1680','Nicolaes Maes, Rijksmuseum']),
  (z(72)+.9,z(72)+2.6,['James, Duke of York, print, before 1673','Theodoor van Merlen, Rijksmuseum']),
@@ -57,17 +64,23 @@ R=[
  (z(73)+1.0,e(73)+.7,['Diary of Samuel Pepys, 17 April 1665','Edition by H.B. Wheatley, 1893']),
  (z(74)+1.2,e(74)+.4,['Gold coin of King Charles II, 1661 to 1662','The Metropolitan Museum of Art','Repeated fifty times']),
  (z(75)+1.5,e(75)+.4,['Harbor of Middelburg, Zeeland, 1615','Adriaen van de Venne, Rijksmuseum']),
- (z(76)+1.7,z(77)-.1,['Commander of the seven ships: Abraham Crijnssen','Ships and forts: reconstruction, route approximate']),
- (z(77)+1.0,e(78)+.1,['Fort and building site: reconstruction']),
+ (z(76)+1.7,z(77)-.1,['Commander of the seven ships: Abraham Crijnssen','He died in Suriname on 1 February 1669','Ships and forts: reconstruction, route approximate']),
+ (z(77)+1.0,e(78)+.1,['Fort Willoughby, half built in 1667','Fort and building site: reconstruction']),
  (z(79)+.3,z(80)+.5,['Ships, fort and gunfire: reconstruction']),
  (z(80)+1.0,e(81)+.2,['Mangrove, Commewijne, Suriname, 2016','Photo: -JvL-, Flickr, CC BY 2.0']),
  (z(82)+.6,z(83)+.8,['Fort Zeelandia, Paramaribo, 2016','Photo: -JvL-, Flickr, CC BY 2.0']),
+ (z(84)+.95,z(87)+.25,[MO['m3']]),
  # 7: Breda
  (z(89)+2.0,z(90)+.5,['Swearing to the Peace of Breda, 1667','Print (detail) by Romeyn de Hooghe, Rijksmuseum']),
  (z(90)+1.2,z(91)+.5,['Treaty of Breda, 31 July 1667: signatures and seals',NA]),
  (z(91)+1.2,z(94)+.9,['Treaty of Breda, 1667, article 3, in Latin',NA]),
+ (z(96)+.05,e(99)+.45,[MO['m4'],'Map with flags, made for this film']),
+ (z(105)-.05,z(106)+.45,[MO['m5']]),
+ (z(108)-1.2,z(109)+.55,[MO['m4'],'Map with flags, made for this film']),
+ (e(109)-1.55,z(110)+1.15,[MO['m6']]),
  (z(110)+1.3,z(113)+.6,['The Dutch claim, repeated by King Charles II, 8 July 1668','Later printed summary, Calendar of State Papers, no. 1785']),
- (z(102)+.8,z(103)+3.0,['Ships and forts: reconstruction']),
+ (z(102)+.8,z(103)+3.0,['Ships and forts: reconstruction, route approximate']),
+ (z(114)-.05,435.0,['Tally drawn for this film','Numbers from the printed summary beside it']),
  # 9: 1672 en 1673
  (z(116)+.85,z(116)+2.4,['Battle of Solebay, 1672, painted in 1691','Willem van de Velde II, Rijksmuseum']),
  (z(116)+2.55,e(116)+.6,['Charles II, 1665, Samuel Cooper','Louis XIV, 1665 to 1675, Jean Petitot','Miniatures, Rijksmuseum']),
@@ -95,16 +108,17 @@ R=[
  (z(153)+.7,z(154)+.3,['The Treaty of Westminster, allegory, 1674','Etching by Gerard de Lairesse, Rijksmuseum']),
  (z(154)+1.0,z(155)+.2,['Printed news of the peace, 1674','Marcus Doornick, Rijksmuseum']),
  (z(157)+.7,z(157)+2.5,['Treaty of Westminster, 1674, article 6, in Latin',NA]),
- (z(163)+.9,e(163)+.1,['New York in miniature: reconstruction']),
- (z(165)+2.75,e(165)+1.3,HOED+["Shown in place of Evertsen's own hat"]),
+ (z(159)-.1,e(162)+.55,[MO['m7'],'Map with flags, made for this film']),
+ (z(163)+.9,e(163)+.25,[MO['m9'],'New York in miniature: reconstruction']),
+ (z(165)+2.6,e(165)+1.35,['The main complaint: he had abandoned his assignment','Source: Zeeuws Archief, Middelburg']),
  (z(164)+1.1,z(165)+2.3,['Cornelis Evertsen, painted in 1680','Nicolaes Maes, Rijksmuseum']),
  (z(166)+.1,e(166)-.7,['The fleet of William III at Hellevoetsluis, 1688','Drawing by Daniel Marot, Rijksmuseum']),
- (e(166)-.4,z(167)+.7,["Model of a Dutch warship, 'William Rex', 1698",RM]),
+ (e(166)-.4,z(167)+.7,["Model of a Dutch warship, 'William Rex', 1698",'Rigged under the supervision of Cornelis Evertsen',RM]),
  (z(167)+.9,e(167)+.5,['King James II, medal, 1685','Regnier Arondeaux, National Gallery of Art']),
  (z(168)+.9,e(168)+.4,['James, Duke of York, print, before 1673','Theodoor van Merlen, Rijksmuseum']),
  (z(172)+.6,z(173)+.1,['Treaties of Westminster, 1674, and Breda, 1667',NA]),
  (z(175)+1.4,z(176)+.9,['New York Harbor, 27 April 2012','Photo: NASA, Robert Markowitz']),
- (z(177)+2.0,z(177)+5.6,['New Amsterdam and ships: reconstruction']),
+ (z(177)+2.0,z(177)+5.6,['New Orange and ships: reconstruction']),
  (z(178)+1.5,e(178)-.2,['An Account of the European Settlements in America','London, 1757, volume 2, page 179',JCB]),
  # 12: verkocht
  (z(183)+1.2,z(183)+3.0,['Vlissingen in Zeeland, drawing, 1600 to 1650','Abraham de Verwer, Rijksmuseum']),
@@ -120,7 +134,7 @@ R=[
  (z(191)+3.9,e(191)+.6,['Granman Otoendendoe, Maroon leader','20th century photograph, community not recorded',NA]),
  (z(192)+5.2,e(193)+.1,['Proposed peace articles, 1759, as printed in 1770','J.J. Hartsinck, '+JCB]),
  (z(194)+.8,e(194)+.3,['Proposed peace articles, 1759, as printed in 1770','J.J. Hartsinck, '+JCB]),
- (z(195)+1.0,e(195)+.1,['Kwakoe, monument to the abolition of slavery','Photo, 1975: Henk Hovinga, '+NA]),
+ (z(195)+1.0,e(195)+.1,['Kwakoe, monument to the abolition of slavery, by Jozef Klas','Photo, 1975: Henk Hovinga, '+NA]),
  (z(196)+.1,z(197)+.45,['Bill from the abolition payments, 23 July 1863',RM]),
  (z(197)+2.0,e(197)+.3,['Sugar cane field, Suriname, newsreel, 1948','Polygoon-Profilti, Sound and Vision']),
  (z(198)+.7,z(198)+2.8,['Independence of Suriname, 25 November 1975','Photo: Bert Verhoeff, Anefo, '+NA]),
@@ -132,7 +146,11 @@ R=[
 if __name__=='__main__':
     R.sort(key=lambda q:q[0]);uit=[]
     for i,(a,b,r) in enumerate(R):
-        if i+1<len(R):b=min(b,R[i+1][0]-.12)
+        vol=R[i+1][0]-.12 if i+1<len(R) else 768.;vor=uit[-1][1]+.12 if uit else 0.
+        if b-vol>.3:print('INGEKORT %.1f s'%(b-vol),round(a,1),r[0])
+        b=min(b,vol)
+        if b-a<1.95:                                                                    # korte regels iets eerder en iets later, als daar ruimte voor is
+            k=min(.35,max(0.,vol-b),1.95-(b-a));b+=k;k=min(.30,max(0.,a-vor),max(0.,1.95-(b-a)));a-=k
         uit.append([round(a,2),round(b,2),'bron',r])
         if b-a<1.5:print('KORT %.1f s'%(b-a),round(a,1),r[0])
     json.dump(uit,open(D+'teksten.json','w'),ensure_ascii=False,indent=0)

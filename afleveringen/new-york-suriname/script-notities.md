@@ -1,6 +1,6 @@
 # Did the Dutch Really Trade New York for Suriname? Script versie 2
 
-Ongeveer 1.700 woorden, zo'n 12 minuten bij rustig vertellen. De voice-over is nog niet ingesproken.
+Ongeveer 1.700 woorden. De voice-over is ingesproken met de eigen stem van de maker; de film duurt 12:48.
 
 ## Wat er is veranderd ten opzichte van de eerste versie
 1. **Opening:** de stad verdwijnt terwijl de verteller opsomt wat je weggeeft. Beide plaatsen vallen meteen, 1673 komt binnen 25 seconden.

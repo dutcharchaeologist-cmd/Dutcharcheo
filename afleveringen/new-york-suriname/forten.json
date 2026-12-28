@@ -1,5 +1,5 @@
 {
- "uitleg": "Een bron voor alle vlaggen, labels en jaartallen. NL = Nederlands, EN = Engels. Bedoeld is de macht over het fort, niet over het hele gebied.",
+ "uitleg": "Naslagbestand voor vlaggen, labels en jaartallen. De datumregels in beeld (bronregels.py) worden hieruit gelezen. De vlaggen in de scenes zijn er met vlagtoets.py tegen gecontroleerd. NL = Nederlands, EN = Engels. Bedoeld is de macht over het fort, niet over het hele gebied.",
  "momenten": [
   {
    "id": "m1",
@@ -7,7 +7,8 @@
    "manhattan": "NL",
    "suriname": "EN",
    "tm": "1664-09-07",
-   "vlag_manhattan": "WIC"
+   "vlag_manhattan": "WIC",
+   "regel_in_beeld": "Early 1664: Manhattan Dutch, Suriname English"
   },
   {
    "id": "m2",
@@ -15,7 +16,8 @@
    "manhattan": "EN",
    "suriname": "EN",
    "vanaf": "1664-09-08",
-   "tm": "1667-02-26"
+   "tm": "1667-02-26",
+   "regel_in_beeld": "September 1664: New Amsterdam becomes New York"
   },
   {
    "id": "m3",
@@ -23,14 +25,16 @@
    "manhattan": "EN",
    "suriname": "NL",
    "vanaf": "1667-02-27",
-   "tm": "1667-10-16"
+   "tm": "1667-10-16",
+   "regel_in_beeld": "February 1667: Suriname Dutch, New York English"
   },
   {
    "id": "m4",
    "label": "May 1667",
    "manhattan": "EN",
    "suriname": "NL",
-   "peildatum": "Breda, 20 May 1667"
+   "peildatum": "Breda, 20 May 1667",
+   "regel_in_beeld": "The map of May 1667"
   },
   {
    "id": "m5",
@@ -38,7 +42,8 @@
    "manhattan": "EN",
    "suriname": "EN",
    "vanaf": "1667-10-17",
-   "tm": "1668-04-30"
+   "tm": "1668-04-30",
+   "regel_in_beeld": "October 1667: both forts English"
   },
   {
    "id": "m6",
@@ -46,14 +51,16 @@
    "manhattan": "EN",
    "suriname": "NL",
    "vanaf": "1668-05-01",
-   "tm": "1673-08-08"
+   "tm": "1673-08-08",
+   "regel_in_beeld": "Spring 1668: Suriname Dutch again"
   },
   {
    "id": "m7",
    "label": "Early 1672",
    "manhattan": "EN",
    "suriname": "NL",
-   "peildatum": "Westminster, before the war of 1672"
+   "peildatum": "Westminster, before the war of 1672",
+   "regel_in_beeld": "The map of early 1672"
   },
   {
    "id": "m8",
@@ -61,14 +68,16 @@
    "manhattan": "NL",
    "suriname": "NL",
    "vanaf": "1673-08-09",
-   "tm": "1674-11-09"
+   "tm": "1674-11-09",
+   "regel_in_beeld": "1673: both forts are Dutch"
   },
   {
    "id": "m9",
    "label": "November 1674",
    "manhattan": "EN",
    "suriname": "NL",
-   "vanaf": "1674-11-10"
+   "vanaf": "1674-11-10",
+   "regel_in_beeld": "November 1674: New York English again"
   }
  ],
  "vlaggen": {
@@ -77,7 +86,7 @@
   "EN": "unievlag van 1606, zoals op het Engelse stadsplan van 1664; voor Suriname aangenomen, niet apart bevestigd"
  },
  "forten": {
-  "Fort Amsterdam": "vierkant met vier bolwerken, ongeveer 91 m per zijde van punt tot punt, hoge vlaggenmast op het zuidwestelijke bolwerk, kerk in de zuidoosthoek, lange kazerne aan de westkant, molen buiten het fort (weg in april 1664)",
+  "Fort Amsterdam": "vierkant met vier bolwerken, ongeveer 91 m per zijde van punt tot punt, hoge vlaggenmast op het zuidwestelijke bolwerk, kerk in de zuidoosthoek, lange kazerne aan de westkant, molen ten noordwesten van het fort (volgens Stokes afgebroken tussen 22 september 1663 en 14 april 1664; in de film weg vanaf de komst van de Engelsen)",
   "Fort in Suriname": "vijf bolwerken; in februari 1667 half af; als Fort Zeelandia 55 tot 66 m breed volgens latere plattegronden, muren ongeveer 5,5 m; binnenkant in 1667 niet bekend"
  }
 }

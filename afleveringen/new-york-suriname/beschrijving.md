@@ -42,16 +42,19 @@ Alex van Stipriaan, Surinaams contrast (1993)
 An Account of the European Settlements in America, vol. 2 (London, 1757)
 Grant to the Duke of York, 1664 (Avalon Project, Yale)
 
+A NOTE ON THE HISTORY
+Some good books and websites call the Peace of Breda an exchange. The treaty itself does not: it lets each side keep what it held in May 1667. The letter to King Charles quoted in the film (January 1674) repeated an offer the Dutch had already made in December 1673. That holding New York would have cost too much is our explanation; the Dutch letters themselves speak of peace with England.
+
 ABOUT THE PICTURES
 Real paintings, maps, documents, photographs and films are named on screen. New Amsterdam, the ships, the room by the water and the landing of 1673 are reconstructions. The colours of the sea chart were added for this film. The hat with the hole is a real seventeenth-century hat, but not Evertsen's. The part of its brim that is hidden in the museum photo was filled in. Depth and gentle motion were added to several paintings and prints. The peace articles shown for 1760 are the articles the colony proposed in 1759, as printed in 1770. Translations from Dutch, French and Latin are ours unless a printed translation is named.
 
 IMAGE CREDITS
 Boston Public Library, Leventhal Map Center (sea chart by Hendrick Doncker, c. 1659)
 New York Public Library, Stokes Collection (Castello Plan; redraft by J.W. Adams and I.N.P. Stokes, 1916; Allard map, c. 1674)
-Nationaal Archief, The Hague (treaties, letters, view by Johannes Vingboons, map of the Ndyuka villages; photographs by Bert Verhoeff / Anefo, Henk Hovinga and others)
+Nationaal Archief, The Hague (treaties, letters, view by Johannes Vingboons, map of the Ndyuka villages; photographs by Bert Verhoeff / Anefo, Henk Hovinga and others). Statue of Kwakoe, Paramaribo: Jozef Klas, 1963
 Rijksmuseum, Amsterdam (paintings, prints and objects, public domain)
 Amsterdam Museum (Dirk Valkenburg, Waterland plantation)
-New York State Archives; New-York Historical Society; Zeeuws Archief, Middelburg; The Metropolitan Museum of Art; National Gallery of Art, Washington
+New York State Archives; New-York Historical Society (portrait of Peter Stuyvesant, attributed to Hendrick Couturier, image via Wikimedia Commons); Zeeuws Archief, Middelburg; The Metropolitan Museum of Art; National Gallery of Art, Washington
 John Carter Brown Library, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 -JvL- / Flickr, CC BY 2.0 (mangrove, Fort Zeelandia, Suriname River): https://creativecommons.org/licenses/by/2.0/
 Jon Flobrant (Manhattan from the air, 2014); NASA / Robert Markowitz (New York Harbor, 2012)
@@ -65,7 +68,7 @@ Sound effects: Epidemic Sound
 **Zoekwoorden:** New York history, New Amsterdam, Suriname, Suriname history, Dutch history, New Netherland, Manhattan history, Treaty of Breda, Treaty of Westminster, Anglo-Dutch Wars, Peter Stuyvesant, Cornelis Evertsen, New Orange, Dutch West India Company, Fort Zeelandia, Maroons, Ndyuka, colonial history, Dutch empire, history documentary, Amsterdam history
 
 **Vastgezette reactie (concept, alleen plaatsen als jij dat wilt):**
-If you were in The Hague in January 1674, with French armies in the country, would you have kept New York? And yes, there was once a real plan to swap: in 1665, French mediators suggested New Netherland for the tiny nutmeg island of Run. King Charles refused. He said New Netherland was already his.
+If you were in The Hague in January 1674, with the war against France still going on, would you have kept New York? And yes, a swap was once proposed. In 1665, French mediators suggested that England keep New Netherland, which it had already taken, and give up its claim to the tiny nutmeg island of Run. King Charles refused. New Netherland, he answered, was already his. (Documents Relative to the Colonial History of the State of New York, vol. 2, pages 352 and 355)
 
 **Eindscherm:** laatste acht seconden zijn rustig beeld (gracht in Amsterdam), ruimte voor een link naar de Indonesië-film.
 

@@ -27,7 +27,7 @@ const X=await wereld({stukken:[
   [z(65)+.5,[62,-40],56,0,48],[z(66)-.2,[66,34],120,0,45],[z(66)+1.4,['SP',.5,.5],30,-4,22],[e(66)+.1,['SP',.5,.52],23,3,21],
   [z(67)+.5,['RF',0,-.02],35,4,27],[z(67)+1.2,['RF',0,-.05],30,1,28],[z(67)+2.5,[87,80.5],45,-2,49],[z(68)+.2,[86,80.3],40,0,49],
   [z(68)+1.6,m('VE','p_vendu',0,.10,.18),36,0,55],[z(68)+3.2,m('VE','p_vendu',2,.10,.02),19,1,58],[e(68)+.3,m('VE','p_vendu',3,.08,0),14.5,0,59],[z(69)+1.7,[36,96],66,0,42]],
- extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'EN']],su:[[-9,'EN']]},bord:t=>[ss(t,225.8,227)*(1-0),1]});X.dorp=await stadje(X,{zonder:[0,1,2]});X.bord=await naambord('NEW AMSTERDAM','NEW YORK');
+ extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'EN']],su:[[-9,'EN']]},bord:t=>[ss(t,225.8,227)*(1-0),1]});X.dorp=await stadje(X,{zonder:[0,1,2],molen:0});X.bord=await naambord('NEW AMSTERDAM','NEW YORK');
   const v=await vloot(engelseVloot(z));X.rol=t=>ss(t,222.6,225.2);
   const bar=krt(716,804),L1=inkt([[bar[0],bar[1]],[54,-4.6],[58.5,-4.2],[61.8,-1.6]],{b:.34,kl:'#8a1c10'}),wb=woord(X.A,'Barbados',[bar[0]-6.4,bar[1]-2.6],{b:14,h:3,fs:170,kl:'#5a1410'});const br=broden(50,10,[88,80]);
   const R=[0,1,2,3].map(i=>onder(X.RG,FC.p_register[i],{b:.09})),V1=onder(X.VE,FC.p_vendu[0],{b:.12});

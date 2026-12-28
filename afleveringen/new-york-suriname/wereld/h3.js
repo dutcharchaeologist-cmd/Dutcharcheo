@@ -28,7 +28,7 @@ const X=await wereld({stukken:[
   const wn=woord(X.A,'New England',[krt(560,196)[0]-3,krt(560,196)[1]+.4],{b:21,h:4,fs:200,kl:'#5a1410',rand:34}),wz=woord(X.A,'Virginia and Maryland',[krt(372,500)[0]+2,krt(372,500)[1]],{b:26,h:3.6,fs:158,kl:'#5a1410',rand:30}),wm=woord(X.A,'New Netherland',[8.9,-2.3],{b:8.8,h:1.66,fs:196,kl:'#5a2a04',rand:40});
   const L1=onder(X.CH,FC.p_charter[0],{b:.10}),L1b=onder(X.CH,FC.p_charter[1],{b:.07,alfa:.6}),L2=onder(X.BI,FC.p_bisschop[0],{b:.085}),L3=FC.p_bisschop[1]&&onder(X.BI,FC.p_bisschop[1],{b:.085});const vel=vellen(40,10,[66,79]);
   const sch=await vloot(engelseVloot(z));
-  X.per=t=>{X.st(t);X.bord(ss(t,z(30)+3.4,z(30)+4.6)*(1-ss(t,z(43)-1.3,z(43)-.2)));X.F.NY.visible=t<z(30)+2.5;if(X.F.NY.visible)X.F.NY.scale.setScalar(mix(9.5,1,s5(t,z(30)+1.0,z(30)+2.5)));X.dorp(t,{aan:[z(30)+1.5,z(30)+2.6],groei:[z(30)+2.3,z(30)+4.0],vlaggen:[[-9,'WIC']]});
+  X.per=t=>{X.st(t);X.dorp.L.wieken.parent.visible=t<z(38);X.bord(ss(t,z(30)+3.4,z(30)+4.6)*(1-ss(t,z(43)-1.3,z(43)-.2)));X.F.NY.visible=t<z(30)+2.5;if(X.F.NY.visible)X.F.NY.scale.setScalar(mix(9.5,1,s5(t,z(30)+1.0,z(30)+2.5)));X.dorp(t,{aan:[z(30)+1.5,z(30)+2.6],groei:[z(30)+2.3,z(30)+4.0],vlaggen:[[-9,'WIC']]});
    const w1=ss(t,z(30)+1.8,z(30)+2.7);N(s5(t,z(28)-.1,z(28)+1.5),w1);wn(ss(t,z(28)+.4,z(28)+1.2)*(1-w1));Su(s5(t,z(29)-.1,z(29)+1.4),w1);wz(ss(t,z(29)+.3,z(29)+1.1)*(1-w1));Mi(s5(t,z(30)+.3,z(30)+1.7),ss(t,z(30)+1.8,z(30)+2.7));wm(ss(t,z(30)+.25,z(30)+.9)*(1-ss(t,z(30)+2.1,z(30)+2.7)));
    L1b(ss(t,z(32)+1.5,z(32)+2.5));L1(ss(t,z(33)-.95,z(33)-.40));L2(ss(t,z(40)+2.0,z(40)+3.0));L3&&L3(ss(t,z(40)+3.0,z(40)+4.0));vel(t,z(33)+.50);sch(t)}}});
 window.klaar=true;

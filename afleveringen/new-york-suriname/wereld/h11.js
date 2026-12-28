@@ -37,7 +37,7 @@ const X=await wereld({stukken:[
   [z(178)+.4,[14,-14],50,-2,46,33],[z(178)+1.9,m('B7','p_1757',0,-.06,.05),24,0,56,31],[z(178)+3.7,m('B7','p_1757',0,.0,.01),15.5,1,58,31],[z(178)+5.4,['K7',0,-.02],25,1,55,31],[e(178)+.0,['K7',0,0],21,0,55,31],
   [z(179)+.25,[59,-47.0],29,1,55,31],[e(179)+.65,[59,-47.4],25.5,0,55,31],[z(180)+1.9,[32,3.4],100,0,45,33],[e(180)+.3,[32.5,3.6],96,0,45,33]],
  extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'NL'],[z(164)+.6,'EN']],su:[[-9,'NL']]},bord:t=>[1-ss(t,z(162)+.4,z(162)+1.2)+ss(t,z(164)-.4,z(164)+.5)-ss(t,z(174)+1.4,z(175)+.2)+ss(t,z(178)-.8,z(178)+.2),1]});
-  X.dorp=await stadje(X,{zonder:[0,1,2]});X.bord=await naambord('NEW ORANGE','NEW YORK');
+  X.dorp=await stadje(X,{zonder:[0,1,2],molen:0});X.bord=await naambord('NEW ORANGE','NEW YORK');
   X.K6.position.y=X.P6.position.y+X.P6.hoogte((66-55)/X.P6.b,(101-93)/X.P6.h)+.30;
   const F=X.F2,cir=(u,v,r,pl_=.8)=>inkt(Array.from({length:34},(_,i)=>{const a=-1.8+i/33*6.7;return [u+Math.cos(a)*r,v+Math.sin(a)*r*F.b/F.h*pl_]}),{op:F,b:.16}),c1=cir(-.290,-.050,.080),c2=cir(.331,-.047,.107,.66);
   const U=[onder(X.P6,FC.p_west56[0],{b:.10}),onder(X.E8,FC.p_evertsen1688[0],{b:.13}),onder(X.B7,FC.p_1757[0],{b:.10}),onder(X.B7,FC.p_1757[2],{b:.10}),onder(X.P4,FC.p_vrede1674[1],{b:.12})];

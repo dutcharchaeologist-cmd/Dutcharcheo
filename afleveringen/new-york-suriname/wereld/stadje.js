@@ -5,7 +5,7 @@ const ex=(a,b,k)=>Math.exp(mix(Math.log(a+.02),Math.log(b+.02),k))-.02;
 export async function naambord(voor,achter){const {plaatje}=await import('./wereld.js');const G=new T.Group(),K=new T.Group();G.add(K);const b=7.4,p=plaatje([voor],b),q=plaatje([achter],b),h=p.userData.h;p.position.z=.10;q.position.z=-.10;q.rotation.set(Math.PI,0,0);K.add(p,q);G.position.set(0,.05,0).addScaledVector(R_,1.6).addScaledVector(F_,-6.1);G.rotation.y=HOEK;S.add(G);
  // op: 0 plat weg, 1 staat ; om: 0 voorkant, 1 achterkant
  return (op,om=0)=>{G.visible=op>.002;K.position.y=mix(-.1,h*.62,s5(op,0,1))+Math.sin(cl(om)*Math.PI)*.5;K.rotation.x=mix(-1.5,-.42,s5(op,0,1))+Math.PI*s5(om,0,1)}}
-export async function stadje(X,{zonder=[]}={}){const mist=S.fog;MAQ.value=1;const W=await stad1660();S.remove(W.zon,W.zon.target,W.lucht);S.fog=mist;const L=await leven(W);
+export async function stadje(X,{zonder=[],molen=1}={}){const mist=S.fog;MAQ.value=1;const W=await stad1660();S.remove(W.zon,W.zon.target,W.lucht);S.fog=mist;const L=await leven(W);if(!molen)L.wieken.parent.visible=false; // de molen naast het fort was in april 1664 weg (forten.json)
  // vlag wisselt: soort null = geen, k = hoogte in de mast
  const hijs=(V,k)=>{V.visible=k>.001;const e=s5(k,0,1);V.position.y=mix(.05,.267,e);V.scale.set(Math.max(.02,ss(k,0,.45)),1,1)};
  // aan: [begin, eind] van het vel ; groei: wanneer de huizen omhoogkomen ; vlaggen: [[t,'WIC'|'NL'|'EN']] ; uit: vanaf wanneer het vel weer plat wordt en verdwijnt

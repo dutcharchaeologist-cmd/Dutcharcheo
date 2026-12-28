@@ -11,7 +11,7 @@ const X=await wereld({stukken:[{id:'PS',s:'schilderij',n:'waterlant',b:25,verte:
   [190.9,kp(0,55,-45),138*q,A,5,41],[196.6,kp(1,53,-45),104*q,A,3,42],[199.5,kp(0,50,-45),86*q,A,2,43],
   [201.8,op(PE,.42,.45),94*q,A-2,50,40],[204.4,op(PE,.36,.72),70*q,A-1,54,40],[206.8,op(PE,.36,.842),40*q,A,58,40],[211.0,op(PE,.415,.846),25*q,A,60,40],
   [212.75,kp(1,60,-120),128*q,A+1,7,42],[213.5,kp(-6,74,-420),150*q,A+6,6,42],[214.9,EN(70,-76,14),1.8,-46,21,37],[z(55)+4.6,EN(6,-10,12),2.35,-16,25,33],[219.4,EN(-40,-34,17),1.7,2,20,33],[220.6,[1.5,-3.6],10.5,0,36,34],[224.0,[2.6,-2.4],16,3,42,34],[226.6,[44,14],165,38,61,34]]},
- extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'WIC']],su:[[-9,'EN']]},bord:t=>[0,1]});X.F.NY.visible=false;X.dorp=await stadje(X,{zonder:[0,1,2]});X.bord=await naambord('NEW AMSTERDAM','NEW YORK');KM=await kamer();
+ extra:async X=>{X.st=await basis(X,{vlaggen:{ny:[[-9,'WIC']],su:[[-9,'EN']]},bord:t=>[0,1]});X.F.NY.visible=false;X.dorp=await stadje(X,{zonder:[0,1,2],molen:0});X.bord=await naambord('NEW AMSTERDAM','NEW YORK');KM=await kamer();
   // echte stukken in de kamer: portret en schilderij aan de muur, kruithoorn en musket op tafel, papieren
   ST=await schilderij('stuyvesant',{b:37,glad:1.14,helder:1.22,leun:0,rand:2.6});const LS=await schilderij('straatje',{b:36,glad:1.14,helder:1.1,leun:0,rand:2.4});for(const [o,x,y] of [[ST,86,61],[LS,-84,57]]){KM.MU.add(o);o.position.set(x,y-o.h/2-2.6+6,1.2)}
   const KH=await stuk('kruithoorn',{b:19,diep:1.2,licht:.4,slag:[.035,-.045,.62,.022]}),MK=await stuk('musket',{b:86,diep:.9,licht:.35,slag:[.006,-.011,.62,.0055]});KM.TA.add(KH,MK);KH.position.set(40,.12,14);KH.rotation.set(-1.46,.0,.35);MK.position.set(66,.16,34);MK.rotation.set(-1.50,.06,0);
