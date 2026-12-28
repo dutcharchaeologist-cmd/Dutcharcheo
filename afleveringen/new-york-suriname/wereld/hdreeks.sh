@@ -1,10 +1,10 @@
 #!/bin/bash
 # hdreeks.sh STUK... : rekent elk stuk in volle kwaliteit, maakt er een schoon tussenbestand van en een overzichtsvel, en ruimt dan de losse beelden op
-cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g); mkdir -p seg; P=/tmp/claude-0/s/482401277063/scratchpad/map3d/v/bin/python
+cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g); mkdir -p seg; P=${PY:-python3}
 for M in "$@"; do
  read A B < <(python3 -I -c "
 import json
-for m,a,b in json.load(open('/tmp/claude-0/s/482401277063/scratchpad/ny/film/stukken.json')):
+for m,a,b in json.load(open('stukken.json')):
     if m=='$M':print(a,b)")
  mkdir -p hd_$M; echo "$(date +%T) $M $A-$B"
  for i in 0 1 2; do (for r in 1 2 3 4; do node render.js $M hd_$M $i/3/$A/$B 1920 >> hd_$M.log 2>&1 && break; done) & done; wait

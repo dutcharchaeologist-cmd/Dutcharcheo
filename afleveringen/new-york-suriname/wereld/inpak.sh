@@ -1,10 +1,10 @@
 #!/bin/bash
 # inpak.sh STUK... : maakt van de volle beelden een schoon tussenbestand, een overzichtsvel en een flitstest, en ruimt daarna de losse beelden op
-cd "$(dirname "$0")"; mkdir -p seg; P=/tmp/claude-0/s/482401277063/scratchpad/map3d/v/bin/python
+cd "$(dirname "$0")"; mkdir -p seg; P=${PY:-python3}
 for M in "$@"; do
  read A B < <(python3 -I -c "
 import json
-for m,a,b in json.load(open('/tmp/claude-0/s/482401277063/scratchpad/ny/film/stukken.json')):
+for m,a,b in json.load(open('stukken.json')):
     if m=='$M':print(a,b)")
  z=$(find hd_$M -name "*.jpg" -size -70k | sort | tr "\n" " "); [ -n "$z" ] && { echo "LEGE beelden in $M: $z (weggehaald, opnieuw rekenen)"; find hd_$M -name "*.jpg" -size -70k -delete; continue; }
  n=$(ls hd_$M/*.jpg | wc -l); [ "$n" == "$((B-A))" ] || { echo "MIST beelden in $M: $n van $((B-A))"; continue; }

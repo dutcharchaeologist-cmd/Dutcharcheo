@@ -1,6 +1,6 @@
 # register.py : register van alle echte beelden in de film: titel, maker, jaar, instelling, link, licentie, credit en wanneer ze in beeld zijn
 import json,csv,re,glob,os
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';E='/tmp/claude-0/s/482401277063/scratchpad/ny/echt/';R_='/home/user/Dutcharcheo/afleveringen/new-york-suriname/'
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');E=((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')+'../echt/');R_=((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')+'../')
 A=json.load(open(E+'alles.json'));L=[]
 def z_(x):
     if isinstance(x,dict):

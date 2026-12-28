@@ -1,6 +1,6 @@
 # drie.py MAP UIT f1,f2,... : laat elk verdacht beeld zien met zijn buren
 import sys,cv2,numpy as np
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';M,U,L=sys.argv[1],sys.argv[2],[int(x) for x in sys.argv[3].split(',')];R=[]
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');M,U,L=sys.argv[1],sys.argv[2],[int(x) for x in sys.argv[3].split(',')];R=[]
 for f in L:
     r=[]
     for q in (f-2,f-1,f,f+1,f+2):

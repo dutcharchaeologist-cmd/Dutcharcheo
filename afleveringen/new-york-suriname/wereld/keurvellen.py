@@ -1,6 +1,6 @@
 # keurvellen.py MAP UIT : vellen van 12 beelden (640 breed) met tijd, plus een tekstbestand met wat er op dat moment gezegd wordt en welke bronregel er staat
 import cv2,glob,json,sys,os,numpy as np
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';M,U=sys.argv[1],sys.argv[2];os.makedirs(U,exist_ok=True);F=sorted(glob.glob(D+M+'/*.jpg'));Z=json.load(open(D+'zinnen.json'));T=json.load(open(D+'teksten.json'));k=12;n=0
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');M,U=sys.argv[1],sys.argv[2];os.makedirs(U,exist_ok=True);F=sorted(glob.glob(D+M+'/*.jpg'));Z=json.load(open(D+'zinnen.json'));T=json.load(open(D+'teksten.json'));k=12;n=0
 for s in range(0,len(F),k):
     V=[];L=[]
     for i,f in enumerate(F[s:s+k]):

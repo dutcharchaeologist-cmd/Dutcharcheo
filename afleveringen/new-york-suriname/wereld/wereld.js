@@ -38,6 +38,10 @@ export async function wereld({stukken=[],sleutels,extra,lichtstukken}){
  const inbeeld=(o,c)=>{o.updateWorldMatrix(true,false);const m=o.localToWorld(new T.Vector3(0,o.h*.5,0)),v=m.sub(c.p),d=v.length(),r=.62*Math.hypot(o.b,o.h)+1.5;if(d<r*1.05)return true;const a=Math.acos(cl(v.dot(c.g.clone().sub(c.p).normalize())/d,-1,1)),hd=Math.atan(Math.tan(c.fov*rd/2)*2.04);return a<hd+Math.asin(Math.min(1,r/d))+.06};
  const zet=t=>{TD.value=t;const c=cm(t);
   for(const o of L){const q=o.q,t0=q.op??-9,t1=q.af??1e9;
+   // schuif: [begin, afstand opzij, duur] : een kaartje komt rustig van opzij binnen, in plaats van vlak langs de camera te vallen
+   if(q.schuif){const [a,dr,du=.95]=q.schuif;o.bas??=o.position.clone();o.position.copy(o.bas).addScaledVector(R_,dr*(1-s5(t,a,a+du)))}
+   // wat wegvliegt, gooit geen schaduw meer over de kaart
+   if((t>t1)!==!!o.weg){o.weg=t>t1;o.traverse(m=>{if(m.isMesh){m.userData.cs??=m.castShadow;m.castShadow=o.weg?false:m.userData.cs}})}
    if(q.s=='schilderij'||q.s=='film'){const k=s5(t,t0,t0+1.3)*(1-s5(t,t1,t1+1.1));o.klap(t0<-5?1-s5(t,t1,t1+1.1):k);if(o.visible&&o.lagen){const zi=inbeeld(o,c);for(const y of o.lagen)y.visible=zi}if(o.visible){const l=o.punt(0,0),z=c.p.distanceTo(l)/o.b;o.zet(c.p,mix(q.diep0??.05,1,1-ss(z,1.12,2.1)))}}
    else if(q.s=='papier'){o.val(t0<-5?9:t-t0,o.van??=boven(o,t0,o.b*.6));if(t>t1)o.visible=t<t1+.9,o.children[0].position.y=60*Math.pow(cl((t-t1)/.9),2);for(const [a,d,f] of o.strepen)f(ss(t,a,a+d))}
    else{const k=t0<-5?9:(t-t0)/.62;o.visible=k>0&&t<t1+.8;if(k>0){o.van??=boven(o,t0,o.h);const y=k<1?o.van*(1-Math.pow(k,2.1)):.5*Math.exp(-(k-1)*5)*Math.abs(Math.sin((k-1)*9));o.children[0].position.y=y+(t>t1?60*Math.pow(cl((t-t1)/.8),2):0)}}
@@ -45,5 +49,5 @@ export async function wereld({stukken=[],sleutels,extra,lichtstukken}){
   licht(c.g.clone().lerp(c.p,.12),cl(c.d*.62,X.lmin?X.lmin(t):16,75));X.per&&X.per(t,c);if(X.donker){const n=cl(X.donker(t));zon.intensity=2.9*(1-.86*n);lucht.intensity=1.15*(1-.62*n);const c_=ZON.y*zon.intensity/Math.PI,h=lucht.intensity/Math.PI;LK.value.set(zon.color.r*c_+lucht.color.r*h,zon.color.g*c_+lucht.color.g*h,zon.color.b*c_+lucht.color.b*h);if(n>.01){LK.value.multiply(new T.Vector3(1+.55*n,1-.02*n,1-.38*n))}}};
  const graad=t=>{G.recht.value=.42;G.vig.value=.50;G.gloed.value=.34;G.verz.value=1.02;G.tint.value.set(1.03,1,.955);G.exp.value=1.10;if(X.graad)X.graad(t)};
  const laad=async t=>{for(const o of L)if(o.laad&&t>=(o.q.op??-9)-.1&&t<(o.q.af??1e9)+1.3)await o.laad((t-(o.q.start??o.q.op??0))*(o.q.tempo||1)+(o.q.van||0))};
- window.STUKKEN=stukken.map(q=>({id:q.id,s:q.s,n:q.n,op:q.op??null,af:q.af??null}));
+ window.WLIJST=L;window.STUKKEN=stukken.map(q=>({id:q.id,s:q.s,n:q.n,op:q.op??null,af:q.af??null}));
  film({cam:cm,zet,graad,laad});return X}

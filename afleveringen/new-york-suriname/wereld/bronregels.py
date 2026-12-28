@@ -1,6 +1,6 @@
 # bronregels.py : alle bronregels in beeld, op tijd van de opgenomen stem. schrijft teksten.json en bronregels.csv
 import json,csv
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';Z=json.load(open(D+'zinnen.json'));z=lambda i:Z[i]['van'];e=lambda i:Z[i]['tot']
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');Z=json.load(open(D+'zinnen.json'));z=lambda i:Z[i]['van'];e=lambda i:Z[i]['tot']
 RM='Rijksmuseum, Amsterdam';NA='Nationaal Archief, The Hague';NY='New York State Archives';JCB='John Carter Brown Library, CC BY 4.0';BG='Netherlands Institute for Sound and Vision'
 HOED=['Hat of Hendrik Casimir I, 1612 to 1640',RM]
 R=[

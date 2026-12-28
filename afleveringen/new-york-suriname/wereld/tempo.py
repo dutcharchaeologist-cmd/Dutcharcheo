@@ -1,5 +1,5 @@
 import json,numpy as np
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';S=json.load(open(D+'stukken.json'))
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');S=json.load(open(D+'stukken.json'))
 for m,a,b in S:
     if m=='opening':continue
     try:J=json.load(open(D+'tempo_%s.json'%m))

@@ -1,7 +1,7 @@
 # mengt de geluiden van de opening (zonder stem) op 48 kHz stereo; tijden komen uit dezelfde lijst als het beeld
 import numpy as np,subprocess,sys,json,re
 from scipy.signal import butter,sosfilt
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';SR=48000;T=re.search(r'TIJD=window\.TIJD\|\|\{([^}]*)\}',open(D+'opening.js').read())[1];Z={k:float(v) for k,v in re.findall(r'(\w+):([\d.]+)',T)};DUUR=float(sys.argv[2]) if len(sys.argv)>2 else 40.
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');SR=48000;T=re.search(r'TIJD=window\.TIJD\|\|\{([^}]*)\}',open(D+'opening.js').read())[1];Z={k:float(v) for k,v in re.findall(r'(\w+):([\d.]+)',T)};DUUR=float(sys.argv[2]) if len(sys.argv)>2 else 40.
 def lees(n):
     r=subprocess.run(['ffmpeg','-v','error','-i',D+'geluid1/%s.mp3'%n,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).reshape(-1,2).copy()
 C={};LOG=[]

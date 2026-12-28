@@ -8,7 +8,7 @@ const X=await wereld({stukken:[
  {id:'F2',s:'papier',n:'p_foto1672',b:40,krul:.14,ruw:.42,r:41,f:63,draai:-3,op:z(115)+.2},
  {id:'LG',s:'papier',n:'p_leeg',b:41,krul:.2,r:46,f:-46,draai:-1},
  {id:'SB',s:'schilderij',n:'solebay',b:40,glad:1.14,helder:1.22,r:27,f:122},
- {id:'KC',s:'stuk',n:'charles2',b:9.5,diep:1.2,licht:.22,r:20,f:100,op:z(116)-.1},
+ {id:'KC',s:'stuk',n:'charles2',b:9.5,diep:1.2,licht:.22,r:20,f:100,op:z(116)+.5},
  {id:'KL',s:'stuk',n:'louis',b:10.5,diep:1.2,licht:.5,r:34.5,f:100,op:z(116)+1.6},
  {id:'LO',s:'schilderij',n:'lobith',b:38,glad:1.14,helder:1.14,r:72,f:122},
  {id:'IN',s:'film',n:'inundatie',b:24,leun:.55,helder:1.15,r:104,f:108,op:z(116)+3,start:z(117)+2.6,van:4.67}],

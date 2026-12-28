@@ -1,6 +1,6 @@
 # vlagtoets.py [MAP MET BEELDEN] : legt voor de negen momenten de vlaggen in de code naast forten.json, en maakt een vel met de beelden erbij
 import json,re,sys,os
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';F=json.load(open('/home/user/Dutcharcheo/afleveringen/new-york-suriname/forten.json'))['momenten'];Z=json.load(open(D+'zinnen.json'));z=lambda i:Z[i]['van'];e=lambda i:Z[i]['tot'];S=json.load(open(D+'stukken.json'))
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');F=json.load(open((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')+'../forten.json'))['momenten'];Z=json.load(open(D+'zinnen.json'));z=lambda i:Z[i]['van'];e=lambda i:Z[i]['tot'];S=json.load(open(D+'stukken.json'))
 def lijst(m):
     t=open(D+m+'.js').read();q=re.search(r"vlaggen:\{ny:(\[\[.*?\]\]),su:(\[\[.*?\]\])\}",t);f=lambda s:[(eval(a,{'z':z,'e':e}),b.strip("'")) for a,b in re.findall(r"\[([^\[\],]+),('?\w+'?)\]",s)];return f(q[1]),f(q[2])
 def op(t):

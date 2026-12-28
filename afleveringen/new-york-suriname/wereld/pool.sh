@@ -6,7 +6,7 @@ werk(){ while :; do read M A B < <(haal); [ -z "$M" ] && break; mkdir -p hd_$M; 
   for r in 1 2 3 4; do node render.js $M hd_$M 0/1/$A/$B 1920 >> hd_$M.log 2>&1 && break; sleep 3; done
   flock blok/pak bash -c "read a b < <(python3 -I -c \"
 import json
-for m,a,b in json.load(open('/tmp/claude-0/s/482401277063/scratchpad/ny/film/stukken.json')):
+for m,a,b in json.load(open('stukken.json')):
     if m=='$M':print(a,b)\"); n=\$(ls hd_$M 2>/dev/null | grep -c jpg\$); if [ \"\$n\" == \"\$((b-a))\" ] && [ ! -e blok/houd_$M ]; then ./inpak.sh $M; fi"
  done; }
 for ((i=1;i<=N;i++)); do werk $i & sleep 2; done; wait; echo "KLAAR $(date +%T)"

@@ -1,6 +1,6 @@
 import cv2,glob,numpy as np,json,sys
 from PIL import Image
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';M=sys.argv[1];F=sorted(glob.glob(D+M+'/*.jpg'));k,n=6,36;v=int(sys.argv[2]) if len(sys.argv)>2 else 0;T=json.load(open(D+'teksten.json'))
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');M=sys.argv[1];F=sorted(glob.glob(D+M+'/*.jpg'));k,n=6,36;v=int(sys.argv[2]) if len(sys.argv)>2 else 0;T=json.load(open(D+'teksten.json'))
 for s in range(v*n,len(F),n):
     V=[]
     for f in F[s:s+n]:

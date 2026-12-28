@@ -2,7 +2,7 @@
 import sys,json,subprocess,os,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';M=sys.argv[1];CRF=sys.argv[2] if len(sys.argv)>2 else '17';BR=int(sys.argv[3]) if len(sys.argv)>3 else 1920
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');M=sys.argv[1];CRF=sys.argv[2] if len(sys.argv)>2 else '17';BR=int(sys.argv[3]) if len(sys.argv)>3 else 1920
 A,B=next((a,b) for m,a,b in json.load(open(D+'stukken.json')) if m==M);W,H=BR,BR*9//16;k=W/1920;UIT=D+('klaar/' if BR==1920 else 'klein/');os.makedirs(UIT,exist_ok=True)
 T=[q for q in json.load(open(D+'teksten.json')) if q[2]=='bron' and q[1]>A/24-.1 and q[0]<B/24+.1]
 F=lambda n,s:ImageFont.truetype(D+'tex/'+n,max(8,int(round(s*k))))

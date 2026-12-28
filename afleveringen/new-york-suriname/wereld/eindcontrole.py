@@ -1,6 +1,6 @@
 # eindcontrole.py FILM.mp4 [deel] : meet de uiteindelijke film. deel = vorm | beeld | geluid | tekst (los te draaien, zodat ze naast elkaar kunnen)
 import sys,subprocess,re,json,numpy as np
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';F=sys.argv[1];W=sys.argv[2] if len(sys.argv)>2 else 'vorm'
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');F=sys.argv[1];W=sys.argv[2] if len(sys.argv)>2 else 'vorm'
 r=lambda *a,**k:subprocess.run(a,capture_output=True,text=True,**k);tc=lambda t:'%d:%05.2f'%(t//60,t%60)
 if W=='vorm':
     J=json.loads(r('ffprobe','-v','error','-count_packets','-show_entries','stream=codec_name,profile,width,height,pix_fmt,r_frame_rate,sample_rate,channels,nb_read_packets,bit_rate,duration','-show_entries','format=duration,size,bit_rate','-of','json',F).stdout)

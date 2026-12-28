@@ -1,5 +1,5 @@
 import cv2,numpy as np,json,os
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';S=json.load(open(D+'stukken.json'));R=[]
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');S=json.load(open(D+'stukken.json'));R=[]
 for a,b in zip(S,S[1:]):
     f=b[1];A=[cv2.imread(D+'naden/%d_a/%05d.jpg'%(f,q)) for q in(f-1,f)];B=[cv2.imread(D+'naden/%d_b/%05d.jpg'%(f,q)) for q in(f,f+1)]
     if any(x is None for x in A+B):print(f,a[0],b[0],'mist beelden');continue

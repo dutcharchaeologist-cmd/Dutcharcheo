@@ -1,7 +1,7 @@
 # maak.py : drie miniaturen (1280x720) voor de New York-Suriname-film, uit echte foto's en een echt portret. alleen kleur, uitsnede en tekst zijn van ons
 import cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-T='/tmp/claude-0/s/482401277063/scratchpad/ny/film/tex/';E='/tmp/claude-0/s/482401277063/scratchpad/ny/echt/';U='/tmp/claude-0/s/482401277063/scratchpad/ny/miniatuur/';AN='/tmp/claude-0/s/482401277063/scratchpad/thumb/anton.ttf';W,H=2560,1440
+T=((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')+'tex/');E=((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')+'../echt/');U=((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')+'../miniatuur/');AN=((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')+'../../thumb/anton.ttf');W,H=2560,1440
 rd=lambda p:cv2.imread(p)[...,::-1].astype(np.float32)/255
 def snij(a,x,y,b,w=W,h=H):
     """uitsnede: x,y = middelpunt in delen van het beeld, b = breedte van de uitsnede in delen"""

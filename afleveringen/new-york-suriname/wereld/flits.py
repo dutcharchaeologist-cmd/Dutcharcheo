@@ -1,7 +1,7 @@
 # flits.py MAP VAN TOT : zoekt beelden die een tel lang anders zijn dan hun buren, en maakt een overzichtsvel
 import sys,cv2,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';M,A,B=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');M,A,B=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
 L=lambda f:cv2.resize(cv2.imread(D+M+'/%05d.jpg'%f,cv2.IMREAD_REDUCED_COLOR_4),(320,180),interpolation=cv2.INTER_AREA).astype(np.float32)
 with ThreadPoolExecutor(4) as e:I=list(e.map(L,range(A,B)))
 R=[]

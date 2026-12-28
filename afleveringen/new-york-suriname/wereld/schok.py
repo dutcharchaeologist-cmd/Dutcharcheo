@@ -1,6 +1,6 @@
 # schok.py MAP VAN TOT : zoekt sprongen in beeld: verschil tussen opeenvolgende beelden vergeleken met de buren
 import sys,cv2,numpy as np
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';M,a,b=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);p=None;V=[]
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');M,a,b=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);p=None;V=[]
 for f in range(a,b):
     im=cv2.imread(D+'%s/%05d.jpg'%(M,f),0)
     if im is None:V.append(np.nan);continue

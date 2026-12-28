@@ -2,7 +2,7 @@
 import sys,re,json,subprocess,numpy as np,cv2
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';M,MIX,UIT,A,B=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5]);CRF=sys.argv[6] if len(sys.argv)>6 else '18'
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');M,MIX,UIT,A,B=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4]),int(sys.argv[5]);CRF=sys.argv[6] if len(sys.argv)>6 else '18'
 T=json.load(open(D+'teksten.json'));im=cv2.imread(D+'%s/%05d.jpg'%(M,A));H,W=im.shape[:2];k=W/1920
 F=lambda n,s:ImageFont.truetype(D+'tex/'+n,max(8,int(s*k)))
 def plaat(regels,soort):

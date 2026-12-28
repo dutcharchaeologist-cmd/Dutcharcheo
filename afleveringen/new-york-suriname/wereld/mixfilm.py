@@ -2,7 +2,7 @@
 import sys,subprocess,re,json,numpy as np
 from scipy.signal import butter,sosfilt,resample_poly
 from scipy.ndimage import minimum_filter1d,uniform_filter1d,maximum_filter1d
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';SR=48000;U,A,B=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]);n=int((B-A)*SR)
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');SR=48000;U,A,B=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]);n=int((B-A)*SR)
 def lees(p,ch):
     r=subprocess.run(['ffmpeg','-v','error','-ss',str(A),'-t',str(B-A),'-i',D+p,'-f','f32le','-ac',str(ch),'-ar',str(SR),'-'],capture_output=True).stdout;x=np.frombuffer(r,np.float32).reshape(-1,ch).copy()[:n];return np.pad(x,((0,n-len(x)),(0,0)))
 v=lees('vo_h.wav',1);s=lees('spoor_sfeer.wav',2);f=lees('spoor_effect.wav',2)

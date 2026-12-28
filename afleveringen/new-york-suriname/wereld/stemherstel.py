@@ -2,7 +2,7 @@
 # z053 "The second name on that list..." -> "One name on that list was Balthazar Stuyvesant."   ("One" uit z013)
 # z076 "...seven ships to Suriname, under Abraham ..." -> "...seven ships to Suriname."          ("to Suriname." uit z190)
 import numpy as np,subprocess
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';SR=48000
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');SR=48000
 x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',D+'vo.wav','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.float32).copy();s=lambda t:int(round(t*SR))
 def las(a_eind,b_begin,zoek=.007,ov=.014):
     """plakt x[..a_eind] aan x[b_begin..] ; zoekt het begin van b waar de golf het best doorloopt. geeft (a_eind, b_begin) in monsters en de gelijkenis"""
@@ -29,4 +29,4 @@ q,a1,b0,c,r,y=beste;m=s(.012);y[:m]*=np.linspace(0,1,m);t0=leg(y,209.20,(205.62,
 y,c,r=plak(313.30,314.128,707.888,708.75,ov=.006,gelijk=False);y[-s(.12):]*=np.linspace(1,0,s(.12));x2[s(313.30):s(316.95)]=0;x2[s(313.30):s(313.30)+len(y)]=y;print('z076: eindigt nu op %.2f'%(313.30+len(y)/SR-.12))
 subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ac','1','-ar',str(SR),'-i','-','-c:a','pcm_s24le',D+'vo_h.wav'],input=x2.tobytes())
 v=np.abs(x2-x)>1e-6;w=np.where(v)[0];print('gewijzigd tussen',[ (round(a/SR,2),round(b/SR,2)) for a,b in ((w[0],w[w<s(250)][-1]),(w[w>s(250)][0],w[-1]))])
-for n,a,b in(('z053',205.2,209.4),('z076',309.3,315.4)):subprocess.run(['ffmpeg','-y','-v','error','-ss',str(a),'-t',str(b-a),'-i',D+'vo_h.wav','/tmp/claude-0/s/482401277063/scratchpad/ny/voice/h_%s.wav'%n])
+for n,a,b in(('z053',205.2,209.4),('z076',309.3,315.4)):subprocess.run(['ffmpeg','-y','-v','error','-ss',str(a),'-t',str(b-a),'-i',D+'vo_h.wav',((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')+'../voice/h_%s.wav')%n])

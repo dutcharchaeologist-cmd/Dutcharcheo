@@ -1,7 +1,7 @@
 # geluidfilm.py : alle geluiden van de hele film, op tijd van stem en beeld. maakt twee losse sporen (sfeer en effecten) en de geluidslijst
 import numpy as np,subprocess,sys,json,re,csv
 from scipy.signal import butter,sosfilt
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';G='geluid2/';SR=48000;DUUR=768.
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');G='geluid2/';SR=48000;DUUR=768.
 ZZ=json.load(open(D+'zinnen.json'));z=lambda i:ZZ[i]['van'];e=lambda i:ZZ[i]['tot'];rg=np.random.default_rng(1667)
 C={};LOG=[];n_=int(DUUR*SR)+SR*4;SP={'sfeer':np.zeros((n_,2),np.float32),'effect':np.zeros((n_,2),np.float32)}
 AMB={'stad','haven','dorp','woud','kamer','wind','riet','roei','schip','boeg','vuur','kook','vloed','klok','klokken','nacht','beek','projector','gracht','meeuw','koets','menigte','zeeslag','mars','paarden','rommel','molen','roffel'}
@@ -52,10 +52,10 @@ bord(z(18)+.45,-22);P('papier2',z(20)+2.3,-25,2.4);pen(z(20)+4.6,1.0,-25,2);pen(
 pen(z(23)+.6,2.6,-25,5);sfeer('beek',z(23)+1.4,z(24)+1.9,-31,.8,1.,van=40);sfeer('projector',z(23)+1.4,z(24)+1.7,-38,.6,.8,van=12);sfeer('schip',z(24)+1.2,z(24)+4.0,-37,.8,1.,van=20)
 # ---- 3: de hertog van York
 for a,k in((z(28)-.1,1),(z(29)-.1,5),(z(30)+.3,9)):zet('gracht',a,1.5,-33,.15,.6,van=k)
-P('papier1',z(30)+1.6,-24,2.2);blokken(z(30)+2.4,1.5,18,-37,-29);sfeer('haven',z(30)+2.4,z(31)+1.2,-33,.9,1.2,van=60);valt(z(31)+4.8,-20,.2);pen(z(32)+1.5,1.0,-25,4);pen(z(33)-.35,.8,-25,11)
+P('papier1',z(30)+1.6,-24,2.2);blokken(z(30)+2.4,1.5,18,-37,-29);sfeer('haven',z(30)+2.4,z(31)+1.2,-33,.9,1.2,van=60);valt(z(31)+4.4,-20,.2);pen(z(32)+1.5,1.0,-25,4);pen(z(33)-.35,.8,-25,11)
 for i in range(20):P('bons',z(33)+.12+i*.066,rg.uniform(-33,-26),.4,lp=520,pan=rg.uniform(-.5,.5),snel=rg.uniform(.8,1.3))
 sfeer('haven',z(34)+1.2,z(36)+.5,-33,1.,1.2,van=90);bord(z(30)+4.4,-26);P('papier2',z(35)+1.0,-27,2.2)
-sfeer('haven',z(37)+1.8,z(38)+1.6,-31,.8,1.,van=120);sfeer('schip',z(38)+.4,z(39)+1.2,-32,.9,1.1,van=55);sfeer('koets',z(39)+1.0,e(39)+.5,-35,.8,1.,van=30);valt(z(38)+2.1,-27,.4);pen(z(40)+2.0,1.0,-25,8);pen(z(40)+3.0,1.0,-25,18)
+sfeer('haven',z(37)+1.8,z(38)+1.6,-31,.8,1.,van=120);sfeer('schip',z(38)+.4,z(39)+1.2,-32,.9,1.1,van=55);sfeer('koets',z(39)+1.0,e(39)+.5,-35,.8,1.,van=30);valt(z(38)+1.5,-27,.4);pen(z(40)+2.0,1.0,-25,8);pen(z(40)+3.0,1.0,-25,18)
 sfeer('schip',z(41)+.7,z(42)+.5,-26,1.2,1.3,van=88);sfeer('wind',z(41)+.7,z(42)+.8,-36,1.,1.2,van=60);sfeer('haven',z(42)+.6,164.6,-33,1.,1.2,van=150);bord(z(42)+1.6,-26)
 # ---- 4: de kamer aan het water
 sfeer('boeg',163.0,167.6,-28,1.2,.9,van=10);sfeer('meeuw',163.6,167.4,-36,1.,1.1,van=22);sfeer('gracht',166.9,186,-36,.8,1.5,lp=1500);sfeer('gracht',185,204,-36,1.5,1.5,lp=1500,van=1);sfeer('gracht',203,213.4,-36,1.5,1.,lp=1500,van=4);sfeer('kamer',167,213.6,-42,1.,1.,van=30);sfeer('klok',168.2,213.2,-39,2.,1.2,van=5)
@@ -85,9 +85,9 @@ for a,d,k in((z(90)+.9,1.1,3),(z(93)+.2,1.0,9)):pen(a,d,-25,k)
 P('boek',z(90)+.35,-24,2.2,pan=-.2);P('blad',z(91)+1.0,-17,.9);P('blad',z(92)+.55,-18,.9,pan=.2);P('papier1',z(93)+.30,-23,1.6,pan=.35);P('sluiter',z(94)+1.40,-15,1.0);pen(z(96)+.6,1.1,-24,5);pen(z(98)+.9,1.1,-24,13);sfeer('wind',z(100)+.6,z(101)+.3,-34,.7,.12,van=80);P('ijs',z(101)+.15,-18,3.4,van=1.,fo=1.2)
 sfeer('zeeslag',z(102)+2.3,z(104)+.6,-24,.5,1.8,van=60)
 for a,g,p_ in((2.7,-13,.4),(3.9,-15,-.3),(5.2,-14,.2)):P('kanon_ver',z(102)+a,g,4.,pan=p_,fo=2.)
-P('touw',z(104)-.4,-22,1.6,van=.6);sfeer('vlag',z(104)-.1,z(106)+.2,-29,.4,1.3,van=14);P('touw',e(109)-1.9,-22,1.6,van=2.2);sfeer('vlag',e(109)-1.6,z(110)+.8,-28,.4,.9,van=6);valt(z(110)+.2,-21);valt(z(110)+.8,-24,-.3);pen(z(111)+1.5,3.4,-26,1);pen(z(112)+.2,.8,-26,8);pen(z(113)+.2,1.7,-26,12)
+P('touw',z(104)-.4,-22,1.6,van=.6);sfeer('vlag',z(104)-.1,z(106)+.2,-29,.4,1.3,van=14);P('touw',e(109)-1.9,-22,1.6,van=2.2);sfeer('vlag',e(109)-1.6,z(110)+.8,-28,.4,.9,van=6);valt(z(110)-.4,-21);valt(z(110)+.8,-24,-.3);pen(z(111)+1.5,3.4,-26,1);pen(z(112)+.2,.8,-26,8);pen(z(113)+.2,1.7,-26,12)
 # ---- 9: 1672, het raam, de aanval
-P('sluiter',z(115)+1.55,-15,1.0);sfeer('zeeslag',z(116)+.6,e(116)+.7,-31,.7,.9,van=80);P('bons',z(116)+.52,-26,.5,lp=2200,pan=-.25);P('bons',z(116)+2.22,-23,.5,lp=2200,pan=.2);sfeer('paarden',z(117)+.5,z(117)+3.7,-22,.7,1.,van=3.5);sfeer('menigte',z(117)+.6,z(117)+3.5,-37,.6,.9,van=100);sfeer('vloed',z(117)+3.0,e(117)+1.0,-24,.7,1.,van=30);sfeer('projector',z(117)+3.3,e(117)+.8,-39,.5,.7,van=90)
+P('sluiter',z(115)+1.55,-15,1.0);sfeer('zeeslag',z(116)+.6,e(116)+.7,-31,.7,.9,van=80);P('bons',z(116)+1.12,-26,.5,lp=2200,pan=-.25);P('bons',z(116)+2.22,-23,.5,lp=2200,pan=.2);sfeer('paarden',z(117)+.5,z(117)+3.7,-22,.7,1.,van=3.5);sfeer('menigte',z(117)+.6,z(117)+3.5,-37,.6,.9,van=100);sfeer('vloed',z(117)+3.0,e(117)+1.0,-24,.7,1.,van=30);sfeer('projector',z(117)+3.3,e(117)+.8,-39,.5,.7,van=90)
 sfeer('wind',z(118)+.3,z(119)+1.6,-34,.8,1.2,van=110);P('papier1',z(118)+1.1,-24,2.);blokken(z(118)+1.7,1.1,16,-37,-30);sfeer('boeg',z(119)+.9,z(120)+1.3,-27,1.1,.8,van=80);sfeer('schip',z(119)+1.5,z(121)+1.8,-31,1.,1.6,van=30)
 a=z(120)+.9;sfeer('kamer',a,z(126)+1.,-42,.8,.8,van=8);sfeer('klok',a+.6,z(126)+.8,-39,1.6,.9,van=30);sfeer('gracht',a,a+19,-36,.8,1.4,lp=1500);sfeer('gracht',a+18,z(126)+1.,-36,1.4,.8,lp=1500,van=3)
 pen(z(125)+.5,.9,-25,4);pen(z(125)+2.9,.8,-25,15);sfeer('boeg',z(126)+.7,z(128)+.9,-27,.7,1.4,van=100);sfeer('haven',z(127)-.4,z(128)+1.6,-32,1.,1.2,van=40);sfeer('roei',z(128)+.1,z(129)+.4,-23,.8,.9,van=30);sfeer('schip',z(129)-.4,z(132)+1.2,-28,1.,1.4,van=60);sfeer('boeg',z(129)-.4,z(132)+.6,-35,1.,1.,van=20)

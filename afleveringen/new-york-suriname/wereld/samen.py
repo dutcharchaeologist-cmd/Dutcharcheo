@@ -2,7 +2,7 @@
 import sys,subprocess,re,numpy as np
 from scipy.signal import butter,sosfilt,resample_poly
 from scipy.ndimage import minimum_filter1d,uniform_filter1d,maximum_filter1d
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';SR=48000;G,U,A,B=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4])
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');SR=48000;G,U,A,B=sys.argv[1],sys.argv[2],float(sys.argv[3]),float(sys.argv[4])
 def lees(p,ch):
     r=subprocess.run(['ffmpeg','-v','error','-i',p,'-f','f32le','-ac',str(ch),'-ar',str(SR),'-'],capture_output=True).stdout;return np.frombuffer(r,np.float32).reshape(-1,ch).copy()
 n=int((B-A)*SR);v=lees(D+'vo.wav',1)[int(A*SR):int(A*SR)+n];g=lees(D+G,2)[:n]

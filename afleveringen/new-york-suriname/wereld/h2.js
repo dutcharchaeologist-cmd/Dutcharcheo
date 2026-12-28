@@ -7,7 +7,7 @@ const X=await wereld({stukken:[
  {id:'VB',s:'papier',n:'breda',b:27,zegel:.85,r:32,f:-12.4,y:.04,draai:-2,af:49.6},
  {id:'NB',s:'papier',n:'novibelgii',b:46,krul:.35,r:56,f:-41,y:.15,op:49.8,af:z(25)},
  {id:'AK',s:'papier',n:'p_akte57',b:17,krul:.45,r:49,f:-58,y:.8,draai:4,op:50.4,af:z(22)},
- {id:'NM',s:'papier',n:'p_namen44',b:17,krul:.45,r:9,f:-37,y:1.1,draai:-3,op:z(19)-1.,af:z(22)},
+ {id:'NM',s:'papier',n:'p_namen44',b:17,krul:.45,r:9,f:-37,y:1.1,draai:-3,op:z(19)-1.,af:z(22)+1.5},
  {id:'HD',s:'stuk',n:'hoed',b:11,diep:4.2,r:23,f:-8,op:z(22)-.5,licht:.75},
  {id:'HM',s:'schilderij',n:'hoedenmaker',b:20,glad:1.14,helder:1.05,r:74,f:100,af:z(26)+.3},
  {id:'BV',s:'film',n:'bever',b:14,leun:.86,r:64.4,f:-42,op:z(23)+.5,van:4.2,af:z(24)+2.4}],

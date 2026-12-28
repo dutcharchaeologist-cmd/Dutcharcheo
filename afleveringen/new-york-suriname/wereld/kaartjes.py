@@ -3,7 +3,7 @@ import json,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 from fontTools.ttLib import TTFont
 import os
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/'
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')
 for a,b in(('fell.woff2','fell.ttf'),('fell-i.woff2','fell-i.ttf')):
     if not os.path.exists(D+b):
         p=D+'tex/'+a

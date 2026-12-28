@@ -3,14 +3,14 @@ import * as T from 'three';import {wereld,pl} from './wereld.js';import {basis,i
 const Z=await fetch('zinnen.json').then(r=>r.json()),z=i=>Z[i].van,e=i=>Z[i].tot,FC=await fetch('focus.json').then(r=>r.json());
 const m=(id,n,i,dx=0,dy=0)=>{const q=FC[n][i];return [id,(q[0]+q[2])/2-.5+dx,(q[1]+q[3])/2-.5+dy]};
 const X=await wereld({stukken:[
- {id:'FB',s:'film',n:'fortbaksteen',b:18,leun:.62,r:46,f:-2,af:z(84)-.6},
+ {id:'FB',s:'film',n:'fortbaksteen',b:18,leun:.62,r:46,f:-2,af:z(84)+1.5},
  {id:'VH',s:'schilderij',n:'vredeshandel',b:52,glad:1.14,helder:1.06,r:34,f:122},
  {id:'BZ',s:'papier',n:'p_breda_zegels',b:36,krul:.4,r:20,f:92,draai:2,op:z(88)+1.6,af:z(103)},
  {id:'B3',s:'papier',n:'p_breda3',b:40,krul:.4,r:62,f:92,draai:-2,op:z(89)+.8,af:z(103)+.2},
  {id:'K3',s:'papier',n:'p_k_teneat',b:21,krul:.12,ruw:.4,r:59.5,f:89.5,y:1.6,draai:1,op:z(91)+.2,af:z(103)+.2},
  {id:'F2',s:'papier',n:'p_foto1672',b:40,krul:.14,ruw:.42,r:41,f:63,draai:-3,op:z(115)+.2},
  {id:'F7',s:'papier',n:'p_foto1667',b:40,krul:.14,ruw:.42,r:86,f:61.5,draai:3,op:z(94)-.5},
- {id:'CL',s:'papier',n:'p_claim168',b:27,krul:.4,r:84,f:-34,draai:2,op:z(110)+.1},
+ {id:'CL',s:'papier',n:'p_claim168',b:27,krul:.4,r:84,f:-34,draai:2,op:z(110)-.5},
  {id:'LG',s:'papier',n:'p_leeg',b:41,krul:.2,r:46,f:-46,draai:-1,op:z(110)+.7}],
  sleutels:X=>[[z(82)+1.2,[60,3.5],50,0,39],[z(83)+.2,[57.5,2.5],45,-3,38],[z(84)+.2,[52,2],62,0,43],[z(85)+.0,[5,2],56,-4,41],[z(85)+1.0,[7,2],54,-3,41],[z(86)+.6,[59,2],54,4,41],[z(86)+1.2,[58,2],54,4,41],[z(87)+1.1,[32,4],104,0,44],[e(88)-.2,[32,3.5],98,0,44],
   [z(89)+1.0,[34,62],96,0,42],[z(89)+2.6,['VH',0,-.02],44,-4,25],[e(89)+.2,['VH',.03,-.06],33,2,27],[z(90)+1.6,m('BZ','p_breda_zegels',9,-.06,.02),42,0,55],[z(91)-.2,m('BZ','p_breda_zegels',9,.0,.0),25,1,57],

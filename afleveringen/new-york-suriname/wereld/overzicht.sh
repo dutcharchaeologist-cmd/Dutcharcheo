@@ -4,7 +4,7 @@ cd "$(dirname "$0")"; export NODE_PATH=$(npm root -g); mkdir -p $1
 python3 -I - "$2" "$4" <<'PY' > $1.lijst
 import json,sys
 st=int(sys.argv[1]);W=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2] else None
-for m,a,b in json.load(open('/tmp/claude-0/s/482401277063/scratchpad/ny/film/stukken.json')):
+for m,a,b in json.load(open('stukken.json')):
     if m=='opening' or (W and m not in W):continue
     F=[f for f in range(a-a%st,b,st) if f>=a]
     k=60

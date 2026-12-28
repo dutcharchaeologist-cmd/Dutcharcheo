@@ -1,6 +1,6 @@
 # ondertitels.py : Engelse ondertitels (SRT) uit de opgenomen stem, op woordtijd. jaartallen als cijfers
 import json,re
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';Z=json.load(open(D+'zinnen.json'));W=json.load(open(D+'woorden.json'))
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');Z=json.load(open(D+'zinnen.json'));W=json.load(open(D+'woorden.json'))
 T={'twenty':20,'thirty':30,'forty':40,'fifty':50,'sixty':60,'seventy':70,'eighty':80,'ninety':90};E={w:i for i,w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
 def jaar(m):
     a=E[m[1].lower()]*100;b=m[2].lower().split('-');n=T.get(b[0]) if b[0] in T else E.get(b[0],0);return str(a+n+(E[b[1]] if len(b)>1 else 0))

@@ -1,6 +1,6 @@
 # shotlijst.py : Shotlist.csv met vaste nummers, uit de echte camerasleutels, de stemtijden, de bronregels en het rechtenregister. telt ook de beeldsoorten
 import json,csv,re
-D='/tmp/claude-0/s/482401277063/scratchpad/ny/film/';Z=json.load(open(D+'zinnen.json'));S=json.load(open(D+'stukken.json'));TX=json.load(open(D+'teksten.json'));RG={r['asset']:r for r in csv.DictReader(open(D+'rechtenregister.csv'))}
+D=(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/');Z=json.load(open(D+'zinnen.json'));S=json.load(open(D+'stukken.json'));TX=json.load(open(D+'teksten.json'));RG={r['asset']:r for r in csv.DictReader(open(D+'rechtenregister.csv'))}
 SO={'schilderij':'archival','papier':'archival','film':'archival','stuk':'object'}
 KAART=('k_','n_','leeg','foto1667','foto1672')
 def plek(k):
