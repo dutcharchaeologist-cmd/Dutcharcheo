@@ -46,15 +46,15 @@ A NOTE ON THE HISTORY
 Some good books and websites call the Peace of Breda an exchange. The treaty itself does not: it lets each side keep what it held in May 1667. The letter to King Charles quoted in the film (January 1674) repeated an offer the Dutch had already made in December 1673. That holding New York would have cost too much is our explanation; the Dutch letters themselves speak of peace with England.
 
 ABOUT THE PICTURES
-Real paintings, maps, documents, photographs and films are named on screen. New Amsterdam, both forts, the ships, the room by the water and the landing of 1673 are reconstructions. The colors of the sea chart were added for this film. The hat with the hole is a real seventeenth-century hat, but not Evertsen's, and the museum does not mention a bullet hole. The part of its brim that is hidden in the museum photo was filled in. Depth and gentle motion were added to several paintings and prints. The peace articles shown for 1760 are the articles the colony proposed in 1759, as printed in 1770. Translations from Dutch and Latin are ours. The petition of 1664 and the letter to King Charles (written in French) are quoted from the printed translation of 1858 (Documents Relative, vol. 2).
+Nearly all real paintings, maps, documents, photographs and films are named on screen. New Amsterdam, both forts, the ships, the room by the water and the landing of 1673 are reconstructions. The colors of the sea chart were added for this film. The hat with the hole is a real seventeenth-century hat, but not Evertsen's, and the museum does not mention a bullet hole. The part of its brim that is hidden in the museum photo was filled in. Depth and gentle motion were added to several paintings and prints. The peace articles shown for 1760 are the articles the colony proposed in 1759, as printed in 1770. The petition of 1664 and the letter to King Charles (written in French) are quoted from the printed translation of 1858 (Documents Relative, vol. 2). Other translations, from Dutch and Latin, are ours.
 
 IMAGE CREDITS
 Boston Public Library, Leventhal Map Center (sea chart by Hendrick Doncker, c. 1659)
-New York Public Library (Castello Plan and Allard map, c. 1674, Stokes Collection; redraft by J.W. Adams and I.N.P. Stokes, 1916, Map Division)
+New York Public Library (Stokes Collection: Castello Plan, Allard map of c. 1674; Map Division: redraft by J.W. Adams and I.N.P. Stokes, 1916)
 Nationaal Archief, The Hague (treaties, letters, view by Johannes Vingboons, map of the Ndyuka villages; photographs by Bert Verhoeff / Anefo, Henk Hovinga and others). Statue of Kwakoe, Paramaribo: Jozef Klas, 1963
 Rijksmuseum, Amsterdam (paintings, prints and objects, public domain)
 Amsterdam Museum (Dirk Valkenburg, Waterland plantation)
-New York State Archives; New-York Historical Society (portrait of Peter Stuyvesant, attributed to Hendrick Couturier, image via Wikimedia Commons); Zeeuws Archief, Middelburg; The Metropolitan Museum of Art; National Gallery of Art, Washington
+New York State Archives; The New York Historical (portrait of Peter Stuyvesant, attributed to Hendrick Couturier, image via Wikimedia Commons); Zeeuws Archief, Middelburg; The Metropolitan Museum of Art; National Gallery of Art, Washington
 Courtesy of the John Carter Brown Library (An Account of the European Settlements in America, 1757; Hartsinck, 1770), cropped, CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 -JvL- / Flickr (Commewijne mangrove; Fort Zeelandia, as seen from Bastion Veere; Panoramic view of the Suriname river near Gunsi), cropped, gentle motion added, CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
 Jon Flobrant (Manhattan from the air, 2014); City of New York, NYC Open Data (3D building model, 2014); NASA / Robert Markowitz (New York Harbor, 2012)
@@ -72,4 +72,4 @@ If you were in The Hague in January 1674, with the war against France still goin
 
 **Eindscherm:** laatste acht seconden zijn rustig beeld (gracht in Amsterdam), ruimte voor een link naar de Indonesië-film.
 
-**Nog doen voor publicatie:** muziek door de maker, thumbnail kiezen, zelf een keer helemaal bekijken en beluisteren.
+**Nog doen voor publicatie:** muziek door de maker, thumbnail kiezen, zelf één keer helemaal bekijken en beluisteren.

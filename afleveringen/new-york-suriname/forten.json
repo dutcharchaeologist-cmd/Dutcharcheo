@@ -1,5 +1,5 @@
 {
- "uitleg": "Naslagbestand voor vlaggen, labels en jaartallen. De datumregels in beeld (bronregels.py) worden hieruit gelezen. De vlaggen in de scenes zijn er met vlagtoets.py tegen gecontroleerd. NL = Nederlands, EN = Engels. Bedoeld is de macht over het fort, niet over het hele gebied.",
+ "uitleg": "Naslagbestand voor vlaggen, labels en jaartallen. De datumregels in beeld (bronregels.py) worden hieruit gelezen. De vlaggen in de scènes zijn er met vlagtoets.py tegen gecontroleerd. NL = Nederlands, EN = Engels. Bedoeld is de macht over het fort, niet over het hele gebied.",
  "momenten": [
   {
    "id": "m1",

@@ -1,5 +1,5 @@
 // wereld.js : de tafel met de echte zeekaart, en alles wat erop staat. een hoofdstuk is een lijst met echte stukken en camerasleutels
-import * as T from 'three';import {film,S,cam,G,ss,s5,mix,cl,rnd,tx,doek,ZACHT,teller} from './kern.js';import {ZONE,ZON,TD,LK} from './stad64.js';import {kaart,R_,F_,HOEK} from './kaart.js';import {schilderij,lijst} from './relief.js';import {papier} from './papier.js';import {stuk} from './stuk.js';import {filmpje} from './filmpje.js';
+import * as T from 'three';import {sluiter,stukken as stukkenVal} from './val.js';import {film,S,cam,G,ss,s5,mix,cl,rnd,tx,doek,ZACHT,teller} from './kern.js';import {ZONE,ZON,TD,LK} from './stad64.js';import {kaart,R_,F_,HOEK} from './kaart.js';import {schilderij,lijst} from './relief.js';import {papier} from './papier.js';import {stuk} from './stuk.js';import {filmpje} from './filmpje.js';
 const rd=Math.PI/180;export const AZ=-62.8,pl=(r,f,y=0)=>new T.Vector3(0,y,0).addScaledVector(R_,r).addScaledVector(F_,f);
 export const pchip=K=>{const t=K.map(k=>k[0]),n=K.length,m=K[0].length-1,D=[];for(let c=0;c<m;c++){const y=K.map(k=>k[c+1]),d=[],h=[];for(let k=0;k<n-1;k++){h.push(t[k+1]-t[k]);d.push((y[k+1]-y[k])/h[k])}const s=[d[0]];for(let k=1;k<n-1;k++)s.push(d[k-1]*d[k]>0?3*(h[k-1]+h[k])/((2*h[k]+h[k-1])/d[k-1]+(h[k]+2*h[k-1])/d[k]):0);s.push(d[n-2]);D.push([y,s])}
  return q=>{q=cl(q,t[0],t[n-1]);let k=0;while(k<n-2&&q>t[k+1])k++;const h=t[k+1]-t[k],s=(q-t[k])/h;return D.map(([y,z])=>y[k]*(1+2*s)*(1-s)**2+z[k]*h*s*(1-s)**2+y[k+1]*s*s*(3-2*s)+z[k+1]*h*s*s*(s-1))}};
@@ -50,4 +50,5 @@ export async function wereld({stukken=[],sleutels,extra,lichtstukken}){
  const graad=t=>{G.recht.value=.42;G.vig.value=.50;G.gloed.value=.34;G.verz.value=1.02;G.tint.value.set(1.03,1,.955);G.exp.value=1.10;if(X.graad)X.graad(t)};
  const laad=async t=>{for(const o of L)if(o.laad&&t>=(o.q.op??-9)-.1&&t<(o.q.af??1e9)+1.3)await o.laad((t-(o.q.start??o.q.op??0))*(o.q.tempo||1)+(o.q.van||0))};
  window.WLIJST=L;window.STUKKEN=stukken.map(q=>({id:q.id,s:q.s,n:q.n,op:q.op??null,af:q.af??null}));
- film({cam:cm,zet,graad,laad});return X}
+ // vallend of wegvliegend papier en voorwerpen vervagen zoals door een echte sluiter. X.vallend: [[voorwerp, tijd], ...] voor losse stukken in een hoofdstuk
+ film({cam:cm,zet,graad,laad,...sluiter(cm,zet,t=>stukkenVal(L,X.vallend)(t))});return X}

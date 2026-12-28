@@ -1,5 +1,5 @@
 // opening.js : de eerste 40 seconden, een doorlopende camera. tijden volgen de gesproken zinnen (nu geschat, later op de echte stem)
-import * as T from 'three';import {film,S,cam,G,ss,s5,mix,cl,rnd,ZACHT,teller} from './kern.js';import {stadNu,RING,RUIS} from './stadnu.js';import {stad1660,V,ZONE,ZON,TD,LK} from './stad64.js';import {leven,ALGWATER} from './leven64.js';import {suriname,SP,vogels} from './sur.js';import {kaart,R_,F_,HOEK} from './kaart.js';import {schilderij} from './relief.js';import {papier} from './papier.js';
+import * as T from 'three';import {film,S,cam,G,ss,s5,mix,cl,rnd,ZACHT,teller} from './kern.js';import {stadNu,RING,RUIS} from './stadnu.js';import {stad1660,V,ZONE,ZON,TD,LK} from './stad64.js';import {leven,ALGWATER} from './leven64.js';import {suriname,SP,vogels} from './sur.js';import {kaart,R_,F_,HOEK} from './kaart.js';import {schilderij} from './relief.js';import {papier} from './papier.js';import {sluiter,stukken} from './val.js';
 export const TIJD=window.TIJD||{horizon:3.9,suriname:9.3,verhaal:17.5,jaar:23.35,stuk:26.2,beide:28.9,vraag:31.2,ogen:35.3,man:37.9,sur:39.3};
 const Z=TIJD,pchip=K=>{const t=K.map(k=>k[0]),n=K.length,m=K[0].length-1;const D=[];for(let c=0;c<m;c++){const y=K.map(k=>k[c+1]),d=[],h=[];for(let k=0;k<n-1;k++){h.push(t[k+1]-t[k]);d.push((y[k+1]-y[k])/h[k])}const s=[d[0]];for(let k=1;k<n-1;k++)s.push(d[k-1]*d[k]>0?3*(h[k-1]+h[k])/((2*h[k]+h[k-1])/d[k-1]+(h[k]+2*h[k-1])/d[k]):0);s.push(d[n-2]);D.push([y,s])}
  return q=>{q=cl(q,t[0],t[n-1]);let k=0;while(k<n-2&&q>t[k+1])k++;const h=t[k+1]-t[k],s=(q-t[k])/h;return D.map(([y,z])=>y[k]*(1+2*s)*(1-s)**2+z[k]*h*s*(1-s)**2+y[k+1]*s*s*(3-2*s)+z[k+1]*h*s*s*(s-1))}};
@@ -45,4 +45,6 @@ const zet=t=>{N.zet(t);meeuw.o.visible=t>Z.horizon+2.2&&t<s0+1.4;if(meeuw.o.visi
  zee(t);
  if(t<s0+1.7)licht(1.6,-1.6,7);else if(t<s0+3.2)licht(pl(36,0).x,pl(36,0).z,50);else if(t<v0+1.5)licht(pl(62,4).x,pl(62,4).z,30);else licht(pl(33,4).x,pl(33,4).z,62)};
 const graad=t=>{const k=ss(t,3.2,7),m=ss(t,s0+.8,s0+2.4);G.recht.value=mix(1,.42,k);G.vig.value=mix(mix(.30,.34,k),.50,m);G.gloed.value=mix(.25,.34,m);G.verz.value=mix(1,1.02,m);G.tint.value.set(mix(1.02,1.03,k),1,mix(.98,.955,k));G.exp.value=mix(mix(1.06,1.05,k),1.10,m)};
-A.jaar('1673');film({cam:cm,zet,graad});window.klaar=true;
+A.jaar('1673');// het stempel valt en gaat weer omhoog, het verdrag van Breda valt op de kaart
+const kies=stukken([],[[VB,Z.stuk],[A.stempel,Z.jaar,{K:A.stempel,b:24.4,h:10.4,duur:.44}],[A.stempel,Z.jaar+.80,{K:A.stempel,b:24.4,h:10.4,duur:1.1}]]);
+film({cam:cm,zet,graad,...sluiter(cm,zet,kies)});window.klaar=true;

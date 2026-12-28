@@ -55,6 +55,9 @@ for s,e,t,mo,as_ in UIT:
     c=next(h for h,a,b in HO if a<=(s+e)/2<b);tel[c]=tel.get(c,0)+1;zi=[z for z in Z if z['van']<e-.2 and z['tot']>s+.2];lb=[r for a,b,_,r in TX if a<e-.3 and b>s+.3];rec=[x for r in lb for x in r if 'reconstruction' in x.lower()];U[mo]=U.get(mo,0)+e-s
     # elk shot krijgt een herkomst: een echt beeld uit het register, de zeekaart, of eigen werk
     if not as_.strip():as_={'geography':'kaart (Doncker)','miniature':'castello, tuin'}.get(mo,'own work')
+    # beelden die tijdens dit shot ook duidelijk in beeld zijn
+    for bij_t,bij in ((93.0,'bever'),(141.8,'beverprent'),(337.8,'fortbaksteen'),(678.5,'munt')):
+        if s<=bij_t<e and bij not in as_:as_+=', '+bij
     namen=[a.strip() for a in as_.split(',') if a.strip()];w=[RG[a] for a in namen if a in RG]
     her=[('%s, %s'%(x['maker'],x['institution'])).strip(', ') for x in w];lic=[kort(x['licence as stated']) for x in w]
     if mo in('miniature','reconstruction','graphics') or 'own work' in namen or not w:her.append('3D scene made for this film' if mo in('miniature','reconstruction') else 'made for this film');lic.append('own work')

@@ -27,6 +27,9 @@ for r in L:
     if r['asset'] in SL and r['asset']!='kaart (Doncker)':r['on screen around']=', '.join(SL[r['asset']])
     if r['asset']=='beverprent':r['on screen around']='2:21 tot 2:24'
     if r['asset']=='pepys':r['date']='Diary 1665, printed 1894 (volume IV)';r['credit']='The Diary of Samuel Pepys, ed. H.B. Wheatley, vol. IV, 1894, via Internet Archive'
+    if r['asset']=='james':r['maker']='Theodor van Merlen (II), after Charles Wautier'
+    if r['asset']=='stuyvesant':r['institution']='The New York Historical (until 2024: New-York Historical Society)'
+    if r['asset']=='munt':r['on screen around']='5:00 tot 5:05, 8:48 tot 8:51, 9:20 tot 9:25, 11:16 tot 11:23'
     if r['asset']=='kwakoe':r['independent rights check']='foto vrij (CC0); op het beeld zelf rust nog auteursrecht, zie het controlerapport'
 L.sort(key=lambda r:r['asset'])
 with open(D+'rechtenregister.csv','w',newline='') as f:w=csv.DictWriter(f,kop);w.writeheader();w.writerows(L)
