@@ -53,6 +53,6 @@ const X=await wereld({stukken:[
   X.minN=t=>JT.rol(t,JL)>.8?4:1;X.donker=t=>X.shot(t).donker?.42+.05*Math.sin(t*11.3)+.04*Math.sin(t*17.9+1):0;
   const HA=[X.K1,X.K2,X.K3,X.K4].map((o,i)=>{const sc=[15,12.6,10.4,8.4][i]/19,kp=o.position.clone();kp.y-=1.62*sc;return haard(kp,sc,o.rotation.y,i*37)}),VU=HA.map(()=>{const l=new T.PointLight(0xff7a2c,0,46,1.6);S.add(l);return l});
   X.per=t=>{X.st(t);const s=X.shot(t).id,k=['A','B','M','N2','O','R','R2','R3','K3'].includes(s);X.F.NY.visible=X.F.SU.visible=k;for(const o of Object.values(X.A.lab))o.visible=false;JT.visible=s=='A';JT.zet(t,JL);
-   WG(s=='A'?ss(t,255.1,257.9):0);L1(s=='B'?ss(t,259.0,261.8):0);wb(s=='B'?ss(t,258.6,259.4):0);wr(s=='B'||s=='N2'?ss(t,261.2,262.0):0);bk(t,s=='B'?1:0);v(t,['M','N2','O'].includes(s)?1:0);v3(t,s=='K3'?1:0);sc(s=='O'?t:-99);R.forEach((f,i)=>f(ss(t,271.1+i*.55,271.8+i*.55)));N.forEach(f=>f(t));RB(s=='R3'?ss(t,339.1,340.2):0);
+   WG(s=='A'?ss(t,255.1,257.9):s=='M'?mix(.50,1,ss(t,306.4,310.3)):0);L1(s=='B'?ss(t,259.0,261.8):0);wb(s=='B'?ss(t,258.6,259.4):0);wr(s=='B'||s=='N2'?ss(t,261.2,262.0):0);bk(t,s=='B'?1:0);v(t,['M','N2','O'].includes(s)?1:0);v3(t,s=='K3'?1:0);sc(s=='O'?t:-99);R.forEach((f,i)=>f(ss(t,271.1+i*.55,271.8+i*.55)));N.forEach(f=>f(t));RB(s=='R3'?ss(t,339.1,340.2):0);
    const g=s=='G';HA.forEach((h,i)=>{h.zet(t,g?1:0);VU[i].intensity=g?(120-18*i)*(.80+.14*Math.sin((t+i)*11.3)+.10*Math.sin((t+i)*17.9+1)):0;VU[i].position.copy(h.mond())})}}});
 window.klaar=true;

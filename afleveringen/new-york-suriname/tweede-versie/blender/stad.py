@@ -1,0 +1,181 @@
+# stad.py : Nieuw-Amsterdam rond 1660 in Blender. Zelfde plattegrond, huizen, bomen en kust als onze stad uit de film (naar de Castello-kaart), nu met detailhuizen, echte bomen, tuinen, een graszodenfort en fotomateriaal. 1 eenheid = 1 meter, +x oost, +y noord
+from bl import *
+import json,glob,huizen,bomen
+from huizen import fm
+Q=D+'stad3d/';TX=((__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/')+'tex/')
+_L=None
+def lijst():
+    global _L,_B
+    if _L is None:_L=json.load(open(Q+'lijst.json'));_B=np.concatenate([np.fromfile(f,np.uint8) for f in sorted(glob.glob(Q+'deel*.bin'))])
+    return _L
+def pak(r,k,t=np.float32):p,n=r['pl'][k];return np.frombuffer(_B[p:p+4*n].tobytes(),t)
+def punten(r,wereld=1):
+    P=pak(r,'position').reshape(-1,3).astype(np.float64)
+    if wereld:M=np.array(r['mw']).reshape(4,4).T;P=P@M[:3,:3].T+M[:3,3]
+    return np.stack([P[:,0],-P[:,2],P[:,1]],1)*100
+KM=np.array([[1,0,0,0],[0,0,-1,0],[0,1,0,0],[0,0,0,1.]])
+def exemplaren(r,schaal100=1):
+    """plek van elk exemplaar als Blender-matrix"""
+    I=pak(r,'im').reshape(-1,4,4).transpose(0,2,1).astype(np.float64);W=np.array(r['mw']).reshape(4,4).T;I=W@I;I[:,:3,3]*=100
+    if not schaal100:I[:,:3,:3]*=100
+    U=KM@I@np.linalg.inv(KM);return U
+def netje(naam,P,F,mat=None,uv=None,glad=1,at=None):
+    me=bpy.data.meshes.new(naam);n=len(P);me.vertices.add(n);me.vertices.foreach_set('co',P.astype(np.float32).ravel());k=F.shape[1];m=len(F);me.loops.add(m*k);me.loops.foreach_set('vertex_index',F.astype(np.int32).ravel());me.polygons.add(m);me.polygons.foreach_set('loop_start',np.arange(0,m*k,k,dtype=np.int32));me.polygons.foreach_set('use_smooth',np.full(m,bool(glad)));me.update()
+    if uv is not None:me.uv_layers.new(name='UVMap').data.foreach_set('uv',uv[F.ravel()].astype(np.float32).ravel())
+    for a,v in (at or {}).items():me.attributes.new(a,'FLOAT','POINT').data.foreach_set('value',v.astype(np.float32))
+    if mat:me.materials.append(mat)
+    o=bpy.data.objects.new(naam,me);C().link(o);return o
+# ---- hoogte en afstand tot de kust als rooster (voor bomen, golven en schuim)
+class Grond:
+    def __init__(s):
+        A=lijst();s.R=[]
+        for i,(x0,y0,st,nx,ny) in enumerate(((-760,-760,3.,601,667),(-1400,-2600,12.,500,460),(-7000,-9000,60.,300,330))):
+            r=A[i];P=pak(r,'position').reshape(-1,3);H=P[:,1].reshape(ny,nx)*100;Dd=pak(r,'aD').reshape(ny,nx);s.R.append((x0,y0,st,nx,ny,H[::-1],Dd[::-1]))
+    def _p(s,x,y,w):
+        x=np.asarray(x,float);y=np.asarray(y,float);uit=np.full(x.shape,-200. if w==6 else -6.);
+        for x0,y0,st,nx,ny,H,Dd in s.R[::-1]:
+            A=(H,Dd)[w-5];i=(x-x0)/st;j=(y-y0)/st;ok=(i>1)&(j>1)&(i<nx-2)&(j<ny-2);a=np.clip(i,0,nx-2).astype(int);b=np.clip(j,0,ny-2).astype(int);u=np.clip(i-a,0,1);v=np.clip(j-b,0,1);q=(A[b,a]*(1-u)+A[b,a+1]*u)*(1-v)+(A[b+1,a]*(1-u)+A[b+1,a+1]*u)*v;uit=np.where(ok,q,uit)
+        return uit
+    def hoogte(s,x,y):return s._p(x,y,5)
+    def kust(s,x,y):return s._p(x,y,6)
+def grondmat(vlak=0):
+    """straten van zand, tuinen naar de ingekleurde kaart, gras, bosgrond en strand"""
+    m=bpy.data.materials.new('grond%d'%vlak);N,L,b=knopen(m);b.inputs['Roughness'].default_value=.95;b.inputs['Specular IOR Level'].default_value=.15;geo=N.new('ShaderNodeNewGeometry')
+    def mp(sx,rot=0.):q=N.new('ShaderNodeMapping');q.inputs['Scale'].default_value=(sx,sx,sx);q.inputs['Rotation'].default_value=(0,0,rot);L.new(geo.outputs['Position'],q.inputs[0]);return q.outputs[0]
+    def T(p,sx,nc=0,rot=0.):t=N.new('ShaderNodeTexImage');t.image=img(p,nc);L.new(mp(sx,rot),t.inputs[0]);return t.outputs[0]
+    def kaartje(p,nc=0):
+        q=N.new('ShaderNodeMapping');q.vector_type='TEXTURE';q.inputs['Location'].default_value=(-480,-480,0);q.inputs['Scale'].default_value=(1228.8,1228.8,1);L.new(geo.outputs['Position'],q.inputs[0]);t=N.new('ShaderNodeTexImage');t.image=img(p,nc);t.extension='CLIP';L.new(q.outputs[0],t.inputs[0]);return t
+    def ruis(s,det=4,r=.5):n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=s;n.inputs['Detail'].default_value=det;n.inputs['Roughness'].default_value=r;L.new(geo.outputs['Position'],n.inputs['Vector']);return n.outputs[0]
+    def mix(f,a,c,bl='MIX'):
+        q=N.new('ShaderNodeMix');q.data_type='RGBA';q.blend_type=bl
+        for i,x in((0,f),(6,a),(7,c)):
+            if isinstance(x,(int,float)):q.inputs[i].default_value=x
+            elif isinstance(x,tuple):q.inputs[i].default_value=(*x,1)
+            else:L.new(x,q.inputs[i])
+        return q.outputs[2]
+    def ma(op,a,c=None):
+        q=N.new('ShaderNodeMath');q.operation=op
+        for i,x in enumerate((a,c)):
+            if x is None:continue
+            if isinstance(x,(int,float)):q.inputs[i].default_value=x
+            else:L.new(x,q.inputs[i])
+        return q.outputs[0]
+    def trap(x,a,c):q=N.new('ShaderNodeMapRange');q.interpolation_type='SMOOTHSTEP';q.inputs[1].default_value=a;q.inputs[2].default_value=c;L.new(x,q.inputs[0]);return q.outputs[0]
+    def hel(x,v,s=1.):q=N.new('ShaderNodeHueSaturation');q.inputs['Value'].default_value=v;q.inputs['Saturation'].default_value=s;L.new(x,q.inputs['Color']);return q.outputs[0]
+    at=N.new('ShaderNodeAttribute');at.attribute_name='kust';kd=at.outputs['Fac'];P_=P+'tex/'
+    gras=mix(trap(ruis(.05,5),.35,.65),mix(1.,hel(T(P_+'leafy_grass_diff_2k.jpg',.31),1.0,1.1),(.62,.74,.36),'MULTIPLY'),mix(1.,hel(T(P_+'aerial_grass_rock_diff_2k.jpg',.053,0,.6),1.3,.9),(.95,.92,.60),'MULTIPLY'))
+    zand=mix(trap(ruis(.11,5),.3,.7),mix(1.,hel(T(P_+'coast_sand_01_diff_2k.jpg',.071),1.55,.9),(1.0,.88,.68),'MULTIPLY'),mix(1.,hel(T(P_+'grass_path_2_diff_2k.jpg',.61),1.25,.8),(1.0,.86,.64),'MULTIPLY'))
+    k=mix(trap(ruis(.012,5),.44,.56),gras,mix(1.,hel(T(P_+'forrest_ground_01_diff_2k.jpg',.21),.75,.9),(.70,.72,.45),'MULTIPLY'))
+    if not vlak:
+        tu=kaartje(TX+'tuin.jpg');ta=kaartje(TX+'tuin_a.png',1);sp=N.new('ShaderNodeSeparateColor');sp.mode='HSV';L.new(tu.outputs[0],sp.inputs[0]);# licht en weinig kleur = straat; donker en groen = tuin
+        straat=ma('MULTIPLY',trap(sp.outputs[2],.50,.68),ma('SUBTRACT',1.,trap(sp.outputs[1],.42,.62)));tuin=mix(1.,hel(tu.outputs[0],1.25,.95),mix(trap(ruis(1.3,6),.3,.7),(.62,.60,.50),(1.12,1.10,.92)),'MULTIPLY');tuin=mix(.45,tuin,mix(1.,hel(T(P_+'leafy_grass_diff_2k.jpg',.47),1.5,1.1),hel(tu.outputs[0],1.5,1.0),'MULTIPLY'));stad_=mix(straat,tuin,zand);k=mix(ta.outputs[0],k,stad_)
+    # strand en natte rand
+    kr=ma('ADD',kd,ma('MULTIPLY',ma('SUBTRACT',ruis(.09,4),.5),7.));k=mix(ma('SUBTRACT',1.,trap(kr,3.,9.5)),k,zand);k=mix(ma('SUBTRACT',1.,trap(kd,-.4,2.6)),k,mix(1.,zand,(.42,.39,.36),'MULTIPLY'));L.new(k,b.inputs['Base Color'])
+    bp=N.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.6;bp.inputs['Distance'].default_value=.12;L.new(ma('ADD',ruis(2.2,8,.6),ma('MULTIPLY',ruis(.35,3),1.2)),bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
+    if not vlak:# de gracht: daar is geen grond maar water
+        w=kaartje(TX+'grond_w.png',1);o=next(x for x in N if x.type=='OUTPUT_MATERIAL');tr=N.new('ShaderNodeBsdfTransparent');ms=N.new('ShaderNodeMixShader');L.new(ma('GREATER_THAN',w.outputs[0],.5),ms.inputs[0]);L.new(b.outputs[0],ms.inputs[1]);L.new(tr.outputs[0],ms.inputs[2]);L.new(ms.outputs[0],o.inputs[0])
+    return m
+def terrein():
+    A=lijst()
+    for i in range(3):
+        r=A[i];P_=punten(r);F=pak(r,'ix',np.uint32).reshape(-1,3).astype(np.int64);netje('land%d'%i,P_,F,grondmat(1 if i else 0),None,1,{'kust':pak(r,'aD')})
+def soortmats():
+    """materiaal per soort vlak (steen, planken, pannen, hout, glas, natuursteen, kalk, spanen) voor losse bouwdelen uit de film"""
+    k=lambda n,t,s,ti,h,z=1.,ruw=(.55,1),nor=1.2:foto(n,t,(s,s),ti,ruw,nor,rand=1.,hel=h,verz=z);RW=('rough_wood_diff_4k.jpg','rough_wood_nor_gl_4k.jpg','rough_wood_rough_4k.jpg')
+    return [k('s0',fm('medieval_red_brick'),.5,(1.6,1.6,1.6),1.35),k('s1',fm('weathered_plank_siding'),.6,(1.7,1.6,1.45),2.0,.6),k('s2',fm('roof_09'),.29,(1.5,1.35,1.25),1.0,.8),k('s3',RW,.7,(1.7,1.6,1.4),1.7,.5),eff('s4',(.022,.028,.030),.08),k('s5',fm('old_stone_wall'),.5,(1.7,1.65,1.55),1.4,.5),k('s6',RW,.4,(1.8,1.8,1.7),1.9,.1),k('s7',fm('weathered_plank_siding'),.9,(1.5,1.4,1.3),1.7,.6)]
+_sm=None
+def bouwdeel(r,naam):
+    """een los deel uit de film (hek, kade, brug, poort) met fotomateriaal, kleur uit het deel zelf"""
+    global _sm
+    _sm=_sm or soortmats();P_=punten(r);n=len(P_)//3;F=np.arange(n*3).reshape(-1,3);S=pak(r,'aS').reshape(-1,3)[:,0].astype(int);U=pak(r,'aU').reshape(-1,2);K=pak(r,'color').reshape(-1,3);o=netje(naam,P_,F,None,U,0);me=o.data
+    for m in _sm:me.materials.append(m)
+    me.polygons.foreach_set('material_index',S.astype(np.int32));me.color_attributes.new('kleur','FLOAT_COLOR','POINT').data.foreach_set('color',np.concatenate([K,np.ones((len(K),1),np.float32)],1).ravel());return o
+def huizen_neer(H,zonder=None):
+    R=huizen.reeks();n=0
+    for k in range(6):
+        r=lijst()[3+k];M=exemplaren(r)
+        for j,m in enumerate(M):
+            if zonder is not None and zonder(m[0,3],m[1,3]):continue
+            o=bpy.data.objects.new('huis',R[k][(j*7+j//3)%len(R[k])]);o.matrix_world=Matrix(m);C().link(o);n+=1
+    # het stadhuis, het pakhuis en de losse delen
+    for i in (9,10):bouwdeel(lijst()[i],'groot%d'%i)
+    return n
+def bos(G,B,ver=1,zaad=4):
+    """boomgaarden op de plek van de oude prent, en het bos achter de muur"""
+    r=np.random.default_rng(zaad);A=lijst();n=0
+    for i in(18,19,20):
+        M=exemplaren(A[i])
+        for j,m in enumerate(M):
+            s=np.linalg.norm(m[:3,0])*100;x,y,z=m[:3,3];kl='struik' if s<2.2 else 'fruit' if s<4.4 else 'loof';me=B[kl][j%len(B[kl])];d=dict(struik=1.15,fruit=2.15,loof=4.3)[kl];f=max(.7,s/d*1.0);Mt=Matrix.Translation((x,y,z))@Matrix.Rotation(r.random()*tau,4,'Z')@Matrix.Diagonal((f*r.uniform(.9,1.15),f*r.uniform(.9,1.15),f*r.uniform(.85,1.15),1));o=bpy.data.objects.new('boom',me);o.matrix_world=Mt;C().link(o);n+=1
+    if ver:
+        for i in(12,13,14,15,16,17):
+            for j,m in enumerate(exemplaren(A[i])):
+                s=np.linalg.norm(m[:3,0])*100;x,y,z=m[:3,3];kl='loof' if i<15 else 'struik' if s<2.4 else 'fruit';me=B[kl][(j+i)%len(B[kl])];f=max(.65,s/dict(struik=1.15,fruit=2.15,loof=4.4)[kl]);o=bpy.data.objects.new('boom',me);o.matrix_world=Matrix.Translation((x,y,z))@Matrix.Rotation(r.random()*tau,4,'Z')@Matrix.Diagonal((f,f,f*r.uniform(.85,1.2),1));C().link(o);n+=1
+    return n
+def tuinen(B,aantal=26000,zaad=8):
+    """lage planten in de bedden: overal waar de ingekleurde kaart donkergroen is"""
+    import cv2
+    t=cv2.imread(TX+'tuin.jpg');a=cv2.imread(TX+'tuin_a.png',0);h=cv2.cvtColor(t,cv2.COLOR_BGR2HSV);n=t.shape[0];mk=(h[...,2]<118)&(h[...,1]>60);mk&=cv2.resize(a,(n,n))>200;ys,xs=np.nonzero(mk);r=np.random.default_rng(zaad);i=r.integers(0,len(xs),aantal);x=xs[i]/n*1228.8-480+r.uniform(-.15,.15,aantal);y=(1-ys[i]/n)*1228.8-480+r.uniform(-.15,.15,aantal);return x,y
+def planten(G,x,y,me,s0=.35,s1=.9,zaad=3,op=None):
+    """veel kleine planten als exemplaren op punten (geometrie-knopen, weinig geheugen)"""
+    r=np.random.default_rng(zaad);z=G.hoogte(x,y);k=G.kust(x,y)>4;x,y,z=x[k],y[k],z[k];pm=bpy.data.meshes.new('plantpunten');pm.vertices.add(len(x));pm.vertices.foreach_set('co',np.stack([x,y,z-.05],1).astype(np.float32).ravel());pm.attributes.new('maat','FLOAT','POINT').data.foreach_set('value',r.uniform(s0,s1,len(x)).astype(np.float32));pm.attributes.new('draai','FLOAT','POINT').data.foreach_set('value',(r.random(len(x))*tau).astype(np.float32));o=bpy.data.objects.new('planten',pm);C().link(o);bron_=bpy.data.objects.new('plantbron',me);C().link(bron_);bron_.hide_render=True;bron_.location=(0,0,-500)
+    g=bpy.data.node_groups.new('strooi','GeometryNodeTree');g.interface.new_socket('Geometry',in_out='INPUT',socket_type='NodeSocketGeometry');g.interface.new_socket('Geometry',in_out='OUTPUT',socket_type='NodeSocketGeometry');N,L=g.nodes,g.links;i,u=N.new('NodeGroupInput'),N.new('NodeGroupOutput');mp=N.new('GeometryNodeMeshToPoints');ip=N.new('GeometryNodeInstanceOnPoints');oi=N.new('GeometryNodeObjectInfo');oi.inputs[0].default_value=bron_;oi.inputs['As Instance'].default_value=True;L.new(i.outputs[0],mp.inputs[0]);L.new(mp.outputs[0],ip.inputs['Points']);L.new(oi.outputs['Geometry'],ip.inputs['Instance'])
+    def at(n):q=N.new('GeometryNodeInputNamedAttribute');q.data_type='FLOAT';q.inputs[0].default_value=n;return q.outputs[0]
+    cx=N.new('ShaderNodeCombineXYZ');L.new(at('draai'),cx.inputs[2]);e=N.new('FunctionNodeEulerToRotation');L.new(cx.outputs[0],e.inputs[0]);L.new(e.outputs[0],ip.inputs['Rotation']);L.new(at('maat'),ip.inputs['Scale']);L.new(ip.outputs[0],u.inputs[0]);md=o.modifiers.new('strooi','NODES');md.node_group=g;return len(x)
+
+def fort_bouw(vloer=1):
+    """aarden fort met graszoden naar de omtrek op de plattegrond: schuine buitenkant met stenen voet, borstwering, wandelgang, helling naar binnen (nagebouwd)"""
+    import mathutils
+    J=json.load(open(TX+'stad1660.json'));F=[V((a,b)) for a,b in J['fort']];n=len(F);A=sum(F[i].x*F[(i+1)%n].y-F[(i+1)%n].x*F[i].y for i in range(n))/2;F=F if A>0 else F[::-1];G_=Grond();c=sum(F,V((0,0)))/n;h0=float(G_.hoogte(c.x,c.y))
+    def off(k):
+        R=[]
+        for i in range(n):
+            p,a,b=F[i],F[i-1],F[(i+1)%n];u=(p-a).normalized();v=(b-p).normalized();n1=V((u.y,-u.x));n2=V((v.y,-v.x));m=(n1+n2).normalized();R.append(p+m*(k/max(.45,m.dot(n1))))
+        return R
+    PR=[(3.4,-1.6),(1.9,1.4),(.6,5.3),(.1,5.9),(-.5,6.05),(-1.6,6.0),(-2.0,5.7),(-2.3,4.75),(-3.6,4.6),(-6.2,4.55),(-7.4,3.9),(-9.6,.6),(-10.4,-.2)];RI=[off(k) for k,_ in PR];v,f,uv,ma_=[],[],[],[];st=1.0;kol=[]
+    for i in range(n):
+        L_=(F[(i+1)%n]-F[i]).length;m=max(2,int(L_/st))
+        for q in range(m):kol.append((i,q/m))
+    M=len(kol);boven=len(PR);l=0
+    for ci,(i,a) in enumerate(kol):
+        for j,(k,h) in enumerate(PR):
+            p=RI[j][i].lerp(RI[j][(i+1)%n],a);q=V((p.x*.33,p.y*.33,h));r=noise.noise(q)*.32+noise.noise(q*3.1)*.13;d=1. if 0<j<boven-1 else .3;v.append((p.x+r*d*.7,p.y+noise.noise(q+V((9,3,1)))*.3*d,h0+h+r*d*(.55 if j in(4,5,8,9) else .8)));uv.append((ci*st,j*1.1))
+    for ci in range(M):
+        for j in range(boven-1):a,b=ci*boven+j,((ci+1)%M)*boven+j;f.append((a,b,b+1,a+1));ma_.append(1 if j<1 else 2 if j in(8,9) else 0)
+    zode=foto('zode',fm('leafy_grass'),(.42,.42),(.60,.74,.34),(.85,1),1.4,gen=1,hel=.95,verz=1.15);voet=foto('voet',fm('old_stone_wall'),(.45,.45),(1.0,.95,.86),(.7,1),1.4,gen=1,hel=1.0,verz=.7);pad=foto('pad',fm('grass_path_2'),(.6,.6),(.98,.86,.66),(.8,1),1.2,gen=1,hel=1.05,verz=.8)
+    o=maas('fortwal',v,f,None,1);[o.data.materials.append(x) for x in(zode,voet,pad)];o.data.polygons.foreach_set('material_index',ma_)
+    # bastions: aangestampte vloer met een paar planken onder de stukken
+    for D4 in ([14,15,0,1],[2,3,4,5],[6,7,8,9],[10,11,12,13]):
+        P4=[V(J['fort'][q]) for q in D4];m=sum(P4,V((0,0)))/4;q=[m+(p-m)*.86 for p in P4];nx=16;vv=[];ff=[]
+        for i in range(nx+1):
+            for j in range(nx+1):a=q[0].lerp(q[1],i/nx).lerp(q[3].lerp(q[2],i/nx),j/nx);vv.append((a.x,a.y,h0+4.62+.16*noise.noise(V((a.x*.3,a.y*.3,2)))))
+        for i in range(nx):
+            for j in range(nx):k=i*(nx+1)+j;ff.append((k,k+nx+1,k+nx+2,k+1))
+        vl_=maas('bastion',vv,ff,pad,1)
+        if vl_.data.polygons[0].normal.z<0:vl_.data.flip_normals()
+    if vloer:# binnenplein
+        q=off(-9.);t=mathutils.geometry.tessellate_polygon([[V((a.x,a.y,0)) for a in q]]);maas('plein',[(a.x,a.y,h0+.12) for a in q],[tuple(x) for x in t],pad,0)
+    return c,h0
+def ver_bos(G,B,aantal=26000,R=3600,zaad=5,mid=(200,300)):
+    """bos op Manhattan achter de stad en op de overkant, tot een paar kilometer ver; niet in de stad en niet op het strand"""
+    r=np.random.default_rng(zaad);k=int(aantal*3.2);a=r.random(k)*tau;d=np.sqrt(r.random(k))**.8*R;x=mid[0]+np.cos(a)*d;y=mid[1]+np.sin(a)*d;kd=G.kust(x,y);dicht=np.array([noise.noise(V((p*.0032,q*.0032,1.7))) for p,q in zip(x,y)]);stad_=(x>-150)&(x<640)&(y>-260)&(y<620);ok=(kd>9)&(dicht>-.16)&~stad_;x,y=x[ok][:aantal],y[ok][:aantal];h=len(x)//3;n=0
+    for i in range(3):n+=planten(G,x[i*h:(i+1)*h],y[i*h:(i+1)*h],B['ver'][i],.7,1.35,zaad+i)
+    return n
+
+def mensen(aandeel=1.):
+    """stadsvolk op straat, op de plek uit de film (eenvoudige gekleurde figuurtjes, alleen voor van veraf)"""
+    n=0
+    for i in(681,682):
+        r=lijst()[i];P_=punten(r,0);K=pak(r,'color').reshape(-1,3);m=bpy.data.materials.get('volk')
+        if not m:m=bpy.data.materials.new('volk');N,L,b=knopen(m);a=N.new('ShaderNodeAttribute');a.attribute_name='kleur';L.new(a.outputs['Color'],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.9
+        o0=netje('volk%d'%i,P_,np.arange(len(P_)).reshape(-1,3),m,None,1);me=o0.data;C().unlink(o0);me.color_attributes.new('kleur','FLOAT_COLOR','POINT').data.foreach_set('color',np.concatenate([K,np.ones((len(K),1),np.float32)],1).ravel())
+        for q in exemplaren(r):
+            if np.linalg.norm(q[:3,0])<.3:continue
+            o=bpy.data.objects.new('volk',me);o.matrix_world=Matrix(q);C().link(o);n+=1
+    return n
+def schoorstenen(aantal=60,zaad=2):
+    """plekken voor rook: willekeurige huizen"""
+    r=random.Random(zaad);A=[]
+    for k in range(6):
+        for m in exemplaren(lijst()[3+k]):p=Matrix(m)@V((0,3.4,0));s=np.linalg.norm(m[:3,2]);A.append((p.x,p.y,m[2,3]+10.0*s))
+    return r.sample(A,min(aantal,len(A)))

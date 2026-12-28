@@ -22,7 +22,7 @@ while not os.path.exists(D+'hdf/STOP'):
         fr+=n;ks.append(k)
     zeg('scene',m,ks,len(fr),'beelden');t=time.time();P=[]
     for w in range(min(4,len(fr))):
-        P.append(subprocess.Popen(['node','render.js','p%d'%m,D+'hdf',','.join(map(str,fr[w::4])),'1920'],cwd=B,env={**os.environ,'NODE_PATH':NP},stdout=open(D+'hdf.%d.log'%w,'w'),stderr=subprocess.STDOUT))
+        P.append(subprocess.Popen(['nice','-n','12','node','render.js','p%d'%m,D+'hdf',','.join(map(str,fr[w::4])),'1920'],cwd=B,env={**os.environ,'NODE_PATH':NP},stdout=open(D+'hdf.%d.log'%w,'w'),stderr=subprocess.STDOUT))
     for p in P:p.wait()
     rest=sum(1 for n in fr if not os.path.exists(D+'hdf/%05d.jpg'%n));zeg('scene',m,'klaar in %.1f min,'%((time.time()-t)/60),'over:',rest)
     if rest:

@@ -5,7 +5,7 @@ from geluidkern import *
 gk.GD='geluid2/';VERBODEN={'zee','wind','schip','vlag','woud','kamer','lont','koper','ketting','teller'}
 begin(790);S_=json.load(open(W+'shotlijst.json'));SHOT={(r['m'],r['id']):(r['t0'],r['t1']) for r in S_}
 def tel(t0,t1,n,db=-18):
-    n=int(min(max(n,4),(t1-t0)*9));[P('zwengel',t0+(t1-t0)*(i+.35)/n,db+rg.uniform(-2,1.5),.16,lp=6200,van=1.0+.41*i%6,fo=.07,snel=rg.uniform(.92,1.1)) for i in range(n)];P('bons',t1+.04,db-8,.35,lp=2200)
+    n=int(min(max(n,4),(t1-t0)*9));[P('zwengel',t0+(t1-t0)*(i+.35)/n,db+rg.uniform(-2,1.5),.16,lp=3400,van=1.0+.41*i%6,fo=.07,snel=rg.uniform(.92,1.1)) for i in range(n)];P('bons',t1+.04,db-8,.35,lp=2200)
 bord=lambda t,pan=0,db=-26:P('bons',t+.42,db+rg.uniform(-1,1),.3,lp=2400,pan=pan)
 papier=lambda t,db=-19,pan=0:P('papval',t+.28,db+rg.uniform(-1,1),1.2,pan=pan)
 pen=lambda t,d,db=-25,pan=0:P('pen',t,db+rg.uniform(-1,1),max(.35,min(1.3,d)),van=[.6,1.9,2.6][int(t*7)%3],fo=.15,pan=pan)
@@ -14,7 +14,7 @@ def slag(t0,t1,n,db=-24):
     for i in range(n):
         t=t0+(t1-t0)*i/max(1,n-1)+rg.uniform(-.06,.06);P(['kanon','kanonlaag'][i%2],t,db+rg.uniform(-2.5,1),3.0,fi=.004,fo=1.6,lp=3800,pan=rg.uniform(-.5,.5),snel=rg.uniform(.9,1.1))
 # ---- 0:00 tot 1:05, gelijk aan het goedgekeurde proefstuk
-P('kaart',1.75,-29,2.4,van=.3,fo=1.,lp=5200);[P('zwengel',1.35+i*.107,-31+.35*i,.13,lp=6200,van=.8+(.37*i)%8,fo=.06,snel=1.12-.012*i) for i in range(16)];P('bons',3.18,-25,.4,lp=2400)
+P('kaart',1.75,-29,2.4,van=.3,fo=1.,lp=5200);[P('zwengel',1.35+i*.107,-31+.35*i,.13,lp=3400,van=.8+(.37*i)%8,fo=.06,snel=1.12-.012*i) for i in range(16)];P('bons',3.18,-25,.4,lp=2400)
 P('rol',8.22,-14,1.35,van=6.0,fi=.08,fo=.18,lp=2600);P('bons',9.36,-14,.6,lp=1500);P('touw',8.35,-27,1.0,van=.3,pan=-.3)
 P('papval',11.78,-17,1.2);P('kaart',11.45,-29,.9,van=1.4,fo=.5);P('bons',12.95,-25,.3,lp=2600,pan=-.4);P('lijst',13.80,-18,.4);P('bons',13.82,-22,.4,lp=900)
 P('kaart',19.0,-22,2.6,van=2.2,fo=1.2);P('pen',21.9,-22,1.25,van=.6,fo=.15);P('papval',23.88,-18,1.2,pan=.1);P('kaart',23.5,-28,1.2,van=4.6,fo=.6);P('pen',24.3,-22,1.25,van=1.9,fo=.15,pan=-.3)
