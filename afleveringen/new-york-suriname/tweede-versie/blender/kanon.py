@@ -140,7 +140,14 @@ def zetkan(p,uit,origineel):
             q.animation_data_clear();q.parent=None
         C.link(q);q.parent=H
     return H
-for i,p in enumerate(PO):zetkan(p,.42,i==0)
+# het onderstel hoort binnen op het dek te staan: alles .62 naar binnen, en de loop evenveel langer zodat de mond op zijn plek blijft (samen een loop van 2,8 meter)
+IN=.62
+for o in kan:
+    if 'barrel' in o.name:
+        for v in o.data.vertices:
+            if o.location.y+v.co.y<-.9:v.co.y-=IN
+        o.data.update()
+for i,p in enumerate(PO):zetkan(p,.42+IN,i==0)
 # binnenkant: donker, met een zwakke lantaarn
 bn=G();bn.doos((-1,3.2,.9),(14,.05,2.2),(.3,.3,.3));bn.doos((-1,1.8,-.02),(14,1.6,.03),(.6,.6,.6));bn.doos((-1,1.8,2.1),(14,1.6,.03),(.35,.35,.35));bn.maak('binnen',EIK)
 for p,w in ((-1.2,14),(4.6,9),(-7.6,9)):
