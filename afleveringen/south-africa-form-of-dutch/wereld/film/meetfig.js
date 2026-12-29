@@ -1,0 +1,3 @@
+import * as T from 'three';import {S,film} from './kern.js';import {figuur} from './figlaad_echt.js';
+for(const n of (VRAAG.get('L')||'').split(',')){const f=await figuur('fig/'+n+'.fig',null).catch(e=>null);if(!f){console.error('error MIS',n);continue}const b=new T.Box3().setFromObject(f),r=v=>v?v.map(x=>+x.toFixed(3)).join(','):'-';console.error('error MEET',n,'R',r(f.info.greep?.R),'L',r(f.info.greep?.L),'pivR',r(f.info.piv?.armR),'hoogte',b.max.y.toFixed(3),'laag',b.min.y.toFixed(3),'x',b.min.x.toFixed(2),b.max.x.toFixed(2),'z',b.min.z.toFixed(2),b.max.z.toFixed(2))}
+film({cam:t=>({p:new T.Vector3(0,0,3),g:new T.Vector3(),d:3,ro:0,fov:35,ap:1}),zet:()=>{},graad:()=>{}});window.klaar=true;

@@ -1,0 +1,21 @@
+{
+ "licht": "kaars-licht.png",
+ "donker": "kaars-donker.png",
+ "seconden": 9,
+ "vlam": [
+  0.687,
+  0.322,
+  0.135
+ ],
+ "uit": 2.6,
+ "aan": 5.0,
+ "voor": [
+  "1756",
+  "A promising report. Still no colony."
+ ],
+ "na": [
+  "1697",
+  "Back to Hartog’s island"
+ ],
+ "letter": "../../../.claude/skills/tda-studio/templates/EBGaramond-Italic.ttf"
+}

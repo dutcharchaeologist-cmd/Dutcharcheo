@@ -1,0 +1,328 @@
+{
+"waterlant": {
+"bron": "bron/waterlant.jpg",
+"uit": [
+348,
+176,
+3632,
+2350
+],
+"kim": 0.66,
+"ld": 0.03,
+"voorwerp": 170,
+"drempel": 0.03,
+"vlak": [
+0.725,
+1.0,
+0.17,
+1.0
+],
+"voet": 0.565,
+"water": [
+[
+[
+0.0,
+0.735
+],
+[
+0.22,
+0.745
+],
+[
+0.45,
+0.725
+],
+[
+0.6,
+0.73
+],
+[
+1.0,
+0.735
+],
+[
+1.0,
+1.0
+],
+[
+0.7,
+1.0
+],
+[
+0.55,
+0.955
+],
+[
+0.35,
+0.93
+],
+[
+0.2,
+0.925
+],
+[
+0.0,
+0.925
+]
+]
+],
+"wapper": [
+[
+[
+0.688,
+0.715
+],
+[
+0.738,
+0.735
+],
+[
+0.738,
+0.815
+],
+[
+0.688,
+0.79
+]
+]
+],
+"lucht_y": 0.36,
+"alleen": [
+[
+[
+0.635,
+0.34
+],
+[
+0.775,
+0.34
+],
+[
+0.775,
+0.485
+],
+[
+0.748,
+0.515
+],
+[
+0.727,
+0.545
+],
+[
+0.722,
+0.705
+],
+[
+0.705,
+0.705
+],
+[
+0.7,
+0.55
+],
+[
+0.662,
+0.515
+],
+[
+0.64,
+0.485
+]
+],
+[
+[
+0,
+0.72
+],
+[
+1,
+0.72
+],
+[
+1,
+0.945
+],
+[
+0,
+0.945
+]
+]
+],
+"rand": 13
+},
+"vingboons": {
+"bron": "bron/vingboons.jpg",
+"uit": [
+64,
+52,
+4930,
+3352
+],
+"kim": 0.67,
+"ld": 0.03,
+"voorwerp": 170,
+"drempel": 0.04,
+"vlak": [
+0.735,
+1.0,
+0.17,
+1.0
+],
+"voet": 0.5,
+"water": [
+[
+[
+0.0,
+0.7
+],
+[
+0.2,
+0.72
+],
+[
+0.4,
+0.76
+],
+[
+0.56,
+0.745
+],
+[
+0.75,
+0.735
+],
+[
+1.0,
+0.73
+],
+[
+1.0,
+1.0
+],
+[
+0.0,
+1.0
+]
+]
+],
+"lucht_y": 0.585,
+"land_y": 0.635,
+"alleen": [
+[
+[
+0.265,
+0.8
+],
+[
+0.345,
+0.8
+],
+[
+0.345,
+0.965
+],
+[
+0.265,
+0.965
+]
+],
+[
+[
+0.52,
+0.735
+],
+[
+0.66,
+0.735
+],
+[
+0.66,
+1.0
+],
+[
+0.52,
+1.0
+]
+]
+],
+"rand": 13
+},
+"evertsen": {
+"bron": "rm/evertsen.jpg",
+"soort": "portret",
+"kim": 0.5
+},
+"willem3": {
+"bron": "rm/willem3b.jpg",
+"soort": "portret",
+"kim": 0.5
+},
+"vanaerssen": {
+"bron": "rm/vanaerssen.jpg",
+"soort": "portret",
+"kim": 0.5
+},
+"rampjaar": {
+"bron": "rm/rampjaar.jpg",
+"soort": "portret",
+"kim": 0.5
+},
+"herengracht": {
+"bron": "rm/herengracht.jpg",
+"kim": 0.7,
+"ld": 0.04
+},
+"dam": {
+"bron": "mensen/03-townhall-1672.jpg",
+"kim": 0.8,
+"ld": 0.04
+},
+"middelburg": {
+"bron": "schepen/02-middelburg-harbour-van-de-venne.jpg",
+"kim": 0.4,
+"ld": 0.04
+},
+"vierdaagse": {
+"bron": "schepen/05-four-days-battle.jpg",
+"kim": 0.7,
+"soort": "zee",
+"drempel": 0.16
+},
+"medway": {
+"bron": "schepen/01-boats-landing-medway-van-leyden.jpg",
+"kim": 0.72,
+"ld": -1,
+"soort": "doek"
+},
+"solebay": {
+"bron": "schepen/09-solebay-duke-of-york-ship.jpg",
+"kim": 0.8,
+"soort": "zee"
+},
+"naarden": {
+"bron": "schepen/07-french-army-naarden-1672.jpg",
+"kim": 0.3
+},
+"royalcharles": {
+"bron": "schepen/06-royal-charles-hellevoetsluis.jpg",
+"kim": 0.78,
+"soort": "zee"
+},
+"royalprince": {
+"bron": "rm/royalprince.jpg",
+"kim": 0.8,
+"soort": "zee"
+},
+"kanonschot": {
+"bron": "rm/kanonschot.jpg",
+"kim": 0.78,
+"soort": "zee"
+},
+"hoedenmaker": {
+"bron": "newyork/06-hatmaker-van-vliet-1635.jpg",
+"kim": 0.6,
+"soort": "doek",
+"ld": -1
+}
+}

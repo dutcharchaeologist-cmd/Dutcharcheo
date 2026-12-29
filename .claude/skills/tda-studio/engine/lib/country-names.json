@@ -1,0 +1,1602 @@
+{
+ "Indonesia": [
+  "ID",
+  "IDN",
+  "360",
+  "Indonesia",
+  "Indonesië"
+ ],
+ "Malaysia": [
+  "MY",
+  "MYS",
+  "458",
+  "Malaysia",
+  "Maleisië"
+ ],
+ "Chile": [
+  "CL",
+  "CHL",
+  "152",
+  "Chile",
+  "Chili"
+ ],
+ "Bolivia": [
+  "BO",
+  "BOL",
+  "068",
+  "Bolivia, Plurinational State of",
+  "Bolivia",
+  "Bolivia, Multinationale Staat"
+ ],
+ "Peru": [
+  "PE",
+  "PER",
+  "604",
+  "Peru"
+ ],
+ "Argentina": [
+  "AR",
+  "ARG",
+  "032",
+  "Argentina",
+  "Argentinië"
+ ],
+ "Dhekelia": [],
+ "Cyprus": [
+  "CY",
+  "CYP",
+  "196",
+  "Cyprus"
+ ],
+ "India": [
+  "IN",
+  "IND",
+  "356",
+  "India"
+ ],
+ "China": [
+  "CN",
+  "CHN",
+  "156",
+  "China"
+ ],
+ "Israel": [
+  "IL",
+  "ISR",
+  "376",
+  "Israel",
+  "Israël"
+ ],
+ "Palestine": [
+  "PS",
+  "PSE",
+  "275",
+  "Palestine, State of",
+  "Palestina, Staat"
+ ],
+ "Lebanon": [
+  "LB",
+  "LBN",
+  "422",
+  "Lebanon",
+  "Libanon"
+ ],
+ "Ethiopia": [
+  "ET",
+  "ETH",
+  "231",
+  "Ethiopia",
+  "Ethiopië"
+ ],
+ "S. Sudan": [
+  "SS",
+  "SSD",
+  "728",
+  "South Sudan",
+  "Zuid-Soedan"
+ ],
+ "Somalia": [
+  "SO",
+  "SOM",
+  "706",
+  "Somalia",
+  "Somalië"
+ ],
+ "Kenya": [
+  "KE",
+  "KEN",
+  "404",
+  "Kenya",
+  "Kenia"
+ ],
+ "Pakistan": [
+  "PK",
+  "PAK",
+  "586",
+  "Pakistan"
+ ],
+ "Malawi": [
+  "MW",
+  "MWI",
+  "454",
+  "Malawi"
+ ],
+ "Tanzania": [
+  "TZ",
+  "TZA",
+  "834",
+  "Tanzania, United Republic of",
+  "Tanzania"
+ ],
+ "Syria": [
+  "SY",
+  "SYR",
+  "760",
+  "Syrian Arab Republic",
+  "Syria",
+  "Syrië"
+ ],
+ "Somaliland": [],
+ "France": [
+  "FR",
+  "FRA",
+  "250",
+  "France",
+  "Frankrijk"
+ ],
+ "Suriname": [
+  "SR",
+  "SUR",
+  "740",
+  "Suriname"
+ ],
+ "Guyana": [
+  "GY",
+  "GUY",
+  "328",
+  "Guyana"
+ ],
+ "South Korea": [
+  "KR",
+  "KOR",
+  "410",
+  "Korea, Republic of",
+  "South Korea",
+  "Korea, Republiek",
+  "Zuid-Korea"
+ ],
+ "North Korea": [
+  "KP",
+  "PRK",
+  "408",
+  "Korea, Democratic People's Republic of",
+  "North Korea",
+  "Korea, Democratische Volksrepubliek",
+  "Noord-Korea"
+ ],
+ "Morocco": [
+  "MA",
+  "MAR",
+  "504",
+  "Morocco",
+  "Marokko"
+ ],
+ "W. Sahara": [
+  "EH",
+  "ESH",
+  "732",
+  "Western Sahara",
+  "Westelijke Sahara"
+ ],
+ "Costa Rica": [
+  "CR",
+  "CRI",
+  "188",
+  "Costa Rica"
+ ],
+ "Nicaragua": [
+  "NI",
+  "NIC",
+  "558",
+  "Nicaragua"
+ ],
+ "Congo": [
+  "CG",
+  "COG",
+  "178",
+  "Congo"
+ ],
+ "Dem. Rep. Congo": [
+  "CD",
+  "COD",
+  "180",
+  "Congo, The Democratic Republic of the",
+  "Congo, Democratische Republiek"
+ ],
+ "Bhutan": [
+  "BT",
+  "BTN",
+  "064",
+  "Bhutan"
+ ],
+ "Ukraine": [
+  "UA",
+  "UKR",
+  "804",
+  "Ukraine",
+  "Oekraïne"
+ ],
+ "Belarus": [
+  "BY",
+  "BLR",
+  "112",
+  "Belarus",
+  "Wit-Rusland"
+ ],
+ "Namibia": [
+  "NA",
+  "NAM",
+  "516",
+  "Namibia",
+  "Namibië"
+ ],
+ "South Africa": [
+  "ZA",
+  "ZAF",
+  "710",
+  "South Africa",
+  "Zuid-Afrika"
+ ],
+ "St-Martin": [
+  "MF",
+  "MAF",
+  "663",
+  "Saint Martin (French part)",
+  "Sint-Maarten (Frans deel)"
+ ],
+ "Sint Maarten": [
+  "SX",
+  "SXM",
+  "534",
+  "Sint Maarten (Dutch part)",
+  "Sint Maarten (Nederlands deel)"
+ ],
+ "Oman": [
+  "OM",
+  "OMN",
+  "512",
+  "Oman"
+ ],
+ "Uzbekistan": [
+  "UZ",
+  "UZB",
+  "860",
+  "Uzbekistan",
+  "Oezbekistan"
+ ],
+ "Kazakhstan": [
+  "KZ",
+  "KAZ",
+  "398",
+  "Kazakhstan",
+  "Kazachstan"
+ ],
+ "Tajikistan": [
+  "TJ",
+  "TJK",
+  "762",
+  "Tajikistan",
+  "Tadzjikistan"
+ ],
+ "Lithuania": [
+  "LT",
+  "LTU",
+  "440",
+  "Lithuania",
+  "Litouwen"
+ ],
+ "Brazil": [
+  "BR",
+  "BRA",
+  "076",
+  "Brazil",
+  "Brazilië"
+ ],
+ "Uruguay": [
+  "UY",
+  "URY",
+  "858",
+  "Uruguay"
+ ],
+ "Mongolia": [
+  "MN",
+  "MNG",
+  "496",
+  "Mongolia",
+  "Mongolië"
+ ],
+ "Russia": [
+  "RU",
+  "RUS",
+  "643",
+  "Russian Federation",
+  "Rusland"
+ ],
+ "Czechia": [
+  "CZ",
+  "CZE",
+  "203",
+  "Czechia",
+  "Tsjechië"
+ ],
+ "Germany": [
+  "DE",
+  "DEU",
+  "276",
+  "Germany",
+  "Duitsland"
+ ],
+ "Estonia": [
+  "EE",
+  "EST",
+  "233",
+  "Estonia",
+  "Estland"
+ ],
+ "Latvia": [
+  "LV",
+  "LVA",
+  "428",
+  "Latvia",
+  "Letland"
+ ],
+ "Norway": [
+  "NO",
+  "NOR",
+  "578",
+  "Norway",
+  "Noorwegen"
+ ],
+ "Sweden": [
+  "SE",
+  "SWE",
+  "752",
+  "Sweden",
+  "Zweden"
+ ],
+ "Finland": [
+  "FI",
+  "FIN",
+  "246",
+  "Finland"
+ ],
+ "Vietnam": [
+  "VN",
+  "VNM",
+  "704",
+  "Viet Nam",
+  "Vietnam"
+ ],
+ "Cambodia": [
+  "KH",
+  "KHM",
+  "116",
+  "Cambodia",
+  "Cambodja"
+ ],
+ "Luxembourg": [
+  "LU",
+  "LUX",
+  "442",
+  "Luxembourg",
+  "Luxemburg"
+ ],
+ "United Arab Emirates": [
+  "AE",
+  "ARE",
+  "784",
+  "United Arab Emirates",
+  "Verenigde Arabische Emiraten"
+ ],
+ "Belgium": [
+  "BE",
+  "BEL",
+  "056",
+  "Belgium",
+  "België"
+ ],
+ "Georgia": [
+  "GE",
+  "GEO",
+  "268",
+  "Georgia"
+ ],
+ "Macedonia": [
+  "MK",
+  "MKD",
+  "807",
+  "North Macedonia",
+  "Noord-Macedonië"
+ ],
+ "Albania": [
+  "AL",
+  "ALB",
+  "008",
+  "Albania",
+  "Albanië"
+ ],
+ "Azerbaijan": [
+  "AZ",
+  "AZE",
+  "031",
+  "Azerbaijan",
+  "Azerbeidzjan"
+ ],
+ "Kosovo": [],
+ "Turkey": [
+  "TR",
+  "TUR",
+  "792",
+  "Türkiye",
+  "Turkije"
+ ],
+ "Spain": [
+  "ES",
+  "ESP",
+  "724",
+  "Spain",
+  "Spanje"
+ ],
+ "Laos": [
+  "LA",
+  "LAO",
+  "418",
+  "Lao People's Democratic Republic",
+  "Laos",
+  "Laos Democratische Volksrepubliek"
+ ],
+ "Kyrgyzstan": [
+  "KG",
+  "KGZ",
+  "417",
+  "Kyrgyzstan",
+  "Kirgizië"
+ ],
+ "Armenia": [
+  "AM",
+  "ARM",
+  "051",
+  "Armenia",
+  "Armenië"
+ ],
+ "Denmark": [
+  "DK",
+  "DNK",
+  "208",
+  "Denmark",
+  "Denemarken"
+ ],
+ "Libya": [
+  "LY",
+  "LBY",
+  "434",
+  "Libya",
+  "Libië"
+ ],
+ "Tunisia": [
+  "TN",
+  "TUN",
+  "788",
+  "Tunisia",
+  "Tunesië"
+ ],
+ "Romania": [
+  "RO",
+  "ROU",
+  "642",
+  "Romania",
+  "Roemenië"
+ ],
+ "Hungary": [
+  "HU",
+  "HUN",
+  "348",
+  "Hungary",
+  "Hongarije"
+ ],
+ "Slovakia": [
+  "SK",
+  "SVK",
+  "703",
+  "Slovakia",
+  "Slowakije"
+ ],
+ "Poland": [
+  "PL",
+  "POL",
+  "616",
+  "Poland",
+  "Polen"
+ ],
+ "Ireland": [
+  "IE",
+  "IRL",
+  "372",
+  "Ireland",
+  "Ierland"
+ ],
+ "United Kingdom": [
+  "GB",
+  "GBR",
+  "826",
+  "United Kingdom",
+  "Verenigd Koninkrijk"
+ ],
+ "Greece": [
+  "GR",
+  "GRC",
+  "300",
+  "Greece",
+  "Griekenland"
+ ],
+ "Zambia": [
+  "ZM",
+  "ZMB",
+  "894",
+  "Zambia"
+ ],
+ "Sierra Leone": [
+  "SL",
+  "SLE",
+  "694",
+  "Sierra Leone"
+ ],
+ "Guinea": [
+  "GN",
+  "GIN",
+  "324",
+  "Guinea",
+  "Guinee"
+ ],
+ "Liberia": [
+  "LR",
+  "LBR",
+  "430",
+  "Liberia"
+ ],
+ "Central African Rep.": [
+  "CF",
+  "CAF",
+  "140",
+  "Central African Republic",
+  "Centraal-Afrikaanse Republiek"
+ ],
+ "Sudan": [
+  "SD",
+  "SDN",
+  "729",
+  "Sudan",
+  "Soedan"
+ ],
+ "Djibouti": [
+  "DJ",
+  "DJI",
+  "262",
+  "Djibouti"
+ ],
+ "Eritrea": [
+  "ER",
+  "ERI",
+  "232",
+  "Eritrea"
+ ],
+ "Austria": [
+  "AT",
+  "AUT",
+  "040",
+  "Austria",
+  "Oostenrijk"
+ ],
+ "Iraq": [
+  "IQ",
+  "IRQ",
+  "368",
+  "Iraq",
+  "Irak"
+ ],
+ "Italy": [
+  "IT",
+  "ITA",
+  "380",
+  "Italy",
+  "Italië"
+ ],
+ "Switzerland": [
+  "CH",
+  "CHE",
+  "756",
+  "Switzerland",
+  "Zwitserland"
+ ],
+ "Iran": [
+  "IR",
+  "IRN",
+  "364",
+  "Iran, Islamic Republic of",
+  "Iran"
+ ],
+ "Netherlands": [
+  "NL",
+  "NLD",
+  "528",
+  "Netherlands",
+  "Nederland"
+ ],
+ "Liechtenstein": [
+  "LI",
+  "LIE",
+  "438",
+  "Liechtenstein"
+ ],
+ "Côte d'Ivoire": [
+  "CI",
+  "CIV",
+  "384",
+  "Côte d'Ivoire",
+  "Ivoorkust"
+ ],
+ "Serbia": [
+  "RS",
+  "SRB",
+  "688",
+  "Serbia",
+  "Servië"
+ ],
+ "Mali": [
+  "ML",
+  "MLI",
+  "466",
+  "Mali"
+ ],
+ "Senegal": [
+  "SN",
+  "SEN",
+  "686",
+  "Senegal"
+ ],
+ "Nigeria": [
+  "NG",
+  "NGA",
+  "566",
+  "Nigeria"
+ ],
+ "Benin": [
+  "BJ",
+  "BEN",
+  "204",
+  "Benin"
+ ],
+ "Angola": [
+  "AO",
+  "AGO",
+  "024",
+  "Angola"
+ ],
+ "Croatia": [
+  "HR",
+  "HRV",
+  "191",
+  "Croatia",
+  "Kroatië"
+ ],
+ "Slovenia": [
+  "SI",
+  "SVN",
+  "705",
+  "Slovenia",
+  "Slovenië"
+ ],
+ "Qatar": [
+  "QA",
+  "QAT",
+  "634",
+  "Qatar"
+ ],
+ "Saudi Arabia": [
+  "SA",
+  "SAU",
+  "682",
+  "Saudi Arabia",
+  "Saoedi-Arabië"
+ ],
+ "Botswana": [
+  "BW",
+  "BWA",
+  "072",
+  "Botswana"
+ ],
+ "Zimbabwe": [
+  "ZW",
+  "ZWE",
+  "716",
+  "Zimbabwe"
+ ],
+ "Bulgaria": [
+  "BG",
+  "BGR",
+  "100",
+  "Bulgaria",
+  "Bulgarije"
+ ],
+ "Thailand": [
+  "TH",
+  "THA",
+  "764",
+  "Thailand"
+ ],
+ "San Marino": [
+  "SM",
+  "SMR",
+  "674",
+  "San Marino"
+ ],
+ "Haiti": [
+  "HT",
+  "HTI",
+  "332",
+  "Haiti",
+  "Haïti"
+ ],
+ "Dominican Rep.": [
+  "DO",
+  "DOM",
+  "214",
+  "Dominican Republic",
+  "Dominicaanse Republiek"
+ ],
+ "Chad": [
+  "TD",
+  "TCD",
+  "148",
+  "Chad",
+  "Tsjaad"
+ ],
+ "Kuwait": [
+  "KW",
+  "KWT",
+  "414",
+  "Kuwait",
+  "Koeweit"
+ ],
+ "El Salvador": [
+  "SV",
+  "SLV",
+  "222",
+  "El Salvador"
+ ],
+ "Guatemala": [
+  "GT",
+  "GTM",
+  "320",
+  "Guatemala"
+ ],
+ "Timor-Leste": [
+  "TL",
+  "TLS",
+  "626",
+  "Timor-Leste",
+  "Oost-Timor"
+ ],
+ "Brunei": [
+  "BN",
+  "BRN",
+  "096",
+  "Brunei Darussalam",
+  "Brunei"
+ ],
+ "Monaco": [
+  "MC",
+  "MCO",
+  "492",
+  "Monaco"
+ ],
+ "Algeria": [
+  "DZ",
+  "DZA",
+  "012",
+  "Algeria",
+  "Algerije"
+ ],
+ "Mozambique": [
+  "MZ",
+  "MOZ",
+  "508",
+  "Mozambique"
+ ],
+ "eSwatini": [
+  "SZ",
+  "SWZ",
+  "748",
+  "Eswatini"
+ ],
+ "Burundi": [
+  "BI",
+  "BDI",
+  "108",
+  "Burundi"
+ ],
+ "Rwanda": [
+  "RW",
+  "RWA",
+  "646",
+  "Rwanda"
+ ],
+ "Myanmar": [
+  "MM",
+  "MMR",
+  "104",
+  "Myanmar"
+ ],
+ "Bangladesh": [
+  "BD",
+  "BGD",
+  "050",
+  "Bangladesh"
+ ],
+ "Andorra": [
+  "AD",
+  "AND",
+  "020",
+  "Andorra"
+ ],
+ "Afghanistan": [
+  "AF",
+  "AFG",
+  "004",
+  "Afghanistan"
+ ],
+ "Montenegro": [
+  "ME",
+  "MNE",
+  "499",
+  "Montenegro"
+ ],
+ "Bosnia and Herz.": [
+  "BA",
+  "BIH",
+  "070",
+  "Bosnia and Herzegovina",
+  "Bosnië en Herzegovina"
+ ],
+ "Uganda": [
+  "UG",
+  "UGA",
+  "800",
+  "Uganda",
+  "Oeganda"
+ ],
+ "USNB Guantanamo Bay": [],
+ "Cuba": [
+  "CU",
+  "CUB",
+  "192",
+  "Cuba"
+ ],
+ "Honduras": [
+  "HN",
+  "HND",
+  "340",
+  "Honduras"
+ ],
+ "Ecuador": [
+  "EC",
+  "ECU",
+  "218",
+  "Ecuador"
+ ],
+ "Colombia": [
+  "CO",
+  "COL",
+  "170",
+  "Colombia"
+ ],
+ "Paraguay": [
+  "PY",
+  "PRY",
+  "600",
+  "Paraguay"
+ ],
+ "Portugal": [
+  "PT",
+  "PRT",
+  "620",
+  "Portugal"
+ ],
+ "Moldova": [
+  "MD",
+  "MDA",
+  "498",
+  "Moldova, Republic of",
+  "Moldova",
+  "Moldavië, Republiek",
+  "Moldavië"
+ ],
+ "Turkmenistan": [
+  "TM",
+  "TKM",
+  "795",
+  "Turkmenistan"
+ ],
+ "Jordan": [
+  "JO",
+  "JOR",
+  "400",
+  "Jordan",
+  "Jordanië"
+ ],
+ "Nepal": [
+  "NP",
+  "NPL",
+  "524",
+  "Nepal"
+ ],
+ "Lesotho": [
+  "LS",
+  "LSO",
+  "426",
+  "Lesotho"
+ ],
+ "Cameroon": [
+  "CM",
+  "CMR",
+  "120",
+  "Cameroon",
+  "Kameroen"
+ ],
+ "Gabon": [
+  "GA",
+  "GAB",
+  "266",
+  "Gabon"
+ ],
+ "Niger": [
+  "NE",
+  "NER",
+  "562",
+  "Niger"
+ ],
+ "Burkina Faso": [
+  "BF",
+  "BFA",
+  "854",
+  "Burkina Faso"
+ ],
+ "Togo": [
+  "TG",
+  "TGO",
+  "768",
+  "Togo"
+ ],
+ "Ghana": [
+  "GH",
+  "GHA",
+  "288",
+  "Ghana"
+ ],
+ "Guinea-Bissau": [
+  "GW",
+  "GNB",
+  "624",
+  "Guinea-Bissau",
+  "Guinee-Bissau"
+ ],
+ "Gibraltar": [
+  "GI",
+  "GIB",
+  "292",
+  "Gibraltar"
+ ],
+ "United States of America": [
+  "US",
+  "USA",
+  "840",
+  "United States",
+  "Verenigde Staten"
+ ],
+ "Canada": [
+  "CA",
+  "CAN",
+  "124",
+  "Canada"
+ ],
+ "Mexico": [
+  "MX",
+  "MEX",
+  "484",
+  "Mexico"
+ ],
+ "Belize": [
+  "BZ",
+  "BLZ",
+  "084",
+  "Belize"
+ ],
+ "Panama": [
+  "PA",
+  "PAN",
+  "591",
+  "Panama"
+ ],
+ "Venezuela": [
+  "VE",
+  "VEN",
+  "862",
+  "Venezuela, Bolivarian Republic of",
+  "Venezuela",
+  "Venezuela, Bolivariaanse Republiek"
+ ],
+ "Papua New Guinea": [
+  "PG",
+  "PNG",
+  "598",
+  "Papua New Guinea",
+  "Papoea-Nieuw-Guinea"
+ ],
+ "Egypt": [
+  "EG",
+  "EGY",
+  "818",
+  "Egypt",
+  "Egypte"
+ ],
+ "Yemen": [
+  "YE",
+  "YEM",
+  "887",
+  "Yemen",
+  "Jemen"
+ ],
+ "Mauritania": [
+  "MR",
+  "MRT",
+  "478",
+  "Mauritania",
+  "Mauritanië"
+ ],
+ "Eq. Guinea": [
+  "GQ",
+  "GNQ",
+  "226",
+  "Equatorial Guinea",
+  "Equatoriaal-Guinea"
+ ],
+ "Gambia": [
+  "GM",
+  "GMB",
+  "270",
+  "Gambia"
+ ],
+ "Hong Kong": [
+  "HK",
+  "HKG",
+  "344",
+  "Hong Kong",
+  "Hongkong"
+ ],
+ "Vatican": [
+  "VA",
+  "VAT",
+  "336",
+  "Holy See (Vatican City State)",
+  "Vaticaanstad, Staat"
+ ],
+ "N. Cyprus": [],
+ "Cyprus U.N. Buffer Zone": [],
+ "Siachen Glacier": [],
+ "Baikonur": [],
+ "Akrotiri": [],
+ "Antarctica": [
+  "AQ",
+  "ATA",
+  "010",
+  "Antarctica"
+ ],
+ "Australia": [
+  "AU",
+  "AUS",
+  "036",
+  "Australia",
+  "Australië"
+ ],
+ "Greenland": [
+  "GL",
+  "GRL",
+  "304",
+  "Greenland",
+  "Groenland"
+ ],
+ "Fiji": [
+  "FJ",
+  "FJI",
+  "242",
+  "Fiji"
+ ],
+ "New Zealand": [
+  "NZ",
+  "NZL",
+  "554",
+  "New Zealand",
+  "Nieuw-Zeeland"
+ ],
+ "New Caledonia": [
+  "NC",
+  "NCL",
+  "540",
+  "New Caledonia",
+  "Nieuw-Caledonië"
+ ],
+ "Madagascar": [
+  "MG",
+  "MDG",
+  "450",
+  "Madagascar",
+  "Madagaskar"
+ ],
+ "Philippines": [
+  "PH",
+  "PHL",
+  "608",
+  "Philippines",
+  "Filipijnen"
+ ],
+ "Sri Lanka": [
+  "LK",
+  "LKA",
+  "144",
+  "Sri Lanka"
+ ],
+ "Curaçao": [
+  "CW",
+  "CUW",
+  "531",
+  "Curaçao"
+ ],
+ "Aruba": [
+  "AW",
+  "ABW",
+  "533",
+  "Aruba"
+ ],
+ "Bahamas": [
+  "BS",
+  "BHS",
+  "044",
+  "Bahamas",
+  "Bahama's"
+ ],
+ "Turks and Caicos Is.": [
+  "TC",
+  "TCA",
+  "796",
+  "Turks and Caicos Islands",
+  "Turks- en Caicoseilanden"
+ ],
+ "Taiwan": [
+  "TW",
+  "TWN",
+  "158",
+  "Taiwan, Province of China",
+  "Taiwan"
+ ],
+ "Japan": [
+  "JP",
+  "JPN",
+  "392",
+  "Japan"
+ ],
+ "St. Pierre and Miquelon": [
+  "PM",
+  "SPM",
+  "666",
+  "Saint Pierre and Miquelon",
+  "Saint-Pierre en Miquelon"
+ ],
+ "Iceland": [
+  "IS",
+  "ISL",
+  "352",
+  "Iceland",
+  "IJsland"
+ ],
+ "Pitcairn Is.": [
+  "PN",
+  "PCN",
+  "612",
+  "Pitcairn",
+  "Pitcairneilanden"
+ ],
+ "Fr. Polynesia": [
+  "PF",
+  "PYF",
+  "258",
+  "French Polynesia",
+  "Frans-Polynesië"
+ ],
+ "Fr. S. Antarctic Lands": [
+  "TF",
+  "ATF",
+  "260",
+  "French Southern Territories",
+  "Franse Zuidelijke Gebieden"
+ ],
+ "Seychelles": [
+  "SC",
+  "SYC",
+  "690",
+  "Seychelles",
+  "Seychellen"
+ ],
+ "Kiribati": [
+  "KI",
+  "KIR",
+  "296",
+  "Kiribati"
+ ],
+ "Marshall Is.": [
+  "MH",
+  "MHL",
+  "584",
+  "Marshall Islands",
+  "Marshalleilanden"
+ ],
+ "Trinidad and Tobago": [
+  "TT",
+  "TTO",
+  "780",
+  "Trinidad and Tobago",
+  "Trinidad en Tobago"
+ ],
+ "Grenada": [
+  "GD",
+  "GRD",
+  "308",
+  "Grenada"
+ ],
+ "St. Vin. and Gren.": [
+  "VC",
+  "VCT",
+  "670",
+  "Saint Vincent and the Grenadines",
+  "Saint Vincent en de Grenadines"
+ ],
+ "Barbados": [
+  "BB",
+  "BRB",
+  "052",
+  "Barbados"
+ ],
+ "Saint Lucia": [
+  "LC",
+  "LCA",
+  "662",
+  "Saint Lucia"
+ ],
+ "Dominica": [
+  "DM",
+  "DMA",
+  "212",
+  "Dominica"
+ ],
+ "U.S. Minor Outlying Is.": [
+  "UM",
+  "UMI",
+  "581",
+  "United States Minor Outlying Islands",
+  "Kleine afgelegen eilanden van de Verenigde Staten"
+ ],
+ "Montserrat": [
+  "MS",
+  "MSR",
+  "500",
+  "Montserrat"
+ ],
+ "Antigua and Barb.": [
+  "AG",
+  "ATG",
+  "028",
+  "Antigua and Barbuda",
+  "Antigua en Barbuda"
+ ],
+ "St. Kitts and Nevis": [
+  "KN",
+  "KNA",
+  "659",
+  "Saint Kitts and Nevis",
+  "Saint Kitts en Nevis"
+ ],
+ "U.S. Virgin Is.": [
+  "VI",
+  "VIR",
+  "850",
+  "Virgin Islands, U.S.",
+  "Maagdeneilanden, Amerikaanse"
+ ],
+ "St-Barthélemy": [
+  "BL",
+  "BLM",
+  "652",
+  "Saint Barthélemy",
+  "Saint-Barthélemy"
+ ],
+ "Puerto Rico": [
+  "PR",
+  "PRI",
+  "630",
+  "Puerto Rico"
+ ],
+ "Anguilla": [
+  "AI",
+  "AIA",
+  "660",
+  "Anguilla"
+ ],
+ "British Virgin Is.": [
+  "VG",
+  "VGB",
+  "092",
+  "Virgin Islands, British",
+  "Maagdeneilanden, Britse"
+ ],
+ "Jamaica": [
+  "JM",
+  "JAM",
+  "388",
+  "Jamaica"
+ ],
+ "Cayman Is.": [
+  "KY",
+  "CYM",
+  "136",
+  "Cayman Islands",
+  "Kaaimaneilanden"
+ ],
+ "Bermuda": [
+  "BM",
+  "BMU",
+  "060",
+  "Bermuda"
+ ],
+ "Heard I. and McDonald Is.": [
+  "HM",
+  "HMD",
+  "334",
+  "Heard Island and McDonald Islands",
+  "Heardeiland en McDonaldeilanden"
+ ],
+ "Saint Helena": [
+  "SH",
+  "SHN",
+  "654",
+  "Saint Helena, Ascension and Tristan da Cunha",
+  "Sint-Helena, Ascension en Tristan da Cunha"
+ ],
+ "Mauritius": [
+  "MU",
+  "MUS",
+  "480",
+  "Mauritius"
+ ],
+ "Comoros": [
+  "KM",
+  "COM",
+  "174",
+  "Comoros",
+  "Comoren"
+ ],
+ "São Tomé and Principe": [
+  "ST",
+  "STP",
+  "678",
+  "Sao Tome and Principe",
+  "Sao Tomé en Principe"
+ ],
+ "Cabo Verde": [
+  "CV",
+  "CPV",
+  "132",
+  "Cabo Verde",
+  "Kaapverdië"
+ ],
+ "Malta": [
+  "MT",
+  "MLT",
+  "470",
+  "Malta"
+ ],
+ "Jersey": [
+  "JE",
+  "JEY",
+  "832",
+  "Jersey"
+ ],
+ "Guernsey": [
+  "GG",
+  "GGY",
+  "831",
+  "Guernsey"
+ ],
+ "Isle of Man": [
+  "IM",
+  "IMN",
+  "833",
+  "Isle of Man",
+  "Eiland Man"
+ ],
+ "Åland": [
+  "AX",
+  "ALA",
+  "248",
+  "Åland Islands",
+  "Ålandseilanden"
+ ],
+ "Faeroe Is.": [
+  "FO",
+  "FRO",
+  "234",
+  "Faroe Islands",
+  "Faeröer"
+ ],
+ "Indian Ocean Ter.": [],
+ "Br. Indian Ocean Ter.": [
+  "IO",
+  "IOT",
+  "086",
+  "British Indian Ocean Territory",
+  "Brits Indische Oceaanterritorium"
+ ],
+ "Singapore": [
+  "SG",
+  "SGP",
+  "702",
+  "Singapore"
+ ],
+ "Norfolk Island": [
+  "NF",
+  "NFK",
+  "574",
+  "Norfolk Island",
+  "Norfolk"
+ ],
+ "Cook Is.": [
+  "CK",
+  "COK",
+  "184",
+  "Cook Islands",
+  "Cookeilanden"
+ ],
+ "Tonga": [
+  "TO",
+  "TON",
+  "776",
+  "Tonga"
+ ],
+ "Wallis and Futuna Is.": [
+  "WF",
+  "WLF",
+  "876",
+  "Wallis and Futuna",
+  "Wallis en Futuna"
+ ],
+ "Samoa": [
+  "WS",
+  "WSM",
+  "882",
+  "Samoa"
+ ],
+ "Solomon Is.": [
+  "SB",
+  "SLB",
+  "090",
+  "Solomon Islands",
+  "Salomonseilanden"
+ ],
+ "Tuvalu": [
+  "TV",
+  "TUV",
+  "798",
+  "Tuvalu"
+ ],
+ "Maldives": [
+  "MV",
+  "MDV",
+  "462",
+  "Maldives",
+  "Maldiven"
+ ],
+ "Nauru": [
+  "NR",
+  "NRU",
+  "520",
+  "Nauru"
+ ],
+ "Micronesia": [
+  "FM",
+  "FSM",
+  "583",
+  "Micronesia, Federated States of",
+  "Micronesia"
+ ],
+ "S. Geo. and the Is.": [
+  "GS",
+  "SGS",
+  "239",
+  "South Georgia and the South Sandwich Islands",
+  "Zuid-Georgia en de Zuidelijke Sandwicheilanden"
+ ],
+ "Falkland Is.": [
+  "FK",
+  "FLK",
+  "238",
+  "Falkland Islands (Malvinas)",
+  "Falklandeilanden (Malvinas)"
+ ],
+ "Vanuatu": [
+  "VU",
+  "VUT",
+  "548",
+  "Vanuatu"
+ ],
+ "Niue": [
+  "NU",
+  "NIU",
+  "570",
+  "Niue"
+ ],
+ "American Samoa": [
+  "AS",
+  "ASM",
+  "016",
+  "American Samoa",
+  "Amerikaans-Samoa"
+ ],
+ "Palau": [
+  "PW",
+  "PLW",
+  "585",
+  "Palau"
+ ],
+ "Guam": [
+  "GU",
+  "GUM",
+  "316",
+  "Guam"
+ ],
+ "N. Mariana Is.": [
+  "MP",
+  "MNP",
+  "580",
+  "Northern Mariana Islands",
+  "Noordelijke Marianen"
+ ],
+ "Bahrain": [
+  "BH",
+  "BHR",
+  "048",
+  "Bahrain",
+  "Bahrein"
+ ],
+ "Coral Sea Is.": [],
+ "Spratly Is.": [],
+ "Clipperton I.": [],
+ "Macao": [
+  "MO",
+  "MAC",
+  "446",
+  "Macao",
+  "Macau"
+ ],
+ "Ashmore and Cartier Is.": [],
+ "Bajo Nuevo Bank": [],
+ "Serranilla Bank": [],
+ "Scarborough Reef": []
+}

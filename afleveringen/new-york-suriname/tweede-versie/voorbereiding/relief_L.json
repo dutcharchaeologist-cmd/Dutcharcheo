@@ -1,0 +1,470 @@
+{
+"la1": {
+"bron": "lang/a1.jpg",
+"soort": "zee",
+"kim": 0.8,
+"ld": 0.09
+},
+"la1d": {
+"bron": "lang/a1.jpg",
+"soort": "doek",
+"kim": 0.8
+},
+"lc13": {
+"bron": "lang/c13.jpg",
+"soort": "doek",
+"kim": 0.3
+},
+"la10": {
+"bron": "../langston/orig/a10.jpg",
+"uit": [
+18,
+49,
+6163,
+4089
+],
+"soort": "zee",
+"kim": 0.66
+},
+"la4": {
+"bron": "../langston/orig/a4.jpg",
+"soort": "zee",
+"kim": 0.72
+},
+"la5": {
+"bron": "../langston/orig/a5.jpg",
+"soort": "zee",
+"kim": 0.62
+},
+"la7": {
+"bron": "../langston/orig/a7.jpg",
+"soort": "zee",
+"kim": 0.66
+},
+"lb4": {
+"bron": "../langston/orig/b4.jpg",
+"soort": "doek",
+"kim": 0.5
+},
+"lb7": {
+"bron": "../langston/orig/b7.jpg",
+"soort": "doek",
+"kim": 0.5
+},
+"lb9": {
+"bron": "../langston/orig/b9.jpg",
+"uit": [
+0,
+0,
+8000,
+5414
+],
+"soort": "doek",
+"kim": 0.5
+},
+"le7": {
+"bron": "../langston/orig/e7.jpg",
+"soort": "doek",
+"kim": 0.45
+},
+"lc13b": {
+"bron": "lang/c13b.jpg",
+"soort": "doek",
+"kim": 0.3
+},
+"lb3": {
+"bron": "../langston/orig/b3.jpg",
+"uit": [
+0,
+0,
+1280,
+1539
+],
+"soort": "doek",
+"kim": 0.5
+},
+"lc12": {
+"bron": "../langston/orig/c12.jpg",
+"uit": [
+132,
+124,
+3692,
+2972
+],
+"soort": "doek",
+"kim": 0.5
+},
+"lc14": {
+"bron": "lang/c14k.jpg",
+"uit": [
+6,
+0,
+2109,
+3029
+],
+"soort": "doek",
+"kim": 0.5
+},
+"lc15": {
+"bron": "../langston/orig/c15.jpg",
+"uit": [
+459,
+123,
+4185,
+2428
+],
+"soort": "doek",
+"kim": 0.5
+},
+"lc16": {
+"bron": "../langston/orig/c16.jpg",
+"uit": [
+873,
+895,
+4784,
+3624
+],
+"soort": "doek",
+"kim": 0.5
+},
+"lc6": {
+"bron": "../langston/orig/c6.jpg",
+"uit": [
+675,
+271,
+3528,
+2588
+],
+"soort": "doek",
+"kim": 0.55
+},
+"lc7": {
+"bron": "../langston/orig/c7.jpg",
+"uit": [
+9,
+17,
+2335,
+1684
+],
+"soort": "doek",
+"kim": 0.5
+},
+"ld1": {
+"bron": "../langston/orig/d1.jpg",
+"uit": [
+868,
+416,
+5035,
+3386
+],
+"soort": "zee",
+"kim": 0.66
+},
+"ld2": {
+"bron": "../langston/orig/d2.jpg",
+"uit": [
+0,
+0,
+2682,
+2579
+],
+"soort": "doek",
+"kim": 0.5
+},
+"ld3": {
+"bron": "../langston/orig/d3.jpg",
+"uit": [
+56,
+185,
+6906,
+4423
+],
+"soort": "doek",
+"kim": 0.5
+},
+"ld4": {
+"bron": "../langston/orig/d4.jpg",
+"uit": [
+690,
+439,
+4560,
+3308
+],
+"soort": "doek",
+"kim": 0.5
+},
+"ld7": {
+"bron": "lang/d7k.jpg",
+"soort": "zee",
+"kim": 0.72
+},
+"la11": {
+"bron": "../langston/orig/a11_alt.jpg",
+"uit": [
+15,
+7,
+3824,
+1862
+],
+"soort": "zee",
+"kim": 0.7
+},
+"la12": {
+"bron": "../langston/orig/a12_alt.jpg",
+"uit": [
+3,
+2,
+3828,
+2831
+],
+"soort": "zee",
+"kim": 0.62
+},
+"la13": {
+"bron": "lang/a13k.jpg",
+"uit": [
+11,
+0,
+5885,
+3554
+],
+"soort": "zee",
+"kim": 0.48
+},
+"la14": {
+"bron": "../langston/orig/a14_alt.jpg",
+"uit": [
+726,
+889,
+6154,
+3308
+],
+"soort": "zee",
+"kim": 0.8
+},
+"la15": {
+"bron": "lang/a15k.jpg",
+"uit": [
+0,
+0,
+3715,
+2326
+],
+"soort": "zee",
+"kim": 0.66
+},
+"lb6": {
+"bron": "../langston/orig/b6_alt.jpg",
+"uit": [
+7,
+9,
+1912,
+2404
+],
+"soort": "doek",
+"kim": 0.5
+},
+"lb8": {
+"bron": "../langston/orig/b8.jpg",
+"uit": [
+3,
+4,
+956,
+1163
+],
+"soort": "doek",
+"kim": 0.5
+},
+"lb4b": {
+"bron": "../langston/orig/b4_alt.jpg",
+"uit": [
+15,
+18,
+3824,
+4551
+],
+"soort": "doek",
+"kim": 0.5
+},
+"la3": {
+"bron": "../langston/orig/a3_alt.jpg",
+"uit": [
+15,
+145,
+3824,
+4762
+],
+"soort": "zee",
+"kim": 0.8
+},
+"la6": {
+"bron": "../langston/orig/a6.jpg",
+"uit": [
+5,
+3,
+1914,
+1196
+],
+"soort": "zee",
+"kim": 0.72
+},
+"la8": {
+"bron": "lang/a8k.jpg",
+"soort": "zee",
+"kim": 0.6
+},
+"la9": {
+"bron": "../langston/orig/a9_alt.jpg",
+"uit": [
+20,
+16,
+5179,
+4166
+],
+"soort": "zee",
+"kim": 0.72
+},
+"ld8": {
+"bron": "../langston/orig/d8.jpg",
+"uit": [
+1213,
+860,
+4752,
+3239
+],
+"soort": "zee",
+"kim": 0.66
+},
+"ld9": {
+"bron": "../langston/orig/d9.jpg",
+"uit": [
+112,
+115,
+3965,
+2900
+],
+"soort": "zee",
+"kim": 0.66
+},
+"ld12": {
+"bron": "../langston/orig/d12_alt.jpg",
+"uit": [
+423,
+388,
+5420,
+4021
+],
+"soort": "doek",
+"kim": 0.5
+},
+"ld13": {
+"bron": "../langston/orig/d13.jpg",
+"uit": [
+804,
+300,
+1756,
+1148
+],
+"soort": "doek",
+"kim": 0.5
+},
+"ld14": {
+"bron": "../langston/orig/d14_alt.jpg",
+"uit": [
+226,
+62,
+2843,
+1569
+],
+"soort": "doek",
+"kim": 0.45
+},
+"ld15": {
+"bron": "../langston/orig/d15_alt.jpg",
+"uit": [
+425,
+319,
+4982,
+3512
+],
+"soort": "doek",
+"kim": 0.5
+},
+"le4": {
+"bron": "../langston/orig/e4.jpg",
+"uit": [
+126,
+159,
+5915,
+4561
+],
+"soort": "doek",
+"kim": 0.5
+},
+"le8": {
+"bron": "../langston/orig/e8_alt.jpg",
+"uit": [
+46,
+47,
+3801,
+2332
+],
+"soort": "doek",
+"kim": 0.4
+},
+"le10": {
+"bron": "../langston/orig/e10.jpg",
+"uit": [
+55,
+38,
+3966,
+2076
+],
+"soort": "zee",
+"kim": 0.8
+},
+"le11": {
+"bron": "../langston/orig/e11.jpg",
+"uit": [
+21,
+14,
+7083,
+4908
+],
+"soort": "doek",
+"kim": 0.5
+},
+"le12": {
+"bron": "../langston/orig/e12_alt2.jpg",
+"uit": [
+17,
+13,
+5672,
+4442
+],
+"soort": "doek",
+"kim": 0.5
+},
+"le14": {
+"bron": "../langston/orig/e12_alt.jpg",
+"uit": [
+20,
+12,
+6773,
+4146
+],
+"soort": "doek",
+"kim": 0.5
+},
+"le13": {
+"bron": "../langston/orig/e13_alt.jpg",
+"uit": [
+12,
+15,
+4120,
+5038
+],
+"soort": "doek",
+"kim": 0.5
+}
+}

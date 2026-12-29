@@ -1,0 +1,7 @@
+// valbeelden.js STUK A B : op welke beelden valt of vliegt er iets door het beeld (die krijgen deelbeelden en vervaging)
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');const [,,mod,A,B]=process.argv;
+const M={'.js':'text/javascript','.html':'text/html','.jpg':'image/jpeg','.png':'image/png','.glb':'model/gltf-binary','.json':'application/json'};
+const s=http.createServer((q,r)=>{const p=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(p)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':M[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(r)}).listen(0,'127.0.0.1',async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const g=await b.newPage({viewport:{width:640,height:360}});await g.addInitScript('window.BR=640');await g.goto(`http://127.0.0.1:${s.address().port}/index.html?m=${mod}&`);await g.waitForFunction('window.klaar',null,{timeout:240000});
+const R=await g.evaluate(([a,b])=>{const L=[];if(window.FILMP.minN)for(let f=a;f<b;f++){const n=window.FILMP.minN(f/24);if(n>1)L.push([f,n])}return L},[+A,+B]);
+const S=[];for(const [f,n] of R){if(S.length&&f<=S[S.length-1][1]+3)S[S.length-1][1]=f;else S.push([f,f])}console.log(JSON.stringify({m:mod,n:R.length,stukken:S}));await b.close();s.close()});

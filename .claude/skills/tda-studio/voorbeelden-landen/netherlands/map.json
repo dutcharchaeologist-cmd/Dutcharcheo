@@ -1,0 +1,10 @@
+{
+  "name": "Netherlands",
+  "scope": "main",
+  "parts": 9,
+  "excluded": 3,
+  "look": "low",
+  "source": "world-atlas 10m, modern outlines",
+  "relief": "Illustrative only. No measured elevations.",
+  "seconds": 8
+}

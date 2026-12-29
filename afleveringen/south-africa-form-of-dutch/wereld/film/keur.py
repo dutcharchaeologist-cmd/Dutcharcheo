@@ -1,0 +1,3 @@
+# keur.py FILM : donkere beelden en sprongen zoeken
+import subprocess,sys,numpy as np
+f=sys.argv[1];p=subprocess.run(['ffmpeg','-v','error','-i',f,'-vf','scale=96:54','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE).stdout;a=np.frombuffer(p,np.uint8).reshape(-1,54,96,3).astype(np.float32)/255;l=a.mean((1,2,3));d=np.abs(np.diff(a,axis=0)).mean((1,2,3));print('beelden',len(a),'donkerste %.3f bij %.2f s'%(l.min(),l.argmin()/24),'gemiddeld %.3f'%l.mean());i=np.argsort(-d)[:8];print('grootste sprongen',[(round((k+1)/24,2),round(float(d[k]),3)) for k in i]);dd=np.abs(np.diff(d));j=np.argsort(-dd)[:6];print('schokken',[(round((k+1)/24,2),round(float(dd[k]),3)) for k in j]);b=a[...,2]-a[...,0];print('blauw deel %.2f'%((b>.03).mean()))

@@ -1,0 +1,10 @@
+{
+  "name": "Italy",
+  "scope": "main",
+  "parts": 29,
+  "excluded": 0,
+  "look": "rugged",
+  "source": "world-atlas 10m, modern outlines",
+  "relief": "Illustrative only. No measured elevations.",
+  "seconds": 8
+}

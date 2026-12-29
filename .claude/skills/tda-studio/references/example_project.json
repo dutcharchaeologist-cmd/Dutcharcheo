@@ -1,0 +1,532 @@
+{
+ "title": "Sarajevo 1914: The Wrong Turn",
+ "theme": "umber",
+ "fps": 30,
+ "duration": 92.5,
+ "captions": false,
+ "scenes": [
+  {
+   "type": "photo",
+   "start": 0,
+   "end": 5.2,
+   "img": "03_franz_ferdinand_colorized_alt.jpg",
+   "focus": [
+    0.5,
+    0.38
+   ],
+   "move": "in",
+   "amount": 0.08,
+   "grade": "bw",
+   "colorAt": 2.6,
+   "tags": [
+    {
+     "type": "banner",
+     "text": "One man's death",
+     "at": 1.4
+    }
+   ]
+  },
+  {
+   "type": "date",
+   "start": 5.2,
+   "end": 9.0,
+   "trans": "flash",
+   "big": "28 JUNE",
+   "sub": "1914 · Sarajevo"
+  },
+  {
+   "type": "photo",
+   "start": 9.0,
+   "end": 14.0,
+   "img": "01_franz_ferdinand_and_sophie_postcard.jpg",
+   "grade": "bw",
+   "colorAt": 11.5,
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "move": "in",
+   "tags": [
+    {
+     "type": "name",
+     "at": 9.6,
+     "text": "Archduke Franz Ferdinand",
+     "sub": "Heir to Austria-Hungary"
+    }
+   ]
+  },
+  {
+   "type": "document",
+   "start": 14.0,
+   "end": 19.4,
+   "img": "10_newspaper_headline.png",
+   "focus": [
+    0.0,
+    0.0,
+    0.95,
+    0.2
+   ],
+   "zoomAt": 15.0,
+   "highlights": [
+    {
+     "rect": [
+      0.0,
+      0.005,
+      0.88,
+      0.075
+     ],
+     "at": 16.2,
+     "dur": 1.0
+    },
+    {
+     "rect": [
+      0.07,
+      0.1,
+      0.94,
+      0.175
+     ],
+     "at": 17.4,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "start": 19.4,
+   "end": 24.2,
+   "img": "04_sophie_duchess_of_hohenberg.jpg",
+   "focus": [
+    0.5,
+    0.3
+   ],
+   "move": "up",
+   "amount": 0.06,
+   "side": "right",
+   "tags": [
+    {
+     "type": "name",
+     "text": "Sophie Chotek",
+     "sub": "Duchess of Hohenberg",
+     "at": 20.0
+    }
+   ]
+  },
+  {
+   "type": "map",
+   "start": 24.2,
+   "end": 36.3,
+   "views": [
+    {
+     "at": 24.2,
+     "center": [
+      15,
+      48
+     ],
+     "span": 38
+    },
+    {
+     "at": 28.6,
+     "center": [
+      17.5,
+      45.5
+     ],
+     "span": 16,
+     "dur": 3
+    }
+   ],
+   "fills": [
+    {
+     "country": [
+      "Austria",
+      "Hungary",
+      "Czechia",
+      "Slovakia",
+      "Slovenia",
+      "Croatia",
+      "Bosnia and Herz."
+     ],
+     "color": "red",
+     "at": 29.0,
+     "opacity": 0.55
+    }
+   ],
+   "labels": [
+    {
+     "text": "Austria-Hungary",
+     "lonlat": [
+      17.2,
+      47.6
+     ],
+     "at": 30.0,
+     "size": 46
+    },
+    {
+     "text": "Serbia",
+     "lonlat": [
+      20.9,
+      44.1
+     ],
+     "at": 31.5,
+     "size": 34
+    }
+   ],
+   "points": [
+    {
+     "name": "Sarajevo",
+     "lonlat": [
+      18.41,
+      43.86
+     ],
+     "at": 32.5,
+     "pulse": true
+    },
+    {
+     "name": "Vienna",
+     "lonlat": [
+      16.37,
+      48.21
+     ],
+     "at": 30.5
+    }
+   ],
+   "routes": [
+    {
+     "coords": [
+      [
+       16.37,
+       48.21
+      ],
+      [
+       18.41,
+       43.86
+      ]
+     ],
+     "at": 33.5,
+     "dur": 1.6,
+     "dashed": true,
+     "arrow": true
+    }
+   ],
+   "tags": [
+    {
+     "type": "datetag",
+     "at": 24.6,
+     "text": "1914",
+     "sub": "An empire of many nations"
+    },
+    {
+     "type": "note",
+     "at": 25,
+     "text": "Modern borders shown for reference"
+    }
+   ]
+  },
+  {
+   "type": "prints",
+   "start": 36.3,
+   "end": 42.4,
+   "items": [
+    {
+     "img": "07_royal_visit_car.jpg",
+     "caption": "The royal visit, Sarajevo 1914",
+     "at": 36.6
+    },
+    {
+     "img": "11_assassination_site_memorial_work.jpg",
+     "caption": "The street, later",
+     "at": 38.0
+    },
+    {
+     "img": "12_sarajevo_trial.jpg",
+     "caption": "The trial",
+     "at": 39.6
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "start": 42.4,
+   "end": 48.6,
+   "img": "06_gavrilo_princip.jpg",
+   "grade": "bw",
+   "move": "in",
+   "tags": [
+    {
+     "type": "name",
+     "at": 43.2,
+     "text": "Gavrilo Princip",
+     "sub": "Bosnian Serb, 19"
+    },
+    {
+     "type": "banner",
+     "at": 45.5,
+     "text": "Joined a plot to kill the archduke"
+    }
+   ]
+  },
+  {
+   "type": "chapter",
+   "start": 48.6,
+   "end": 53.0,
+   "trans": "black",
+   "num": "Chapter one",
+   "title": "The Wrong Turn"
+  },
+  {
+   "type": "transcript",
+   "start": 53.0,
+   "end": 57.0,
+   "style": "report",
+   "header": "Police report",
+   "meta": [
+    "Sarajevo",
+    "28 June 1914"
+   ],
+   "text": "The attack failed to kill him, but it wounded people nearby.",
+   "label": "Transcription · sample text",
+   "source": "Contemporary report (sample text)",
+   "highlights": [
+    {
+     "from": 2,
+     "to": 6,
+     "at": 55.0,
+     "dur": 0.8
+    },
+    {
+     "from": 8,
+     "to": 10,
+     "at": 56.0,
+     "dur": 0.6
+    }
+   ],
+   "typeAt": 53.5,
+   "typeDur": 1.8
+  },
+  {
+   "type": "photo",
+   "start": 57.0,
+   "end": 60.2,
+   "img": "02_franz_ferdinand_colorized.webp",
+   "focus": [
+    0.5,
+    0.35
+   ],
+   "move": "in",
+   "amount": 0.06
+  },
+  {
+   "type": "map",
+   "start": 60.2,
+   "end": 67.5,
+   "theme": "navy",
+   "views": [
+    {
+     "at": 60.2,
+     "center": [
+      18.6,
+      44.0
+     ],
+     "span": 9
+    },
+    {
+     "at": 61.0,
+     "center": [
+      18.41,
+      43.86
+     ],
+     "span": 6,
+     "dur": 4
+    }
+   ],
+   "units": [
+    {
+     "coords": [
+      [
+       19.3,
+       44.6
+      ],
+      [
+       19.6,
+       44.2
+      ],
+      [
+       20.1,
+       44.7
+      ],
+      [
+       20.4,
+       44.3
+      ],
+      [
+       19.9,
+       43.9
+      ]
+     ],
+     "at": 61.5,
+     "color": "red"
+    }
+   ],
+   "arrows": [
+    {
+     "from": [
+      20.3,
+      44.5
+     ],
+     "to": [
+      18.6,
+      43.95
+     ],
+     "at": 63.5,
+     "dur": 1.2,
+     "color": "red"
+    }
+   ],
+   "callout": {
+    "lonlat": [
+     18.41,
+     43.86
+    ],
+    "title": "Latin Bridge",
+    "sub": "where the car stopped",
+    "at": 64.5,
+    "dx": -420,
+    "dy": -180
+   },
+   "tags": [
+    {
+     "type": "counter",
+     "at": 61.8,
+     "from": 0,
+     "to": 6,
+     "label": "conspirators",
+     "dur": 1.5
+    },
+    {
+     "type": "note",
+     "at": 62,
+     "text": "Positions are illustrative"
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "start": 67.5,
+   "end": 73.0,
+   "img": "08_assassination_illustration.jpg",
+   "grade": "sepia",
+   "move": "in",
+   "tags": [
+    {
+     "type": "stamp",
+     "at": 70.0,
+     "text": "Fatal",
+     "x": 1500,
+     "y": 300
+    },
+    {
+     "type": "note",
+     "at": 68,
+     "text": "Period illustration"
+    }
+   ]
+  },
+  {
+   "type": "board",
+   "start": 73.0,
+   "end": 79.7,
+   "items": [
+    {
+     "img": "09_assassination_illustration_alt.jpg",
+     "caption": "The second attempt",
+     "at": 73.3
+    },
+    {
+     "img": "04_sophie_duchess_of_hohenberg.jpg",
+     "caption": "Sophie",
+     "at": 74.1
+    },
+    {
+     "text": "Vienna's ultimatum: rejected",
+     "at": 75.0
+    }
+   ],
+   "links": [
+    {
+     "from": 0,
+     "to": 2,
+     "at": 75.9
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "at": 76.6
+    }
+   ],
+   "zoom": {
+    "item": 2,
+    "at": 77.6
+   },
+   "tags": [
+    {
+     "type": "banner",
+     "at": 78.0,
+     "text": "What happened next would be crucial"
+    }
+   ]
+  },
+  {
+   "type": "title",
+   "start": 79.7,
+   "end": 86.4,
+   "text": "The Spark",
+   "sub": "Sarajevo · 1914",
+   "tags": [
+    {
+     "type": "datetag",
+     "at": 82.4,
+     "text": "July 1914",
+     "sub": "Vienna answers"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "start": 86.4,
+   "end": 92.5,
+   "text": "And Serbia was next.",
+   "accentWords": [
+    3
+   ],
+   "tags": [
+    {
+     "type": "banner",
+     "at": 86.6,
+     "text": "Serbian military intelligence",
+     "pos": "top"
+    }
+   ]
+  }
+ ],
+ "voice": "voice.mp3",
+ "voiceDuration": 91.089,
+ "slug": "sarajevo_1914",
+ "thumbnail": {
+  "type": "photo",
+  "img": "06_gavrilo_princip.jpg",
+  "grade": "bw",
+  "framed": true,
+  "side": "right",
+  "tags": [
+   {
+    "type": "banner",
+    "at": 0,
+    "text": "The Wrong Turn",
+    "size": 96,
+    "x": 640,
+    "y": 540
+   }
+  ],
+  "t": 5
+ },
+ "_note": "Format example only. Times come from words.json. Image names are the user's files."
+}

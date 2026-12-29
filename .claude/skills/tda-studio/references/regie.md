@@ -1,0 +1,14 @@
+# Beeld en montage
+Gebruik 16:9, een werkvlak van 1920 × 1080 en de beeldfrequentie van het project. Houd tekst 7% van de randen. Gebruik een rustige serif voor jaartallen en een goed leesbare sans voor locaties. Donker zeeblauw #091922, warm wit #F2ECDE en messing #D6B275 voor één detail per kader. Gebruik kaarten op volle breedte. Behoud originele kleuren van historische documenten. Laat geluid vóór beeld wisselen als dat de locatie verduidelijkt.
+
+## HyperFrames
+Controleer project, geïnstalleerde versie, lokale instructies en beschikbare CLI met hyperframes --help. Gebruik de bestaande projectrunner waar aanwezig. Kopieer templates/index.html naar een werkmap voor de losse 8 seconden durende titelstudie. De tekst is modern gezet. Vervang die in de echte opening door een gelicentieerde opname met een apart tekstspoor. Controleer of GSAP geladen is. Gebruik voor productie een lokale versie. Registreer een gepauzeerde GSAP-tijdlijn per compositie met exact dezelfde ID. Plaats media op expliciete starttijden en aparte sporen bij overlap. Zet animaties op absolute seconden. Gebruik geen timers of willekeurige beweging. Controleer lint, preview en render volgens de lokaal beschikbare CLI. Bekijk begin, midden en eind plus iedere overgang. Test ook achteruit zoeken. Meld concreet wanneer alleen statische controle mogelijk was.
+
+## 3D-kaarten
+Kies een vlakke kaart voor korte afstanden en een globe voor oceaanroutes. Houd richting en horizon stabiel. Maak onderscheid tussen bevestigde locaties, schematische routes (stippellijn en label “Approximate route”) en moderne grenzen. Leg per punt bron, breedtegraad en lengtegraad vast. Controleer longitude versus latitude. Gebruik alleen geverifieerde punten. Verbind ze niet dwars door land. Modelleer een windroute met onderbouwde tussenpunten in plaats van alleen de kortste boog.
+In Three.js met Y omhoog, 0° op +X en oost naar −Z geldt met breedte b en lengte l in radialen
+x = r cos(b) cos(l), y = r sin(b), z = -r cos(b) sin(l).
+Controleer textuuroriëntatie bij Java en Shark Bay. Plaats de lijn net boven de bol. Koppel camera, routeprogressie en labels aan dezelfde tijd t, berekend uit frame/fps. Verberg labels aan de achterzijde. Render bij onbetrouwbare WebGL-opname een vaste beeldreeks in Blender of Three.js, synchroniseer het videobestand in HyperFrames. Een geldige 2D-kaart is een bruikbare proef zolang betrouwbare 3D-data ontbreken.
+
+## Reconstructie
+Leg per shot datum, locatie, referentie, lens, werkelijke actie en eindkader vast. Verifieer tuigage en vlaggen per jaar. Check windrichting aan zeilen, rook en golven. Maak een overgang op vorm of geluid zoals een rond bord naar een kompasroos. Geef kaarten hun eigen leesmoment. Laat onder spraak ruimte in de mix. Controleer de export met hoofdtelefoon en telefoonspeaker.

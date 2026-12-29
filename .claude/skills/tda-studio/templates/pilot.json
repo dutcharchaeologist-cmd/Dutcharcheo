@@ -1,0 +1,4 @@
+{"title":"The departure","theme":"tda","fps":30,"duration":12,"captions":false,"scenes":[
+{"type":"date","start":0,"end":3,"big":"27 OCT","sub":"1616  ·  WESTERN AUSTRALIA"},
+{"type":"map","start":3,"end":9,"views":[{"at":3,"center":[112,-16],"span":56}],"points":[{"size":52,"name":"Shark Bay","lonlat":[113.6,-25.5],"at":3.35,"pulse":true},{"size":52,"name":"Bantam, Java","lonlat":[106.15,-6.03],"at":6,"labelPos":"above"}],"labels":[{"text":"INDIAN OCEAN","lonlat":[97,-20],"size":40,"light":true,"at":3.9},{"text":"SCHEMATIC ROUTE","lonlat":[99,-27],"size":36,"light":true,"at":3.1}],"routes":[{"coords":[[113.05,-25.5],[109,-20],[104.2,-11],[105.2,-6.2],[106.15,-6.03]],"at":4.3,"dur":2,"dashed":true,"color":"accent"}]},
+{"type":"title","text":"Why Australia Never Became Dutch","sub":"THE DUTCH ARCHAEOLOGIST","start":9,"end":12}]}

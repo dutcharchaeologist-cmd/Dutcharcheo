@@ -1,0 +1,5 @@
+id,in_sec,out_sec,voice_cue,visual,camera,audio,source_id,rights,category,asset,status
+01,0,6,pewter,Hartog plate 1616,macro,metal,R01,check,object,,planned
+02,6,13,day they left,27 DITO,hold,wind,R01,check,object,,planned
+03,13,21,Bantam,Java locator,wide,sea,W01,check,map,,planned
+04,21,30,kept coming back,Java and western Australia,hold,wind,W01,check,map,,planned

@@ -1,0 +1,59 @@
+{
+"castello": {
+"bron": "bron/castello_a.jpg",
+"uit": [
+0.012,
+0.02,
+0.988,
+0.98
+]
+},
+"novibelgii": {
+"bron": "rm/novibelgii.jpg",
+"uit": [
+0.027,
+0.026,
+0.976,
+0.962
+]
+},
+"p_breda3": {
+"bron": "documenten/01-breda-1667-article3-original.jpg",
+"los": 28
+},
+"p_west": {
+"bron": "documenten/02-westminster-1674-signature-great-seal.jpg",
+"los": 22
+},
+"p_petitie": {
+"bron": "documenten/07-petition-1664-names-copy.jpg",
+"los": 40
+},
+"p_1757": {
+"bron": "documenten/05-bad-exchange-1757-p179.jpg",
+"uit": [
+0.0,
+0.062,
+0.8,
+0.93
+]
+},
+"p_scheur": {
+"bron": "documenten/08-torn-letter-stuyvesant-answer-1666.jpg",
+"los": 40
+},
+"p_brief74": {
+"bron": "documenten/04-letter-to-charles-1674-new-netherland.jpg",
+"los": 40
+},
+"p_akte57": {
+"bron": "newyork/03a-staten-island-deed-1657-marks.jpg",
+"los": 14,
+"open": 31
+},
+"p_namen44": {
+"bron": "newyork/02a-half-freedom-25-feb-1644-names-p183.jpg",
+"los": 14,
+"open": 31
+}
+}

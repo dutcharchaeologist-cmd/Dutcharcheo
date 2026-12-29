@@ -1,0 +1,155 @@
+{
+"lb1": {
+"bron": "lang/b1.jpg",
+"uit": [
+0.004,
+0.004,
+0.996,
+0.994
+]
+},
+"lc2": {
+"bron": "lang/c2.jpg",
+"uit": [
+0.01,
+0.01,
+0.985,
+0.985
+]
+},
+"lc1": {
+"bron": "lang/c1.jpg",
+"uit": [
+0.004,
+0.004,
+0.996,
+0.996
+]
+},
+"lc3": {
+"bron": "lang/c3.jpg",
+"uit": [
+0.016,
+0.016,
+0.988,
+0.982
+]
+},
+"lc9": {
+"bron": "../langston/orig/c9.jpg",
+"uit": [
+0.3655,
+0.7105,
+0.9075,
+0.845
+]
+},
+"ld5": {
+"bron": "../langston/orig/d5.jpg",
+"uit": [
+0.008,
+0.0165,
+0.991,
+0.988
+]
+},
+"ld6": {
+"bron": "../langston/orig/d6.jpg",
+"uit": [
+0.0675,
+0.262,
+0.9525,
+0.8985
+]
+},
+"lc5": {
+"bron": "lang/c5k.jpg"
+},
+"lc11": {
+"bron": "lang/castello.jpg"
+},
+"le1": {
+"bron": "../langston/orig/e1_alt.jpg",
+"uit": [
+0.105,
+0.077,
+0.915,
+0.882
+]
+},
+"evertsz1688": {
+"bron": "lang/evertsz1688.jpg",
+"uit": [
+0.02,
+0.02,
+0.98,
+0.98
+]
+},
+"le6": {
+"bron": "lang/e6k.jpg"
+},
+"hudson1639": {
+"bron": "../langston/orig/c13_alt.jpg",
+"uit": [
+0.0135,
+0.0575,
+0.985,
+0.985
+]
+},
+"le3": {
+"bron": "../langston/orig/e3.jpg",
+"uit": [
+0.022,
+0.014,
+0.983,
+0.98
+]
+},
+"le3b": {
+"bron": "../langston/orig/e3_alt.jpg",
+"uit": [
+0.02,
+0.027,
+0.937,
+0.985
+]
+},
+"le5": {
+"bron": "../langston/orig/e5.jpg",
+"uit": [
+0.31,
+0.24,
+0.91,
+0.735
+]
+},
+"le9": {
+"bron": "../langston/orig/e9.jpg",
+"uit": [
+0.31,
+0.27,
+0.9,
+0.785
+]
+},
+"ld11": {
+"bron": "../langston/orig/d11.jpg",
+"uit": [
+0.02,
+0.03,
+0.975,
+0.975
+]
+},
+"ld16": {
+"bron": "../langston/orig/d16.jpg",
+"uit": [
+0.004,
+0.007,
+0.994,
+0.99
+]
+}
+}

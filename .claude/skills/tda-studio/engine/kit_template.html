@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render: __TITLE__</title>
+<style>
+  :root { --bg:#0f0d0b; --card:#1a1714; --line:#2e2924; --text:#efe7d8; --dim:#a79e8f; --red:#b3261e; --ok:#5fae6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-family:Georgia,serif; font-weight:600; font-size:30px; margin:0 0 4px; }
+  .sub { color:var(--dim); margin:0 0 22px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:12px 0; display:flex; gap:16px; align-items:center; }
+  .num { width:32px; height:32px; border-radius:50%; background:var(--red); display:flex; align-items:center; justify-content:center; font-weight:700; flex:none; }
+  .step .body { flex:1; }
+  .step b { display:block; font-size:16px; }
+  .status { color:var(--dim); font-size:13px; margin-top:2px; }
+  .status.ok { color:var(--ok); } .status.bad { color:#e0786f; }
+  label.btn, button { display:inline-block; background:#2b2621; color:var(--text); border:1px solid #3c352e; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; font-size:14px; }
+  label.btn:hover, button:hover { background:#36302a; }
+  button.main { background:var(--red); border-color:var(--red); font-size:16px; padding:12px 26px; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  input[type=file] { display:none; }
+  .res label { margin-right:18px; cursor:pointer; }
+  .viewer { background:#000; border-radius:12px; overflow:hidden; border:1px solid var(--line); margin-top:16px; }
+  canvas#view { width:100%; display:block; aspect-ratio:16/9; }
+  .bar { height:10px; background:#2b2621; border-radius:6px; overflow:hidden; margin-top:10px; }
+  .bar i { display:block; height:100%; width:0; background:var(--red); transition:width .2s; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+  .note { color:var(--dim); font-size:13px; }
+  .missing { color:#e0786f; font-size:13px; white-space:pre-wrap; margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>__TITLE__</h1>
+  <p class="sub">Your documentary is ready to render on your own computer. Use Chrome or Edge. Nothing is uploaded anywhere.</p>
+
+  <div class="step" style="border-color:#5a2a22"><div class="num">1</div><div class="body"><b>Open your documentary folder</b><div class="status" id="stFolder">Click Open folder and pick the folder the Get Images file saved into. It finds your pictures and your voiceover by itself, wherever they are inside it (music too: a file named music). The video and thumbnail are saved there.</div><div class="missing" id="missF"></div></div>
+    <button id="btnFolder" class="main" style="font-size:15px;padding:11px 20px">Open folder</button></div>
+  <p class="note" style="margin:16px 0 4px">Or pick the files one by one:</p>
+
+  <div class="step"><div class="num">a</div><div class="body"><b>Your voiceover</b><div class="status" id="stVoice">Only if Open folder didn't find it: pick your voiceover file (any name).</div></div>
+    <label class="btn">Choose voiceover<input type="file" id="inVoice" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.mp4,.mov,.webm"></label></div>
+
+  <div class="step"><div class="num">b</div><div class="body"><b>Your images</b><div class="status" id="stImg">Pick your images folder, or images.zip (no need to unzip). __NIMG__ pictures, names exactly as the Get Images file saved them.</div><div class="missing" id="miss"></div></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><label class="btn">Choose folder<input type="file" id="inImg" webkitdirectory multiple></label><label class="btn" style="font-weight:500">or pick images / images.zip<input type="file" id="inImgFiles" multiple accept="image/*,.zip,application/zip"></label></div></div>
+
+  <div class="step"><div class="num">c</div><div class="body"><b>Background music <span style="color:var(--dim);font-weight:400">(optional)</span></b><div class="status" id="stMusic">Skip this for a soft built-in ambience. Use only music you have the rights to.</div></div>
+    <label class="btn">Choose music<input type="file" id="inMusic" accept="audio/*,.mp3,.wav,.m4a"></label></div>
+
+  <div class="step"><div class="num">2</div><div class="body"><b>Quality</b>
+      <div class="res" style="margin-top:6px"><label><input type="radio" name="res" value="1080" checked> 1080p (faster)</label><label><input type="radio" name="res" value="2160"> 4K (sharpest, slower, bigger file)</label></div></div></div>
+
+  <div class="row">
+    <button id="btnPreview" disabled>▶ Preview</button>
+    <button id="btnRender" class="main" disabled>Render video</button>
+    <button id="btnThumb" disabled>Save thumbnail</button>
+    <button id="btnCancel" style="display:none">Cancel</button>
+    <span class="note" id="msg"></span>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="viewer"><canvas id="view" width="1280" height="720"></canvas></div>
+  <p class="note">Tip: keep this tab open and in front while it renders. A 10-minute video usually takes a few minutes at 1080p. With "Open folder" the video saves into your documentary folder.</p>
+</div>
+
+<script>/*__LIBS__*/</script>
+<script>/*__ENGINE__*/</script>
+<script>
+'use strict';
+const PROJECT = /*__PROJECT__*/null;
+const WORLD = /*__WORLD__*/null;
+const WORLD10 = /*__WORLD10__*/null;
+const FONTS = /*__FONTS__*/{};
+const $ = id => document.getElementById(id);
+const state = { voice: null, music: null, files: {}, images: {}, mix: null, busy: false, cancel: false, dir: null, sfx: {} };
+const SFX_NAMES = new Set((PROJECT.sfxFiles || []).map(f => String(f.file).split(/[\\/]/).pop().toLowerCase()));
+const needImages = (() => { const s = new Set(); for (const sc of PROJECT.scenes) { if (sc.img) s.add(sc.img); for (const it of sc.items || []) if (it.img) s.add(it.img); } const tb = PROJECT.thumbnail || {}; for (const n of [tb.img, tb.img2, tb.portrait && tb.portrait.img]) if (n) s.add(n); return [...s]; })();
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+async function loadFonts() {
+  const fams = { DocSerif: [['eb4', '400'], ['eb6', '600'], ['eb7', '700']], DocSerifI: [['ebi', '400']], DocMono: [['cp4', '400'], ['cp7', '700']], DocSans: [['in5', '500'], ['in7', '700']], DocBold: [['ant', '400']] };
+  for (const [fam, list] of Object.entries(fams)) for (const [key, wt] of list) {
+    const bin = Uint8Array.from(atob(FONTS[key]), c => c.charCodeAt(0));
+    const f = new FontFace(fam, bin, { weight: wt, style: 'normal' }); await f.load(); document.fonts.add(f);
+  }
+}
+function setMsg(t) { $('msg').textContent = t; }
+function refresh() {
+  const imgOK = needImages.every(n => state.images[n]);
+  $('btnPreview').disabled = !(state.voice && imgOK) || state.busy;
+  $('btnRender').disabled = !(state.voice && imgOK) || state.busy;
+  $('btnThumb').disabled = !imgOK || state.busy;
+}
+async function decodeAudio(file) {
+  const buf = await file.arrayBuffer(); const ac = new OfflineAudioContext(2, 48000, 48000);
+  const ab = await ac.decodeAudioData(buf);
+  const L = ab.getChannelData(0), R = ab.numberOfChannels > 1 ? ab.getChannelData(1) : ab.getChannelData(0);
+  return { L: new Float32Array(L), R: new Float32Array(R), duration: ab.duration };
+}
+
+$('inVoice').onchange = async e => { const f = e.target.files[0]; if (f) await setVoice(f); };
+async function setVoice(f) {
+  $('stVoice').textContent = 'Reading ' + f.name + '…';
+  try { state.voice = await decodeAudio(f); state.mix = null;
+    const d = state.voice.duration, diff = Math.abs(d - (PROJECT.voiceDuration || d));
+    $('stVoice').textContent = '✅ ' + f.name + ' (' + d.toFixed(1) + ' s)' + (diff > 1.5 ? '  ⚠️ This is not the same length as the voiceover Claude timed (' + PROJECT.voiceDuration.toFixed(1) + ' s). Pick the exact same file.' : '');
+    $('stVoice').className = 'status ' + (diff > 1.5 ? 'bad' : 'ok');
+  } catch (err) { $('stVoice').textContent = '❌ Could not read this audio file. Export it as MP3 or WAV and try again.'; $('stVoice').className = 'status bad'; }
+  refresh();
+}
+$('inMusic').onchange = async e => { const f = e.target.files[0]; if (f) await setMusic(f); };
+async function setMusic(f) {
+  $('stMusic').textContent = 'Reading ' + f.name + '…';
+  try { state.music = await decodeAudio(f); state.mix = null; $('stMusic').textContent = '✅ ' + f.name + ' (sits under the voice, ducks when he talks)'; $('stMusic').className = 'status ok'; }
+  catch (err) { $('stMusic').textContent = '❌ Could not read this music file.'; $('stMusic').className = 'status bad'; }
+}
+
+// ---- one folder for everything (Chrome / Edge) ----
+$('btnFolder').onclick = async () => {
+  if (!window.showDirectoryPicker) { $('stFolder').textContent = 'This browser cannot open folders. Use the buttons below, or open this file in Chrome or Edge.'; return; }
+  let dir; try { dir = await window.showDirectoryPicker({ id: 'viraldocstudio', mode: 'readwrite', startIn: 'desktop' }); } catch (e) { if (e.name !== 'AbortError') $('stFolder').textContent = '❌ ' + e.message; return; }
+  state.dir = dir; $('stFolder').textContent = 'Reading "' + dir.name + '"…'; $('stFolder').className = 'status';
+  const files = [];
+  const walk = async (d, depth) => { for await (const [name, h] of d.entries()) { if (name.startsWith('.')) continue; if (h.kind === 'file') files.push(await h.getFile()); else if (depth < 5) await walk(h, depth + 1); } };
+  try { await walk(dir, 0); } catch (e) { $('stFolder').textContent = '❌ Could not read the folder: ' + e.message; return; }
+  const audio = files.filter(f => /\.(mp3|wav|m4a|aac|ogg|oga|opus|flac|aif|aiff|mp4|mov|webm|m4v)$/i.test(f.name) && !/_\d+(p|K)\.mp4$/i.test(f.name)); // any name, any subfolder; skip our own rendered videos
+  const isSfx = f => SFX_NAMES.has(f.name.toLowerCase()) || /^sfx[_ -]/i.test(f.name);
+  for (const f of audio.filter(isSfx)) { if (SFX_NAMES.has(f.name.toLowerCase())) { try { state.sfx[f.name.toLowerCase()] = await decodeAudio(f); } catch (e) {} } }
+  const musicName = String(PROJECT.music || '').split(/[\\/]/).pop().toLowerCase(); // the exact music file Claude chose (e.g. an Epidemic Sound download), else any file named music
+  const music = audio.find(f => musicName && f.name.toLowerCase() === musicName) || audio.find(f => /music/i.test(f.name) && !isSfx(f)), voices = audio.filter(f => f !== music && !isSfx(f));
+  const report = [];
+  // the voiceover: the audio file whose length matches the one Claude timed
+  voices.sort((a, b) => (/(voice|vo\b|vo_|narrat)/i.test(b.name) ? 1 : 0) - (/(voice|vo\b|vo_|narrat)/i.test(a.name) ? 1 : 0));
+  let best = null;
+  for (const f of voices.slice(0, 10)) { try { const d = (await decodeAudio(f)).duration; const diff = Math.abs(d - (PROJECT.voiceDuration || d)); if (!best || diff < best.diff) best = { f, diff }; if (diff < 0.6) break; } catch (e) {} }
+  if (best) await setVoice(best.f); else report.push('No voiceover found in this folder or its subfolders. Put your voiceover file (any name: MP3, WAV, M4A or a video) anywhere in this folder, then click Open folder again.');
+  if (music) await setMusic(music);
+  const imgs = files.filter(f => /\.(jpe?g|png|webp)$/i.test(f.name)); const zips = files.filter(f => /\.zip$/i.test(f.name) && !/for_claude/i.test(f.name));
+  const res = await loadImageFiles(imgs.length ? imgs.concat(needImages.some(n => !imgs.find(f => f.name.toLowerCase() === n.toLowerCase())) ? zips : []) : zips);
+  if (res && res.miss.length) report.push(res.miss.length + ' pictures missing (see the list below).');
+  const ok = state.voice && res && !res.miss.length;
+  const nsfx = Object.keys(state.sfx).length; state.mix = null;
+  $('stFolder').textContent = ok ? '✅ Everything found in "' + dir.name + '"' + (music ? ' (with your music' + (nsfx ? ' and ' + nsfx + ' sound effects' : '') + ')' : (nsfx ? ' (with ' + nsfx + ' sound effects)' : '')) + '. Click Render video: it saves into the same folder.' : '⚠️ ' + report.join(' ');
+  $('stFolder').className = 'status ' + (ok ? 'ok' : 'bad'); refresh();
+};
+async function saveHandle(name) { return state.dir ? state.dir.getFileHandle(name, { create: true }) : null; }
+// tiny ZIP reader (stored + deflate), so images.zip works without unzipping
+async function unzip(file) {
+  const buf = new Uint8Array(await file.arrayBuffer()), dv = new DataView(buf.buffer); const out = [];
+  let eocd = -1; for (let i = buf.length - 22; i >= Math.max(0, buf.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('not a zip file');
+  let p = dv.getUint32(eocd + 16, true); const n = dv.getUint16(eocd + 10, true);
+  for (let k = 0; k < n; k++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), loff = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(buf.subarray(p + 46, p + 46 + nlen)); p += 46 + nlen + xlen + clen;
+    const base = name.split('/').pop(); if (!base || !/\.(jpe?g|png|webp|gif|bmp)$/i.test(base) || name.includes('__MACOSX')) continue;
+    const ds = loff + 30 + dv.getUint16(loff + 26, true) + dv.getUint16(loff + 28, true); const raw = buf.subarray(ds, ds + csize);
+    let data; if (method === 0) data = raw; else if (method === 8) data = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); else continue;
+    out.push(new File([data], base));
+  }
+  return out;
+}
+async function onImages(e) { return loadImageFiles([...e.target.files]); }
+async function loadImageFiles(list) {
+  let files = [];
+  for (const f of list) { if (/\.zip$/i.test(f.name)) { if (/for_claude/i.test(f.name)) continue; try { files.push(...await unzip(f)); } catch (err) { $('miss').textContent = 'Could not open ' + f.name + ': ' + err.message; } } else files.push(f); } const byName = {}; for (const f of files) byName[f.name.toLowerCase()] = f;
+  $('stImg').textContent = 'Loading images…'; let ok = 0; const miss = [];
+  for (const n of needImages) {
+    const f = byName[n.toLowerCase()];
+    if (!f) { miss.push(n); continue; }
+    try { state.images[n] = await createImageBitmap(f); ok++; } catch (err) { miss.push(n + ' (could not open)'); }
+  }
+  $('stImg').textContent = (miss.length ? '⚠️ ' : '✅ ') + ok + ' of ' + needImages.length + ' images found';
+  $('stImg').className = 'status ' + (miss.length ? 'bad' : 'ok');
+  $('miss').textContent = miss.length ? 'Missing (check the exact file names):\n' + miss.join('\n') : '';
+  engine = null; refresh(); if (!miss.length) drawStill(PROJECT.scenes[0].start + 1.5);
+  return { ok, miss };
+}
+$('inImg').onchange = onImages; $('inImgFiles').onchange = onImages;
+
+let engine = null;
+function getEngine() {
+  if (!engine) { engine = new DocEngine.Engine({ project: PROJECT, images: state.images, makeCanvas: mk, d3: window.d3, topojson: window.topojson, world: WORLD, world10: WORLD10 }); engine.prepare(); }
+  return engine;
+}
+function drawStill(t) { const v = $('view'), c = v.getContext('2d'); c.setTransform(v.width / 1920, 0, 0, v.height / 1080, 0, 0); getEngine().drawFrame(c, t); }
+function getMix() {
+  if (!state.mix) state.mix = DocEngine.mixAudio(PROJECT, state.voice, state.music, PROJECT.duration, state.sfx);
+  return state.mix;
+}
+
+// ---- preview (real time, with sound) ----
+let previewing = null;
+$('btnPreview').onclick = async () => {
+  if (previewing) { previewing.stop(); return; }
+  setMsg('Preparing sound…'); await new Promise(r => setTimeout(r, 30));
+  const mix = getMix(); const ac = new AudioContext({ sampleRate: 48000 });
+  const ab = ac.createBuffer(2, mix.L.length, 48000); ab.copyToChannel(mix.L, 0); ab.copyToChannel(mix.R, 1);
+  const src = ac.createBufferSource(); src.buffer = ab; src.connect(ac.destination);
+  const t0 = ac.currentTime + 0.05; src.start(t0); let run = true;
+  previewing = { stop() { run = false; try { src.stop(); } catch (e) {} ac.close(); previewing = null; $('btnPreview').textContent = '▶ Preview'; setMsg(''); } };
+  $('btnPreview').textContent = '■ Stop'; setMsg('Previewing (smaller and lighter than the final render).');
+  const loop = () => { if (!run) return; const t = ac.currentTime - t0; if (t > PROJECT.duration) { previewing && previewing.stop(); return; } drawStill(Math.max(0, t)); $('prog').style.width = (100 * t / PROJECT.duration) + '%'; requestAnimationFrame(loop); };
+  loop(); src.onended = () => previewing && previewing.stop();
+};
+
+// ---- thumbnail ----
+$('btnThumb').onclick = async () => {
+  if (!PROJECT.thumbnail) { setMsg('This project has no thumbnail yet. Ask Claude for the packaging step.'); return; }
+  const c = mk(1920, 1080), x = c.getContext('2d');
+  const tp = Object.assign({}, PROJECT, { scenes: [Object.assign({ start: 0, end: 10, type: 'thumb' }, PROJECT.thumbnail)], captions: false, grain: 0.015 });
+  const te = new DocEngine.Engine({ project: tp, images: state.images, makeCanvas: mk, d3: window.d3, topojson: window.topojson, world: WORLD, world10: WORLD10 }); te.prepare(); te.duration = 100;
+  te.drawFrame(x, PROJECT.thumbnail.t || 5);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92)); const tname = (PROJECT.slug || 'video') + '_thumbnail.jpg';
+  let saved = false; if (state.dir) { try { const fh = await saveHandle(tname); const w = await fh.createWritable(); await w.write(blob); await w.close(); saved = true; } catch (e) {} }
+  if (!saved) download(blob, tname);
+  const v = $('view'); v.getContext('2d').drawImage(c, 0, 0, v.width, v.height); setMsg('Thumbnail saved (1920×1080 JPG)' + (state.dir ? ' in your folder.' : '.'));
+};
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+
+// ---- render ----
+$('btnCancel').onclick = () => { state.cancel = true; };
+$('btnRender').onclick = async () => {
+  if (previewing) previewing.stop();
+  const res = Number(document.querySelector('input[name=res]:checked').value);
+  const Wd = res >= 2160 ? 3840 : 1920, Hd = res >= 2160 ? 2160 : 1080, fps = PROJECT.fps || 30;
+  if (!('VideoEncoder' in window)) { setMsg('This browser cannot render video. Open this file in Chrome or Edge.'); return; }
+  const vcodec = res >= 2160 ? 'avc1.640033' : 'avc1.640028', vbit = res >= 2160 ? 40e6 : 16e6;
+  const vs = await VideoEncoder.isConfigSupported({ codec: vcodec, width: Wd, height: Hd, bitrate: vbit, framerate: fps });
+  if (!vs.supported) { setMsg('Your computer cannot encode ' + res + 'p here. Try 1080p.'); return; }
+  // a steady bitrate keeps grain and slow zooms sharp after YouTube re-encodes (some encoders only do 'variable')
+  let bmode = 'variable'; try { const cs = await VideoEncoder.isConfigSupported({ codec: vcodec, width: Wd, height: Hd, bitrate: vbit, framerate: fps, bitrateMode: 'constant' }); if (cs.supported) bmode = 'constant'; } catch (e) {}
+  let acodec = 'mp4a.40.2', mcodec = 'aac';
+  const as = await AudioEncoder.isConfigSupported({ codec: acodec, sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 }).catch(() => ({ supported: false }));
+  if (!as.supported) { acodec = 'opus'; mcodec = 'opus'; }
+  const fname = (PROJECT.slug || 'documentary') + '_' + (res >= 2160 ? '4K' : '1080p') + '.mp4';
+  let target, fileHandle = null, writable = null;
+  if (state.dir) { try { fileHandle = await saveHandle(fname); writable = await fileHandle.createWritable(); target = new Mp4Muxer.FileSystemWritableFileStreamTarget(writable); } catch (e) { target = null; } }
+  if (!target && window.showSaveFilePicker) {
+    try { fileHandle = await showSaveFilePicker({ suggestedName: fname, types: [{ description: 'MP4 video', accept: { 'video/mp4': ['.mp4'] } }] }); writable = await fileHandle.createWritable(); target = new Mp4Muxer.FileSystemWritableFileStreamTarget(writable); }
+    catch (e) { if (e.name === 'AbortError') return; target = null; }
+  }
+  if (!target) { if (PROJECT.duration > 900 && res >= 2160) { setMsg('This video is long: use Chrome or Edge on a computer so it can save straight to disk.'); return; } target = new Mp4Muxer.ArrayBufferTarget(); }
+  state.busy = true; state.cancel = false; refresh(); $('btnCancel').style.display = '';
+  setMsg('Mixing sound…'); await new Promise(r => setTimeout(r, 30));
+  const mix = getMix();
+  const muxer = new Mp4Muxer.Muxer({ target, video: { codec: 'avc', width: Wd, height: Hd, frameRate: fps }, audio: { codec: mcodec, numberOfChannels: 2, sampleRate: 48000 }, fastStart: writable ? false : 'in-memory', firstTimestampBehavior: 'offset' });
+  let failed = null;
+  const venc = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { failed = e; } });
+  venc.configure({ codec: vcodec, width: Wd, height: Hd, bitrate: vbit, framerate: fps, latencyMode: 'quality', bitrateMode: bmode });
+  const aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: e => { failed = e; } });
+  aenc.configure({ codec: acodec, sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 });
+  // audio first (fast)
+  const block = 4800; for (let i = 0; i < mix.L.length; i += block) {
+    const n = Math.min(block, mix.L.length - i), data = new Float32Array(n * 2); data.set(mix.L.subarray(i, i + n), 0); data.set(mix.R.subarray(i, i + n), n);
+    const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(i / 48000 * 1e6), data }); aenc.encode(ad); ad.close();
+  }
+  // video
+  const canvas = mk(Wd, Hd), ctx = canvas.getContext('2d', { alpha: false }); const eng = getEngine();
+  const frames = Math.round(PROJECT.duration * fps), tStart = performance.now(); const view = $('view'), vc = view.getContext('2d');
+  for (let i = 0; i < frames; i++) {
+    if (state.cancel || failed) break;
+    const t = i / fps; ctx.setTransform(Wd / 1920, 0, 0, Hd / 1080, 0, 0); eng.drawFrame(ctx, t);
+    const vf = new VideoFrame(canvas, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
+    venc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
+    while (venc.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 1));
+    if (i % 15 === 0) {
+      const el = (performance.now() - tStart) / 1000, eta = el / (i + 1) * (frames - i - 1);
+      $('prog').style.width = (100 * i / frames) + '%'; setMsg('Rendering ' + Math.round(100 * i / frames) + '%  ·  about ' + Math.ceil(eta / 60) + ' min left');
+      if (i % 90 === 0) vc.drawImage(canvas, 0, 0, view.width, view.height);
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+  try {
+    if (state.cancel) throw new Error('cancelled');
+    if (failed) throw failed;
+    setMsg('Finishing…'); await venc.flush(); await aenc.flush(); muxer.finalize();
+    if (writable) await writable.close(); else download(new Blob([target.buffer], { type: 'video/mp4' }), fname);
+    $('prog').style.width = '100%'; setMsg('✅ Done: ' + fname + (state.dir ? ' is in your folder' : '') + ' (' + Math.round((performance.now() - tStart) / 1000) + ' s). Watch it once before you upload.');
+  } catch (e) {
+    try { if (writable) await writable.abort(); } catch (x) {}
+    setMsg(String(e.message) === 'cancelled' ? 'Cancelled.' : '❌ Render failed: ' + e.message + '. Try 1080p, or close other tabs and try again.');
+  }
+  try { venc.close(); aenc.close(); } catch (x) {}
+  state.busy = false; $('btnCancel').style.display = 'none'; refresh();
+};
+
+if (PROJECT.renderRes >= 2160) document.querySelector('input[name=res][value="2160"]').checked = true;
+loadFonts().then(() => { setMsg(''); drawStill(0.6); }).catch(e => setMsg('Font error: ' + e.message));
+</script>
+</body>
+</html>

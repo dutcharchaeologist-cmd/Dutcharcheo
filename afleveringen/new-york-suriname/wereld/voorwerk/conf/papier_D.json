@@ -1,0 +1,16 @@
+{
+ "p_restitutio": {
+  "bron": "conf/restitutio_uitsnede.png",
+  "los": 40,
+  "open": 3
+ },
+ "p_vlootevertsen": {
+  "bron": "conf/allard-restitutio-1674-nypl.jpg",
+  "uit": [
+   0.33,
+   0.44,
+   0.62,
+   0.655
+  ]
+ }
+}

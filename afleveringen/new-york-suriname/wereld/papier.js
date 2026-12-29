@@ -1,0 +1,14 @@
+// papier.js : echte documenten als vel papier dat op de kaart valt en blijft liggen, met een waszegel dat er echt op ligt
+import * as T from 'three';import {S,tx,cl,ss,s5,mix,rnd} from './kern.js';
+export async function papier(n,{b=26,krul=.55,zegel=0,ruw=.86}={}){
+ const J=await fetch(`tex/${n}.json`).then(r=>r.json()),h=b*J.h/J.w,[k,a,z]=await Promise.all([tx(n+'.jpg',1,8),tx(n+'_a.png',0,4),zegel?tx(n+'_z.png',0,2):null]),G=new T.Group(),B=new T.Group();G.add(B);
+ const g=new T.PlaneGeometry(b,h,120,90).rotateX(-Math.PI/2),p=g.attributes.position,r0=Float32Array.from(p.array),m=new T.MeshStandardMaterial({map:k,alphaMap:a,alphaTest:.5,color:new T.Color(1,.965,.88),roughness:ruw,side:T.DoubleSide}),o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;B.add(o);
+ // hoogte van het vel: vouw in het midden, zachte golf, opkrullende hoeken; w = hoeveel het nog beweegt
+ const hv=(x,y,w,t)=>{const u=x/b,v=y/h;return .10+krul*(.42*Math.exp(-((u-.02)**2)*160)+.20*Math.sin(u*5.1+1.2)*Math.sin(v*3.3+.6)+1.5*Math.pow(Math.abs(u)*2,6)*.35*(.6+.4*Math.sin(v*5.))+.9*Math.pow(Math.abs(u*v)*4,2.2))+w*(3.4*u*u*4+.9*Math.sin(u*7+t*13)*Math.sin(v*4.+t*7.))};
+ const vorm=(w,t)=>{for(let i=0;i<p.count;i++)p.setY(i,Math.max(.05,hv(r0[i*3],r0[i*3+2],w,t)));p.needsUpdate=true;g.computeVertexNormals()};vorm(0,0);
+ let zg=null;if(zegel){const R=J.zr*b,N=150,q=new T.PlaneGeometry(2*R,2*R,N,N).rotateX(-Math.PI/2),c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.drawImage(z.image,0,0);const d=x.getImageData(0,0,512,512).data,cx=(J.zx-.5)*b,cz=(J.zy-.5)*h,u=q.attributes.uv,s=q.attributes.position,hb=(a,b_)=>{const X=cl(a*511,0,510.99),Y=cl(b_*511,0,510.99),i=X|0,j=Y|0,f=X-i,e=Y-j,w=(m,n_,k_)=>d[(n_*512+m)*4+k_];const l=k_=>(w(i,j,k_)*(1-f)+w(i+1,j,k_)*f)*(1-e)+(w(i,j+1,k_)*(1-f)+w(i+1,j+1,k_)*f)*e;return [l(0)/255,l(1)/255]};
+  const Mv=[];for(let i=0;i<s.count;i++){const X=s.getX(i),Z=s.getZ(i),[H,M]=hb(X/(2*R)+.5,Z/(2*R)+.5);s.setY(i,M<.35?-.25:zegel*(.62*Math.pow(cl((M-.35)/.5),.45)+.38*H)+.10);const f_=M<.9?mix(.88,1,cl(M/.9)):1;Mv.push(M);u.setXY(i,(X*f_+cx)/b+.5,.5-(Z*f_+cz)/h)}{const I=q.index.array,n=[];for(let i=0;i<I.length;i+=3)if(Math.max(Mv[I[i]],Mv[I[i+1]],Mv[I[i+2]])>.36)n.push(I[i],I[i+1],I[i+2]);q.setIndex(n)}q.computeVertexNormals();zg=new T.Mesh(q,new T.MeshStandardMaterial({map:k,roughness:.40,metalness:0}));zg.position.set(cx,.12,cz);zg.castShadow=zg.receiveShadow=true;B.add(zg)}
+ S.add(G);G.b=b;G.h=h;G.hoogte=(u,v)=>hv(u*b,v*h,0,0);
+ // val: k<0 weg, 0..1 valt, daarna uitveren
+ G.val=(t,van=66)=>{const D=.62,k=t/D;G.visible=t>0;if(t<=0)return;const y=k<1?van*(1-Math.pow(k,2.1)):1.1*Math.exp(-(t-D)*7)*Math.abs(Math.sin((t-D)*13)),w=k<1?.9*(1-.3*k):.9*.7*Math.exp(-(t-D)*6.5);B.position.y=y;const r=k<1?1-k:0;B.rotation.set(.10*r,.24*r+.012*Math.exp(-Math.max(0,t-D)*6)*Math.sin((t-D)*18),-.14*r);vorm(w,t)};
+ return G}
