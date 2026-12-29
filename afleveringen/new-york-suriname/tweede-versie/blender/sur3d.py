@@ -257,6 +257,32 @@ def rietvelden(G,oog):
     vrij&=~((x>-90)&(x<8)&(y>-520)&(y<-345));x,y=x[vrij],y[vrij];h=len(x)//3
     for j,(me,s0,s1) in enumerate(((W_ONDER[0],.10,.26),(W_ONDER[1],.10,.30),(rietpol(207,7,.4),.30,.62))):planten(G,x[j*h:(j+1)*h],y[j*h:(j+1)*h],me,s0,s1,730+j)
     print('rietpollen',tot,flush=True)
+def hutmesh(zaad=1):
+    """eenvoudige hut: palen, lemen vlechtwerk, laag ruig palmdak, een deuropening en geen ramen"""
+    H=huizen;r=random.Random(zaad);b=H.Vorm();w,d,h=r.uniform(3.4,4.1)/2,r.uniform(4.8,6.0)/2,r.uniform(1.55,1.85);le=(lambda q:(q*1.05,q*.74,q*.50))(r.uniform(.26,.38));nk=h+r.uniform(1.5,1.9)
+    b.doos(-w,w,-d,-d+.14,-.2,h,H.KAL,le);b.doos(-w,-w+.14,-d,d,-.2,h,H.KAL,le);b.doos(w-.14,w,-d,d,-.2,h,H.KAL,le);b.doos(-w,-.42,d-.14,d,-.2,h,H.KAL,le);b.doos(.42,w,d-.14,d,-.2,h,H.KAL,le);b.doos(-.42,.42,d-.5,d-.42,-.2,h-.05,H.HOU,.07)
+    for x in(-w,-w/3,w/3,w):
+        for y in(-d,d):b.doos(x-.06,x+.06,y-.06,y+.06,-.2,h+.05,H.HOU,.55)
+    for y in(-d/2,0,d/2):
+        for x in(-w,w):b.doos(x-.06,x+.06,y-.06,y+.06,-.2,h+.05,H.HOU,.55)
+    # ruig dak in drie lagen met rafelige onderrand
+    for k in range(3):
+        o_=.55-.06*k;z0=h-.42+.10*k;N=12
+        for s in(-1,1):
+            for i in range(N):
+                y0,y1=-d-.45+(2*d+.9)*i/N,-d-.45+(2*d+.9)*(i+1)/N;e0,e1=r.uniform(-.16,.12),r.uniform(-.16,.12);A=[(s*(w+o_+e0*.6),y0,z0-e0),(s*(w+o_+e1*.6),y1,z0-e1),(0,y1,nk+.05*k),(0,y0,nk+.05*k)];q=(.62+.10*k)*r.uniform(.86,1.1);b.vier(*(A if s>0 else [A[1],A[0],A[3],A[2]]),H.DAK,(q,q*.93,q*.82))
+    for y,s in((-d-.40,-1),(d+.40,1)):P_=[(-w-.3,y,h-.35),(w+.3,y,h-.35),(0,y,nk)];b.veel(P_ if s<0 else [P_[1],P_[0],P_[2]],H.DAK,(.5,.46,.40),(1,0,0),(0,0,1))
+    me=b.maak('hut%d'%zaad,H.mats('rood','riet','bruin'));me.materials[H.KAL]=bpy.data.materials.get('leem') or foto('leem',fm('brown_mud_dry'),(.45,.45),(1.10,.84,.62),(.85,1),1.2,gen=1,hel=.95,verz=.8);return me
+def kalkhoop(x,y,r_=2.2,zaad=1,z0=None):
+    """hoop gebluste kalk: onregelmatig, met uitgelopen voet en een natte plek"""
+    r=random.Random(zaad);z=gh(x,y) if z0 is None else z0;S,K=34,11;v,f=[],[]
+    for k in range(K):
+        u=k/(K-1);R_=r_*(1.28-1.22*u**.8);h=r_*.50*u**1.25
+        for i in range(S):a=i/S*tau;p=V((cos(a)*R_,sin(a)*R_,h));n=noise.noise(p*.9+V((zaad,0,0)))*.42+noise.noise(p*2.6+V((zaad,3,0)))*.20;q=1+n*(1-.5*u);v.append((x+p.x*q,y+p.y*q*.86,z+max(-.04,h*(1+n*.8)+.05*r.random()*(u>.1))))
+    for k in range(K-1):f+=[(k*S+i,k*S+(i+1)%S,(k+1)*S+(i+1)%S,(k+1)*S+i) for i in range(S)]
+    f.append(tuple(range((K-1)*S,K*S)));m=bpy.data.materials.get('kalkhoop')
+    if not m:m=bpy.data.materials.new('kalkhoop');N_,L,b=knopen(m);n=N_.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=1.7;n.inputs['Detail'].default_value=9;ge=N_.new('ShaderNodeNewGeometry');L.new(ge.outputs['Position'],n.inputs['Vector']);cr=N_.new('ShaderNodeValToRGB');cr.color_ramp.elements[0].position=.36;cr.color_ramp.elements[0].color=(.30,.25,.18,1);cr.color_ramp.elements[1].position=.62;cr.color_ramp.elements[1].color=(.58,.53,.44,1);L.new(n.outputs[0],cr.inputs[0]);L.new(cr.outputs[0],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.95;bp=N_.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.8;bp.inputs['Distance'].default_value=.10;n2=N_.new('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=9.;n2.inputs['Detail'].default_value=8;L.new(ge.outputs['Position'],n2.inputs['Vector']);L.new(n2.outputs[0],bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
+    return maas('kalkhoop',v,f,m,1)
 # ---- het suikerwerk
 def plantage(G):
     """suikerwerk zoals op prenten uit de tijd: molen onder een rond rieten dak op een lage heuvel, het kookhuis er direct naast (open kant met ketels en stookgaten), droogloods, opslag, huis van de planter, de hutten van de slaafgemaakte arbeiders met hun voedselgrond. Zonder mensen in beeld."""
@@ -289,8 +315,8 @@ def plantage(G):
     paal(a_+V((0,0,-.1)),c_+V((0,0,-.1)),.7);houtstapel(kx-8,ky-10.5,.12,5,3.2);houtstapel(kx+3.5,ky-11.2,.05,4,3.2);houtstapel(kx+11,ky-10.4,.2,4,3.)
     for i,(x,y,a,w,d,h,q,vd) in enumerate(((6,-440,.10+pi/2,8,18,3.6,'grijs',0),(-70,-448,.25,6,11,3.1,'bruin',0),(-64,-372,.10,8,13,4.3,'licht',1),(-8,-376,1.45,6,10,3.0,'grijs',0))):o=bpy.data.objects.new('opslag',H.huis(w=w,d=d,h=h,soort='hout',trap=0,verd=vd,luik=H.BRUIN,zaad=80+i,stoep=0,schoor=0).maak('opslag%d'%i,H.mats('rood','riet',q)));o.location=(x,y,gh(x,y)-.05);o.rotation_euler=(0,0,a);C().link(o)
     # de hutten van de slaafgemaakte arbeiders, met hun voedselgrond ernaast
-    hut=[H.huis(w=3.8,d=5.6,h=1.9,soort='hout',trap=0,verd=0,luik=H.BRUIN,zaad=120+i,stoep=0,schoor=0).maak('hut%d'%i,H.mats('rood','riet',q)) for i,q in enumerate(('bruin','grijs','bruin'))];r=random.Random(12)
-    for i in range(14):x=-82+(i%7)*13.2+r.uniform(-1.4,1.4);y=-481-(i//7)*12.5+r.uniform(-1.2,1.2);o=bpy.data.objects.new('hut',hut[i%3]);o.location=(x,y,gh(x,y)-.05);o.rotation_euler=(0,0,r.uniform(-.16,.16)+pi/2*(i%5==2));C().link(o)
+    hut=[hutmesh(i+1) for i in range(6)];r=random.Random(12)
+    for i in range(14):x=-82+(i%7)*13.2+r.uniform(-1.4,1.4);y=-481-(i//7)*12.5+r.uniform(-1.2,1.2);y+=r.uniform(-1.6,1.6);o=bpy.data.objects.new('hut',hut[(i*5+i//6)%6]);o.location=(x,y,gh(x,y)-.05);o.rotation_euler=(0,0,r.uniform(-.34,.34)+pi*(i%3==1)+pi/2*(i%5==2));o.scale=(r.uniform(.9,1.1),r.uniform(.9,1.12),r.uniform(.92,1.08));C().link(o)
     q=np.random.default_rng(8);x,y=np.meshgrid(np.arange(-90,-44,2.6),np.arange(-519,-502,2.7));x=x.ravel()+q.normal(0,.3,x.size);y=y.ravel()+q.normal(0,.3,y.size);h=len(x)//2;planten(G,x[::2],y[::2],pisang(1),.8,1.25,61);planten(G,x[1::2],y[1::2],pisang(2),.8,1.25,62);x,y=np.meshgrid(np.arange(-40,6,1.5),np.arange(-519,-502,1.5));x=x.ravel()+q.normal(0,.2,x.size);y=y.ravel()+q.normal(0,.2,y.size);planten(G,x,y,W_ONDER[0],.16,.30,63)
     zd=dekmat('padgrond','grass_path_2',.17,(1.10,.80,.55),.9,.10)
     for p,b_ in(([(-40,-405),(20,-416),(70,-416),(125,-412),(172,-404)],5.),([(-44,-432),(-46,-470),(-46,-498)],3.4),([(-99,-640),(-99,-560),(-99,-500),(-88,-440),(-60,-425)],4.5),([(-99,-500),(-99,-420),(-99,-310)],4.),([(-86,-487),(4,-487)],3.)):pad([tuple(float(w) for w in _bocht(np.float64(a),np.float64(c))) if a<=-99 else (a,c) for a,c in p],b_,zd)
@@ -350,8 +376,7 @@ def surfort(G,half=1,vl='UNIE',t=0.,hoogte=1.):
         o=bpy.data.objects.new('omloop',b.maak('omloop',H.mats('rood','riet','bruin')));C().link(o)
         # bouwplaats: hopen steen, kalk, balken, een driepoot met steen aan het touw, steigers tegen de muur
         for i,(a,R_,rr,m) in enumerate(((1.95,40,3.4,54),(2.75,41,2.8,40),(3.35,39,3.2,46),(4.35,40,2.6,34),(1.55,13,1.7,18),(3.9,14.5,1.5,14))):steenhoop(FC.x+cos(a)*R_,FC.y+sin(a)*R_,rr,m,h0+.05,31+i)
-        kalk=eff('kalk',(.80,.77,.70),.95)
-        for a,R_ in((2.35,40.5),(3.7,40)):bpy.ops.mesh.primitive_cone_add(vertices=26,radius1=2.3,radius2=.25,depth=1.35,location=(FC.x+cos(a)*R_,FC.y+sin(a)*R_,h0+.62));bpy.context.active_object.data.materials.append(kalk)
+        for q_,(a,R_) in enumerate(((2.02,37.5),(3.7,40))):kalkhoop(FC.x+cos(a)*R_,FC.y+sin(a)*R_,2.1,q_+3,h0+.02)
         for a,R_,an in((2.15,46,.4),(3.05,45,1.9),(4.05,45,2.7)):houtstapel(FC.x+cos(a)*R_,FC.y+sin(a)*R_,an,4,6.,h0)
         a=2/5*tau;tx,ty=FC.x+cos(a)*37.5,FC.y+sin(a)*37.5;tp=V((tx,ty,h0+8.2))
         for k in range(3):paal((tx+cos(a+k*tau/3)*2.7,ty+sin(a+k*tau/3)*2.7,h0),tp+V((cos(a+k*tau/3)*-.25,sin(a+k*tau/3)*-.25,.4)),1.05)
@@ -374,6 +399,20 @@ def surfort(G,half=1,vl='UNIE',t=0.,hoogte=1.):
     mx,my=FC.x-FR*.55,FC.y+FR*.75;bpy.ops.mesh.primitive_cylinder_add(radius=.17,depth=25,location=(mx,my,h0+12));bpy.context.active_object.data.materials.append(H.mats()[3]);zd=dekmat('fortpad','grass_path_2',.17,(1.10,.80,.55),.9,.10);d_=(gt-V(FC.xy)).normalized();g1=gt-d_*7;g2=gt+d_*26
     for q_,b_ in(([tuple(g1),tuple(gt),tuple(g2),(108,118),(96,150),(84,200),(80,250)],3.6),([tuple(g2),(128,66),(141,70)],3.2)):pad(q_,b_,zd);PADEN.append((q_,b_*.42))
     if vl:o=vlag(vl,10.5,6.4,t,0.,nx=60,ny=26);o.matrix_world=Matrix.Translation((mx,my,h0+24.3*hoogte))@Matrix.Rotation(radians(200),4,'Z')
+def fortvolk(half=1,aanval=0,zaad=3):
+    """soldaten in en bij het fort: schildwachten op de geschutsvloeren, een paar man bij de poort, bij de vlaggenmast en bij de stukken"""
+    r=random.Random(zaad);h0=1.9;n=0
+    def zet_(x,y,z,a):
+        nonlocal n;soldaat(x,y,z,a-pi/2,n*3+1,jas=n%6);n+=1
+    for i in range(5):
+        a=i/5*tau;z=h0+(4.25 if(i==0 or not half) else (2.6 if i==4 else 3.05)-.50)
+        for b,R_ in((-.20,.70),(.19,.72),(.02,.66))[:3 if aanval else 1+(i%2)]:zet_(FC.x+cos(a+b)*FB*R_,FC.y+sin(a+b)*FB*R_,z,a+r.uniform(-.5,.5))
+    g=V(FC.xy)+V((cos(1.88),sin(1.88)))*30.
+    for dx,dy,a in((-2.2,1.,1.9),(2.4,.6,1.9),(-.6,4.4,-1.3),(.9,5.1,-1.6)):zet_(g.x+dx,g.y+dy,h0+.05,a)
+    mx,my=FC.x-FR*.55,FC.y+FR*.75
+    for k in range(5):a=k/5*tau+.3;zet_(mx+cos(a)*2.3-1.,my+sin(a)*2.1-2.4,h0+.15,a+pi)
+    for x,y,a in((-1.,3.8,.4),(.6,4.6,2.9),(9.5,-3.,1.2),(-10.,-7.,.2),(3.4,8.2,-1.5)):zet_(FC.x+x,FC.y+y,h0+.15,a)
+    return n
 DORP=[(60,120,.2),(85,128,.2),(110,133,.2),(135,138,.2),(48,168,.2),(76,176,3.3),(106,182,3.3),(133,188,3.3),(66,225,.2),(100,232,.2),(130,238,.3),(20,60,1.6),(14,90,1.6)]
 VLK=[]
 def surdorp(G,brand=0):

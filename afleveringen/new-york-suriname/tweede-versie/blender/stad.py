@@ -30,6 +30,17 @@ def kustglad(H,D,X):
     """geeft hoogte en kustafstand terug met een vloeiende waterlijn en een zachte strandhelling (de afstand sprong per roosterstap van -3 naar +3 m)"""
     import cv2
     st=lambda a:np.clip(a,0,1)**2*(3-2*np.clip(a,0,1));g=lambda a,s_=3.:cv2.GaussianBlur(a.astype(np.float32),(0,0),s_);D0=D;D=g(D,1.7);m=(D>15).astype(np.float32);gm=g(m);zs=np.where(gm>.002,g(H*m)/np.maximum(gm,1e-3),np.maximum(H,0));t=st((D-3)/14);zn=.15*D*(1-t)+zs*t;zn=np.where(D<0,.15*D+(H-.15*D)*st((-D-5)/9),np.where(D>20,H,np.where(D>17,zs+(H-zs)*(D-17)/3,zn)));wx=1-st((X-20)/25);return H*(1-wx)+zn*wx,D0*(1-wx)+D*wx
+VRIJ_BOS=[];VRIJ_HUIS=[]      # zones (functies van x,y) die vrij blijven van bomen en planten, of van huizen
+def lijnaf(L):
+    """functie die de afstand tot een gebroken lijn geeft"""
+    def f(x,y):
+        x=np.asarray(x,float);y=np.asarray(y,float);d=np.full(x.shape,1e9)
+        for (ax,ay),(bx,by) in zip(L,L[1:]):dx,dy=bx-ax,by-ay;t=np.clip(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy+1e-9),0,1);d=np.minimum(d,np.hypot(x-ax-t*dx,y-ay-t*dy))
+        return d
+    return f
+def fortaf():
+    """afstand tot de fortwal; binnen het fort negatief"""
+    import cv2;F=np.array(json.load(open(TX+'stad1660.json'))['fort'],np.float32).reshape(-1,1,2);return np.vectorize(lambda x,y:-cv2.pointPolygonTest(F,(float(x),float(y)),True))
 class Grond:
     def __init__(s):
         A=lijst();s.R=[]
@@ -94,7 +105,11 @@ _sm=None
 def bouwdeel(r,naam):
     """een los deel uit de film (hek, kade, brug, poort) met fotomateriaal, kleur uit het deel zelf"""
     global _sm
-    _sm=_sm or soortmats();P_=punten(r);n=len(P_)//3;F=np.arange(n*3).reshape(-1,3);S=pak(r,'aS').reshape(-1,3)[:,0].astype(int);U=pak(r,'aU').reshape(-1,2);K=pak(r,'color').reshape(-1,3);o=netje(naam,P_,F,None,U,0);me=o.data
+    _sm=_sm or soortmats();P_=punten(r);n=len(P_)//3;F=np.arange(n*3).reshape(-1,3);weg_=np.zeros(n,bool)
+    if naam=='hekken':
+        c_=P_[:n*3].reshape(-1,3,3).mean(1)
+        for f_ in VRIJ_HUIS:weg_|=np.asarray(f_(c_[:,0],c_[:,1]),bool)
+    F=F[~weg_];S=pak(r,'aS').reshape(-1,3)[:n,0][~weg_].astype(int);U=pak(r,'aU').reshape(-1,2);K=pak(r,'color').reshape(-1,3);o=netje(naam,P_,F,None,U,0);me=o.data
     for m in _sm:me.materials.append(m)
     me.polygons.foreach_set('material_index',S.astype(np.int32));me.color_attributes.new('kleur','FLOAT_COLOR','POINT').data.foreach_set('color',np.concatenate([K,np.ones((len(K),1),np.float32)],1).ravel());return o
 def huizen_neer(H,zonder=None):
@@ -102,7 +117,7 @@ def huizen_neer(H,zonder=None):
     for k in range(6):
         r=lijst()[3+k];M=exemplaren(r)
         for j,m in enumerate(M):
-            if zonder is not None and zonder(m[0,3],m[1,3]):continue
+            if any(bool(f_(m[0,3],m[1,3])) for f_ in VRIJ_HUIS):continue
             o=bpy.data.objects.new('huis',R[k][(j*7+j//3)%len(R[k])]);o.matrix_world=Matrix(m);C().link(o);n+=1
     # het stadhuis, het pakhuis en de losse delen
     for i in (9,10):bouwdeel(lijst()[i],'groot%d'%i)
@@ -113,10 +128,12 @@ def bos(G,B,ver=1,zaad=4):
     for i in(18,19,20):
         M=exemplaren(A[i])
         for j,m in enumerate(M):
+            if any(bool(f_(m[0,3],m[1,3])) for f_ in VRIJ_BOS):continue
             s=np.linalg.norm(m[:3,0])*100;x,y,z=m[:3,3];kl='struik' if s<2.2 else 'fruit' if s<4.4 else 'loof';me=B[kl][j%len(B[kl])];d=dict(struik=1.15,fruit=2.15,loof=4.3)[kl];f=max(.7,s/d*1.0);Mt=Matrix.Translation((x,y,z))@Matrix.Rotation(r.random()*tau,4,'Z')@Matrix.Diagonal((f*r.uniform(.9,1.15),f*r.uniform(.9,1.15),f*r.uniform(.85,1.15),1));o=bpy.data.objects.new('boom',me);o.matrix_world=Mt;C().link(o);n+=1
     if ver:
         for i in(12,13,14,15,16,17):
             for j,m in enumerate(exemplaren(A[i])):
+                if any(bool(f_(m[0,3],m[1,3])) for f_ in VRIJ_BOS):continue
                 s=np.linalg.norm(m[:3,0])*100;x,y,z=m[:3,3];kl='loof' if i<15 else 'struik' if s<2.4 else 'fruit';me=B[kl][(j+i)%len(B[kl])];f=max(.65,s/dict(struik=1.15,fruit=2.15,loof=4.4)[kl]);o=bpy.data.objects.new('boom',me);o.matrix_world=Matrix.Translation((x,y,z))@Matrix.Rotation(r.random()*tau,4,'Z')@Matrix.Diagonal((f,f,f*r.uniform(.85,1.2),1));C().link(o);n+=1
     return n
 def tuinen(B,aantal=26000,zaad=8):
@@ -125,7 +142,10 @@ def tuinen(B,aantal=26000,zaad=8):
     t=cv2.imread(TX+'tuin.jpg');a=cv2.imread(TX+'tuin_a.png',0);h=cv2.cvtColor(t,cv2.COLOR_BGR2HSV);n=t.shape[0];mk=(h[...,2]<118)&(h[...,1]>60);mk&=cv2.resize(a,(n,n))>200;ys,xs=np.nonzero(mk);r=np.random.default_rng(zaad);i=r.integers(0,len(xs),aantal);x=xs[i]/n*1228.8-480+r.uniform(-.15,.15,aantal);y=(1-ys[i]/n)*1228.8-480+r.uniform(-.15,.15,aantal);return x,y
 def planten(G,x,y,me,s0=.35,s1=.9,zaad=3,op=None,z_=None):
     """veel kleine planten als exemplaren op punten (geometrie-knopen, weinig geheugen)"""
-    r=np.random.default_rng(zaad);z=G.hoogte(x,y) if z_ is None else z_;k=(G.kust(x,y)>4) if z_ is None else np.ones(len(x),bool);x,y,z=x[k],y[k],z[k];pm=bpy.data.meshes.new('plantpunten');pm.vertices.add(len(x));pm.vertices.foreach_set('co',np.stack([x,y,z-.05],1).astype(np.float32).ravel());pm.attributes.new('maat','FLOAT','POINT').data.foreach_set('value',r.uniform(s0,s1,len(x)).astype(np.float32));pm.attributes.new('draai','FLOAT','POINT').data.foreach_set('value',(r.random(len(x))*tau).astype(np.float32));o=bpy.data.objects.new('planten',pm);C().link(o);bron_=bpy.data.objects.new('plantbron',me);C().link(bron_);bron_.hide_render=True;bron_.location=(0,0,-500)
+    r=np.random.default_rng(zaad);z=G.hoogte(x,y) if z_ is None else z_;k=(G.kust(x,y)>4) if z_ is None else np.ones(len(x),bool)
+    if z_ is None:
+        for f_ in VRIJ_BOS:k&=~np.asarray(f_(x,y),bool)
+    x,y,z=x[k],y[k],z[k];pm=bpy.data.meshes.new('plantpunten');pm.vertices.add(len(x));pm.vertices.foreach_set('co',np.stack([x,y,z-.05],1).astype(np.float32).ravel());pm.attributes.new('maat','FLOAT','POINT').data.foreach_set('value',r.uniform(s0,s1,len(x)).astype(np.float32));pm.attributes.new('draai','FLOAT','POINT').data.foreach_set('value',(r.random(len(x))*tau).astype(np.float32));o=bpy.data.objects.new('planten',pm);C().link(o);bron_=bpy.data.objects.new('plantbron',me);C().link(bron_);bron_.hide_render=True;bron_.location=(0,0,-500)
     g=bpy.data.node_groups.new('strooi','GeometryNodeTree');g.interface.new_socket('Geometry',in_out='INPUT',socket_type='NodeSocketGeometry');g.interface.new_socket('Geometry',in_out='OUTPUT',socket_type='NodeSocketGeometry');N,L=g.nodes,g.links;i,u=N.new('NodeGroupInput'),N.new('NodeGroupOutput');mp=N.new('GeometryNodeMeshToPoints');ip=N.new('GeometryNodeInstanceOnPoints');oi=N.new('GeometryNodeObjectInfo');oi.inputs[0].default_value=bron_;oi.inputs['As Instance'].default_value=True;L.new(i.outputs[0],mp.inputs[0]);L.new(mp.outputs[0],ip.inputs['Points']);L.new(oi.outputs['Geometry'],ip.inputs['Instance'])
     def at(n):q=N.new('GeometryNodeInputNamedAttribute');q.data_type='FLOAT';q.inputs[0].default_value=n;return q.outputs[0]
     cx=N.new('ShaderNodeCombineXYZ');L.new(at('draai'),cx.inputs[2]);e=N.new('FunctionNodeEulerToRotation');L.new(cx.outputs[0],e.inputs[0]);L.new(e.outputs[0],ip.inputs['Rotation']);L.new(at('maat'),ip.inputs['Scale']);L.new(ip.outputs[0],u.inputs[0]);md=o.modifiers.new('strooi','NODES');md.node_group=g;return len(x)
@@ -197,6 +217,19 @@ def figuren(r,naam='volk',schuif=(0,0,0)):
         if np.linalg.norm(q[:3,0])<.3:continue
         o=bpy.data.objects.new(naam,me);o.matrix_world=Matrix.Translation(schuif)@Matrix(q);o.color=(*(ic[j] if ic is not None else (1,1,1)),1);C().link(o);n+=1
     return n
+_so=None
+JAS=[(.62,.55,.44),(.36,.42,.52),(.60,.30,.21),(.52,.46,.33),(.40,.44,.36),(.55,.52,.50)]
+def soldaat(x,y,z,hoek,i=0,groot=1.,jas=None):
+    """een soldaat uit de reeks van 600 (eigen figuur en jaskleur), op een vrij gekozen plek; hoek in radialen"""
+    global _so
+    if _so is None:
+        r=next(q for q in lijst() if q.get('inst')==600);P_=punten(r,0);K=pak(r,'color').reshape(-1,3) if 'color' in r['pl'] else np.ones((len(P_),3),np.float32);o0=netje('soldaat',P_,np.arange(len(P_)).reshape(-1,3),volkmat(),None,1);me=o0.data;C().unlink(o0);me.color_attributes.new('kleur','FLOAT_COLOR','POINT').data.foreach_set('color',np.concatenate([K,np.ones((len(K),1),np.float32)],1).ravel());E_=exemplaren(r);_so=(me,pak(r,'ic').reshape(-1,3) if 'ic' in r['pl'] else np.ones((600,3)),float(np.mean([np.linalg.norm(m[:3,0]) for m in E_[:50]])),float(P_[:,2].min()))
+    me,ic,s,z0=_so;o=bpy.data.objects.new('soldaat',me);o.matrix_world=Matrix.Translation((x,y,z-z0*s))@Matrix.Rotation(hoek,4,'Z')@Matrix.Scale(s*groot,4);q=random.Random(i*7+1);j=JAS[(jas if jas is not None else i)%len(JAS)] if q.random()<.8 else JAS[q.randrange(len(JAS))];k=q.uniform(.42,.80);o.color=(j[0]*k,j[1]*k,j[2]*k,1);C().link(o);return o
+def compagnie(G,mx,my,hoek,man=100,files=14,df=1.0,dr=1.5,zaad=0,vaan='NL',t=0.,wind=(1,.3),hz=None):
+    """een compagnie in rijen, kijkend in de richting hoek (graden), met de vaandrig voorop"""
+    r=random.Random(zaad);a=radians(hoek);f=V((cos(a),sin(a)));w=V((-f.y,f.x));hz=hz or (lambda x,y:float(G.hoogte(x,y)));rijen=ceil(man/files)
+    for i in range(man):c=i%files;q=i//files;p=V((mx,my))+w*((c-(files-1)/2)*df+r.gauss(0,.07))-f*((q-(rijen-1)/2)*dr+r.gauss(0,.10));soldaat(p.x,p.y,hz(p.x,p.y),a-pi/2+r.gauss(0,.10),zaad*101+i,r.uniform(.95,1.05),jas=zaad)
+    if vaan:p=V((mx,my))+f*((rijen/2+.9)*dr);z=hz(p.x,p.y);soldaat(p.x,p.y,z,a-pi/2,zaad+3);k=p+w*.45;C().link(stang((k.x,k.y,z+.6),(k.x,k.y,z+4.3),.03,.02,bpy.data.materials.get('ra') or eff('ra',(.13,.085,.05),.7),'vaanstok'));o=vlag(vaan,1.9,1.35,t,zaad*1.3,nx=26,ny=14);o.matrix_world=Matrix.Translation((k.x,k.y,z+4.3))@Matrix.Rotation(atan2(wind[1],wind[0]),4,'Z')
 def mensen(aandeel=1.):
     """stadsvolk op straat, op de plek uit de film (eenvoudige figuurtjes, alleen voor van veraf)"""
     return sum(figuren(lijst()[i]) for i in(681,682))

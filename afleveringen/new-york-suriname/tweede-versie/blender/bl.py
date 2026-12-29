@@ -121,18 +121,58 @@ def bak(naam,O,mats=None):
         if not me or not len(me.polygons):continue
         me.transform(o.matrix_world);n=bpy.data.objects.new(naam+'_'+o.name,me);col.objects.link(n)
     return col
-def pinas_vast(naam='pinas',zeil=1.,poort=1.,ring=None,kanon=1):
+def stang(a,b,r0,r1,mat,naam='rondhout',S=10,K=6,bol=0.):
+    """rond hout tussen twee punten, in het midden eventueel dikker (ra)"""
+    a,b=V(a),V(b);d=(b-a).normalized();q=d.to_track_quat('Z','Y').to_matrix();v,f=[],[]
+    for k in range(K+1):u=k/K;r=(r0+(r1-r0)*u)*(1+bol*sin(pi*u));c=a.lerp(b,u);v+=[tuple(c+q@V((cos(i/S*tau)*r,sin(i/S*tau)*r,0))) for i in range(S)]
+    for k in range(K):f+=[(k*S+i,k*S+(i+1)%S,(k+1)*S+(i+1)%S,(k+1)*S+i) for i in range(S)]
+    f+=[tuple(reversed(range(S))),tuple(range(K*S,(K+1)*S))];me=bpy.data.meshes.new(naam);me.from_pydata(v,[],f);me.polygons.foreach_set('use_smooth',[True]*len(f));me.materials.append(mat);return bpy.data.objects.new(naam,me)
+def _doekmat():
+    """ongebleekt linnen met banen"""
+    m=bpy.data.materials.get('latijnzeil')
+    if m:return m
+    m=bpy.data.materials.new('latijnzeil');N,L,b=knopen(m);uv=N.new('ShaderNodeUVMap');w_=N.new('ShaderNodeTexWave');w_.inputs['Scale'].default_value=3.2;w_.inputs['Distortion'].default_value=.6;L.new(uv.outputs[0],w_.inputs['Vector']);n=N.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=5.;n.inputs['Detail'].default_value=6;L.new(uv.outputs[0],n.inputs['Vector']);mx=N.new('ShaderNodeMix');mx.data_type='RGBA';L.new(n.outputs[0],mx.inputs[0]);mx.inputs[6].default_value=(.46,.40,.30,1);mx.inputs[7].default_value=(.68,.61,.48,1);m2=N.new('ShaderNodeMix');m2.data_type='RGBA';m2.blend_type='MULTIPLY';m2.inputs[0].default_value=.07;L.new(mx.outputs[2],m2.inputs[6]);L.new(w_.outputs[0],m2.inputs[7]);L.new(m2.outputs[2],b.inputs['Base Color']);b.inputs['Roughness'].default_value=.9;t=N.new('ShaderNodeBsdfTranslucent');L.new(m2.outputs[2],t.inputs[0]);ms=N.new('ShaderNodeMixShader');ms.inputs[0].default_value=.42;o=next(x for x in N if x.type=='OUTPUT_MATERIAL');L.new(b.outputs[0],ms.inputs[1]);L.new(t.outputs[0],ms.inputs[2]);L.new(ms.outputs[0],o.inputs[0]);return m
+def bezaan_latijn(gezet,lij=1.):
+    """achterste mast zoals in de 17e eeuw: schuine latijnse ra met driehoekig zeil (of opgedoekt langs de ra) en daarboven een kale kruisra onder het topzeil"""
+    h=bpy.data.materials.get('ra') or eff('ra',(.13,.085,.05),.7);x=.34;p0=V((x,5.4,8.7));p1=V((x,17.2,19.1));O=[stang(p0,p1,.07,.05,h,'latijnra',bol=.9),stang((-3.7,11.0,11.75),(3.7,11.0,11.75),.055,.055,h,'kruisra',bol=.7)]
+    if gezet:
+        c=V((x,16.4,9.9));n=16;v,f,uv=[],[],[];ix={}
+        for i in range(n+1):
+            for j in range(n+1-i):
+                a,b=i/n,j/n;k=1-a-b;q=p0*k+p1*a+c*b;bol=27*a*b*k;ix[(i,j)]=len(v);v.append((q.x+lij*(.95*bol+.10*b),q.y,q.z-.10-.12*bol));uv.append((q.y*.16,q.z*.16))
+        for i in range(n):
+            for j in range(n-i):
+                f.append((ix[(i,j)],ix[(i+1,j)],ix[(i,j+1)]))
+                if j<n-i-1:f.append((ix[(i+1,j)],ix[(i+1,j+1)],ix[(i,j+1)]))
+        me=bpy.data.meshes.new('latijn');me.from_pydata(v,[],f);u=me.uv_layers.new(name='UVMap')
+        for l in me.loops:u.data[l.index].uv=uv[l.vertex_index]
+        me.polygons.foreach_set('use_smooth',[True]*len(f));me.materials.append(_doekmat());O.append(bpy.data.objects.new('latijn',me));t=bpy.data.materials.get('tuig') or eff('tuig',(.10,.075,.05),.9);O.append(stang(c+V((lij*.10,0,-.1)),(0,17.6,8.6),.022,.022,t,'schoot'))
+    else:
+        v,f,uv=[],[],[];K=44;S=10;d=(p1-p0).normalized();q=d.to_track_quat('Z','Y').to_matrix()
+        for k in range(K+1):
+            u=k/K;r=(.27*sin(pi*min(1,max(.03,u*1.02)))**.55)*(1+.16*sin(k*1.43))+.02;cc=p0.lerp(p1,.03+.94*u)+V((0,.05,-.20))
+            for i in range(S):e=q@V((cos(i/S*tau)*r*.9,sin(i/S*tau)*r*1.1,0));v.append(tuple(cc+e));uv.append((u*3,i/S*.4))
+        for k in range(K):f+=[(k*S+i,k*S+(i+1)%S,(k+1)*S+(i+1)%S,(k+1)*S+i) for i in range(S)]
+        me=bpy.data.meshes.new('latijnrol');me.from_pydata(v,[],f);u_=me.uv_layers.new(name='UVMap')
+        for l in me.loops:u_.data[l.index].uv=uv[l.vertex_index]
+        me.polygons.foreach_set('use_smooth',[True]*len(f));me.materials.append(_doekmat());O.append(bpy.data.objects.new('latijnrol',me))
+    return O
+def pinas_vast(naam='pinas',zeil=1.,poort=1.,ring=None,kanon=1,anker=0,latijn=None):
     """zeil: 0 opgedoekt .. 1 gezet (of dict per zeil); poort: 0 dicht .. 1 open"""
     O=bron('pinas');[C().link(o) for o in O if o.name not in C()];R=next(o for o in O if o.type=='ARMATURE');z=zeil if isinstance(zeil,dict) else {};al=zeil if not isinstance(zeil,dict) else zeil.get('*',1.)
     for b in R.pose.bones:
         if b.name.startswith('ctrl') and b.name.endswith('_name'):k=b.name[5:-5];b.location.y=-z.get(k,al)
         if b.name.startswith('ctrl_door') and 'back' not in b.name:b.location.y=poort
     bpy.context.view_layer.update();bpy.context.evaluated_depsgraph_get().update();bpy.context.view_layer.update()
-    dg=bpy.context.evaluated_depsgraph_get();zicht=[o for o in O if not o.name.startswith(('wdg','hlp')) and o.type in('MESH','CURVE') and not o.evaluated_get(dg).hide_render];col=bak(naam,zicht)
+    dg=bpy.context.evaluated_depsgraph_get();zicht=[o for o in O if not o.name.startswith(('wdg','hlp')) and o.type in('MESH','CURVE') and not o.evaluated_get(dg).hide_render and not any(k in o.name for k in('mizzen_course','mizzen_topgallant'))];col=bak(naam,zicht)
     # vaste punten: vlaggenstok achter, mastappen, boegspriet
     def top(q):
         o=next(o for o in O if o.name==q).evaluated_get(dg);v=np.array([o.matrix_world@x.co for x in o.data.vertices]);i=v[:,2].argmax();return V(v[i])
-    U={'stok':top('geo_ship_pinnace_pavillion_mast'),'groot':top('geo_ship_pinnace_main_mast'),'fok':top('geo_ship_pinnace_foremast'),'bezaan':top('geo_ship_pinnace_mizzen_mast'),'boeg':top('geo_ship_pinnace_bowsprit')}
+    U={'stok':top('geo_ship_pinnace_pavillion_mast'),'groot':top('geo_ship_pinnace_main_mast'),'fok':top('geo_ship_pinnace_foremast'),'bezaan':top('geo_ship_pinnace_mizzen_mast'),'boeg':None}
+    # geusstok op het uiteinde van de boegspriet
+    o=next(o for o in O if o.name=='geo_ship_pinnace_bowsprit').evaluated_get(dg);vb=np.array([o.matrix_world@x.co for x in o.data.vertices]);e_=vb[vb[:,1]<vb[:,1].min()+.35];pb=V((0,float(e_[:,1].mean())+.55,float(np.median(e_[:,2]))));hm=bpy.data.materials.get('ra') or eff('ra',(.13,.085,.05),.7);U['boeg']=pb+V((0,0,3.5));col.objects.link(stang(pb-V((0,0,.25)),pb+V((0,0,3.7)),.075,.045,hm,'geusstok'));al_=al if not isinstance(zeil,dict) else zeil.get('*',1.);[col.objects.link(q) for q in bezaan_latijn(al_>.5 if latijn is None else latijn)]
+    if anker:# ankerkabel van de boeg schuin het water in
+        tg=bpy.data.materials.get('tuig') or eff('tuig',(.10,.075,.05),.9);P_=[V((1.0,-13.2-.2*k*1.6-.012*(k*1.6)**2,5.3-(k/12)**.85*4.2)) for k in range(13)];[col.objects.link(stang(a_,b_,.085,.085,tg,'kabel',K=1)) for a_,b_ in zip(P_,P_[1:])]
     DO={b.name[9:]:R.matrix_world@b.matrix.translation for b in R.pose.bones if b.name.startswith('def_door') and 'back' not in b.name}
     if kanon and poort>.3:
         L=[o for o in laad(P+'cannon_01/cannon_01_4k.blend',lambda n:n=='cannon_01_barrel')][0]
@@ -223,7 +263,7 @@ def zeemat(kl=(.010,.040,.062),ruw=.05,bump=.4,ver=(120.,2600.,.22),schaal=1.,sp
 def zee(co,Z,t,W=1920,H=1080,mat=None,nx=1100,ny=640,z0=0.,grens=.62,demp=None,rand=1.25,ver=26000.,kust=None,kustschuim=1.):
     """wateroppervlak voor deze camera op tijd t"""
     M=co.matrix_world if co.matrix_world.translation.length>1e-6 else co.matrix_basis;bpy.context.view_layer.update();M=co.matrix_world;R=M.to_3x3();cd=co.data;tx=cd.sensor_width/2/cd.lens;ty=tx*H/W;X,Y,mz=golven.netvlak(M.translation,-R.col[2],R.col[0],R.col[1],tx,ty,z0,nx,ny,rand,ver);kd=-kust(X,Y) if kust else None;dm=demp(X,Y).astype(np.float32) if demp else (np.clip(kd/70.,.12,1.).astype(np.float32) if kust else None);z,dx,dy,J=Z.op(X,Y,t,mz,dm);n0,n1=X.shape;P=np.empty((n0*n1,3),np.float32);P[:,0]=(X+dx).ravel();P[:,1]=(Y+dy).ravel();P[:,2]=(z0+z).ravel();me=bpy.data.meshes.new('zee');me.vertices.add(n0*n1);me.vertices.foreach_set('co',P.ravel());i,j=np.meshgrid(np.arange(n0-1),np.arange(n1-1),indexing='ij');a=(i*n1+j).ravel();F=np.stack([a,a+n1,a+n1+1,a+1],1).astype(np.int32);k=len(F);me.loops.add(4*k);me.loops.foreach_set('vertex_index',F.ravel());me.polygons.add(k);me.polygons.foreach_set('loop_start',np.arange(0,4*k,4,dtype=np.int32));me.polygons.foreach_set('use_smooth',np.ones(k,bool));me.update();me.validate()
-    A=me.attributes.new('schuim','FLOAT','POINT');sf=np.clip((grens-J)/.35,0,1);sf=np.maximum(sf,np.clip(1.1-np.abs(kd-1.3-1.0*np.sin(X*.05+1.3*np.sin(Y*.031)+t*.5)-.5*np.sin(X*.21+Y*.17))/1.7,0,1)*np.clip((kd+.9)/1.2,0,1)*kustschuim) if kust else sf;A.data.foreach_set('value',sf.astype(np.float32).ravel());dp=me.attributes.new('diep','FLOAT','POINT');dp.data.foreach_set('value',(np.clip(kd/55.,0,1) if kust else np.ones_like(X)).astype(np.float32).ravel());mat=mat or zeemat();me.materials.append(mat);o=bpy.data.objects.new('zee',me);C().link(o)
+    A=me.attributes.new('schuim','FLOAT','POINT');sf=np.clip((grens-J)/.35,0,1);sf=np.maximum(sf,np.clip(1.05-np.abs(kd-1.2-.9*np.sin(X*.05+1.3*np.sin(Y*.031)+t*.5)-.5*np.sin(X*.21+Y*.17))/(1.05+.55*np.sin(X*.093-Y*.061+1.)),0,1)*np.clip((kd+.9)/1.2,0,1)*np.clip(.42+.75*np.sin(X*.115+2.1*np.sin(Y*.071)+.6)*np.sin(Y*.137+1.7*np.sin(X*.053))+.30*np.sin(X*.41+Y*.33),0.,.92)*kustschuim) if kust else sf;A.data.foreach_set('value',sf.astype(np.float32).ravel());dp=me.attributes.new('diep','FLOAT','POINT');dp.data.foreach_set('value',(np.clip(kd/55.,0,1) if kust else np.ones_like(X)).astype(np.float32).ravel());mat=mat or zeemat();me.materials.append(mat);o=bpy.data.objects.new('zee',me);C().link(o)
     for q,v in(('rimpel',.35),('rimpel2',.9)):
         r=mat.node_tree.nodes.get(q)
         if r:r.inputs['W'].default_value=t*v
