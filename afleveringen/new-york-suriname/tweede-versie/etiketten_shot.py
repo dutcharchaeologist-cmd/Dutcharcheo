@@ -48,4 +48,4 @@ SH.update({
 '6N2':[(313.4,315.8,X_('Fort Willoughby, half built, 1667','Reconstruction after Governor Byam\u2019s account'))],
 '6O':[(316.5,320.7,X_('The attack on the fort: reconstruction','After Governor Byam\u2019s account, 1667'))],
 '6R2':[(330.6,333.1,X_('The fort under the Dutch flag, 1667: reconstruction'))],
-'7J2':[(392.2,394.9,X_('Fort Zeelandia, October 1667: reconstruction','Finished that year by enslaved workers'))]})
+'7J2':[(392.2,394.9,X_('Fort Zeelandia, October 1667: reconstruction','Finished that year by enslaved workers','R'))]})
